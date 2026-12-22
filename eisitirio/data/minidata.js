@@ -1,0 +1,21 @@
+// ΦΩΤΟΓΡΑΦΙΑ-ΑΛΛΟΘΙ: b=1 την προδίδει. d: σχέδιο γύρω από το 0,0. r: τι γράφουν οι φίλες αν μείνει
+window.ALIBI=[
+{id:'busticket',n:'Εισιτήριο λεωφορείου',b:1,r:'Τούλα: «Στο πλοίο κόβουν εισιτήριο 040;»',d:'<rect x="-15" y="-9" width="30" height="18" rx="2" fill="#fff6d6" stroke="#10323b"/><text y="5" font-size="11" text-anchor="middle" font-weight="800" fill="#e2402b">040</text>'},
+{id:'pigeon',n:'Περιστέρι',b:1,r:'Μαρίκα: «Χοντρός γλάρος. Και γκρι. Και τρώει κουλούρι»',d:'<ellipse rx="13" ry="8" fill="#8a94a0"/><circle cx="11" cy="-7" r="5" fill="#5a6a7a"/><path d="M15-7l5 1-5 2z" fill="#ffb52e"/><path d="M-12 0l-9 5 10 0z" fill="#5a6a7a"/><path d="M-2 8v5M3 8v5" stroke="#e2402b" stroke-width="2"/>'},
+{id:'washer',n:'Πλυντήριο',b:1,r:'Ευτυχία: «Στα φινιστρίνια σας γράφει ΣΤΥΨΙΜΟ»',d:'<rect x="-15" y="-17" width="30" height="34" rx="3" fill="#fff" stroke="#10323b"/><circle cy="3" r="10" fill="#7cc4d6" stroke="#10323b" stroke-width="2"/><circle cx="9" cy="-12" r="2" fill="#e2402b"/>'},
+{id:'metro',n:'Ταμπέλα μετρό',b:1,r:'Τούλα: «Μ όπως Μπουφές;»',d:'<rect x="-13" y="-13" width="26" height="26" rx="4" fill="#1c5a9a"/><text y="7" font-size="20" text-anchor="middle" font-weight="800" fill="#fff">Μ</text><path d="M0 13v10" stroke="#37474a" stroke-width="4"/>'},
+{id:'bike',n:'Ποδήλατο',b:1,r:'Μαρίκα: «Κάνεις ποδήλατο στο κατάστρωμα; ΣΤΑ 67;»',d:'<g fill="none" stroke="#10323b" stroke-width="2.500"><circle cx="-11" cy="6" r="8"/><circle cx="11" cy="6" r="8"/><path d="M-11 6L-4-7H7L11 6M-4-7L1 6H-11M7-7V-12H12"/></g>'},
+{id:'laundry',n:'Απλωμένη μπουγάδα',b:1,r:'Ευτυχία: «Τίνος είναι αυτά τα σώβρακα Βούλα»',d:'<path d="M-22-10Q0-4 22-10" stroke="#10323b" fill="none"/><path d="M-16-8h10v13h-10z" fill="#fff"/><path d="M-2-7h12l-2 12h-3v-6h-2v6h-3z" fill="#ff8fa0"/>'},
+{id:'kebab',n:'Σουβλάκι σε λαδόκολλα',b:1,r:'Τούλα: «Αυτό το σουβλάκι το ξέρω. Είναι από του Σπύρου»',d:'<path d="M-9-8h18l-5 24h-8z" fill="#fff6d6"/><path d="M-10-8q10-12 20 0z" fill="#c9824a"/><circle cx="-3" cy="-11" r="3" fill="#e2402b"/><circle cx="4" cy="-11" r="3" fill="#5ab84a"/>'},
+{id:'exit',n:'Ταμπέλα «Εκπτώσεις»',b:1,r:'Μαρίκα: «ΠΟΥ ΕΧΕΙ ΕΚΠΤΩΣΕΙΣ»',d:'<rect x="-24" y="-9" width="48" height="18" fill="#e2402b"/><text y="5" font-size="12" text-anchor="middle" font-weight="800" fill="#fff">-50%</text>'},
+{id:'ring',n:'Σωσίβιο',d:'<circle r="12" fill="none" stroke="#fff" stroke-width="7"/><path d="M-12 0A12 12 0 0 1-8.500-8.500M12 0A12 12 0 0 1 8.500 8.500M0-12A12 12 0 0 1 8.500-8.500M0 12A12 12 0 0 1-8.500 8.500" stroke="#e2402b" stroke-width="7" fill="none"/>',r:'Έκρυψες το μόνο αληθινό στοιχείο.'},
+{id:'cocktail',n:'Κοκτέιλ με ομπρελίτσα',d:'<path d="M-9-9H9L0 3z" fill="#ff8a5a"/><path d="M0 3V14M-6 14H6" stroke="#10323b" stroke-width="2"/><path d="M2-9l7-10M3-17q8-6 12 2z" stroke="#10323b" fill="#e2408a"/>',r:'Το κοκτέιλ βοηθούσε.'},
+{id:'gull',n:'Γλάρος',d:'<path d="M-16-4Q-8-12 0 0Q8-12 16-4Q8-6 2 4H-2Q-8-6-16-4Z" fill="#fff" stroke="#10323b"/><path d="M0 4l5 2-5 1z" fill="#ffb52e"/>',r:'Ο γλάρος ήταν γνήσιος. Και προσβλήθηκε.'},
+{id:'towel',n:'Ριγέ πετσέτα',d:'<rect x="-11" y="-15" width="22" height="30" fill="#fff"/><path d="M-11-10h22M-11-2h22M-11 6h22" stroke="#1c5a9a" stroke-width="4"/>',r:'Η πετσέτα έδινε κύρος.'},
+{id:'captain',n:'Καπέλο καπετάνιου',d:'<path d="M-15-2Q-16-14 0-14T15-2Z" fill="#fff" stroke="#10323b"/><rect x="-14" y="-3" width="28" height="6" fill="#10323b"/><path d="M-14 3Q0 11 14 3z" fill="#182427"/><circle cy="-7" r="3" fill="#ffc62e"/>',r:'Το καπέλο ήταν όλο το κόλπο.'},
+{id:'binoc',n:'Κιάλια',d:'<rect x="-13" y="-10" width="10" height="20" rx="4" fill="#182427"/><rect x="3" y="-10" width="10" height="20" rx="4" fill="#182427"/><rect x="-4" y="-5" width="8" height="7" fill="#37474a"/><circle cx="-8" cy="8" r="4" fill="#7cc4d6"/><circle cx="8" cy="8" r="4" fill="#7cc4d6"/>',r:'Τα κιάλια ήταν μια χαρά.'}];
+// ΑΠΟΔΡΑΣΗ: M=Μάκης, R=Ρίτσα, #=εμπόδιο, b=μπομπονιέρα, W=παράθυρο
+window.ESCAPE=[
+{n:'Η αίθουσα δεξιώσεων',p:'istanbul',g:['W..#..','...#.b','.#....','.#.##.','...R..','.##.#.','b....M']},
+{n:'Ο σταθμός',p:'delhi',g:['..#..W','.b#.#.','....#.','.##...','.R..#.','.#.b..','M..#..']},
+{n:'Η αίθουσα γάμων',p:'seoul',g:['#..W..','..##..','.b...#','.##.R.','....#.','.#b...','M..#..']}];

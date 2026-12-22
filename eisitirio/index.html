@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>*{touch-action:manipulation}</style><script>/* διπλό πάτημα: όχι ζουμ */document.addEventListener("dblclick",function(e){e.preventDefault()},{passive:false});/* το δεύτερο γρήγορο πάτημα από την προηγούμενη σελίδα δεν μετράει, και η επιστροφή στο μενού δεν αφήνει το παιχνίδι πίσω της */(function(){var t=performance.now()+500;addEventListener("pageshow",function(){t=performance.now()+500});document.addEventListener("click",function(e){if(e.isTrusted&&performance.now()<t){e.preventDefault();e.stopPropagation()}},true);document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a&&!e.defaultPrevented&&a.origin===location.origin&&a.pathname==="/"){e.preventDefault();location.replace(a.href)}})})()</script>
+<title>Χωρίς Εισιτήριο</title><meta name="description" content="Τέσσερις άνθρωποι, 100 € ο καθένας, 80 μέρες. Κανείς δεν έφυγε για τον λόγο που λέει.">
+<meta name="theme-color" content="#0b6b78"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Χωρίς Εισιτήριο">
+<link rel="stylesheet" href="css/style.css"></head><body>
+<div id="app"></div><div id="tip" role="status" aria-live="polite"></div>
+<noscript>Το παιχνίδι χρειάζεται JavaScript.</noscript>
+<!-- περιεχόμενο -->
+<script src="data/places.js"></script><script src="data/heroes.js"></script><script src="data/story-voula.js"></script><script src="data/story-makis.js"></script><script src="data/story-tzo.js"></script><script src="data/story-stefanos.js"></script><script src="data/events.js"></script><script src="data/chats.js"></script><script src="data/endings.js"></script><script src="data/minidata.js"></script><script src="data/photos.js"></script>
+<!-- κώδικας -->
+<script src="js/mapdata.js"></script><script src="js/art.js"></script><script src="js/core.js"></script><script src="js/minigames.js"></script><script src="js/ui.js"></script>
+<script>if('serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{})</script></body></html>
