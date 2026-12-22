@@ -78,12 +78,12 @@ html.tv #app.rw23 .st22.full .rwstage{height:calc(100% - 112px - env(safe-area-i
 .zm23 footer button{padding:0 4px;font-size:.95rem}
 .zm23 footer .on{background:#fff;color:#1c0c22}
 /* 7. αλλαγή στιγμής */
-.tr23{position:fixed;inset:0;z-index:9990;display:grid;place-content:center;text-align:center;background:#1f0d1f;color:#f3dfe6;opacity:0;transition:opacity .45s ease-in-out}
+.tr23{position:fixed;inset:0;z-index:9990;display:grid;place-content:center;text-align:center;background:radial-gradient(circle at 50% 45%,#e82a84,#b3125f 85%);color:#fff;opacity:0;transition:opacity .45s ease-in-out}
 .tr23.in{opacity:1}
 .tr23.out{opacity:0;transition-duration:.7s;pointer-events:none}
 .tr23>*{padding:0 24px;opacity:0;animation:tr23t .7s .2s ease-out forwards}
-.tr23 b{font:900 3.1rem/1.05 Sof;color:#f3dfe6}
-.tr23 span{font:500 1.15rem/1.4 Com;margin-top:10px;color:#cdb3c3;animation-delay:.35s}
+.tr23 b{font:900 3.1rem/1.05 Sof;color:#fff}
+.tr23 span{font:500 1.15rem/1.4 Com;margin-top:10px;color:#ffe3ef;animation-delay:.35s}
 @keyframes tr23t{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 html.w23 .rwwalk,html.w23 .rwwalk *,html.w23 .rwflash{animation:none!important}
 html.w23 .rwwalk{opacity:0}
