@@ -1,5 +1,5 @@
 /* Για την Παρέα: παίζει χωρίς internet. Με internet δείχνει πάντα τη νεότερη έκδοση: πρώτα το site, και το αντίγραφο μόνο αν αργεί ή δεν υπάρχει σύνδεση. */
-const C='ptxo-v'+'202612221105';
+const C='ptxo-v'+'202612221235';
 const CORE=['./','index.html','questions.json','floor.json','floorflags.json','drag.json','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png','icon-180.png','all-games.png','fonts/zen-greek.woff2','fonts/zen-latin.woff2'];
 /* no-cache: ρωτάει το site αν άλλαξε το αρχείο, δεν εμπιστεύεται το παλιό αντίγραφο του browser */
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'no-cache'})))).then(()=>self.skipWaiting()))});
