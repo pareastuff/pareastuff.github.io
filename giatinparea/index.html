@@ -664,17 +664,62 @@ body.intro header{visibility:hidden}
 #intro h2.lg{position:relative;z-index:2;margin:10px auto 24px;font-size:0;line-height:0}#intro .lg img{display:block;width:min(66vw,270px,28vh);height:auto;border-radius:22.5%;box-shadow:0 0 0 6px #ffd23c,0 14px 0 4px rgba(60,8,6,.4)}
 @media (max-height:780px){#intro .tiles{display:none}}#intro h2{font-size:clamp(40px,min(13vw,13vh),104px)}#intro .stats{margin-bottom:14px}
 </style>
-<section id="intro">
-  <div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div><div class="beam b4"></div><div class="floorglow"></div>
-  <div class="tiles" aria-hidden="true"><span>100</span><span>200</span><span>300</span><span>400</span><span>500</span></div>
-  <div class="badge">Ultimate Show</div><div class="pre">Το τηλεπαιχνίδι της παρέας</div>
-  <h2 class="lg"><img src="icon-512.png" alt="Για την Παρέα" width="512" height="512"></h2>
-  <p class="sub">Κατηγορίες, κρυφά παιχνίδια, γύρος έκπληξη και μεγάλος τελικός.</p>
-  <p class="stats" id="introStats"></p><p class="champ" id="introChamp"></p>
-  <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;position:relative"><button class="start" id="introGo" disabled>Φορτώνει…</button><button class="start hide" id="introMenu" style="background:#fff;animation:none">Μενού</button></div>
-  <div class="homebar"><button class="hbtn" id="introSet">⚙️ Ρυθμίσεις & ρεκόρ</button><button class="hbtn" id="introDl">📲 Κατέβασε την εφαρμογή</button></div>
-  <button class="lnk" id="introHelp">Πώς παίζεται;</button>
-</section>
+<!-- ===== Οι φάτσες: πρώτη οθόνη και μενού στο ύφος του logo ===== -->
+<style id="fatsesCss">
+@font-face{font-family:Zen;src:url(fonts/zen-greek.woff2);unicode-range:U+370-3FF;font-display:swap}
+@font-face{font-family:Zen;src:url(fonts/zen-latin.woff2);unicode-range:U+0-FF;font-display:swap}
+:root{--fzk:#1d1033;--fzr:#ff4f6d;--fzy:#ffc52e;--fzg:#19b89b;--fzv:#5b46e0}
+/* --- πρώτη οθόνη --- */
+#intro{--tw:min(94vw,46vh,560px);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) calc(var(--tw)*.235) calc(var(--tw)*.3) minmax(0,1fr) auto;padding:0;background:var(--fzk);gap:0;align-items:stretch;justify-content:stretch}
+#intro.hide{display:none}
+#intro .qd{position:relative;pointer-events:none}
+#intro .q1{grid-area:1/1/3/2;background:var(--fzr)}#intro .q2{grid-area:1/2/3/3;background:var(--fzy)}#intro .q3{grid-area:3/1/6/2;background:var(--fzg)}#intro .q4{grid-area:3/2/6/3;background:var(--fzv)}
+#intro .fz{display:grid;place-items:center;min-height:0;cursor:pointer;-webkit-tap-highlight-color:transparent;padding-top:env(safe-area-inset-top);z-index:1}
+#intro .f1{grid-area:1/1}#intro .f2{grid-area:1/2}#intro .f3{grid-area:4/1}#intro .f4{grid-area:4/2}
+#intro .f3,#intro .f4{padding:0}
+#intro .fz svg{width:min(37vw,19vh,210px);height:auto;max-height:calc(100% - 14px)}
+#intro h2.ttl{grid-area:2/1/4/3;justify-self:center;align-self:center;width:var(--tw);margin:0;z-index:2;pointer-events:none;font-size:0;text-shadow:none;animation:fzTtl .7s cubic-bezier(.3,1.5,.5,1) both}
+#intro h2.ttl svg{display:block;width:100%;height:auto;overflow:visible}
+@keyframes fzTtl{from{transform:scale(.6) rotate(-6deg);opacity:0}}
+#intro .act{grid-area:5/1/6/3;z-index:3;width:100%;max-width:520px;margin:0 auto;padding:0 24px calc(24px + env(safe-area-inset-bottom));display:grid;gap:16px}
+#intro .act .gos{display:flex;gap:12px}
+#intro .start{flex:1;font:400 clamp(28px,8.6vw,38px)/1 Zen,serif!important;-webkit-text-stroke:.8px var(--fzk);min-height:72px;padding:0 10px;border:6px solid var(--fzk);border-radius:24px;background:#fff!important;color:var(--fzk)!important;box-shadow:0 8px 0 var(--fzk)!important;animation:none!important;transition:transform .08s,box-shadow .08s}
+#intro .start:disabled{opacity:1;color:#6d6380!important;-webkit-text-stroke:0}
+#intro .start:not(:disabled):active{transform:translateY(8px);box-shadow:0 0 0 var(--fzk)!important}
+#intro .lows{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#intro .lows button{min-height:50px;margin:0;padding:4px;border:0;border-radius:16px;background:var(--fzk);color:#fff;font-weight:800;font-size:16px;text-decoration:none;box-shadow:0 5px 0 rgba(0,0,0,.32);opacity:1;backdrop-filter:none;transition:transform .08s,box-shadow .08s}
+#intro .lows button:active{transform:translateY(5px);box-shadow:0 0 0 rgba(0,0,0,.32)}
+#intro .champ{justify-self:center;margin:0;background:var(--fzk);box-shadow:none;font-size:14px;line-height:1.25;padding:6px 14px}
+#intro .stats{display:none}
+#intro button:focus-visible,.mcat:focus-visible{outline:4px solid #fff;outline-offset:-10px}
+.insl{text-align:left;margin:4px 0 14px;padding-left:24px;line-height:1.45}.insl li{margin:7px 0}
+body.intro{background:var(--fzk)!important}
+/* --- κίνηση στις φάτσες --- */
+.fz svg,.mcat i svg{overflow:visible}
+.fz svg *,.mcat i svg *{transform-box:fill-box;transform-origin:50% 50%}
+.fz>svg{animation:fzBob 3.4s ease-in-out infinite}.f2>svg{animation-delay:-1.1s}.f3>svg{animation-delay:-2s}.f4>svg{animation-delay:-.6s}
+@keyframes fzBob{50%{transform:translateY(-7px) rotate(1.5deg)}}
+.ey{animation:fzBlink 4.6s infinite}.f3 .ey,.mcat[data-mc=real] .ey{animation-delay:-1.7s}.f4 .ey{animation-delay:-3.1s}
+@keyframes fzBlink{0%,94%,100%{transform:none}97%{transform:scaleY(.08)}}
+.pu{animation:fzLook 5.2s ease-in-out infinite}
+@keyframes fzLook{0%,38%,100%{transform:none}44%,64%{transform:translateX(-6px)}70%,90%{transform:translateX(5px)}}
+.tear{animation:fzTear 2.2s ease-in infinite}.tear.b{animation-delay:-1.1s}
+@keyframes fzTear{0%{transform:translateY(-8px) scale(.3);opacity:0}25%{opacity:1;transform:none}80%{opacity:1}100%{transform:translateY(24px);opacity:0}}
+.sing{animation:fzSing 1.1s ease-in-out infinite}@keyframes fzSing{50%{transform:scale(1.2,.72)}}
+.beat{animation:fzBeat 1.1s ease-in-out infinite}@keyframes fzBeat{50%{transform:translateY(5px) rotate(-4deg)}}
+.lol{animation:fzLol .34s ease-in-out infinite}@keyframes fzLol{50%{transform:translateY(-4px)}}
+.spin{animation:fzSpin 5s linear infinite}@keyframes fzSpin{to{transform:rotate(360deg)}}
+.brow{animation:fzBrow 3.6s ease-in-out infinite}@keyframes fzBrow{0%,55%,100%{transform:none}65%,88%{transform:translateY(-6px)}}
+.heart{animation:fzBeat2 1.2s ease-in-out infinite}@keyframes fzBeat2{50%{transform:scale(1.18)}}
+.fz.hit>svg{animation:fzHit .75s cubic-bezier(.3,1.5,.5,1)}
+@keyframes fzHit{25%{transform:scale(1.16,.84)}50%{transform:translateY(-22px) scale(.92,1.12) rotate(-5deg)}75%{transform:scale(1.08,.93)}}
+.crown,.shades,.tong,.gasp{transition:transform .25s cubic-bezier(.3,1.7,.5,1)}
+.hit .crown{transform:translateY(-24px) rotate(16deg)}.hit .shades{transform:translateY(-27px)}.hit .tong{transform:translateY(9px) scaleY(1.45)}.hit .gasp{transform:scale(1.4)}
+@media (prefers-reduced-motion:reduce){#intro *,.menu .mcat *{animation:none!important;transition:none!important}}
+@media (max-height:620px){#intro .act{gap:11px;padding-bottom:14px}#intro .start{min-height:58px}#intro .lows button{min-height:44px}}
+@media (orientation:landscape) and (max-height:560px){#intro{--tw:min(46vw,62vh)}#intro .fz svg{width:min(15vw,24vh)}#intro .act .gos,#intro .lows{align-items:center}}
+</style>
+<section id="intro"><div class="qd q1"></div><div class="qd q2"></div><div class="qd q3"></div><div class="qd q4"></div><div class="fz f1"><svg viewBox="-12 -6 124 128" aria-hidden="true"><path class="crown" d="M22 34L34 6L50 26L66 6L78 34V44H22Z" fill="#ffc52e" stroke="#1d1033" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></path><g class="ey"><circle cx="28" cy="68" r="13" fill="#1d1033"></circle><circle cx="32.55" cy="63.45" r="4.29" fill="#fff"></circle><circle cx="72" cy="68" r="13" fill="#1d1033"></circle><circle cx="76.55" cy="63.45" r="4.29" fill="#fff"></circle></g><path d="M20 90Q50 128 80 90Z" fill="#fff" stroke="#1d1033" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div class="fz f2"><svg viewBox="-12 -6 124 128" aria-hidden="true"><circle cx="27" cy="58" r="11" fill="#1d1033"></circle><circle cx="30.85" cy="54.15" r="3.6300000000000003" fill="#fff"></circle><circle cx="73" cy="58" r="11" fill="#1d1033"></circle><circle cx="76.85" cy="54.15" r="3.6300000000000003" fill="#fff"></circle><g class="shades"><path d="M4 40H96" fill="none" stroke="#1d1033" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></path><path d="M8 40H46V54Q46 72 27 72Q8 72 8 54ZM54 40H92V54Q92 72 73 72Q54 72 54 54Z" fill="#1d1033"></path><path d="M15 46H27L17 60ZM61 46H73L63 60Z" fill="#fff"></path></g><path d="M28 94Q56 110 78 88" fill="none" stroke="#1d1033" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div class="fz f3"><svg viewBox="-12 -6 124 128" aria-hidden="true"><g class="ey"><circle cx="26" cy="46" r="15" fill="#1d1033"></circle><circle cx="31.25" cy="40.75" r="4.95" fill="#fff"></circle></g><path d="M60 50Q74 34 90 50" fill="none" stroke="#1d1033" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></path><path class="tong" style="transform-origin:50% 0" d="M40 80V98Q40 114 54 114Q68 114 68 98V80Z" fill="#ff8fa3" stroke="#1d1033" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></path><path d="M22 78H80" fill="none" stroke="#1d1033" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div class="fz f4"><svg viewBox="-12 -6 124 128" aria-hidden="true"><path class="brow" d="M4 20L36 12M96 20L64 12" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"></path><g class="ey"><circle cx="25" cy="50" r="23" fill="#fff"></circle><circle cx="75" cy="50" r="23" fill="#fff"></circle><g class="pu"><circle cx="25" cy="53" r="11" fill="#1d1033"></circle><circle cx="28.85" cy="49.15" r="3.6300000000000003" fill="#fff"></circle><circle cx="75" cy="53" r="11" fill="#1d1033"></circle><circle cx="78.85" cy="49.15" r="3.6300000000000003" fill="#fff"></circle></g></g><g class="gasp"><ellipse cx="50" cy="100" rx="17" ry="20" fill="#1d1033"></ellipse><ellipse cx="50" cy="109" rx="10" ry="8" fill="#ff8fa3"></ellipse></g></svg></div><h2 class="ttl" aria-label="Για την Παρέα"><svg viewBox="0 0 390 209" aria-hidden="true"><g transform="rotate(-4 195 110)" font-family="Zen,serif" text-anchor="middle" stroke-linejoin="round"><text x="182" y="76" font-size="70" fill="#1d1033" stroke="#1d1033" stroke-width="21">Για την</text><text x="182" y="68" font-size="70" fill="#1d1033" stroke="#1d1033" stroke-width="21">Για την</text><text x="182" y="68" font-size="70" fill="#fff" stroke="#fff" stroke-width="3">Για την</text><text x="195" y="170" font-size="107" fill="#1d1033" stroke="#1d1033" stroke-width="24">Παρέα</text><text x="195" y="162" font-size="107" fill="#1d1033" stroke="#1d1033" stroke-width="24">Παρέα</text><text x="195" y="162" font-size="107" fill="#fff" stroke="#fff" stroke-width="3">Παρέα</text></g></svg></h2><div class="act"><p class="champ" id="introChamp"></p><div class="gos"><button class="start" id="introGo" disabled="">Φορτώνει…</button><button class="start hide" id="introMenu">Μενού</button></div><div class="lows"><button class="" id="introSet">Ρυθμίσεις</button><button class="" id="introHelp">Οδηγίες</button><button class="" id="introDl">Στο κινητό</button></div><p class="stats" id="introStats"></p></div></section>
 <section class="menu hide" id="menu">
   <button class="mbtn resume hide" id="mResume"><b>Συνέχεια</b><small id="mResumeTxt"></small></button>
   <div class="msub" id="menuMain">
@@ -3961,8 +4006,9 @@ QP.small.push('Αποχαιρέτα τα ψιλά. Σε κανέναν δεν θ
 QP.nodeal.push('Όχι συμφωνία! Η θεία σου στο χωριό μόλις έκανε τον σταυρό της.','Ρίσκο! Ή όπως το λένε οι τράπεζες: «ευχαριστούμε για τα λεφτά σας».');
 QP.deal.push('Συμφωνία! Δεν είσαι {δειλός|δειλή}, είσαι «{συντηρητικός επενδυτής|συντηρητική επενδύτρια}».');
 const QLAST=[];
+let qFace=()=>'';
 function quip(k,n){const a=QP[k];if(!a)return;snd('pop');let pool=a.filter(x=>!QLAST.includes(x));if(!pool.length)pool=a;const t=pick(pool);QLAST.push(t);if(QLAST.length>14)QLAST.shift();
-  const el=$('quip');if(!el)return;el.innerHTML='🎙️ '+esc(gfx(t,n).replace(/\{n\}/g,n||''));el.classList.remove('show');void el.offsetWidth;el.classList.add('show');
+  const el=$('quip');if(!el)return;el.innerHTML=qFace()+'<span>'+esc(gfx(t,n).replace(/\{n\}/g,n||''))+'</span>';el.classList.remove('show');void el.offsetWidth;el.classList.add('show');
   clearTimeout(quip.t);quip.t=setTimeout(()=>el.classList.remove('show'),5000)}
 $('quip').addEventListener('click',e=>{e.stopPropagation();clearTimeout(quip.t);$('quip').classList.remove('show')});
 
@@ -8982,96 +9028,46 @@ party:`<g class="lol"><path d="M12 50L36 40L12 30M88 50L64 40L88 30" ${F}/><path
 rnd:`<path class="spin" d="M12 32L36 56M36 32L12 56" ${F}/><path class="spin" d="M64 32L88 56M88 32L64 56" ${F}/><path d="M20 92Q30 80 40 92T60 92T80 92" ${F}/>`,
 fav:`<path class="heart" d="M26 66C-2 48 6 24 26 38C46 24 54 48 26 66Z" fill="#ff2f5e" stroke="${K}" stroke-width="7" stroke-linejoin="round"/><path class="heart" d="M74 66C46 48 54 24 74 38C94 24 102 48 74 66Z" fill="#ff2f5e" stroke="${K}" stroke-width="7" stroke-linejoin="round"/><path d="M22 84Q50 120 78 84Z" fill="#fff" ${S}/>`};
 const face=k=>`<svg viewBox="-12 -6 124 128" aria-hidden="true">${FC[k]}</svg>`;
-/* τα κουμπιά κρατούν τα id τους, άρα και τις λειτουργίες τους */
-const I=$('intro'),keep=['introStats','introChamp','introGo','introMenu','introSet','introHelp','introDl'].map(i=>$(i));
-const [st,ch,go,mn,se,he,dl]=keep;I.textContent='';
-const w=(x,y,z,o,t)=>[[o,K,8],[o,K,0],[0,'#fff',0]].map(([q,c,d])=>`<text x="${x}" y="${y+d}" font-size="${z}" fill="${c}" ${q?`stroke="${c}" stroke-width="${q}"`:'stroke="#fff" stroke-width="3"'}>${t}</text>`).join('');
-I.innerHTML='<div class="qd q1"></div><div class="qd q2"></div><div class="qd q3"></div><div class="qd q4"></div>'+['king','cool','wink','shock'].map((k,i)=>`<div class="fz f${i+1}">${face(k)}</div>`).join('')+
- `<h2 class="ttl" aria-label="Για την Παρέα"><svg viewBox="0 0 390 209" aria-hidden="true"><g transform="rotate(-4 195 110)" font-family="Zen,serif" text-anchor="middle" stroke-linejoin="round">${w(182,68,70,21,'Για την')}${w(195,162,107,24,'Παρέα')}</g></svg></h2><div class="act"><div class="gos"></div><div class="lows"></div></div>`;
-const A=I.querySelector('.act');A.prepend(ch);A.append(st);A.querySelector('.gos').append(go,mn);mn.removeAttribute('style');
-[[se,'Ρυθμίσεις'],[he,'Οδηγίες'],[dl,'Στο κινητό']].forEach(([b,t])=>{b.className='';b.textContent=t;A.querySelector('.lows').append(b)});
+const I=$('intro');
 I.addEventListener('click',v=>{const f=v.target.closest('.fz');if(!f)return;f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');clearTimeout(f._t);f._t=setTimeout(()=>f.classList.remove('hit'),900);try{snd('tak')}catch(_){}});
 const _r=mgRender;mgRender=function(){_r.apply(this,arguments);document.querySelectorAll('#mCats .mcat').forEach(b=>{const i=b.querySelector('i');if(i&&FC[b.dataset.mc])i.innerHTML=face(b.dataset.mc)})};
 mgRender();
+/* ο παρουσιαστής μιλάει με μια φάτσα του logo */
+const QF=[['king','#ff4f6d'],['cool','#ffc52e'],['wink','#19b89b'],['shock','#5b46e0'],['party','#ff9d5c'],['quiz','#ffc52e']];
+qFace=()=>{const [f,c]=QF[Math.floor(Math.random()*QF.length)];return `<span class="qf" style="background:${c}">${face(f)}</span>`};
 })();
 
 }
 </script>
-<!-- ===== Οι φάτσες: πρώτη οθόνη και μενού στο ύφος του logo ===== -->
-<style id="fatsesCss">
-@font-face{font-family:Zen;src:url(fonts/zen-greek.woff2);unicode-range:U+370-3FF;font-display:swap}
-@font-face{font-family:Zen;src:url(fonts/zen-latin.woff2);unicode-range:U+0-FF;font-display:swap}
-:root{--ink:#1d1033;--fr:#ff4f6d;--fy:#ffc52e;--fg:#19b89b;--fv:#5b46e0}
-/* --- πρώτη οθόνη --- */
-#intro{--tw:min(94vw,46vh,560px);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) calc(var(--tw)*.235) calc(var(--tw)*.3) minmax(0,1fr) auto;padding:0;background:var(--ink);gap:0;align-items:stretch;justify-content:stretch}
-#intro.hide{display:none}
-#intro .qd{position:relative;pointer-events:none}
-#intro .q1{grid-area:1/1/3/2;background:var(--fr)}#intro .q2{grid-area:1/2/3/3;background:var(--fy)}#intro .q3{grid-area:3/1/6/2;background:var(--fg)}#intro .q4{grid-area:3/2/6/3;background:var(--fv)}
-#intro .fz{display:grid;place-items:center;min-height:0;cursor:pointer;-webkit-tap-highlight-color:transparent;padding-top:env(safe-area-inset-top);z-index:1}
-#intro .f1{grid-area:1/1}#intro .f2{grid-area:1/2}#intro .f3{grid-area:4/1}#intro .f4{grid-area:4/2}
-#intro .f3,#intro .f4{padding:0}
-#intro .fz svg{width:min(37vw,19vh,210px);height:auto;max-height:calc(100% - 14px)}
-#intro h2.ttl{grid-area:2/1/4/3;justify-self:center;align-self:center;width:var(--tw);margin:0;z-index:2;pointer-events:none;font-size:0;text-shadow:none;animation:fzTtl .7s cubic-bezier(.3,1.5,.5,1) both}
-#intro h2.ttl svg{display:block;width:100%;height:auto;overflow:visible}
-@keyframes fzTtl{from{transform:scale(.6) rotate(-6deg);opacity:0}}
-#intro .act{grid-area:5/1/6/3;z-index:3;width:100%;max-width:520px;margin:0 auto;padding:0 24px calc(24px + env(safe-area-inset-bottom));display:grid;gap:16px}
-#intro .act .gos{display:flex;gap:12px}
-#intro .start{flex:1;font:400 clamp(28px,8.6vw,38px)/1 Zen,serif!important;-webkit-text-stroke:.8px var(--ink);min-height:72px;padding:0 10px;border:6px solid var(--ink);border-radius:24px;background:#fff!important;color:var(--ink)!important;box-shadow:0 8px 0 var(--ink)!important;animation:none!important;transition:transform .08s,box-shadow .08s}
-#intro .start:disabled{opacity:1;color:#6d6380!important;-webkit-text-stroke:0}
-#intro .start:not(:disabled):active{transform:translateY(8px);box-shadow:0 0 0 var(--ink)!important}
-#intro .lows{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-#intro .lows button{min-height:50px;margin:0;padding:4px;border:0;border-radius:16px;background:var(--ink);color:#fff;font-weight:800;font-size:16px;text-decoration:none;box-shadow:0 5px 0 rgba(0,0,0,.32);opacity:1;backdrop-filter:none;transition:transform .08s,box-shadow .08s}
-#intro .lows button:active{transform:translateY(5px);box-shadow:0 0 0 rgba(0,0,0,.32)}
-#intro .champ{justify-self:center;margin:0;background:var(--ink);box-shadow:none;font-size:14px;line-height:1.25;padding:6px 14px}
-#intro .stats{display:none}
-#intro button:focus-visible,.mcat:focus-visible{outline:4px solid #fff;outline-offset:-10px}
-.insl{text-align:left;margin:4px 0 14px;padding-left:24px;line-height:1.45}.insl li{margin:7px 0}
+<style id="fatsesMenu">
 /* --- μενού --- */
-body.mn:not(.hbm){background:var(--ink)!important}
+body.mn:not(.hbm){background:var(--fzk)!important}
 body.mn:not(.hbm)::before,body.mn:not(.hbm)::after{display:none!important}
 body.mn header h1{font:400 clamp(27px,8vw,38px)/1.1 Zen,serif!important;-webkit-text-stroke:.7px #fff;color:#fff!important;text-shadow:none!important;transform:rotate(-2deg);background:none!important}
 body.mn header h1 small{display:none!important}
-body.mn .hdr>button{background:#fff!important;color:var(--ink)!important;border:0!important;border-radius:16px!important;box-shadow:0 5px 0 rgba(255,255,255,.28)!important;transition:transform .08s,box-shadow .08s}
+body.mn .hdr>button{background:#fff!important;color:var(--fzk)!important;border:0!important;border-radius:16px!important;box-shadow:0 5px 0 rgba(255,255,255,.28)!important;transition:transform .08s,box-shadow .08s}
 body.mn .hdr>button:active{transform:translateY(5px);box-shadow:none!important}
-body.mn .mbtn.resume,body.mn .mlast{background:#fff!important;color:var(--ink)!important;border-radius:22px!important;box-shadow:0 7px 0 #8f84b0!important;transition:transform .08s,box-shadow .08s}
+body.mn .mbtn.resume,body.mn .mlast{background:#fff!important;color:var(--fzk)!important;border-radius:22px!important;box-shadow:0 7px 0 #8f84b0!important;transition:transform .08s,box-shadow .08s}
 body.mn .mbtn.resume:active,body.mn .mlast:active{transform:translateY(7px);box-shadow:0 0 0 #8f84b0!important}
-body.mn .mbtn.resume b,body.mn .mlast b{font:400 27px/1.1 Zen,serif!important;-webkit-text-stroke:.7px var(--ink);color:var(--ink)!important}
+body.mn .mbtn.resume b,body.mn .mlast b{font:400 27px/1.1 Zen,serif!important;-webkit-text-stroke:.7px var(--fzk);color:var(--fzk)!important}
 body.mn .mbtn.resume small,body.mn .mlast small{color:#463a5e!important}
 .menu .mcats{gap:0!important;margin:8px -16px 0;grid-template-columns:1fr 1fr}
 .menu .mcat{--mc:#fff;min-height:clamp(190px,25.6vh,250px);padding:14px 10px;border-radius:0;box-shadow:none!important;align-items:center;justify-content:space-between;text-align:center;overflow:hidden;transition:box-shadow .1s;-webkit-tap-highlight-color:transparent}
-.menu .mcat[data-mc=quiz]{--mc:var(--fy)!important}.menu .mcat[data-mc=real]{--mc:var(--fr)!important}.menu .mcat[data-mc=music]{--mc:var(--fg)!important}.menu .mcat[data-mc=secret]{--mc:#8d7bff!important}.menu .mcat[data-mc=party]{--mc:#ff9d5c!important}.menu .mcat[data-mc=rnd]{--mc:#fff!important}.menu .mcat[data-mc=fav]{--mc:#ffb0cd!important}
+.menu .mcat[data-mc=quiz]{--mc:var(--fzy)!important}.menu .mcat[data-mc=real]{--mc:var(--fzr)!important}.menu .mcat[data-mc=music]{--mc:var(--fzg)!important}.menu .mcat[data-mc=secret]{--mc:#8d7bff!important}.menu .mcat[data-mc=party]{--mc:#ff9d5c!important}.menu .mcat[data-mc=rnd]{--mc:#fff!important}.menu .mcat[data-mc=fav]{--mc:#ffb0cd!important}
 .menu .mcats:has([data-mc=fav]) .mcat[data-mc=rnd]{grid-column:1/-1!important}
 .menu .mcat i{font-size:0;width:auto;height:auto;transition:transform .1s}
 .menu .mcat i svg{width:min(31vw,14.5vh,150px);height:auto;display:block}
-.menu .mcat b{font:400 clamp(21px,6.1vw,27px)/1.04 Zen,serif;-webkit-text-stroke:.7px var(--ink);color:var(--ink)}
-.menu .mcat .cnt{top:10px;right:10px;background:var(--ink);color:#fff;font-size:15px;min-width:30px;height:28px;padding:0 8px;border-radius:99px}
+.menu .mcat b{font:400 clamp(21px,6.1vw,27px)/1.04 Zen,serif;-webkit-text-stroke:.7px var(--fzk);color:var(--fzk)}
+.menu .mcat .cnt{top:10px;right:10px;background:var(--fzk);color:#fff;font-size:15px;min-width:30px;height:28px;padding:0 8px;border-radius:99px}
 .menu .mcat:active{transform:none;box-shadow:inset 0 9px 0 rgba(29,16,51,.32)!important}
 .menu .mcat:active i,.menu .mcat:active b{transform:translateY(6px)}
 @media (min-width:760px){.menu .mcats{grid-template-columns:repeat(3,1fr);margin:8px 0 0;border-radius:28px;overflow:hidden}.menu .mcats:has([data-mc=fav]) .mcat[data-mc=rnd]{grid-column:auto!important}.menu .mcats:has([data-mc=fav]) .mcat[data-mc=fav]{grid-column:1/-1}}
-/* --- κίνηση στις φάτσες --- */
-.fz svg,.mcat i svg{overflow:visible}
-.fz svg *,.mcat i svg *{transform-box:fill-box;transform-origin:50% 50%}
-.fz>svg{animation:fzBob 3.4s ease-in-out infinite}.f2>svg{animation-delay:-1.1s}.f3>svg{animation-delay:-2s}.f4>svg{animation-delay:-.6s}
-@keyframes fzBob{50%{transform:translateY(-7px) rotate(1.5deg)}}
-.ey{animation:fzBlink 4.6s infinite}.f3 .ey,.mcat[data-mc=real] .ey{animation-delay:-1.7s}.f4 .ey{animation-delay:-3.1s}
-@keyframes fzBlink{0%,94%,100%{transform:none}97%{transform:scaleY(.08)}}
-.pu{animation:fzLook 5.2s ease-in-out infinite}
-@keyframes fzLook{0%,38%,100%{transform:none}44%,64%{transform:translateX(-6px)}70%,90%{transform:translateX(5px)}}
-.tear{animation:fzTear 2.2s ease-in infinite}.tear.b{animation-delay:-1.1s}
-@keyframes fzTear{0%{transform:translateY(-8px) scale(.3);opacity:0}25%{opacity:1;transform:none}80%{opacity:1}100%{transform:translateY(24px);opacity:0}}
-.sing{animation:fzSing 1.1s ease-in-out infinite}@keyframes fzSing{50%{transform:scale(1.2,.72)}}
-.beat{animation:fzBeat 1.1s ease-in-out infinite}@keyframes fzBeat{50%{transform:translateY(5px) rotate(-4deg)}}
-.lol{animation:fzLol .34s ease-in-out infinite}@keyframes fzLol{50%{transform:translateY(-4px)}}
-.spin{animation:fzSpin 5s linear infinite}@keyframes fzSpin{to{transform:rotate(360deg)}}
-.brow{animation:fzBrow 3.6s ease-in-out infinite}@keyframes fzBrow{0%,55%,100%{transform:none}65%,88%{transform:translateY(-6px)}}
-.heart{animation:fzBeat2 1.2s ease-in-out infinite}@keyframes fzBeat2{50%{transform:scale(1.18)}}
-.fz.hit>svg{animation:fzHit .75s cubic-bezier(.3,1.5,.5,1)}
-@keyframes fzHit{25%{transform:scale(1.16,.84)}50%{transform:translateY(-22px) scale(.92,1.12) rotate(-5deg)}75%{transform:scale(1.08,.93)}}
-.crown,.shades,.tong,.gasp{transition:transform .25s cubic-bezier(.3,1.7,.5,1)}
-.hit .crown{transform:translateY(-24px) rotate(16deg)}.hit .shades{transform:translateY(-27px)}.hit .tong{transform:translateY(9px) scaleY(1.45)}.hit .gasp{transform:scale(1.4)}
-@media (prefers-reduced-motion:reduce){#intro *,.menu .mcat *{animation:none!important;transition:none!important}}
-@media (max-height:620px){#intro .act{gap:11px;padding-bottom:14px}#intro .start{min-height:58px}#intro .lows button{min-height:44px}}
-@media (orientation:landscape) and (max-height:560px){#intro{--tw:min(46vw,62vh)}#intro .fz svg{width:min(15vw,24vh)}#intro .act .gos,#intro .lows{align-items:center}}
+/* --- το παραθυράκι του παρουσιαστή --- */
+.quip{display:flex;align-items:center;gap:12px;width:min(94vw,520px);max-width:none;background:#fff;color:var(--fzk);border:5px solid var(--fzk);border-radius:22px;box-shadow:0 7px 0 var(--fzk),0 0 0 3px rgba(255,255,255,.55);padding:9px 14px 9px 10px;font-size:17px;line-height:1.25;text-align:left}
+.quip .qf{flex:none;width:54px;height:54px;border-radius:15px;display:grid;place-items:center;border:4px solid var(--fzk)}
+.quip .qf svg{width:38px;height:auto;overflow:visible}.quip .qf svg *{transform-box:fill-box;transform-origin:50% 50%}
+.quip.show .qf svg{animation:fzHitS .7s .25s cubic-bezier(.3,1.5,.5,1)}@keyframes fzHitS{30%{transform:scale(1.2,.8)}60%{transform:translateY(-7px) rotate(-8deg)}}
+@media (prefers-reduced-motion:reduce){.quip *{animation:none!important}}
 </style>
 </body>
 </html>
