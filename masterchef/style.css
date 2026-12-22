@@ -113,3 +113,6 @@ textarea{width:100%;background:#14111c;border:2px solid var(--line);border-radiu
 .box>.tot{display:flex;justify-content:space-between;gap:12px;border:0;padding:0;font-weight:400;color:var(--ink)}
 header{position:sticky;top:0;z-index:6;background:#0d0a16;max-width:600px}body:has(.czt) header{position:relative}header #mn{font-weight:700;padding:0 18px;color:#fff;background:#241d33}
 #menu{background:#15111f;color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:0;width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 40px);overflow:auto}#menu::backdrop{background:#07050dfa}#menuIn{display:grid;gap:14px;padding:22px 18px}#menu h2{font-size:42px;text-align:center;outline:0}#menu .fld p{margin:0}
+
+/* κουμπί προς τη «Σειρά σου!», μόνο στην αρχική */
+header b{margin-right:auto}.allg{display:block;box-sizing:border-box;width:46px;height:46px;border:3px solid #fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 0 #000;-webkit-tap-highlight-color:transparent}.allg[hidden]{display:none}.allg img{display:block;width:100%;height:100%}.allg:active{transform:translateY(4px);box-shadow:none}

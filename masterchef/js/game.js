@@ -264,7 +264,7 @@ leave2:()=>{if(S.ab){S.ab=0;if(S.hits>=4)S.wm='Κέρδισες την τελε�
 function go(s){S.sc=s;save(KEY,s==='over'||s==='podium'?null:S);boom();draw(1)}
 function count(n,end){n+=window.XT||0;$("clk").textContent=n;const T=n;timer=setInterval(()=>{if(document.hidden||window.PAUSE)return;n--;const c=$('clk'),r=$('ring');c.textContent=n;if(r)r.style.strokeDashoffset=427.3*(1-n/T);if(n<4){c.classList.add('hot');if(r)r.style.stroke='#ff6b5e';beep(880,.08)}if(n<=0){clearInterval(timer);end()}},1000)}
 let TM=[];const later=(f,ms)=>TM.push(setTimeout(f,ms));
-function draw(move,focus){clearInterval(timer);TM.forEach(clearTimeout);TM=[];mgStop();const s=S.sc,t=merged()?'m':S.team||'';document.body.className=t;$('ph').textContent=(S.NE&&S.tr[-1]!==undefined|0||S.ep>1||['hub','clap'].includes(s)||S.team&&s!=='start'?`Επ. ${Math.min(S.ep,S.NE)}: `:'')+PH[s];
+function draw(move,focus){clearInterval(timer);TM.forEach(clearTimeout);TM=[];mgStop();const s=S.sc,t=merged()?'m':S.team||'';document.body.className=t;if($('allg'))$('allg').hidden=s!=='start';$('ph').textContent=(S.NE&&S.tr[-1]!==undefined|0||S.ep>1||['hub','clap'].includes(s)||S.team&&s!=='start'?`Επ. ${Math.min(S.ep,S.NE)}: `:'')+PH[s];
 const st=$('stage');st.className='stage'+(s==='start'?' big':'');st.innerHTML=ST[s]?ST[s]():'';st.hidden=!ST[s];document.body.classList.toggle('nost',!ST[s]);app.innerHTML=V[s]();
 if(move){scrollTo(0,0);app.querySelector('[tabindex]')?.focus({preventScroll:true})}else if(focus)app.querySelector(focus)?.focus({preventScroll:true});
 if(s==='crisis')count(crT(),()=>crisis(-1));if(s==='vev')count(crT(),()=>vevent(-1));if(s==='quiz')count(QK[S.mn].s,()=>answer(-1));if(s==='watch')count(secs(),()=>go('make'));

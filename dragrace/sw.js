@@ -1,5 +1,5 @@
-const CACHE='dragrace-202612221235-v23b';
-const CORE=['./','index.html','queens.js','songs.json','extra.js','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png','logo.png','icon-maskable-512.png'];
+const CACHE='dragrace-202612221245-v23c';
+const CORE=['./','index.html','queens.js','songs.json','extra.js','manifest.webmanifest','icon-192.png','all-games.png','icon-512.png','icon-180.png','logo.png','icon-maskable-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'no-cache'})))));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('dragrace-')&&k!==CACHE).map(k=>caches.delete(k))))).then(()=>self.clients.claim());});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new URL(e.request.url);if(u.pathname.includes('/zoi/'))return; /* το Drag Life έχει δικό του sw.js */

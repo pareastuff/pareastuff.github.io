@@ -160,3 +160,6 @@ html.nomo *,html.nomo *::before,html.nomo *::after{animation:none!important;tran
 .tw4 h2{color:var(--hot)}.tw4>p{font-size:18px;line-height:1.35;margin:4px 0 6px}
 .dr4{height:min(350px,45dvh);background:#1c1433;overflow:hidden}.dr4 svg{width:100%;height:100%}.yc4{width:100%;border-radius:14px;display:block;margin:10px 0 0}
 .snw{animation:snw 6s linear infinite}@keyframes snw{from{transform:translate(0,-26px);opacity:0}15%,85%{opacity:.95}to{transform:translate(10px,60px);opacity:0}}.rn{animation-duration:1.100s}
+
+/* κουμπί προς τη «Σειρά σου!» */
+.mnl .allg{position:absolute;right:16px;top:112px;z-index:4;display:block;box-sizing:border-box;width:50px;height:50px;border:3px solid #fff;border-radius:15px;overflow:hidden;box-shadow:0 5px 0 #1d1033;-webkit-tap-highlight-color:transparent}.mnl .allg img{display:block;width:100%;height:100%}.mnl .allg:active{transform:translateY(5px);box-shadow:none}

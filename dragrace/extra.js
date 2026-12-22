@@ -118,6 +118,8 @@ html.w23 .rwwalk{opacity:0}
 /* lip sync: η δεύτερη queen δεν είναι κουμπί */
 html.tv .duel .dq.b,html.tv .duel .dq.b:active{background:none!important;box-shadow:none!important;min-height:0;transform-origin:50% 100%}
 html.tv .duel .dq.b:before,html.tv .duel .dq.b:after{display:none!important}
+/* κεντρική σελίδα */
+.lgx{position:relative}.allg{position:absolute;left:0;top:6px;z-index:4;display:block;box-sizing:border-box;width:50px;height:50px;border:3px solid #fff;border-radius:15px;overflow:hidden;box-shadow:0 5px 0 #1d1033;-webkit-tap-highlight-color:transparent}.allg:active{transform:translateY(5px);box-shadow:none}html .lgx .allg img{width:100%;height:100%;display:block;filter:none}
 /* τέλος σεζόν */
 .end23{margin-top:14px}
 html .end23 .b,html.tv .end23 .b.pri{position:relative!important;inset:auto!important}
@@ -418,4 +420,7 @@ seasonEnd=(b=>function(){const r=b.apply(this,arguments);try{const a=$('app'),S=
  const m=document.createElement('details');m.className='mem23';m.innerHTML='<summary>Αναμνήσεις της σεζόν</summary>';m.insertAdjacentHTML('beforeend',btn('🏆 Drag Awards της χρονιάς','dragAwards()'));rest.forEach(e=>{e.classList.remove('gold','pri');m.append(e)});
  const box=document.createElement('div');box.className='end23';box.innerHTML=btn('💖 Ζήσε τη ζωή της στο Drag Life',"location.href='zoi/'",'gold')+btn('▶️ Νέα σεζόν','newFrom23()','pri');a.append(box);news&&box.append(news);hm&&(hm.classList.remove('pri'),box.append(hm));box.append(m);a.querySelectorAll('.b.stick').forEach(e=>e.classList.remove('stick'))}catch(e){bad(e)}return r})(seasonEnd);
 window.newFrom23=()=>{endSeasonHome();newSeasonPick()};
+
+/* κουμπί προς τη «Σειρά σου!», στην αρχική */
+homeV54=(b=>function(){const r=b.apply(this,arguments);try{const e=q('.lgx',$('app'));if(e&&!q('.allg',e))e.insertAdjacentHTML('afterbegin','<a class="allg" href="../" aria-label="Άλλα παιχνίδια: Σειρά σου!"><img src="all-games.png" alt=""></a>')}catch(e){bad(e)}return r})(homeV54);
 })();
