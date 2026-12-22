@@ -97,6 +97,7 @@ const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,wait=ms=>new Promise(r=>setTimeout(r,still?0:ms));
 let D,TH=0,pos=[],at=-1,pip=5,busy=false,inst=null;
 const PIP={1:[[1,1]],2:[[0,0],[2,2]],3:[[0,0],[1,1],[2,2]],4:[[0,0],[2,0],[0,2],[2,2]],5:[[0,0],[2,0],[1,1],[0,2],[2,2]],6:[[0,0],[2,0],[0,1],[2,1],[0,2],[2,2]]};
+const dir=g=>g.path||g.id+'/'; /* φάκελος παιχνιδιού */
 const die=n=>`<svg viewBox="0 0 78 78" aria-hidden="true"><rect x="4" y="4" width="70" height="70" rx="16" fill="#ff4f6d" stroke="${INK}" stroke-width="6"/>${PIP[n].map(([x,y])=>`<circle cx="${22+x*17}" cy="${22+y*17}" r="6.5" fill="#fff"/>`).join('')}</svg>`;
 function draw(){
   const T=$('track'),W=T.clientWidth,s=Math.min(W*.385,150),m=W*.06,n=D.games.length,ys=[];D.games.forEach((g,i)=>ys.push(i?Math.max(ys[i-1]+s*(g.with?.42:.8),i>1?ys[i-2]+s+62:0):14));const H=ys[n-1]+Math.max(s+58,s*.2+182);
@@ -106,7 +107,7 @@ function draw(){
   const l=(w,k,e='')=>`<path d="${d}" fill="none" stroke="${k}" stroke-width="${w}" ${e}/>`;
   T.innerHTML=`<svg aria-hidden="true">${l(60,INK)}${l(48,'#fff')}${l(48,'#ff8f6b','stroke-dasharray="32 32"')}</svg>`+D.games.map((g,i)=>{
     const st=`style="left:${pos[i].x}px;top:${pos[i].y}px;width:${s}px"`;
-    return g.soon?`<div class="tile soon" ${st}><span class="face" style="font-size:${s*.165}px">Έρχεται σύντομα</span><u>${g.name}</u></div>`:`<a class="tile" data-i="${i}" href="${g.id}/" ${st}><span class="face"><img src="${g.id}/icon-512.png?v=3" alt=""></span><u>${g.name}</u></a>`}).join('')
+    return g.soon?`<div class="tile soon" ${st}><span class="face" style="font-size:${s*.165}px">Έρχεται σύντομα</span><u>${g.name}</u></div>`:`<a class="tile" data-i="${i}" href="${dir(g)}" ${st}><span class="face"><img src="${dir(g)}icon-512.png?v=3" alt=""></span><u>${g.name}</u></a>`}).join('')
     +`<button id="die" aria-label="Ρίξε το ζάρι" style="${(n-1)%2?'left':'right'}:${m+s/2-55}px;width:110px;top:${pos[n-1].y+s*.2+52}px">${die(pip)}${at<0?'Ρίξε ζάρι':'Ξαναρίξε'}</button>`
     +D.games.map((g,i)=>g.desc?`<button class="say" data-s="${i}" aria-expanded="false" aria-label="Τι είναι: ${g.name}" style="left:${g.with?(i%2?pos[i].x+s-38:pos[i].x-14):i%2?pos[i].x-20:pos[i].x+s-32}px;top:${pos[i].y-14}px"><svg viewBox="0 0 52 48" aria-hidden="true"><path d="M26 3C12 3 3 10 3 20c0 6 3 11 9 14l-2 10 11-7 5 .4c14 0 23-7 23-17S40 3 26 3Z" fill="#fff" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/><g fill="${INK}"><circle cx="16" cy="20" r="3.4"/><circle cx="26" cy="20" r="3.4"/><circle cx="36" cy="20" r="3.4"/></g></svg></button>`:'').join('')
     +D.games.map((g,i)=>g.with&&i?`<span class="plus" aria-hidden="true" style="left:${W/2-21}px;top:${pos[i-1].y+s*.84-21}px"></span>`:'').join('')
@@ -115,7 +116,7 @@ function draw(){
 }
 function shut(){const b=$('bub');if(b){b.remove();$('track').style.height=TH+'px'}document.querySelectorAll('.say').forEach(x=>x.setAttribute('aria-expanded','false'))}
 function tell(i,b){shut();const g=D.games[i],T=$('track'),e=document.createElement('div');e.id='bub';e.setAttribute('role','dialog');e.setAttribute('aria-label',g.name);
-  e.innerHTML=`<button class="cl" aria-label="Κλείσιμο">✕</button><b>${g.name}</b>${g.shots?`<div class="shots">${g.shots.map(([f,c],k)=>`<button data-z="${k}"><img src="${f}" alt="" loading="lazy">${c}</button>`).join('')}</div>`:''}<p>${g.desc}</p>${g.tags?`<div class="tg">${g.tags.map(t=>`<span>${t}</span>`).join('')}</div>`:''}${g.soon?'':`<a class="go" href="${g.id}/">Παίξε</a>`}`;
+  e.innerHTML=`<button class="cl" aria-label="Κλείσιμο">✕</button><b>${g.name}</b>${g.shots?`<div class="shots">${g.shots.map(([f,c],k)=>`<button data-z="${k}"><img src="${f}" alt="" loading="lazy">${c}</button>`).join('')}</div>`:''}<p>${g.desc}</p>${g.tags?`<div class="tg">${g.tags.map(t=>`<span>${t}</span>`).join('')}</div>`:''}${g.soon?'':`<a class="go" href="${dir(g)}">Παίξε</a>`}`;
   T.append(e);const y=b.offsetTop,h=e.offsetHeight,fit=y+66+h<=T.clientHeight-10,up=!fit&&y-h-16>=-90;if(!fit&&!up)T.style.height=y+66+h+18+'px';e.classList.toggle('up',up);e.style.top=(up?y-h-16:y+64)+'px';
   e.style.setProperty('--tx',Math.max(24,b.offsetLeft)+'px');b.setAttribute('aria-expanded','true');e.querySelector('.cl').onclick=()=>{shut();b.focus()};e.querySelectorAll('[data-z]').forEach(z=>z.onclick=()=>{const [f,c]=g.shots[z.dataset.z];open_(c,`<img class="zoom" src="${f}" alt="">`)});e.scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'})}
 document.addEventListener('click',e=>{if(!e.target.closest('#bub,dialog'))shut()});document.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
@@ -129,14 +130,14 @@ async function roll(){
   pip=k;b.innerHTML=die(k)+'Ξαναρίξε';$('say').textContent=`Έφερες ${k}!`;
   for(let j=0,q=live.indexOf(at);j<k;j++){q=(q+1)%live.length;at=live[q];const w=$('pawn');w.classList.remove('hop');void w.offsetWidth;w.classList.add('hop');put(at);await wait(300)}
   const g=D.games[at];mark(at);$('say').textContent=`Έφερες ${k}! Παίζετε ${g.name}.`;
-  const p=$('play');p.textContent='Παίξε '+g.name;p.hidden=false;p.scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'});p.onclick=()=>location.href=g.id+'/';busy=false;
+  const p=$('play');p.textContent='Παίξε '+g.name;p.hidden=false;p.scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'});p.onclick=()=>location.href=dir(g);busy=false;
 }
 function open_(t,h){$('dlgIn').innerHTML=`<div class="hd"><h2>${t}</h2><button class="x">Κλείσιμο</button></div>`+h;$('dlgIn').querySelector('.x').onclick=()=>$('dlg').close();$('dlg').showModal();$('dlg').scrollTop=0}
 $('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
 function count(){const s=+get('seira-seen')||0,n=D.updates.filter(u=>u.n>s).length;$('cnt').hidden=!n;$('cnt').textContent=n}
 $('news').onclick=()=>{if(!D)return;let day='',h='';
   for(const u of [...D.updates].sort((a,b)=>b.n-a.n)){if(u.date!==day)h+=`<p class="d">${day=u.date}</p>`;
-    h+=`<div class="e"><img src="${u.game?u.game+'/':''}icon-192.png?v=3" alt=""><div><b>${u.title}</b><ul>${u.items.map(i=>`<li>${i}</li>`).join('')}</ul></div></div>`}
+    h+=`<div class="e"><img src="${u.game?dir(D.games.find(g=>g.id===u.game)||{id:u.game}):''}icon-192.png?v=3" alt=""><div><b>${u.title}</b><ul>${u.items.map(i=>`<li>${i}</li>`).join('')}</ul></div></div>`}
   const so=D.games.filter(g=>g.soon);if(so.length)h+=`<p class="d">Έρχεται σύντομα</p><div class="e"><b>${so.map(g=>g.name).join(', ')}</b></div>`;
   open_('Τι νέο υπάρχει',h);set('seira-seen',Math.max(0,...D.updates.map(u=>u.n)));count()};
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e});

@@ -118,6 +118,12 @@ html.w23 .rwwalk{opacity:0}
 /* lip sync: η δεύτερη queen δεν είναι κουμπί */
 html.tv .duel .dq.b,html.tv .duel .dq.b:active{background:none!important;box-shadow:none!important;min-height:0;transform-origin:50% 100%}
 html.tv .duel .dq.b:before,html.tv .duel .dq.b:after{display:none!important}
+/* τέλος σεζόν */
+.end23{margin-top:14px}
+html .end23 .b,html.tv .end23 .b.pri{position:relative!important;inset:auto!important}
+.mem23{margin:12px 0 0;border:2px solid var(--p);border-radius:8px;padding:0 12px}
+.mem23 summary{font:700 1.12rem/1.3 Com;color:#fff;padding:14px 0;cursor:pointer;min-height:48px;box-sizing:border-box}
+.mem23[open]{padding-bottom:12px}
 /* τελικός */
 html.tv .st22 .duel.bt23{min-height:0;bottom:66px!important;overflow:visible;gap:0}
 .bt23 .dq{animation:none!important}
@@ -405,4 +411,11 @@ seasonEnd=(b=>function(){const S=G.season,first=!S.cele;if(auto()||!tvOn())retur
  if(first&&q('.mo22,.crowning')){a.style.visibility='hidden';snd('tension');const t=setInterval(()=>{if(q('.mo22,.crowning'))return;clearInterval(t);CR23=0;a.style.visibility=''},80)}else CR23=0}catch(e){$('app').style.visibility='';bad(e)}return r})(seasonEnd);
 /* όταν έχεις φύγει νωρίς, η περίληψη δεν προδίδει τη νικήτρια */
 R=(b=>function(h,...z){try{const S=G&&G.season;if(S&&S.stage==='end'&&!S.cele&&typeof h==='string'&&!auto())h=h.replace(/(🏁 <b>Finale:<\/b>)[^<]*/,'$1 δύο queens, ένα τραγούδι. Η στέψη ξεκινά τώρα.')}catch(e){bad(e)}return b.call(this,h,...z)})(R);
+
+/* ==== ΤΕΛΟΣ ΣΕΖΟΝ ==== μένουν τα βασικά. Αφίσα, looks, κάρτες και Drag Awards μαζεύονται στις «Αναμνήσεις» */
+seasonEnd=(b=>function(){const r=b.apply(this,arguments);try{const a=$('app'),S=G&&G.season;if(!S||!S.saved||q('.mem23',a)||!q('[onclick*="endSeasonHome"]',a))return r;
+ const all=[...a.querySelectorAll('button.b')].filter(e=>!e.closest('.keepg')),by=k=>all.find(e=>(e.getAttribute('onclick')||'').includes(k)),news=by('newsScreen('),hm=by('endSeasonHome('),rest=all.filter(e=>e!==news&&e!==hm);
+ const m=document.createElement('details');m.className='mem23';m.innerHTML='<summary>Αναμνήσεις της σεζόν</summary>';m.insertAdjacentHTML('beforeend',btn('🏆 Drag Awards της χρονιάς','dragAwards()'));rest.forEach(e=>{e.classList.remove('gold','pri');m.append(e)});
+ const box=document.createElement('div');box.className='end23';box.innerHTML=btn('💖 Ζήσε τη ζωή της στο Drag Life',"location.href='zoi/'",'gold')+btn('▶️ Νέα σεζόν','newFrom23()','pri');a.append(box);news&&box.append(news);hm&&(hm.classList.remove('pri'),box.append(hm));box.append(m);a.querySelectorAll('.b.stick').forEach(e=>e.classList.remove('stick'))}catch(e){bad(e)}return r})(seasonEnd);
+window.newFrom23=()=>{endSeasonHome();newSeasonPick()};
 })();
