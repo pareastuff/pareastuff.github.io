@@ -7,6 +7,7 @@ const P={'μπαλάντα':{t:.36,n:[0,-1,4,-1,7,-1,5,4,3,-1,2,-1,1,-1,0,-1],b:
 'λαϊκό':{t:.21,n:[4,5,4,3,2,-1,3,4,5,-1,4,3,2,1,0,-1],b:[0,-1,4,-1,0,-1,4,-1],d:[0,4]},
 'ζεϊμπέκικο':{t:.3,n:[0,-1,4,3,2,3,-1,1,0,-1,7,6,5,4,-1,3,2,-1],b:[0,-1,0,4,-1,0,4,-1,4],d:[0,3,6,8]},
 'τσιφτετέλι':{t:.155,n:[4,4,5,4,3,-1,2,3,4,-1,7,-1,5,4,3,2],b:[0,-1,-1,0,-1,-1,4,-1],d:[0,3,4,6]},
+'ποπ':{t:.118,n:[7,-1,7,-1,5,-1,4,-1,5,-1,9,-1,7,-1,-1,-1],b:[0,-1,0,-1,0,-1,0,4],d:[0,2,4,6]},
 'σουξέ':{t:.17,n:[7,-1,5,4,-1,5,7,-1,9,-1,7,5,4,-1,2,-1],b:[0,0,-1,0,4,-1,4,-1],d:[0,2,4,6]}};
 const pluck=(f,t,v,d)=>{const o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain(),fl=ctx.createBiquadFilter();o.type='sawtooth';o2.type='triangle';o.frequency.value=f;o2.frequency.value=f*2.003;fl.type='lowpass';fl.frequency.setValueAtTime(3200,t);fl.frequency.exponentialRampToValueAtTime(500,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(fl);o2.connect(fl);fl.connect(g);g.connect(out);o.start(t);o2.start(t);o.stop(t+d);o2.stop(t+d)};
 const drum=(t,hi)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(hi?340:150,t);o.frequency.exponentialRampToValueAtTime(hi?200:55,t+.12);g.gain.setValueAtTime(hi?.1:.24,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g);g.connect(out);o.start(t);o.stop(t+.17)};

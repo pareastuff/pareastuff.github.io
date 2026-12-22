@@ -5,7 +5,7 @@ const get=k=>{try{return G.localStorage.getItem(K+k)}catch(e){return mem[k]||nul
 const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)},ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const pipe=async(u,T)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(T)).arrayBuffer());
 const sum=s=>{let h=7;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h.toString(36)};
-const good=s=>s&&typeof s==='object'&&s.season>=1&&s.season<=3&&s.week>=1&&Array.isArray(s.roster)&&typeof s.cash==='number';
+const good=s=>s&&typeof s==='object'&&s.season>=1&&s.season<=99&&s.week>=1&&Array.isArray(s.roster)&&typeof s.cash==='number';
 G.SAVE={
 load(i){try{const s=JSON.parse(get('slot'+i));return good(s)?PT.migrate(s):null}catch(e){return null}},
 save(i,s){s.at=Date.now();return set('slot'+i,JSON.stringify(s))},

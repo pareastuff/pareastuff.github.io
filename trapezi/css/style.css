@@ -100,3 +100,12 @@ textarea{width:100%;font:13px/1.4 ui-monospace,monospace;background:var(--bar);c
 #app:has(>.hero){display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);min-height:100vh;align-items:center}#app:has(>.hero)>.wrap{padding:20px 60px!important;max-width:none!important}.hero .ttl{top:26px}.hero .logo img{width:min(30vw,38vh,420px)}#app .abt{font-size:20px;line-height:1.6;margin-bottom:20px}#app .fr~.wrap .opt{min-height:58px;font-size:19px}#app .fr~.wrap .go.big{min-height:72px;font-size:26px}}
 .hero.fr svg:not(.gear svg){height:clamp(250px,38svh,420px)}.hero::before{z-index:1}.hero.fr::before{height:130px}
 @media(max-height:700px){.hero.fr svg:not(.gear svg){height:205px}}@media(min-width:1000px) and (min-height:520px){.hero,.hero.fr,.hero svg:not(.gear svg),.hero.fr svg:not(.gear svg){height:100vh}.hero.fr::before{height:210px}}
+.mvs{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 12px}.mvs h2{margin:0}.mvs span{font-weight:600;font-size:14.500px}.mvs i{font-style:normal;color:var(--hi);letter-spacing:2px;font-size:17px}
+.gh{font-size:15px;margin:12px 0 6px;color:var(--hi)}
+.note{background:#fff3e4;color:#3a0612;border-radius:var(--r2);padding:10px 12px;display:grid;grid-template-columns:auto 1fr;gap:10px;margin-bottom:12px;font-size:14.500px;line-height:1.35}.note svg{width:46px;border-radius:8px}.note p{margin:2px 0 4px}.note .chips{margin:0}.note .chip{font-size:13px;background:#ffc54d}.note .chip.n{background:#4a0a1b;color:#ffd3dc}
+.fil{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.fil button{border:0;border-radius:22px;background:var(--bar);padding:0 13px;font-size:14px;font-weight:600}
+.met b{font-size:14.500px;letter-spacing:-.2px}
+@media(max-width:380px){.t2{gap:3px}.met{gap:3px}.met b{font-size:14px;letter-spacing:-.4px}}
+
+.note{position:fixed;left:10px;right:10px;bottom:72px;z-index:15;max-width:520px;margin:0 auto;box-shadow:0 8px 26px #0009;pointer-events:none;animation:nt 7s forwards}@keyframes nt{0%{opacity:0;transform:translateY(10px)}4%,88%{opacity:1;transform:none}100%{opacity:0}}
+.slotb .x{padding:0 6px;font-size:14px;width:66px}
