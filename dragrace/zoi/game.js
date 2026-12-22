@@ -31,7 +31,7 @@ const fx=(str,mul=1)=>{const out=[];if(!str)return out;for(const t of str.split(
  if(m=t.match(/^l:(\w+):(\d+)$/)){L.later.push([m[1],abs()+ +m[2]]);continue}
  if(m=t.match(/^g:(\w+)$/)){const i=mkItem('dress',m[1],{q:6});L.items.push(i);out.push([i.n,'','dress']);continue}
  if(m=t.match(/^h:(\w+)$/)){L.home=m[1];continue}
- m=t.match(/^([a-z]+)([+-])(\d+)$/);if(!m)continue;const k=m[1];let v=(m[2]==='-'?-1:1)*+m[3];
+ m=t.match(/^([a-z]+(?:\d+)?|dz_[a-z]+)([+-])(\d+)$/);if(!m)continue;const k=m[1];let v=(m[2]==='-'?-1:1)*+m[3];
  if(k==='mon'){L.mon+=v;out.push([KEYN.mon,v,'coin','€'])}
  else if(k==='en'){L.en=clamp(L.en+v,0,130);out.push([KEYN.en,v,'bolt'])}
  else if(k==='nm'){addNm(v*mul);out.push([KEYN.nm,v,'crown'])}
@@ -40,6 +40,7 @@ const fx=(str,mul=1)=>{const out=[];if(!str)return out;for(const t of str.split(
  else if(SK[k]){addSk(k,v);out.push([SK[k][0],v,SK[k][1]])}
  else if(ST[k]){addSt(k,v);out.push([ST[k].n,v,'crown'])}
  else if(k==='friends'){const p=FR.concat(SIS.map(s=>s.id)).filter(q=>L.rel[q]>0);p.forEach(q=>addRel(q,v));out.push(['Όλες οι φίλες',v,'heart'])}
+ else if(TRN[k]){addTr(k,v*.15);out.push([TRN[k],v,'star'])}
  else if(PP[k]){addRel(k,v);out.push([PP[k].n,v,'heart'])}}
  return out};
 const abs=(l=L)=>(l.y-1)*20+l.w;
@@ -81,7 +82,7 @@ const sellP=i=>Math.max(3,Math.round((i.v||20)*(i.made&&perk('sewing',6)?1.150:.
 /* ράψιμο */
 const sewItem=(k,fab,c)=>{const h=HOMES[L.home][5],q=clamp(Math.round((1.800+slv('sewing')*.66+h*.45+(R01()*1.800-.7))*10)/10,1.500,10),i=mkItem('dress',k,{fab,c,q,v:Math.round(fabP(fab)*1.500+q*q*2.200)});i.made=1;i.by='Δικό σου';L.items.push(i);fx('sewing+'+(9+sewLv(k))+' fas+3 '+i.st+'+2');return i};
 /* ενέργειες */
-const usedN=k=>L.used[k]||0,use=k=>L.used[k]=usedN(k)+1;
+const usedN=k=>L.used[k]||0,use=k=>{L.used[k]=usedN(k)+1;tick7()};
 const canDo=(a,key)=>{const o=a[5]||{};const q=locked(o.q);if(q)return{lock:q};if(o.n&&usedN(key)>=o.n)return{off:'Έγινε αυτή την εβδομάδα'};if(a[2]>L.en)return{off:'Δεν έχεις ενέργεια'};if(a[3]<0&&L.mon+a[3]<0)return{off:'Δεν φτάνουν τα λεφτά'};return{}};
 const pay=(a,key)=>{L.en=Math.max(0,L.en-a[2]);if(a[3])L.mon+=a[3];use(key)};
 /* έως 3 βάρδιες την εβδομάδα: η πρώτη με ολόκληρο μισθό, οι έξτρα με 60% */
@@ -103,7 +104,7 @@ const photo=(t,o={})=>{const s=queenS(L,o),b=bodyS(L),d={};for(const k in s)if(s
 const sceneInit=()=>{const r=seedR(L.seed),q=SIS.filter(s=>!s.real).map(s=>({id:s.id,n:s.n,st:s.st,p:Math.round(15+r()*r()*420),v:2+r()*5}));q.push({id:'vero',n:PP.vero.n,st:'fas',p:58,v:7.200},{id:'lola',n:PP.lola.n,st:'cam',p:9,v:4.200},{id:'didi',n:PP.didi.n,st:'clu',p:1,v:4.600},{id:'orion',n:PP.orion.n,st:'spo',p:30,v:4});L.scene=q;crowdUp(L)};
 const rank=()=>L.scene.map(q=>({...q})).concat([{id:'me',n:L.dn||L.name,st:L.top[0]||'',p:L.nm}]).sort((a,b)=>b.p-a.p);
 const queueStories=()=>{HS.forEach((h,i)=>{if(L.stories.includes(i)||hearts(h[0])<h[1])return;if(HS.some((g,j)=>j<i&&g[0]===h[0]&&g[1]<h[1]&&!L.stories.includes(j)))return;if(!L.msgs.some(m=>m.s===i))L.msgs.unshift({id:uid(),p:h[0],t:'Θέλω να σου πω κάτι. Έχεις λίγο;',s:i,n:1,a:abs()})})};
-const evOk=(id,l=L)=>{const c=EV[id][3];if(c==='later')return false;if((l.cool[id]||-99)>abs()-34)return false;if(c==='any')return true;if(c==='sew')return l.items.some(i=>i.made);if(c==='show')return l.shows>=2&&l.lsw>=abs(l)-1;if(c==='fans')return l.fans>120;if(c==='own')return!['kid','sofa'].includes(l.home);return!locked(c,l)};
+const evOk=(id,l=L)=>{const c=EV[id][3];if(c==='later')return false;if((l.cool[id]||-99)>abs()-34)return false;if(c==='any')return true;if(c==='sew')return l.items.some(i=>i.made);if(c==='show')return l.shows>=2&&l.lsw>=abs(l)-1;if(c==='fans')return l.fans>120;if(c==='job')return!!l.job;if(c==='love')return!!l.love;if(c==='single')return!l.love;if(c==='own')return!['kid','sofa'].includes(l.home);return!locked(c,l)};
 const genOffers=()=>{const lv=lvOf(),t=L.top,n=lv>=3?4:3;let c=OF.map((o,i)=>({i,o})).filter(({o})=>lv>=o[5]&&(!o[4]||t.includes(o[4]))&&(o[8]!=='comedy4'||perk('comedy',4))&&lv<=o[5]+4);c=shuf(c).slice(0,n);L.offers=c.map(({i,o})=>({i,m:Math.round(o[1]*(1+(lv-o[5])*.12)*(.78+R01()*.14)/5)*5}));if(L.per&&lv>=2&&R01()<.5)L.offers.unshift({p:L.per,m:Math.round(PS[L.per][6]*(1+(lv-2)*.15)/5)*5});of3();vero4();ofb6()};
 const offerO=o=>o.b?['Εμφάνιση: '+CL[o.b].n,o.m,0,'','',1,NUMS[o.num][0]+', την άλλη εβδομάδα. Σε ζήτησαν οι ίδιοι.','']:o.p?[PS[o.p][5],o.m,17,PS[o.p][0]+'+4 nm+6 fans+40','',2,'Σε θέλουν ως «'+PS[o.p][1]+'».','Ήσουν ακριβώς αυτό που ζήτησαν. Ζήτησαν και για του χρόνου.']:OF[o.i];
 const offLock=o=>{const z=offerO(o)[8];return z==='van'?(L.car==='van'?'':'Θέλει βανάκι'):z==='car'?(['scoot','old','good','van','sport'].includes(L.car)?'':'Θέλει μεταφορικό'):''};
@@ -121,10 +122,10 @@ const endWeek=()=>{const r={y:L.y,w:L.w,l:[],m0:L.mon,warn:[]},H=HOMES[L.home],C
  const tired=L.en<=0?15:0;L.wm=L.mon;L.used={};L.worked=0;L.w++;if(L.w>20){L.w=1;L.y++;r.year=1;yearTurn();year4()}
  L.en=H[3]+C[3]-tired+(L.love?6:0)+((DB.set||{}).diff===0?10:0);if(tired)r.warn.push('Μηδένισες την ενέργειά σου. Ξεκινάς πιο κουρασμένη.');
  /* τι έρχεται */
- L.ev=null;const due=L.later.findIndex(x=>x[1]<=abs());if(L.mon<0)L.ev='broke';else if(due>=0){L.ev=L.later[due][0];L.later.splice(due,1)}else if(L.race&&L.race.st==='prep'&&L.w>=11&&L.y>=L.race.y)L.ev='race';else if(HOL[L.w])L.ev='hol';else if(R01()<.44){const cc=(EVC[L.c]||[]).map((_,i)=>'cv'+i).filter(k=>(L.cool[k+L.c]||-99)<abs()-40);if(cc.length&&R01()<.5){L.ev=pick(cc);L.cool[L.ev+L.c]=abs()}else{const c=Object.keys(EV).filter(k=>evOk(k));if(c.length)L.ev=pick(c)}}
+ L.ev=null;const due=L.later.findIndex(x=>x[1]<=abs());if(L.mon<0)L.ev='broke';else if(due>=0){L.ev=L.later[due][0];L.later.splice(due,1)}else if(L.race&&L.race.st==='prep'&&L.w>=11&&L.y>=L.race.y)L.ev='race';else if(HOL[L.w])L.ev='hol';else if(R01()<.62){const cc=(EVC[L.c]||[]).map((_,i)=>'cv'+i).filter(k=>(L.cool[k+L.c]||-99)<abs()-40);if(cc.length&&R01()<.5){L.ev=pick(cc);L.cool[L.ev+L.c]=abs()}else{const c=Object.keys(EV).filter(k=>evOk(k));if(c.length)L.ev=pick(c)}}
  if(L.ev&&EV[L.ev])L.cool[L.ev]=abs();
  TIPS.forEach((t,i)=>{if(!L.tipsDone.includes(i)&&t[1](L)&&L.msgs.filter(m=>m.a===abs()&&!m.s).length<2){L.tipsDone.push(i);L.msgs.unshift({id:uid(),p:t[0],t:t[2],n:1,a:abs()});if(!L.rel[t[0]])L.rel[t[0]]=8}});
- if(lvOf()>=1&&L.w%4===0)news();genOffers();queueStories();L.msgs=L.msgs.slice(0,40);L.feed=L.feed.slice(0,14);save();return r};
+ if(lvOf()>=1&&L.w%4===0)news();genOffers();queueStories();L.mq=[];L.ac7=0;delete L.e7;queue7();L.msgs=L.msgs.slice(0,40);L.feed=L.feed.slice(0,14);save();return r};
 const news=()=>{const q=pick(L.scene.filter(x=>x.id!=='lola'));L.news.unshift({a:abs(),t:pick(['Η #  γέμισε το Mantam δύο βράδια σερί.','Η # έκανε rebrand. Λένε ότι έκοψε τη φράντζα μόνη της.','Η # ψάχνει νέα ραπτομηχανή. Η παλιά «είδε πολλά».','Η # έπεσε στη σκηνή και σηκώθηκε με άλλο φόρεμα.','Όλοι μιλάνε για το νέο νούμερο της #.']).replace('#',q.n).replace('  ',' ')});L.news=L.news.slice(0,8)};
 /* ο κόσμος προχωράει: κάθε χρόνο μία σεζόν Drag Race χωρίς εσένα */
 const yearTurn=()=>{if(L.hist&&L.hist.some(h=>h.y===L.y-1))return;const c=shuf(L.scene.filter(q=>q.p>120)).slice(0,3);if(!c.length)return;const w=c[0];w.p+=260;w.tv=1;L.lastTv={y:L.y-1,w:w.n,o:c.slice(1).map(q=>q.n)};c.slice(1).forEach(q=>{q.p+=90;q.tv=1});L.news.unshift({a:abs(),t:'Τελείωσε το Drag Race της χρονιάς. Νικήτρια: '+w.n+'. '+(w.id==='vero'?'Ναι. ΕΚΕΙΝΗ.':'Η Αθήνα πανηγυρίζει.')})};
@@ -137,4 +138,4 @@ const applyStart=a=>{/* a: {exp,fam,live,why,soc,dream} δείκτες */for(con
  L.pop=[];sceneInit()};
 /* backup σε κείμενο: δουλεύει παντού, και μέσα σε εφαρμογές που δεν αφήνουν λήψεις */
 const RKEYS=()=>DB.lives.filter(l=>l&&l.race&&l.race.st==='on').flatMap(l=>['dl-save-'+l.id,'dl-meta-'+l.id]).concat('dl-in');
-const exportS=()=>{const x={};for(const k of RKEYS())try{const v=localStorage.getItem(k);if(v)x[k]=v}catch(e){}return'DRAGLIFE1.'+btoa(unescape(encodeURIComponent(JSON.stringify(DB.lives.some(l=>l.race&&l.race.st==='on')?{...DB,x}:DB))))},importS=t=>{const m=(t||'').trim().match(/^DRAGLIFE1\.([A-Za-z0-9+/=\s]+)$/);if(!m)return false;try{const d=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/\s/g,'')))));if(!d.lives)return false;for(const k in d.x||{})if(/^dl-/.test(k))localStorage.setItem(k,d.x[k]);delete d.x;DB=d;DB.lives.forEach(l=>{migrate(l);mig3(l);mig4(l);mig5(l);mig6(l)});L=DB.lives[DB.cur]||null;localStorage.setItem(KEY,JSON.stringify(DB));return true}catch(e){return false}};
+const exportS=()=>{const x={};for(const k of RKEYS())try{const v=localStorage.getItem(k);if(v)x[k]=v}catch(e){}return'DRAGLIFE1.'+btoa(unescape(encodeURIComponent(JSON.stringify(DB.lives.some(l=>l.race&&l.race.st==='on')?{...DB,x}:DB))))},importS=t=>{const m=(t||'').trim().match(/^DRAGLIFE1\.([A-Za-z0-9+/=\s]+)$/);if(!m)return false;try{const d=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/\s/g,'')))));if(!d.lives)return false;for(const k in d.x||{})if(/^dl-/.test(k))localStorage.setItem(k,d.x[k]);delete d.x;DB=d;DB.lives.forEach(l=>{migrate(l);mig3(l);mig4(l);mig5(l);mig6(l);mig7(l)});L=DB.lives[DB.cur]||null;localStorage.setItem(KEY,JSON.stringify(DB));return true}catch(e){return false}};

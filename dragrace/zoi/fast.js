@@ -1,7 +1,7 @@
 /* Drag Life · ταχύτητα. Τα μεγάλα σχέδια φτιάχνονται μία φορά και μένουν στη θέση τους· σε κάθε πάτημα αλλάζει μόνο ό,τι άλλαξε. */
 (()=>{const memo=(f,n)=>{const m=new Map();return(s,vb,o)=>{let k;try{k=(vb||'')+'|'+(o?JSON.stringify(o):'')+JSON.stringify(s)}catch(e){return f(s,vb,o)}let r=m.get(k);if(r){m.delete(k);m.set(k,r);return r}r=f(s,vb,o);m.set(k,r);if(m.size>n)m.delete(m.keys().next().value);return r}};
  QX.draw=memo(QX.draw,30);QX.live=memo(QX.live,12);QX.icon=memo(QX.icon,20)})();
-const VWX={};const HVY=new Map(),HVN=new Map();let hvI=0;
+const VWX={},snd4s={};const HVY=new Map(),HVN=new Map();let hvI=0;
 /* κάθε μεγάλο svg γίνεται μια μικρή ετικέτα */
 const stub=(h,c)=>{let o='',i=0;for(;;){const a=h.indexOf('<svg',i);if(a<0)return o+h.slice(i);let d=1,p=a+4;while(d){const e=h.indexOf('</svg>',p);if(e<0)return o+h.slice(i);const n=h.indexOf('<svg',p);if(n>=0&&n<e){d++;p=n+4}else{d--;p=e+6}}if(p-a<2500)o+=h.slice(i,p);else{const s=h.slice(a,p),k=c+s;let v=HVY.get(k);if(v){HVY.delete(k);HVY.set(k,v)}else{v={i:'h'+(++hvI),s};HVY.set(k,v);if(HVY.size>60)HVY.delete(HVY.keys().next().value)}HVN.set(v.i,HVN.get(v.i)||{s,el:null});o+=h.slice(i,a)+`<svg data-h="${v.i}"></svg>`}i=p}};
 const hvT=document.createElement('template');

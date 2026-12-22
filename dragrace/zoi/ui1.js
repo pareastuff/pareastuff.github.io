@@ -25,7 +25,7 @@ const result=(t,txt,r,then)=>(result4(r),0)||card(`<h2>${esc(t)}</h2>${txt?`<p>$
 const closeCard=()=>{const k=U.md;$('md').hidden=true;$('md').innerHTML='';U.md=null;if(k)k();else flow()};
 const ask=(t,txt,yes,fn,no='Όχι')=>{card(`<h2>${esc(t)}</h2><p>${esc(txt)}</p><button class="pri" data-yes>${esc(yes)}</button><button class="sec" data-ok>${esc(no)}</button>`,null);U.yes=fn};
 /* ό,τι ξεκλείδωσε δείχνεται ένα ένα */
-const flow=()=>{save();const p=L&&L.pop.shift();if(!p){if(L&&!U.show&&goal4())return;if(U.after){const f=U.after;U.after=null;ui(1);return f()}return ui(1)}let h='';
+const flow=()=>{save();const p=L&&L.pop.shift();if(!p){if(L&&!U.show&&goal4())return;mid7();if(U.after){const f=U.after;U.after=null;ui(1);return f()}return ui(1)}let h='';
  snd4(p.t==='level'||p.t==='style'?'up':'ok');if(p.t==='level'){const l=LV[p.v-1];h=`<div class="burst">${conf()}</div><div class="lvn">${p.v}</div><h2>${esc(l[0])}</h2><p>Ο κόσμος σε ξέρει περισσότερο. Αυτός είναι ο νέος σου τίτλος.</p><div class="unl">${I('lock')}<span>Άνοιξε: <b>${esc(l[2])}</b></span></div>`}
  if(p.t==='skill')h=`<div class="lvs">${I(SK[p.k][1])}</div><h2>${SK[p.k][0]} ${p.v}</h2><div class="unl">${I('lock')}<span>${esc(p.u||'Λίγο καλύτερη σε όλα')}</span></div>`;
  if(p.t==='style')h=`<div class="burst">${conf()}</div><div class="lvs" style="background:${ST[p.k].c}">${I('crown')}</div><h2>Νέο στυλ: ${ST[p.k].n}</h2><p>${esc(ST[p.k].d)}. Το έκανες τόσες φορές που έγινε δικό σου.</p><div class="unl">${I('lock')}<span>Personas: <b>${Object.entries(PS).filter(([k,x])=>x[0]===p.k&&k[1]!=='_').map(x=>x[1][1]).join(', ')}</b></span></div>`;
@@ -40,7 +40,7 @@ const bg=k=>/^bar:/.test(k)?`<svg viewBox="0 0 390 470" preserveAspectRatio="xMi
 /* σκηνή: {bg, who:[id…], name, t, o:[{t,s,fn}]} */
 const scene=s=>{U.sc=s;$('sc').hidden=false;const w=s.who||[];$('sc').innerHTML=loc(`<div class="sbg">${bg(s.bg)}<div class="sw n${w.length}">${w.map(id=>`<div>${typeof id==='string'?fig(personS(id)):fig(id)}</div>`).join('')}</div></div><div class="sbx">${s.name?`<b class="snm">${esc(s.name)}</b>`:''}<p>${esc(s.t)}</p>${s.html||''}<div class="sop">${s.o.map((o,i)=>`<button data-so="${i}" class="${o.pri?'pri':''}">${esc(o.t)}${o.s?`<small>${esc(o.s)}</small>`:''}</button>`).join('')}</div></div>`);$('sc').scrollTop=0;pump()};
 const endScene=()=>{$('sc').hidden=true;$('sc').innerHTML='';U.sc=null};
-const story=(b,who,name,t,os,done)=>scene({bg:b,who,name,t,o:os.map(o=>({t:o[0],fn:()=>{const r=fx(o[1]);scene({bg:b,who,name,t:o[2],html:chips(r),o:[{t:'Συνέχεια',pri:1,fn:()=>{endScene();done?done():flow()}}]})}}))});
+const story=(b,who,name,t,os,done)=>{if(L.love){who=who.map(w=>w==='@love'?L.love:w);if(name==='@love')name=pName(L.love);os=os.map(o=>[o[0],String(o[1]).replace(/@/g,L.love),o[2]])}return scene({bg:b,who,name,t,o:os.map(o=>({t:o[0],fn:()=>{const r=fx(o[1]);scene({bg:b,who,name,t:o[2],html:chips(r),o:[{t:'Συνέχεια',pri:1,fn:()=>{endScene();done?done():flow()}}]})}}))})};
 /* χάρτης */
 const badge=()=>{const b={},m=L.msgs.filter(m=>m.s!=null&&!L.stories.includes(m.s)).map(m=>m.p);const W={lola:'lola',zizel:'mothers',karmen:'karmen',roubini:'roubini',soula:'soula',rena:'rena',stefanos:'stefanos',mom:'parents',dad:'parents',gran:'parents',vero:'mantam',pano:'ypogeio'};m.forEach(k=>W[k]&&(b[W[k]]=1));return b};
 const map=()=>{const p=CITY.PAGES[U.pg],lab={};p.lots.forEach(q=>{const id=q[4];if(!id)return;if(id==='home'){if(HOMES[L.home][1]===U.pg)lab.home={n:'Σπίτι σου'};return}lab[id]={n:id==='parents'&&L.c!==L.org?'Κλήση στο σπίτι':loc(PL[id].n),lock:PL[id].lock?locked(PL[id].lock):''}});
@@ -59,7 +59,7 @@ const doAct=(id,i,quiet)=>{const a=PL[id].a[i],key=id+i,c=canDo(a,key),o=a[5]||{
  if(o.go){const[f,x]=o.go.split(':');if(quiet)return false;if(U.v==='in')U.inb=id;return GO[f](x,a,key)}
  pay(a,key);if(['dance','theatre','fabric','wigs','shoes','soula'].includes(id))L.gp.les=1;const r=fx(a[4]);L.did.push({k:id,i,rep:1,n:a[0]});if(quiet)return r;shut();result(a[0],pick(o.r||['']),r)};
 const mergeR=rs=>{const m={};rs.flat().forEach(x=>{const k=x[0];if(m[k]&&typeof x[1]==='number')m[k][1]+=x[1];else if(!m[k])m[k]=x.slice()});return Object.values(m)};
-const work=quiet=>{const j=JOBS[L.job];if(!j||L.worked>=SHIFTS)return false;if(L.en<j[3])return quiet?false:(toast('Δεν έχεις ενέργεια για τη δουλειά.'),false);const r=doWork();L.did.push({k:'work',rep:1,n:j[0]});
+const work=quiet=>{const j=JOBS[L.job];if(!j||L.worked>=SHIFTS)return false;if(L.en<j[3])return quiet?false:(toast('Δεν έχεις ενέργεια για τη δουλειά.'),false);const r=doWork();L.did.push({k:'work',rep:1,n:j[0]});tick7();if(!quiet){const w=chance7('work');if(w)return meet7(w,()=>result('Πληρώθηκες','',r))}
  if(quiet)return r;const k='js_'+L.job;if(!L.f[k]&&L.jobX>=2&&R01()<.55){L.f[k]=1;const s=j[6];return story('street',['boy'],j[0],s[0],[[s[1],s[2],s[3]],[s[4],s[5],s[6]]],()=>result('Πληρώθηκες','',r))}
  if(L.worked===1&&L.jobX%6===0&&L.jobLv<3){L.jobLv++;return result('Προαγωγή!','Στο «'+j[0]+'» λένε ότι τα πας καλά. Από εδώ και πέρα '+eur(jobPay())+' την εβδομάδα.',r)}
  result(j[0],pick(['Άλλη μία εβδομάδα. Κανείς δεν κατάλαβε ότι κοιμόσουν όρθιος.','Έκανες τη δουλειά σου και σκεφτόσουν το Σάββατο.','Βρήκες glitter στο παπούτσι σου. Στο κανονικό σου παπούτσι.','Ο χρόνος πέρασε σαν δεύτερο κουπλέ: αργά, αλλά πέρασε.']),r)};
