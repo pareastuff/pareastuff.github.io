@@ -16,6 +16,11 @@ html.tv .op22:not(.g2) .opt.ld22:not(.row)>b>.x22:first-child{left:10px;top:50%;
 html.tv .op22:not(.g2) .opt:after{display:block!important;content:"›"!important;position:absolute;right:13px;left:auto;top:50%;transform:translateY(-54%);font:700 1.7rem/1 Com;color:var(--l);background:none;width:auto;height:auto}
 html.tv .op22 .opt.on{background:var(--p)!important;border-color:#fff!important}
 html.tv .op22 .opt.on b,html.tv .op22 .opt.on small,html.tv .op22 .opt.on:after{color:var(--on)!important}
+html.tv .op22:not(.g2) .opt.on:not(.row):has(>.rk+b>.x22:first-child),html.tv .op22:not(.g2) .opt.on.ld22:not(.row){padding-left:62px!important}
+html.tv .op22:not(.g2) .opt.on:not(.row)>.rk+b>.x22:first-child,html.tv .op22:not(.g2) .opt.on.ld22:not(.row)>b>.x22:first-child{position:absolute;margin:0;left:10px;top:50%;transform:translateY(-50%);width:40px;height:40px;display:grid;place-items:center;border-radius:6px;background:#fff!important;color:var(--p)!important;font-size:1.45rem}
+html.tv .op22:not(.g2) .opt.on:not(.row){border:2px solid #fff!important;padding-right:34px!important}
+html.tv .op22 .opt.on:has(>.rk):after{display:none!important}
+html.tv .op22:not(.g2) .opt.on>.rk{top:50%;right:7px;transform:translateY(-50%);background:#fff;color:#1a0a02;margin:0}
 html.tv .op22 .opt:active{transform:translateY(3px);box-shadow:none!important}
 /* 6. «Περισσότερα» */
 html.tv .mr22{background:var(--q);color:var(--d);border-radius:8px;padding:10px 14px;margin:14px 0 4px;min-height:50px;font-weight:600;box-shadow:0 3px 0 rgba(0,0,0,.45)}
@@ -63,20 +68,15 @@ html.tv #app.rw23 .st22.full .rwstage{height:calc(100% - 112px - env(safe-area-i
 .lk23>button img{display:block;margin:0 auto 4px;width:100px;height:auto}
 .lk23>div{flex:1;min-width:0}
 .cm23{margin:0 0 11px;font:400 1.03rem/1.4 Com;color:#fff}
+html.tv #app:has(.cm23) .b.pri{position:static!important}
 .cm23 b{display:block;color:var(--l);font-weight:700;font-size:.95rem}
 .vd23{background:var(--p);color:var(--on);border-radius:8px;padding:11px 14px;font:700 1.08rem/1.35 Com;margin:6px 0 14px}
 .vd23 *{color:var(--on)!important}
 .crit [data-z23]{cursor:zoom-in}
 .su23{margin:2px 0 8px!important;font:600 1.05rem/1.3 Com;color:var(--l)}
 .hs23{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
-/* σελίδες αντί για scroll */
+/* αποτελέσματα: μικρότερες κάρτες */
 html.tvs #app{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
-.hd23{display:none!important}
-.st22.sm23 .sbar{display:none}
-html.tv .st22.sm23 .eprog{top:calc(62px + env(safe-area-inset-top))}
-html.tv .nx23{width:100%;margin:10px 0 0;position:static!important}
-#app.pg23>:not(.top):not(.st22){animation:pg23 .35s ease-out}
-@keyframes pg23{from{opacity:0}}
 html.tvs #app .rv{gap:6px}
 #app .ms23{display:grid!important;grid-template-columns:repeat(5,1fr)!important;gap:4px!important}
 #app .ms23>*{padding:4px 2px!important;margin:0!important;min-height:0!important}
@@ -90,7 +90,6 @@ html.tvs #app .rv.m23 .badge{font-size:.62rem;padding:2px 5px}
 html.tvs #app .rv.m23 .fr>.av,html.tvs #app .rv.m23 .fr>.qa,html.tvs #app .rv.m23 .fr>.qbox{width:46px!important;height:46px!important}
 html.w23 .rv .fc{animation:none!important}
 .st22.dl22 .duel{bottom:62px}
-.st22.sm23 .bu22{display:none}
 .duel .dq small{background:rgba(12,2,12,.8);color:#fff;padding:1px 9px}
 /* δράμα */
 .fx23{color:var(--l);font:600 1rem/1.4 Com;margin:4px 0 10px!important}
@@ -164,8 +163,10 @@ runwayShow=(b=>function(){const r=b.apply(this,arguments);try{const a=$('app'),c
  if(!tvOn()||!stg)return r;const top=q('.top',a),ep=q('.eprog',a),scn=q(':scope>.scn',a);[...a.children].forEach(e=>{if(e!==top&&e!==ep&&e!==scn)e.remove()});const tt=q('.tt',top);if(tt)tt.textContent=c.theme?c.theme[0]:'Runway';
  a.append(stg);stg.insertAdjacentHTML('beforeend','<button class="zh23" onclick="zoomMe23()">Από κοντά</button>');
  a.insertAdjacentHTML('beforeend',`<div class="rp23">${l.n21?pzH22():''}<div class="ch23"><button onclick="runwayShow()">Ξανά το περπάτημα</button><button onclick="lookPng()">Αποθήκευση look</button>${l.n21?'<button onclick="sig23()">Signature</button>':''}<button onclick="lbk22()">Lookbook</button></div>${btn('Στους κριτές ›',"go('judge')",'pri')}</div>`);a.classList.add('rw23')}catch(e){bad(e)}return r})(runwayShow);
-let fitT=0;const refit=n=>{const a=$('app');if(!a||!a.isConnected||a.classList.contains('rw23')||!document.documentElement.classList.contains('tvs'))return;if(!a.querySelector('details[open]')&&a.getBoundingClientRect().height>innerHeight+2)try{fit23(a)}catch(e){bad(e)}if(n<2)fitT=setTimeout(()=>refit(n+1),250)};
-fitS22=(b=>function(){const a=$('app');if(a&&a.classList.contains('rw23'))return;const r=b.apply(this,arguments);try{fit23(a);clearTimeout(fitT);fitT=setTimeout(()=>refit(0),50)}catch(e){bad(e)}return r})(fitS22);
+/* η σκηνή παίρνει το αρχικό της μέγεθος και το κρατάει όσο μένεις στην ίδια οθόνη */
+let FK='',FV=null;
+fitS22=(b=>function(){const a=$('app');if(a&&a.classList.contains('rw23'))return;try{once23(a)}catch(e){bad(e)}const r=b.apply(this,arguments);try{const st=a&&q(':scope>.st22',a);if(!st)return r;const n=q('.in22',st),S=G&&G.season,k=S&&NAV!=='menu'?[S.no,S.ep,S.stage,(q('.top .tt',a)||{}).textContent,(q('.tt22',a)||{}).textContent,st.className,innerWidth,innerHeight].join('|'):'';
+ if(k&&k===FK&&FV){st.style.height=FV[0];if(n)n.style.transform=FV[1]}else{if(q('.eprog',st)&&a.getBoundingClientRect().height>innerHeight+2)st.style.height=parseFloat(st.style.height)+24+'px';FK=k;FV=[st.style.height,n?n.style.transform:'']}}catch(e){bad(e)}return r})(fitS22);
 
 /* ---- 9β. κριτική: look χωρίς βαθμό, challenge με βαθμό ---- */
 function build(){const c=G.season.cur,T=talk();if(T.done)return T;const M0=myCritique(true),host=CC().host,crit=CC().critic,l=myLook(),strip=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent.replace(/^[^\p{L}\p{N}«]+/u,'').trim()};
@@ -191,34 +192,11 @@ judgeScreen=(b=>function(){if(!auto()&&ask23())return;const r=b.apply(this,argum
  const look=`<h2>Το look σου</h2><p class="su23">${esc(c.theme?c.theme[0]:'')}</p><div class="lk23"><button onclick="zoomMe23()">${thumb23(l)}Από κοντά</button><div>${L.slice(0,2).join('')}</div></div>${L.slice(2).join('')}`,ch=`<h2>Το challenge σου</h2><div class="hs23"><p class="su23">${esc(CH[c.type].n)}</p><span class="sc23">${String(T.sc).replace('.',',')}<i>/10</i></span></div>${C.join('')}`;
  J.insertAdjacentHTML('afterend',pg===2?look+ch:pg===1?ch:look);J.remove();if(pg===0){const n=q('button.b.pri',a);n.textContent='Για το challenge ›';n.setAttribute('onclick','judge23(1)')}else if(pg===1){const n=q('.top .ib',a);n&&n.setAttribute('onclick','judge23(0)')}}catch(e){bad(e)}return r})(judgeScreen);
 
-/* ---- σελίδες αντί για scroll: ό,τι δεν χωράει πάει στην επόμενη ---- */
-const PG={k:'',p:0};
-function split23(e){if(e.children.length<2||e.matches('button,.rv,.duel,.grid2,details,table,.pgo22,p,.lk23,.hs23,.chips,.song,.lsduo,.duo,.row,.kv,.lsm,.pz22,.conf-b,.mirror17,.bl,.br'))return null;const cs=getComputedStyle(e),n=cs.display.includes('grid')?cs.gridTemplateColumns.split(' ').length:1;if(cs.display==='flex'&&!cs.flexDirection.startsWith('column'))return null;
- const K=[...e.children],out=[];for(let i=0;i<K.length;i+=n){const w=e.cloneNode(false);if(i)w.removeAttribute('id');w.append(...K.slice(i,i+n));out.push(w)}e.replaceWith(...out);return out}
-function stage23(a,st,H){st.style.height=H+'px';const n=q('.in22',st),ep=q('.eprog',st),sb=q('.sbar',st),t=q(':scope>.top',a);if(n){const lim=ep&&ep.offsetHeight?ep.offsetTop+ep.offsetHeight:sb&&sb.offsetHeight?sb.offsetTop+sb.offsetHeight:t?t.offsetHeight:62,k=Math.min((st.clientWidth||390)/390*1.12,Math.max(.4,(H-lim-6)/(+st.dataset.h||330)));n.style.transform=`translateX(-50%) scale(${k.toFixed(3)})`}}
-function fit23(a){if(!a)return;const st=q(':scope>.st22',a);if(!st||auto()||!document.documentElement.classList.contains('tvs'))return;const c=G.season.cur||{};
+/* ---- μικρές προσαρμογές ανά οθόνη ---- */
+function once23(a){const st=a&&q(':scope>.st22',a);if(!st||!G||!G.season||auto())return;const c=G.season.cur||{};
  if(G.season.stage==='untucked'||c.ak23&&!c.ak23.done&&G.season.stage==='judge')a.querySelectorAll('.mr22').forEach(e=>e.remove());
  const cf=q('[data-cf23]',a);if(cf&&!st.dataset.cf){st.dataset.cf=1;const w=Qid(cf.dataset.cf23),n=q('.in22',st);st.dataset.h=368;if(w&&n)n.innerHTML=solo22(w,{pose:11,expr:cf.dataset.ex||'smirk'},null)}
- const rv=q('.rv',a);if(rv){rv.classList.toggle('m23',rv.children.length>9);a.querySelectorAll('.why17,:scope>.narr,.mr22').forEach(e=>e.remove())}
- if(G.season.stage==='mini')a.querySelectorAll(':scope>.autoB').forEach(e=>{e.remove();IN22.push(e)});a.querySelectorAll('.nx23').forEach(e=>e.remove());a.querySelectorAll('.hd23').forEach(e=>e.classList.remove('hd23'));st.classList.remove('sm23');a.classList.remove('pg23');
- const vh=innerHeight,ht=()=>{const m=a.style.minHeight;a.style.minHeight='0';const h=a.getBoundingClientRect().height;a.style.minHeight=m;return h},H0=parseFloat(st.style.height)||320;
- const grow=()=>{st.style.height='0px';const rest=ht();const H=Math.min(560,vh-rest);st.classList.toggle('sm23',H<330+(q('.top',a)?q('.top',a).offsetHeight-62:0));stage23(a,st,H);return H};
- if(ht()+(q('.eprog',st)?24:0)<=vh+1){const x=Math.min(H0+24,vh-(ht()-H0));stage23(a,st,Math.max(H0,x));return}
- st.classList.add('sm23');const ep=q('.eprog',st),HC=(ep?ep.offsetTop+ep.offsetHeight:q(':scope>.top',a).offsetHeight)+112;stage23(a,st,HC);
- if(ht()<=vh+1){grow();return}
- let B=[...a.children].filter(e=>!e.matches('.top,.st22,.tt22,.scn,.minipv')&&e.offsetHeight>0);{const D=B.filter(e=>e.matches('button.b.pri')).pop(),X=B.filter(e=>e.matches('.autoB'));if(D&&!X.includes(D))X.push(D);X.forEach(e=>a.append(e));B=B.filter(e=>!X.includes(e)).concat(X)}
- const mr=B.find(e=>e.matches('.mr22'));B=B.filter(e=>e!==mr);if(mr)a.append(mr);
- const nx=document.createElement('button');nx.className='b pri nx23';nx.textContent='Συνέχεια ›';a.append(nx);
- let first=0;const show=(L,nav)=>{const s=new Set(L);B.forEach(e=>e.classList.toggle('hd23',!s.has(e)));mr&&mr.classList.toggle('hd23',!!first);nx.classList.toggle('hd23',!nav)},ok=(L,nav)=>{show(L,nav);return ht()<=vh+1};
- const P=[];let i=0,g=0;while(i<B.length&&g++<90){if(P.length&&ok(B.slice(i),false)){P.push(B.slice(i));break}const cur=[];while(i<B.length&&ok(cur.concat(B[i]),true))cur.push(B[i++]);
-  if(!cur.length){const o=split23(B[i]);if(o){B.splice(i,1,...o);continue}cur.push(B[i++])}
-  const head=e=>{const n=B[B.indexOf(e)+1];return/^H\d$/.test(e.tagName)||e.children.length===1&&/^H\d$/.test(e.firstElementChild.tagName)||e.matches('.pgo22')||n&&n.matches('.op22')&&!e.matches('.op22')&&e.offsetHeight<90};
-  while(cur.length>1&&i<B.length&&head(cur[cur.length-1])){cur.pop();i--}
-  P.push(cur);first=1}
- const k=(G.season.no+'|'+G.season.ep+'|'+G.season.stage+'|'+(q('.tt22',a)||{}).textContent+'|'+(c.jp23||0)+'|'+((P[0]||[]).filter(e=>!e.matches('button,.op22')).map(e=>e.textContent).join('')).replace(/\d+/g,'').slice(0,160));
- if(PG.k!==k){PG.k=k;PG.p=0}PG.p=Math.min(PG.p,P.length-1);
- const go_=()=>{first=PG.p;const pg=P[PG.p]||[];nx.textContent=pg.some(e=>e.matches('.op22'))?'Κι άλλες επιλογές ›':'Συνέχεια ›';show(P[PG.p]||[],PG.p<P.length-1);grow();a.classList.remove('pg23');void a.offsetWidth;a.classList.add('pg23')};const hb=q('.top .ib',a);if(hb&&!hb.dataset.pg){hb.dataset.pg=1;hb.addEventListener('click',e=>{if(PG.p>0&&q('.nx23',a)){e.stopImmediatePropagation();e.preventDefault();PG.p--;q('.nx23',a).back()}},true)}nx.back=()=>go_();nx.onclick=()=>{PG.p++;go_();scrollTo(0,0);const im=a.querySelectorAll('img[data-p21]');im.length&&fill21()};go_()}
-
+ const rv=q('.rv',a);if(rv){rv.classList.toggle('m23',rv.children.length>9);a.querySelectorAll('.why17,:scope>.narr,.mr22').forEach(e=>e.remove())}}
 meet=(b=>function(){const r=b.apply(this,arguments);try{if(tvOn()){const e=q('#app .cast');if(e&&e.children.length>9)e.classList.add('ms23')}}catch(e){bad(e)}return r})(meet);
 
 /* ---- αποτέλεσμα mini: δική του σελίδα, πριν ξεκινήσει το maxi ---- */
