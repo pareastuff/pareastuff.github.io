@@ -23,7 +23,7 @@ const ACT={savelook(){savelook5()},
  bkask(){card(`<h2>Επικόλλησε το backup σου</h2><textarea id="bk2" rows="5" aria-label="Κείμενο backup"></textarea><button class="pri" data-act="bk2">Φόρτωσε</button><button class="sec" data-ok2>Άκυρο</button>`)},
  bk2(){if(importS($('bk2').value)){$('md').hidden=true;U.tab='map';U.v=null;ui();toast('Καλώς ήρθες πίσω.')}else toast('Δεν είναι backup του Drag Life.')}};
 const flowThen=f=>{const p=L.pop.shift();if(!p)return f();if(p.t==='level'||p.t==='style'){const n=p.t==='level'?LV[p.v-1][0]:'Νέο στυλ: '+ST[p.k].n;return result(n,p.t==='level'?LV[p.v-1][2]:ST[p.k].d,[],()=>flowThen(f))}flowThen(f)};
-const onTap=e=>{const q=s=>e.target.closest(s);let b;if(tap4(q))return;if(L&&(tap8(q)||tap7(q)||tap6(q)||tap5(q)||tap3(q)))return;const sc=document.querySelector('.scr');U.sy=sc?sc.scrollTop:0;
+const onTap=e=>{const q=s=>e.target.closest(s);let b;if(tap4(q))return;if(L&&(tap9(q)||tap8(q)||tap7(q)||tap6(q)||tap5(q)||tap3(q)))return;const sc=document.querySelector('.scr');U.sy=sc?sc.scrollTop:0;
  if(b=q('[data-so]')){const o=U.sc&&U.sc.o[+b.dataset.so];return o&&o.fn()}
  if(b=q('[data-dn]')){if(b.dataset.dn==='?'){b.closest('.nms').innerHTML=shuf(L.c==='gr'?DNAMES:DN2[L.c]).slice(0,6).map(n=>`<button data-dn="${esc(n)}">${esc(n)}</button>`).join('')+'<button data-dn="?">Άλλα ›</button>';return}$('dnm').value=b.dataset.dn;return}
  if(q('[data-yes]')){const f=U.yes;U.yes=null;return f&&f()}if(q('[data-ok2]')){$('md').hidden=true;return}if(q('[data-ok]'))return closeCard();

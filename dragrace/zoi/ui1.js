@@ -3,7 +3,7 @@ const $=i=>document.getElementById(i),I=(k,c)=>QX.TV22.icon(QX.TV22.IC[k]?k:'sta
 const U={tab:'map',pg:0,at:'home',v:null,ph:'msg',th:null,p:{},ward:'dress',sew:null,shop:null,show:null,hb:null,me:'st',ov:null};
 const eur=n=>Math.round(n).toLocaleString('el-GR')+'€',nf=n=>Math.round(n).toLocaleString('el-GR');
 /* πρόσωπα */
-const sis=id=>SIS.find(s=>s.id===id)||SALL.find(s=>s.id===id)||cQ(id);
+const sis=id=>SIS.find(s=>s.id===id)||SALL.find(s=>s.id===id)||cQ(id)||TVG[id];
 const personS=(id,o={})=>{if(id==='me')return{...queenS(L),...o};if(id==='boy')return{...boyS(L),...o};const p=PP[id];if(p){const sk=p.t==='fam'&&L?{skin:L.face.skin||'#d9a27a'}:{};if(p.boy)return{...QX.BASE,...QX.TYPES[p.boy.type||'model'][1],drag:0,expr:'smirk',pose:1,...p.boy,...sk,type:undefined,...o};return{...QX.BASE,...QX.TYPES[p.lk.type][1],...p.lk,...sk,type:undefined,...o}}const s=sis(id);if(s)return{...QX.npc({id:s.id,arch:s.arch,pers:s.pers,av:s.av},0),...o};return boyS(L,o)};
 const pName=id=>PP[id]?PP[id].n:(sis(id)||{}).n||(id==='me'?L.dn:id);
 /* μικρές εικόνες: σχεδιάζονται μία μία, όταν ο browser έχει χρόνο */
