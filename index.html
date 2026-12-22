@@ -114,11 +114,23 @@ function draw(){
     +`<div id="pawn"><svg viewBox="0 0 30 46" aria-hidden="true"><path d="M15 2a9 9 0 0 1 6 16c1 9 3 15 7 19v7H2v-7c4-4 6-10 7-19A9 9 0 0 1 15 2Z" fill="#5b46e0" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/></svg></div>`;
   $('die').onclick=roll;document.querySelectorAll('.say').forEach(b=>b.onclick=e=>{e.stopPropagation();b.getAttribute('aria-expanded')==='true'?shut():tell(+b.dataset.s,b)});const w=$('pawn');w.style.transition='none';put(at,s);void w.offsetWidth;w.style.transition='';if(at>=0)mark(at);
 }
+/* Κανένα παιχνίδι δεν ανοίγει κατά λάθος:
+   1. μόλις εμφανιστεί η σελίδα ή κουνηθεί κάτι κάτω από το δάχτυλο, τα παιχνίδια δεν ακούν για λίγο
+   2. με ανοιχτή περιγραφή, το πάτημα έξω απλώς την κλείνει
+   3. το σύρσιμο πίσω ή μπροστά μένει στο μενού */
+let calm=0,armed=true;const hush=(ms=700)=>{calm=Math.max(calm,performance.now()+ms)};hush();
+addEventListener('pageshow',()=>{hush();armed=true});
+document.addEventListener('click',e=>{const go=e.target.closest('a[href],#play');if(!go)return;
+  const out=$('bub')&&!e.target.closest('#bub');if(performance.now()<calm||out){e.preventDefault();e.stopPropagation();if(out)shut()}},true);
+const guard=()=>{armed=false;try{history.pushState({menu:1},'')}catch(e){}};
+const viaGame=navigator.standalone===true||matchMedia('(display-mode:standalone)').matches||(document.referrer.startsWith(location.origin+'/')&&new URL(document.referrer).pathname!=='/');
+document.addEventListener('click',()=>{if(armed)guard()});
+addEventListener('popstate',()=>{hush();if($('dlg').open)$('dlg').close();if(viaGame)guard();armed=true});
 function shut(){const b=$('bub');if(b){b.remove();$('track').style.height=TH+'px'}document.querySelectorAll('.say').forEach(x=>x.setAttribute('aria-expanded','false'))}
 function tell(i,b){shut();const g=D.games[i],T=$('track'),e=document.createElement('div');e.id='bub';e.setAttribute('role','dialog');e.setAttribute('aria-label',g.name);
   e.innerHTML=`<button class="cl" aria-label="Κλείσιμο">✕</button><b>${g.name}</b>${g.shots?`<div class="shots">${g.shots.map(([f,c],k)=>`<button data-z="${k}"><img src="${f}" alt="" loading="lazy">${c}</button>`).join('')}</div>`:''}<p>${g.desc}</p>${g.tags?`<div class="tg">${g.tags.map(t=>`<span>${t}</span>`).join('')}</div>`:''}${g.soon?'':`<a class="go" href="${dir(g)}">Παίξε</a>`}`;
   T.append(e);const y=b.offsetTop,h=e.offsetHeight,fit=y+66+h<=T.clientHeight-10,up=!fit&&y-h-16>=-90;if(!fit&&!up)T.style.height=y+66+h+18+'px';e.classList.toggle('up',up);e.style.top=(up?y-h-16:y+64)+'px';
-  e.style.setProperty('--tx',Math.max(24,b.offsetLeft)+'px');b.setAttribute('aria-expanded','true');e.querySelector('.cl').onclick=()=>{shut();b.focus()};e.querySelectorAll('[data-z]').forEach(z=>z.onclick=()=>{const [f,c]=g.shots[z.dataset.z];open_(c,`<img class="zoom" src="${f}" alt="">`)});e.scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'})}
+  e.style.setProperty('--tx',Math.max(24,b.offsetLeft)+'px');b.setAttribute('aria-expanded','true');hush(450);e.querySelector('.cl').onclick=()=>{shut();b.focus()};e.querySelectorAll('[data-z]').forEach(z=>z.onclick=()=>{const [f,c]=g.shots[z.dataset.z];open_(c,`<img class="zoom" src="${f}" alt="">`)});e.scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'})}
 document.addEventListener('click',e=>{if(!e.target.closest('#bub,dialog'))shut()});document.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
 function put(i,s){const W=$('track').clientWidth;s=s||Math.min(W*.385,150);
   const p=i<0?{x:W*.06+s+18,y:14}:{x:i%2?pos[i].x+s-24:pos[i].x-16,y:pos[i].y-6};$('pawn').style.transform=`translate(${p.x}px,${p.y}px)`}
@@ -130,9 +142,10 @@ async function roll(){
   pip=k;b.innerHTML=die(k)+'Ξαναρίξε';$('say').textContent=`Έφερες ${k}!`;
   for(let j=0,q=live.indexOf(at);j<k;j++){q=(q+1)%live.length;at=live[q];const w=$('pawn');w.classList.remove('hop');void w.offsetWidth;w.classList.add('hop');put(at);await wait(300)}
   const g=D.games[at];mark(at);$('say').textContent=`Έφερες ${k}! Παίζετε ${g.name}.`;
-  const p=$('play');p.textContent='Παίξε '+g.name;p.hidden=false;p.scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'});p.onclick=()=>location.href=dir(g);busy=false;
+  const p=$('play');p.textContent='Παίξε '+g.name;p.hidden=false;hush(900);p.scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'});p.onclick=()=>location.href=dir(g);busy=false;
 }
 function open_(t,h){$('dlgIn').innerHTML=`<div class="hd"><h2>${t}</h2><button class="x">Κλείσιμο</button></div>`+h;$('dlgIn').querySelector('.x').onclick=()=>$('dlg').close();$('dlg').showModal();$('dlg').scrollTop=0}
+$('dlg').addEventListener('close',()=>hush(450));
 $('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
 function count(){const s=+get('seira-seen')||0,n=D.updates.filter(u=>u.n>s).length;$('cnt').hidden=!n;$('cnt').textContent=n}
 $('news').onclick=()=>{if(!D)return;let day='',h='';

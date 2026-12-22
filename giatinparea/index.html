@@ -2,7 +2,7 @@
 <html lang="el">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>*{touch-action:manipulation}</style><script>/* διπλό πάτημα: όχι ζουμ */document.addEventListener("dblclick",function(e){e.preventDefault()},{passive:false})</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>*{touch-action:manipulation}</style><script>/* διπλό πάτημα: όχι ζουμ */document.addEventListener("dblclick",function(e){e.preventDefault()},{passive:false});/* το δεύτερο γρήγορο πάτημα από την προηγούμενη σελίδα δεν μετράει, και η επιστροφή στο μενού δεν αφήνει το παιχνίδι πίσω της */(function(){var t=performance.now()+500;addEventListener("pageshow",function(){t=performance.now()+500});document.addEventListener("click",function(e){if(e.isTrusted&&performance.now()<t){e.preventDefault();e.stopPropagation()}},true);document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a&&!e.defaultPrevented&&a.origin===location.origin&&a.pathname==="/"){e.preventDefault();location.replace(a.href)}})})()</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#8e1a14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -9047,7 +9047,7 @@ I.addEventListener('click',v=>{const f=v.target.closest('.fz');if(!f)return;f.cl
 const _r=mgRender;mgRender=function(){_r.apply(this,arguments);document.querySelectorAll('#mCats .mcat').forEach(b=>{const i=b.querySelector('i');if(i&&FC[b.dataset.mc])i.innerHTML=face(b.dataset.mc)})};
 mgRender();
 /* λίστες κατηγοριών: φόντο στο χρώμα της κατηγορίας και η φάτσα της στον τίτλο */
-$('allBtn').onclick=()=>{location.href='../'};
+$('allBtn').onclick=()=>{location.replace('../')};
 const FCOL={quiz:'#ffc52e',real:'#ff4f6d',music:'#19b89b',secret:'#9d8dff',party:'#ff9d5c',fav:'#ffb0cd'};
 const fzHead=(sub,k,t)=>{let h=$(sub).querySelector('.fzh');if(!h){h=document.createElement('h2');h.className='fzh';$(sub).prepend(h);h.innerHTML=`<i>${face(k)}</i><span>${t}</span>`}};
 const fzList=()=>{const k=S.phase!=='menu'?null:MSUB==='classic'?'quiz':MSUB==='night'?'party':MCAT||null,b=document.body;b.classList.toggle('fzl',!!k);if(!k)return;b.style.setProperty('--fzc',FCOL[k]||'#ffc52e');
