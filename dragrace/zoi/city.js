@@ -74,7 +74,7 @@ const PAGES=[
  {n:'Γκάζι',s:'Η νύχτα σου',g:'#5a4a9c',night:1,lots:[
   [0,0,'club',['#8a3a4a','#ffb35c','ΠΟΥΔΡΑ',{h:42,z:12}],'poudra'],[-1,1,'club',['#6b4fc0','#ff4fa0','MANTAM',{h:60,z:14}],'mantam'],[1,1,'neo',['#f4c9b0',54,'#8a3050'],'mothers'],
   [0,2,'club',['#3f6fb8','#ffd24a','ΥΠΟΓΕΙΟ',{h:44,z:12}],'ypogeio'],[-1,3,'shopB',['#ffe0a3','#ff7a3d','ΤΥΛΙΧΤΟΣ'],'food'],[1,3,'neo',['#8fd0c8',52,'#c0502a'],'roubini'],
-  [0,4,'park',[]],[-1,5,'club',['#a83f78','#7dffd6','ORFEAS',{h:78,z:14}],'orfeas'],[1,5,'poly',['#8fd0c8',84,12],'home'],[0,6,'club',['#7a3fb0','#8fe8ff','MEGARO',{h:74,z:14}],'megaro'],[-1,7,'poly',['#c9b2ea',80,3]],[1,7,'poly',['#f0b35c',80,3]]]}];
+  [0,4,'club',['#3a2a8a','#ff8fc8','BARS',{h:56,z:14}],'bars'],[-1,5,'club',['#a83f78','#7dffd6','ORFEAS',{h:78,z:14}],'orfeas'],[1,5,'poly',['#8fd0c8',84,12],'home'],[0,6,'club',['#7a3fb0','#8fe8ff','MEGARO',{h:74,z:14}],'megaro'],[-1,7,'poly',['#c9b2ea',80,3]],[1,7,'poly',['#f0b35c',80,3]]]}];
 /* ===== οι άλλες πόλεις ===== */
 const slab=(b,c)=>rc(b,'L',0,0,b.w,24,T(c))+rc(b,'R',0,0,b.d,24,T(mix(c,'#2a1450',.2)));
 const esc_=(b,s,u,h)=>{let g='';for(let v=30;v+14<h;v+=22)g+=rc(b,s,u,v-3,26,2.4,T('#2b2640'))+[0,5,10,15,20,25].map(i=>rc(b,s,u+i,v-3,1,9,T('#2b2640'))).join('')+(()=>{const a=on(b,s)(u+3,v),c=on(b,s)(u+22,v+22);return v+36<h?`<path d="M${a.map(f)}L${c.map(f)}" stroke="${T('#2b2640')}" stroke-width="1.800"/>`:''})();return g};
