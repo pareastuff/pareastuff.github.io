@@ -32,6 +32,17 @@ a.tile:active .face{transform:translateY(5px)}
 .tile u{display:inline-block;text-decoration:none;background:var(--paper);border-radius:8px;padding:2px 9px;margin:11px -12px 0;white-space:nowrap}
 .tile.hit .face{outline:6px solid #ff4f6d;outline-offset:2px}
 .soon .face{border-style:dashed;box-shadow:none;display:grid;place-content:center;font:400 22px/1.15 Zen,serif;-webkit-text-stroke:.5px var(--ink)}
+/* συννεφάκι: περιγραφή κάθε παιχνιδιού */
+.say{position:absolute;z-index:4;width:52px;height:48px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.say svg{display:block;width:100%;height:100%;overflow:visible}.say:active{transform:scale(.9)}.say[aria-expanded=true] path{fill:#ffd257}
+#bub{position:absolute;left:10px;right:10px;z-index:6;background:#fff;border:5px solid var(--ink);border-radius:24px;padding:15px 16px 16px;box-shadow:0 7px 0 var(--ink);animation:pop .18s ease-out}
+#bub::before{content:'';position:absolute;left:var(--tx);width:22px;height:22px;background:#fff;border:5px solid var(--ink);border-right:0;border-bottom:0;transform:rotate(45deg);top:-16px}
+#bub.up::before{top:auto;bottom:-16px;transform:rotate(225deg)}
+#bub b{display:block;font:400 26px/1.1 Zen,serif;-webkit-text-stroke:.6px var(--ink);margin-right:44px}
+#bub p{margin:8px 0 0;font-size:17px}#bub .tg{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}#bub .tg span{background:var(--paper);border-radius:99px;padding:4px 12px;font-weight:700;font-size:15px}
+#bub .go{display:block;margin-top:13px;background:#ffd257;border-radius:14px;padding:13px;text-align:center;font-weight:800;font-size:17px;color:inherit;text-decoration:none}
+#bub .cl{position:absolute;right:6px;top:6px;width:44px;height:44px;border:0;background:none;color:inherit;font:800 24px system-ui,sans-serif;cursor:pointer}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
 #pawn{position:absolute;width:40px;pointer-events:none;z-index:3;left:0;top:0;transition:transform .27s ease-in-out;filter:drop-shadow(0 3px 0 rgba(29,16,51,.3))}
 #pawn.hop svg{animation:hop .27s}
 #pawn svg{display:block;width:100%}
@@ -82,23 +93,30 @@ let D,pos=[],at=-1,pip=5,busy=false,inst=null;
 const PIP={1:[[1,1]],2:[[0,0],[2,2]],3:[[0,0],[1,1],[2,2]],4:[[0,0],[2,0],[0,2],[2,2]],5:[[0,0],[2,0],[1,1],[0,2],[2,2]],6:[[0,0],[2,0],[0,1],[2,1],[0,2],[2,2]]};
 const die=n=>`<svg viewBox="0 0 78 78" aria-hidden="true"><rect x="4" y="4" width="70" height="70" rx="16" fill="#ff4f6d" stroke="${INK}" stroke-width="6"/>${PIP[n].map(([x,y])=>`<circle cx="${22+x*17}" cy="${22+y*17}" r="6.5" fill="#fff"/>`).join('')}</svg>`;
 function draw(){
-  const T=$('track'),W=T.clientWidth,s=Math.min(W*.385,150),step=s+14,m=W*.06,n=D.games.length,H=(n-1)*step+s+58;
-  T.style.height=H+'px';pos=D.games.map((g,i)=>({x:i%2?W-m-s:m,y:8+i*step}));
+  const T=$('track'),W=T.clientWidth,s=Math.min(W*.385,150),step=s*.8,m=W*.06,n=D.games.length,H=(n-1)*step+Math.max(s+72,s*.2+196);
+  T.style.height=H+'px';pos=D.games.map((g,i)=>({x:i%2?W-m-s:m,y:14+i*step}));
   const c=pos.map(p=>[p.x+s/2,p.y+s/2]);let d=`M${c[0]}`;
   for(let i=1;i<n;i++){const[a,b]=c[i-1],[x,y]=c[i],o=i%2?1:-1;d+=`C${a+o*s*1.25} ${b-s*.1} ${x+o*s*.12} ${y-s*1.05} ${x} ${y}`}
   const l=(w,k,e='')=>`<path d="${d}" fill="none" stroke="${k}" stroke-width="${w}" ${e}/>`;
   T.innerHTML=`<svg aria-hidden="true">${l(60,INK)}${l(48,'#fff')}${l(48,'#ff8f6b','stroke-dasharray="32 32"')}</svg>`+D.games.map((g,i)=>{
     const st=`style="left:${pos[i].x}px;top:${pos[i].y}px;width:${s}px"`;
     return g.soon?`<div class="tile soon" ${st}><span class="face" style="font-size:${s*.165}px">Έρχεται σύντομα</span><u>${g.name}</u></div>`:`<a class="tile" data-i="${i}" href="${g.id}/" ${st}><span class="face"><img src="${g.id}/icon-512.png" alt=""></span><u>${g.name}</u></a>`}).join('')
-    +`<button id="die" aria-label="Ρίξε το ζάρι" style="${(n-1)%2?'left':'right'}:${m+s/2-55}px;width:110px;top:${pos[n-1].y+s*.36}px">${die(pip)}${at<0?'Ρίξε ζάρι':'Ξαναρίξε'}</button>`
+    +`<button id="die" aria-label="Ρίξε το ζάρι" style="${(n-1)%2?'left':'right'}:${m+s/2-55}px;width:110px;top:${pos[n-1].y+s*.2+52}px">${die(pip)}${at<0?'Ρίξε ζάρι':'Ξαναρίξε'}</button>`
+    +D.games.map((g,i)=>g.desc?`<button class="say" data-s="${i}" aria-expanded="false" aria-label="Τι είναι: ${g.name}" style="left:${i%2?pos[i].x-20:pos[i].x+s-32}px;top:${pos[i].y-14}px"><svg viewBox="0 0 52 48" aria-hidden="true"><path d="M26 3C12 3 3 10 3 20c0 6 3 11 9 14l-2 10 11-7 5 .4c14 0 23-7 23-17S40 3 26 3Z" fill="#fff" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/><g fill="${INK}"><circle cx="16" cy="20" r="3.4"/><circle cx="26" cy="20" r="3.4"/><circle cx="36" cy="20" r="3.4"/></g></svg></button>`:'').join('')
     +`<div id="pawn"><svg viewBox="0 0 30 46" aria-hidden="true"><path d="M15 2a9 9 0 0 1 6 16c1 9 3 15 7 19v7H2v-7c4-4 6-10 7-19A9 9 0 0 1 15 2Z" fill="#5b46e0" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/></svg></div>`;
-  $('die').onclick=roll;const w=$('pawn');w.style.transition='none';put(at,s);void w.offsetWidth;w.style.transition='';if(at>=0)mark(at);
+  $('die').onclick=roll;document.querySelectorAll('.say').forEach(b=>b.onclick=e=>{e.stopPropagation();b.getAttribute('aria-expanded')==='true'?shut():tell(+b.dataset.s,b)});const w=$('pawn');w.style.transition='none';put(at,s);void w.offsetWidth;w.style.transition='';if(at>=0)mark(at);
 }
+function shut(){const b=$('bub');if(b)b.remove();document.querySelectorAll('.say').forEach(x=>x.setAttribute('aria-expanded','false'))}
+function tell(i,b){shut();const g=D.games[i],T=$('track'),e=document.createElement('div');e.id='bub';e.setAttribute('role','dialog');e.setAttribute('aria-label',g.name);
+  e.innerHTML=`<button class="cl" aria-label="Κλείσιμο">✕</button><b>${g.name}</b><p>${g.desc}</p>${g.soon||g.tags?`<div class="tg">${(g.soon?['Έρχεται σύντομα']:g.tags).map(t=>`<span>${t}</span>`).join('')}</div>`:''}${g.soon?'':`<a class="go" href="${g.id}/">Παίξε</a>`}`;
+  T.append(e);const y=b.offsetTop,h=e.offsetHeight,up=y+66+h>T.clientHeight-10;e.classList.toggle('up',up);e.style.top=(up?y-h-16:y+64)+'px';
+  e.style.setProperty('--tx',b.offsetLeft+26-10-5-11+'px');b.setAttribute('aria-expanded','true');e.querySelector('.cl').onclick=()=>{shut();b.focus()};e.scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'})}
+document.addEventListener('click',e=>{if(!e.target.closest('#bub'))shut()});document.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
 function put(i,s){const W=$('track').clientWidth;s=s||Math.min(W*.385,150);
-  const p=i<0?{x:W*.06+s+18,y:14}:{x:pos[i].x+s-24,y:pos[i].y-6};$('pawn').style.transform=`translate(${p.x}px,${p.y}px)`}
+  const p=i<0?{x:W*.06+s+18,y:14}:{x:i%2?pos[i].x+s-24:pos[i].x-16,y:pos[i].y-6};$('pawn').style.transform=`translate(${p.x}px,${p.y}px)`}
 function mark(i){document.querySelectorAll('.tile').forEach(t=>t.classList.toggle('hit',t.dataset.i==i))}
 async function roll(){
-  if(busy)return;busy=true;mark(-1);$('play').hidden=true;
+  if(busy)return;busy=true;shut();mark(-1);$('play').hidden=true;
   const live=D.games.map((g,i)=>g.soon?-1:i).filter(i=>i>=0),k=1+Math.floor(Math.random()*6),b=$('die');
   $('say').textContent='Για να δούμε…';b.classList.add('roll');await wait(700);b.classList.remove('roll');
   pip=k;b.innerHTML=die(k)+'Ξαναρίξε';$('say').textContent=`Έφερες ${k}!`;
