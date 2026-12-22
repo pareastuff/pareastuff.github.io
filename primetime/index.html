@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<title>Prime Time</title>
+<meta name="description" content="Διευθυντής τηλεοπτικού καναλιού, από το 1994 ως το 2026.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3550e6">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Prime Time">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app"><h1 class="title">Prime Time</h1><p class="sub">Ανάβουν τα φώτα στο πλατό…</p></main>
+<div id="nav"></div><div id="over"></div><div id="msg" role="status" aria-live="polite"></div>
+<script src="js/data.js"></script>
+<script src="js/data2.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/make.js"></script>
+<script src="js/art.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/ui.js"></script>
+<script>if('serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</body>
+</html>
