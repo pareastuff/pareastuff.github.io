@@ -102,21 +102,21 @@ function simulate(S, sched, est) {
       zr.push(o.s.map(x => x / o.W));
     });
   });
-  const eve = { wk: mk(), we: mk() };
+  const eve = { wk: mk(), we: mk() }, nt = mk();
   for (let d = 0; d < 7; d++) {
     let lead = leadOf(news[d < 5 ? 0 : 1]);
     for (let h = 0; h < 8; h++) {
       const b = sched.eve[d], i = at(b, h), id = b.p[i];
-      const X = [id ? mine(id, 'e' + d, b.l[i]) : null, ...S.riv.map((r, c) => rival(sp && sp.c === c + 1 && sp.d === d ? sp.p : r.eve[d].p[at(r.eve[d], h)], c))];
-      const aud = AUD.eve[h] * ev.aud * (d > 4 ? 1.05 : 1) * (sp && sp.d === d ? 1.12 : 1), sh = slot(X, h < 6 ? 'p' : 'l', aud, .5, 1, lead);
-      lead = leadOf(sh); acc(eve[d < 5 ? 'wk' : 'we'], sh, aud); cellAdd('e' + d + '-' + i, sh[0], aud);
+      const X = [id ? mine(id, 'e' + d, b.l[i]) : null, ...S.riv.map((r, c) => rival(sp && sp.d === d && sp.all ? sp.ps[c] : sp && sp.c === c + 1 && sp.d === d ? sp.p : r.eve[d].p[at(r.eve[d], h)], c))];
+      const aud = AUD.eve[h] * ev.aud * (d > 4 ? 1.05 : 1) * (sp && sp.d === d ? sp.m || 1.12 : 1), sh = slot(X, h < 6 ? 'p' : 'l', aud, .5, 1, lead);
+      lead = leadOf(sh); acc(eve[d < 5 ? 'wk' : 'we'], sh, aud); if (sp && sp.d === d) acc(nt, sh, aud); cellAdd('e' + d + '-' + i, sh[0], aud);
     }
   }
   const T = tot.reduce((a, b) => a + b, 0), C = costs(sched), avg = o => o.s.map(x => x / o.W);
   const mineP = Object.fromEntries(Object.entries(prog).map(([id, q]) => [id, { v: q.v / q.W, s: q.T / q.W, rev: q.rev, cost: C.by[id] || 0, riv: q.riv / q.W, f: { ...Object.fromEntries(Object.entries(q.f).map(([k, v]) => [k, v / q.W])), lead: q.lead / q.W } }]));
   const top = [...Object.entries(mineP).map(([id, q]) => ({ c: 0, id, t: P[id].t, v: q.v, s: q.s })), ...Object.values(rp).map(q => ({ c: q.c, t: q.t, v: q.v / q.W, s: q.T / q.W }))].sort((a, b) => b.v - a.v);
   return { week: w, share: tot.map(t => t / T), mine: mineP, cell: Object.fromEntries(Object.entries(cs).map(([k, q]) => [k, q.s / q.W])), top: top.slice(0, 10), ages: ages.map(a => a[0] / a[1]),
-    zones: [...zr.slice(0, 5), avg(eve.wk), Array.from({ length: N + 2 }, (_, c) => (zr.slice(5).reduce((a, z) => a + z[c], 0) / 5 + eve.we.s[c] / eve.we.W) / 2)], rev, cost: C.sum, ev: S.ev[w] || null };
+    zones: [...zr.slice(0, 5), avg(eve.wk), Array.from({ length: N + 2 }, (_, c) => (zr.slice(5).reduce((a, z) => a + z[c], 0) / 5 + eve.we.s[c] / eve.we.W) / 2)], rev, cost: C.sum, ev: S.ev[w] || null, night: nt.W ? { id: sp.id, all: sp.all, s: avg(nt) } : null };
 }
 
 const WHY = {
@@ -139,7 +139,7 @@ function movers(S, R) {
 const rankOf = R => 1 + R.share.slice(1, -1).filter(x => x > R.share[0]).length;
 
 function runWeek(S) {
-  const prev = S.hist[S.hist.length - 1], fee = cutFee(S.last, S.sched, S.week).sum, eff = starts(S), w = S.week;
+  nightPoll(S); const prev = S.hist[S.hist.length - 1], fee = cutFee(S.last, S.sched, S.week).sum, eff = starts(S), w = S.week;
   S.lk = S.lk || {}; Object.keys(airings(eff)).forEach(id => { S.lk[id] = S.lk[id] || 1 + (Math.random() + Math.random() - 1) * .07; });
   const R = simulate(S, eff), extra = S.spent || 0; Object.assign(R, movers(S, R));
   R.fee = fee; R.fixed = FIXED; R.extra = extra; R.net = R.rev - R.cost - FIXED - fee; S.spent = 0;
@@ -157,7 +157,6 @@ function runWeek(S) {
 }
 
 /* ---------- εκτιμήσεις και βοηθός ---------- */
-const TASTE = { for: 1.06, info: .97 };
 function slotInfo(S, k, lay) {
   const [z, i] = split(k), l = lay || zoneOf(S.sched, z).l, st = l.slice(0, i).reduce((a, b) => a + b, 0), bl = l[i], mid = st + bl / 2 - .01, days = daysOf(z);
   const rb = r => z[0] === 'e' ? r.eve[+z[1]] : r[z.slice(0, 2)][+z[2]], riv = S.riv.map(r => { const b = rb(r); return b.p[at(b, mid)]; });
@@ -178,7 +177,7 @@ function quick(S, p, I) {
 const guess = (S, id, k) => quick(S, P[id], slotInfo(S, k));
 function value(S, p, I, used) {
   const e = quick(S, p, I), fr = Math.min(I.days, Math.max(0, p.eps - (used[p.id] || 0))), over = 1 - .5 * (I.days - fr) / I.days, c = costOf(p, I.bl) * (fr + (I.days - fr) * .12);
-  return (e.rev * over + e.view / 1000 * 1.25 * over) * (TASTE[p.g] || 1) - c * 1.05 + p.pres * .004 * I.h * I.days;
+  return (e.rev * over + e.view / 1000 * 1.25 * over) * (ASSTS[S.asst || 0].taste[p.g] || 1) - c * 1.05 + p.pres * .004 * I.h * I.days;
 }
 // Μέρα και ώρα που δέχεται ένα πρόγραμμα
 const ruleOf = p => p.rule || RULES[p.t] || GRULE[p.g] || null;
