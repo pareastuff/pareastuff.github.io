@@ -127,6 +127,12 @@ html.tv .duel .dq.b:before,html.tv .duel .dq.b:after{display:none!important}
 #fr23 .tx{position:relative;flex:none;width:100%;max-width:520px;box-sizing:border-box;padding:10px 16px calc(14px + env(safe-area-inset-bottom));background:#1b0620}
 @media(max-height:700px){#fr23 p{font-size:14.5px!important;line-height:1.34!important}#fr23 .wh{min-height:110px}}
 #fr23 p{margin:0 0 12px;font:400 15.5px/1.42 Com,system-ui,sans-serif}html #fr23 .b{position:static!important;margin:0 0 8px;width:100%;text-align:center;justify-content:center}
+@media (min-width:1000px) and (min-height:520px){
+#fr23{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);justify-items:center;overflow:hidden}#fr23 .bg{height:100%;right:auto;width:58%}#fr23 .bg::after{background:linear-gradient(90deg,#1b062000 72%,#1b0620)}
+#fr23 .lg{grid-column:2;grid-row:1;width:min(22vw,34vh,320px);margin-top:6vh;align-self:end}#fr23 .wh{grid-column:1;grid-row:1/-1;height:72vh;max-height:none;align-self:end;margin-bottom:5vh}#fr23 .wh{--q:min(68vh,40vw)}#fr23 .wh>div{height:auto;margin:0 -8px}#fr23 .wh>div>*{height:var(--q)!important;width:calc(var(--q)*.463)!important;max-width:none!important;display:block}#fr23 .wh .qbox>*{display:block;width:100%!important;height:100%!important}#fr23 .wh svg{width:100%!important;height:100%!important}
+#fr23 .tx{grid-column:2;grid-row:2;background:none;max-width:600px;padding:20px 48px 30px 0;align-self:start}#fr23 p{font-size:19px!important;line-height:1.55!important;margin-bottom:22px}html #fr23 .b{min-height:60px;font-size:22px}
+}
+@media (min-width:1000px) and (max-height:760px){#fr23 .lg{width:22vh;margin-top:3vh}#fr23 .tx{padding-top:10px}#fr23 p{font-size:16.5px!important;line-height:1.45!important;margin-bottom:14px}html #fr23 .b{min-height:50px}}
 /* κεντρική σελίδα */
 .lgx{position:relative}.allg{position:absolute;left:0;top:6px;z-index:4;display:block;box-sizing:border-box;width:50px;height:50px;border:3px solid #fff;border-radius:15px;overflow:hidden;box-shadow:0 5px 0 #1d1033;-webkit-tap-highlight-color:transparent}.allg:active{transform:translateY(5px);box-shadow:none}html .lgx .allg img{width:100%;height:100%;display:block;filter:none}
 /* τέλος σεζόν */

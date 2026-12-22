@@ -694,6 +694,7 @@ body.intro header{visibility:hidden}
 #intro .stats{display:none}
 /* τι είναι το παιχνίδι */
 #intro .abt{margin:0;background:var(--fzk);color:#fff;border-radius:22px;padding:13px 16px;font:500 15.5px/1.42 system-ui,sans-serif;text-align:left}#intro .act{gap:12px;padding:0 16px calc(18px + env(safe-area-inset-bottom))}#intro .start{min-height:64px}#intro{--tw:min(78vw,34vh,480px);overflow-y:auto}#intro .fz svg{width:min(26vw,12vh,170px)}
+@media (min-width:1000px) and (min-height:520px){#intro{--tw:min(40vw,46vh,620px)}#intro .fz svg{width:min(15vw,24vh,230px)}#intro .f3{grid-area:4/1/6/2;justify-items:start;padding-left:max(24px,calc((50vw - 380px)/2 - 90px))}#intro .f4{grid-area:4/2/6/3;justify-items:end;padding-right:max(24px,calc((50vw - 380px)/2 - 90px))}#intro .f3 svg,#intro .f4 svg{width:min(13vw,24vh,190px)}#intro .act{max-width:720px;padding-bottom:34px;gap:16px}#intro .abt{font-size:18px;line-height:1.5;padding:18px 24px}#intro .start{min-height:78px}#intro .lows button{min-height:58px;font-size:18px}#intro .lows button:hover,#intro .start:not(:disabled):hover{filter:brightness(1.1)}}
 @media(max-height:700px){#intro .abt{font-size:14.5px;line-height:1.36}#intro .f3,#intro .f4{display:none}#intro{grid-template-rows:minmax(70px,1fr) calc(var(--tw)*.235) calc(var(--tw)*.3) 14px auto}}
 #intro button:focus-visible,.mcat:focus-visible{outline:4px solid #fff;outline-offset:-10px}
 #intro .allg{position:absolute;left:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:4;width:50px;height:50px;border:4px solid var(--fzk);border-radius:15px;overflow:hidden;box-shadow:0 5px 0 var(--fzk);transition:transform .08s,box-shadow .08s;-webkit-tap-highlight-color:transparent}
@@ -9122,6 +9123,12 @@ body.mn header #hdMenu button{background:#fff;color:var(--fzk);border-radius:14p
 .quip .qf svg{width:38px;height:auto;overflow:visible}.quip .qf svg *{transform-box:fill-box;transform-origin:50% 50%}
 .quip.show .qf svg{animation:fzHitS .7s .25s cubic-bezier(.3,1.5,.5,1)}@keyframes fzHitS{30%{transform:scale(1.2,.8)}60%{transform:translateY(-7px) rotate(-8deg)}}
 @media (prefers-reduced-motion:reduce){.quip *{animation:none!important}}
+
+/* ---- υπολογιστής: μενού ---- */
+@media (min-width:1000px) and (min-height:520px){
+.menu{max-width:1240px!important}.menu .mcats{grid-auto-rows:min(37vh,330px)}.menu .mcat{height:100%}.menu .mcat b{font-size:34px}html .menu .mcat i{zoom:1.35}.menu .mcat:hover{filter:brightness(1.07)}
+.menu .mbtn.mcard{padding:20px 22px 20px!important;display:flex!important;flex-direction:column;align-items:flex-start;justify-content:flex-start;transition:transform .14s}.mgrid .mcard .mic,.menu .mcard .mic{position:static!important;margin:0 0 14px!important;flex:none}.menu .mbtn.mcard:hover{transform:translateY(-4px)}.menu .mbtn.mcard .mtag{margin-top:auto}.menu .mbtn.mcard small{margin-bottom:12px}
+}
 </style>
 </body>
 </html>

@@ -120,3 +120,15 @@ header b{margin-right:auto}.allg{display:block;box-sizing:border-box;width:46px;
 /* αρχική: τι είναι το παιχνίδι */
 .abt{margin:4px 0 14px;font-size:16px;line-height:1.45;text-align:left}body.front .stage{height:clamp(170px,27svh,340px)}body.front .stage>svg{height:calc(100% + 66px)}body.front h1{font-size:min(20vw,84px);margin:0 0 -4px}body.front #app{padding-top:10px;gap:12px}
 @media(max-height:700px){body.front .stage{height:130px}body.front .stage>svg{height:calc(100% + 120px)}body.front h1{font-size:54px}body.front .abt{font-size:15px;line-height:1.38;margin-bottom:10px}}
+
+/* ---- υπολογιστής: η σκηνή αριστερά, το παιχνίδι δεξιά ---- */
+@media (min-width:1000px) and (min-height:520px){
+body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px);grid-template-rows:auto 1fr;column-gap:40px;max-width:1360px;margin:0 auto;padding:0 32px;align-items:start}
+header{grid-column:1/-1;max-width:none!important;width:100%;padding:14px 0;box-sizing:border-box}
+body .stage,body.front .stage,body:has(.czt) .stage{grid-column:1;position:sticky;top:78px;width:100%;max-width:none;margin:0;height:calc(100vh - 106px);border-radius:26px}
+body.front .stage>svg{height:100%}
+main{grid-column:2;width:100%;max-width:none;margin:0;padding:0 0 48px}
+body:has(.stage[hidden]) main{grid-column:1/-1;max-width:860px;margin:0 auto;padding-top:10px}
+body.front h1{font-size:112px;text-align:left}body.front .abt{font-size:19px;line-height:1.55}body.front main{align-content:center;min-height:calc(100vh - 106px);padding-bottom:20px}body.front .mid{text-align:left}
+button:not(:disabled):hover{filter:brightness(1.12)}
+}

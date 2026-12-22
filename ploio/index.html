@@ -100,6 +100,12 @@ button:focus-visible,.st:focus-visible{outline:3px solid #fff;outline-offset:2px
 .allg:active,.gear:active{transform:translateY(5px);box-shadow:none}
 @media(min-width:1000px){.allg{left:calc(50% - 486px)}.gear{right:calc(50% - 486px)}}
 .hero.fr{--h:clamp(270px,40svh,430px)}.fr h1.logo img{width:min(56vw,270px)}.abt{margin:16px 0;font-size:16.5px;line-height:1.45}.w .sets .go{font-size:21px;min-height:58px}
+@media (min-width:1000px) and (min-height:520px){
+#app:has(>.map):not(:has(.fr)) .allg{left:14px}#app:has(>.map):not(:has(.fr)) .gear{right:14px}#app:has(>.map):not(:has(.fr)):not(:has(>.top))>.map{top:16px}.top>div{max-width:1440px!important;padding-inline:20px}
+#app:has(>.map):not(:has(.fr)){--W:min(100vw,1480px);max-width:1480px;margin:auto;display:grid;grid-template-columns:56% minmax(0,1fr);align-items:start}#app:has(>.map):not(:has(.fr))>.top{grid-column:1/-1}#app:has(>.map):not(:has(.fr))>.map{--h:calc(var(--W)*.3136);width:100%;max-width:none;position:sticky;top:76px;border-radius:18px;margin:16px 0 16px 20px}#app:has(>.map):not(:has(.fr))>.w{padding:16px 28px 40px 44px;margin:0;width:100%;box-sizing:border-box}#app:has(>.map):not(:has(.fr)) .two{grid-template-columns:minmax(0,1fr)}.pan{max-height:52vh}
+#app:has(.fr){display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);height:100vh}.hero.fr{--h:100vh!important;max-width:none;width:100%;border-radius:0}.fr h1.logo img{width:min(34vw,460px)}#app:has(.fr)>.w{align-self:center;padding:0 60px;margin:0}#app:has(.fr) .abt{font-size:20px;line-height:1.6;margin:0 0 26px}#app:has(.fr) .sets button{min-height:58px;font-size:19px}#app:has(.fr) .sets .go{min-height:72px;font-size:26px}.fr .allg{left:18px}.fr .gear{right:18px}
+.cases{grid-template-columns:repeat(2,1fr);gap:16px}.roles svg{height:150px}button:not(:disabled):hover{filter:brightness(1.1)}
+}
 @media(max-height:700px){.hero.fr{--h:220px}.fr h1.logo img{width:180px}.abt{font-size:15px;line-height:1.4;margin:12px 0}}
 .sets{display:grid;gap:10px}.sets button,.sets a{width:100%;text-align:center}.sets h4{font:700 21px/1.1 var(--disp);margin:12px 0 0}.sets p{margin:0}.sets textarea{width:100%;font:15px/1.4 ui-monospace,monospace;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:8px;padding:10px;resize:none}
 .sets a{display:block;box-sizing:border-box;font:600 16px/1.3 Commissioner,sans-serif;min-height:44px;padding:11px 14px;border-radius:8px;border:2px solid var(--line);color:var(--ink);text-decoration:none}

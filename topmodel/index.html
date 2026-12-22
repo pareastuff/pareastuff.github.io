@@ -302,6 +302,15 @@ body.mg .opt+.lbl,body.mg .chips+.lbl{margin-bottom:6px}.lbl+.opt{margin-top:8px
 .prev .fig{position:absolute;inset:0}
 body.mg h2+.opt,body.mg h3+.opt{margin-top:16px}
 body .castgrid .cm>svg.fig{display:block;height:112px}
+/* ---- υπολογιστής ---- */
+@media (min-width:1000px) and (min-height:520px){
+#app{max-width:680px}
+#app:has(.prev),#app:has(.mgc){max-width:1180px}
+.scr:has(>.prev){display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:44px;align-items:start}.scr:has(>.prev)>*{grid-column:2}.scr:has(>.prev)>.top{grid-column:1/-1}.scr:has(>.prev)>.prev{grid-column:1;grid-row:2/span 60;margin:0;height:calc(100vh - 110px);top:76px}
+.mgc{max-height:none;margin:0}.mgc .who{left:50%;right:auto;width:min(62vh,560px);transform:translateX(-50%)}.mgc .ln{font-size:1.25em}
+#fr{flex-direction:row}#fr .ph{flex:1.15 1 0;height:100%}#fr .who{top:20%}#fr .mt{font-size:min(15vw,19vh,190px)}#fr .tx{flex:1 1 0;display:grid;align-content:center;padding:40px 60px}#fr .tx>div{max-width:560px;width:100%}#fr p{font-size:19px;line-height:1.55;margin-bottom:24px}#fr button{min-height:62px;font-size:22px}
+button:not(:disabled):hover{filter:brightness(1.08)}
+}
 </style></head><body><div id="app"></div><script>/* ===== Top Model · figure & scene renderer (SVG) ===== */
 const AV=(()=>{
 const D2R=Math.PI/180;

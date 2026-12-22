@@ -114,3 +114,15 @@ input[type=text],textarea,select{width:100%;min-height:50px;border:var(--bw) sol
 /* αρχική: τι είναι το παιχνίδι */
 .abt{color:#fff;font-size:16px;line-height:1.42}.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tv.fr{padding:10px;margin-inline:22px}.tv.fr .strip{display:none}
 @media(max-height:700px){.tv.fr{margin-inline:90px}.hm .word{font-size:44px}.abt{font-size:15px;line-height:1.36}}
+
+/* ---- υπολογιστής: κάρτες σε δύο στήλες ---- */
+@media (min-width:1000px) and (min-height:520px){
+#app{max-width:1160px;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:22px 28px 116px}
+#app>*{grid-column:1/-1}#app>.card{grid-column:auto}#app>.card:not(.card+.card):not(:has(+.card)){grid-column:1/-1}
+#app:has(>.card>input):has(>.card .pick){grid-template-columns:repeat(3,minmax(0,1fr));max-width:1280px}#app:has(>.card .pick)>.card:has(>input){grid-column:1/-1!important}#app>.tv:not(.fr){max-width:760px;justify-self:center;width:100%;margin-inline:auto!important;box-sizing:border-box}#app>.go,#app>.alt{justify-self:center;width:100%;max-width:560px}
+.bot div{max-width:760px}.bot button{font-size:16px;min-height:52px}
+#app:has(>.tv.fr){grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:54px;align-content:center;min-height:100vh;padding-block:24px}
+#app>.tv.fr{grid-column:1;grid-row:2/span 7;margin:0;padding:18px;align-self:center}#app:has(>.tv.fr)>:not(.tv.fr):not(.hm){grid-column:2}#app:has(>.tv.fr)>.go{max-width:none}.hm .word{font-size:92px}#app>.abt{font-size:19px;line-height:1.5}
+.sheet{align-items:center!important}.sheet>div{border-radius:var(--r)!important;margin:auto}
+button:not(:disabled):hover{filter:brightness(1.06)}
+}
