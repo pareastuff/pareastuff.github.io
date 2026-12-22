@@ -1,7 +1,7 @@
-const CACHE='dragrace-202612220700-v22';
-const CORE=['./','index.html','queens.js','songs.json','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png','logo.png','icon-maskable-512.png'];
+const CACHE='dragrace-202612221200-v22b';
+const CORE=['./','index.html','queens.js','songs.json','extra.js','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png','logo.png','icon-maskable-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'no-cache'})))));self.skipWaiting();});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('dragrace-202612220700-v22')&&k!==CACHE).map(k=>caches.delete(k))))).then(()=>self.clients.claim());});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('dragrace-')&&k!==CACHE).map(k=>caches.delete(k))))).then(()=>self.clients.claim());});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new URL(e.request.url);
 const net=(u.origin===location.origin?fetch(u.href,{cache:'no-cache'}):fetch(e.request)).then(r=>{if(r.ok&&u.origin===location.origin){const c=r.clone();caches.open(CACHE).then(x=>x.put(e.request,c));}return r;});
 e.respondWith(caches.match(e.request).then(hit=>{if(!hit)return net.catch(()=>caches.match('index.html'));
