@@ -109,3 +109,7 @@ textarea{width:100%;font:13px/1.4 ui-monospace,monospace;background:var(--bar);c
 
 .note{position:fixed;left:10px;right:10px;bottom:72px;z-index:15;max-width:520px;margin:0 auto;box-shadow:0 8px 26px #0009;pointer-events:none;animation:nt 7s forwards}@keyframes nt{0%{opacity:0;transform:translateY(10px)}4%,88%{opacity:1;transform:none}100%{opacity:0}}
 .slotb .x{padding:0 6px;font-size:14px;width:66px}
+/* μηνύματα πάνω από το κάτω μενού, και στα iPhone με τη γραμμή κάτω */
+.note{bottom:calc(74px + env(safe-area-inset-bottom))}#pop .tip{bottom:calc(78px + env(safe-area-inset-bottom))}
+/* η σκηνή χωράει ολόκληρα τα κεφάλια σε κάθε πλάτος */
+@media(max-width:759px){.hub .shot{aspect-ratio:400/246}.hub .shot svg.wide{height:auto;aspect-ratio:400/310;margin-top:-2.5%}}
