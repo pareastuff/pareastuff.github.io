@@ -1,0 +1,62 @@
+{
+ "games": [
+  {
+   "id": "giatinparea",
+   "name": "Για την Παρέα"
+  },
+  {
+   "id": "dragrace",
+   "name": "Drag Race"
+  },
+  {
+   "id": "topmodel",
+   "name": "Top Model"
+  },
+  {
+   "name": "MasterChef",
+   "soon": true
+  }
+ ],
+ "updates": [
+  {
+   "n": 4,
+   "date": "22 Δεκεμβρίου 2026",
+   "game": null,
+   "title": "Σειρά σου!",
+   "items": [
+    "Νέα αρχική: ταμπλό με ζάρι",
+    "Κατεβαίνει στο κινητό με δικό της εικονίδιο"
+   ]
+  },
+  {
+   "n": 3,
+   "date": "22 Δεκεμβρίου 2026",
+   "game": "giatinparea",
+   "title": "Για την Παρέα",
+   "items": [
+    "Νέα εμφάνιση στα παιχνίδια",
+    "Νέο logo και νέα πρώτη οθόνη"
+   ]
+  },
+  {
+   "n": 2,
+   "date": "22 Δεκεμβρίου 2026",
+   "game": "topmodel",
+   "title": "Top Model · v2.8",
+   "items": [
+    "Μπήκε στο ταμπλό",
+    "Νέο logo με τις Polaroid"
+   ]
+  },
+  {
+   "n": 1,
+   "date": "22 Δεκεμβρίου 2026",
+   "game": "dragrace",
+   "title": "Drag Race · v21",
+   "items": [
+    "Μπήκε στο ταμπλό",
+    "Νέο logo με τα χείλη"
+   ]
+  }
+ ]
+}
