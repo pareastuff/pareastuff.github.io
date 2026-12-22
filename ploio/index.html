@@ -99,6 +99,8 @@ button:focus-visible,.st:focus-visible{outline:3px solid #fff;outline-offset:2px
 .allg{left:14px;display:block}.allg img{display:block;width:100%;height:100%}.gear{right:14px;padding:0;display:grid;place-items:center;background:#1d1033;color:#fff}.gear svg{width:26px;height:26px}
 .allg:active,.gear:active{transform:translateY(5px);box-shadow:none}
 @media(min-width:1000px){.allg{left:calc(50% - 486px)}.gear{right:calc(50% - 486px)}}
+.hero.fr{--h:clamp(270px,40svh,430px)}.fr h1.logo img{width:min(56vw,270px)}.abt{margin:16px 0;font-size:16.5px;line-height:1.45}.w .sets .go{font-size:21px;min-height:58px}
+@media(max-height:700px){.hero.fr{--h:220px}.fr h1.logo img{width:180px}.abt{font-size:15px;line-height:1.4;margin:12px 0}}
 .sets{display:grid;gap:10px}.sets button,.sets a{width:100%;text-align:center}.sets h4{font:700 21px/1.1 var(--disp);margin:12px 0 0}.sets p{margin:0}.sets textarea{width:100%;font:15px/1.4 ui-monospace,monospace;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:8px;padding:10px;resize:none}
 .sets a{display:block;box-sizing:border-box;font:600 16px/1.3 Commissioner,sans-serif;min-height:44px;padding:11px 14px;border-radius:8px;border:2px solid var(--line);color:var(--ink);text-decoration:none}
 </style></head><body>
@@ -851,6 +853,9 @@ $('ov').querySelectorAll('[data-m]').forEach(e=>e.onclick=()=>{const m=+e.datase
 // ---------- ΟΘΟΝΕΣ
 const lv=n=>`<span class="lv" role="img" aria-label="Δυσκολία ${n} στα 5">${[1,2,3,4,5].map(j=>`<i class="${j<=n?'on':''}"></i>`).join('')}</span>`;
 const stars=n=>`<span role="img" aria-label="${n} από 3 αστέρια" style="display:flex">${[0,1,2].map(i=>star(i<n)).join('')}</span>`;
+/* αρχική σελίδα: τι είναι το παιχνίδι. Μετά ανοίγει η λίστα με τις ιστορίες */
+let FR=1;const HERO=t=>`<div class="map hero">${art('dusk',.12,.8)}<a class="allg" href="../" aria-label="Άλλα παιχνίδια: Σειρά σου!"><img src="all-games.png" alt=""></a>${t}<button class="gear" data-a="sets" aria-label="Ρυθμίσεις"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></div>`;
+function front(){return HERO('<h1 class="logo"><img src="title.png" alt="Το Τελευταίο Πλοίο" width="640" height="348"></h1>').replace('class="map hero"','class="map hero fr"')+`<div class="w"><p class="abt">Σε ένα μικρό νησί έγινε ένα έγκλημα, και ο ένοχος θα φύγει με το επόμενο πλοίο. Κάθε πρωί, μεσημέρι και βράδυ έχεις δύο κινήσεις, και διαλέγεις πού θα τις ξοδέψεις. Ψάχνεις μέρη για στοιχεία, μιλάς με τους κατοίκους, τους δείχνεις ό,τι βρήκες και πιάνεις τα ψέματά τους. Στον πίνακα ενώνεις όσα έμαθες και κατηγορείς κάποιον, πριν σφυρίξει το πλοίο. Υπάρχουν 10 ιστορίες, από εύκολες σε δύσκολες, και η καθεμία έχει άλλον ένοχο.</p><div class="sets">${btn('enter','Πάμε!','go')}${btn('sets','Ρυθμίσεις')}</div></div>`}
 function home(){const g=W.G&&W.G.sc==='play'?W.G:null;
 return`<div class="map hero">${art('dusk',.12,.8)}<a class="allg" href="../" aria-label="Άλλα παιχνίδια: Σειρά σου!"><img src="all-games.png" alt=""></a><h1 class="logo"><img src="title.png" alt="Το Τελευταίο Πλοίο" width="640" height="348"></h1><button class="gear" data-a="sets" aria-label="Ρυθμίσεις"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></div><div class="w"><p style="margin-top:16px">Ένα μικρό νησί. Κάθε φορά κάτι συμβαίνει, και κάθε φορά ένα πλοίο ετοιμάζεται να φύγει με τον ένοχο.</p><div class="row">${g?btn('cont','Συνέχισε: '+story(g.sid).t,'go'):''}</div>
 <ol class="cases">${ST.map((s,i)=>`<li>${btn('pick:'+s.id,`<span class="cv">${art(s.pal,s.pal==='night'?.25:0,.6)}<span class="no">${i+1}</span></span><span class="tx"><b>${s.t}</b>${open_(i)?s.b:'Ανοίγει όταν λύσεις την προηγούμενη.'}<span class="stars">${lv(s.lv)}${stars(W.done[s.id]||0)}</span></span>`,'',open_(i)?'':'disabled')}</li>`).join('')}${SOON.map((s,i)=>`<li><button disabled><span class="tx"><b>${ST.length+i+1}. ${s[0]}</b>${s[2]} Έρχεται.<span class="stars">${lv(s[1])}</span></span></button></li>`).join('')}</ol>
@@ -874,10 +879,11 @@ const tx=w?s.win:G.res==='weak'?`Το ένιωθες ότι ήταν ${P[s.who].
 const tl=`<h3 style="margin-top:18px">Τι έγινε στ’ αλήθεια</h3><div class="comic">${s.tl.map((q,i)=>`<figure>${pan(s.cm[i],230)}<figcaption><b>${q[0]}</b>${q[1]}</figcaption></figure>`).join('')}</div>`;
 return`${map(G,s).replace(/<button data-a="go[\s\S]*?<\/button>/g,'')}<div class="w" style="padding-top:18px">${w?`<div class="say">${face({...P[s.who].f,nv:1})}<div><h2>${T}</h2><div class="stars">${stars(G.stars)}</div></div></div>`:`<h2 style="margin-bottom:12px">${T}</h2>`}${w?pan(s.fn,230):''}<p>${tx}</p>${w?`<p class="sm">${G.mot===0?'Βρήκες και το κίνητρο.':'Το κίνητρο ήταν άλλο: '+s.mot[0].toLowerCase()+'.'} ${G.rcok?'Και τα έβαλες όλα στη σωστή σειρά.':'Η σειρά των γεγονότων ήταν άλλη. Δες την παρακάτω.'}</p>${tl}`:G.rev?tl:''}
 <div class="row">${w&&nx?btn('pick:'+nx.id,'Επόμενη: '+nx.t,'go'):''}${btn('pick:'+s.id,'Παίξε ξανά',w?'':'go')}${w||G.rev?'':btn('reveal','Πες μου τι έγινε')}${btn('home','Όλες οι ιστορίες')}</div></div>`}
-function render(){save();$('app').innerHTML=W.v==='play'&&W.G?play():W.v==='brief'?brief():home()}
+function render(){save();$('app').innerHTML=W.v==='play'&&W.G?play():W.v==='brief'?brief():FR?front():home()}
 
 const A={
-home(){W.v='home';scrollTo(0,0)},cont(){W.v='play';scrollTo(0,0)},snd(){W.snd=W.snd?0:1;waves(W.snd)},all(){W.all=1},
+enter(){FR=0;scrollTo(0,0)},
+home(){FR=0;W.v='home';scrollTo(0,0)},cont(){W.v='play';scrollTo(0,0)},snd(){W.snd=W.snd?0:1;waves(W.snd)},all(){W.all=1},
 sets(){show('Ρυθμίσεις',`<div class="sets"><button id="s1" aria-pressed="${!!W.snd}">${W.snd?'Ήχος: ανοιχτός':'Ήχος: κλειστός'}</button><a href="../">Άλλα παιχνίδια</a><h4>Μεταφορά προόδου</h4><p class="sm">Αντίγραψε τον κωδικό και επικόλλησέ τον στο άλλο κινητό. Περνάει τα αστέρια και τις ανοιχτές ιστορίες, όχι την υπόθεση που παίζεις τώρα.</p><button id="s2">Αντίγραψε τον κωδικό μου</button><textarea id="s3" rows="2" aria-label="Κωδικός από άλλο κινητό" placeholder="Έχεις κωδικό; Επικόλλησέ τον εδώ"></textarea><button id="s4">Φόρτωσε</button><p class="sm" id="s6" role="status"></p><h4>Από την αρχή</h4><button id="s5">Καθαρισμός δεδομένων</button></div>`,render);
 const say=t=>{$('s6').textContent=t};
 $('s1').onclick=()=>{A.snd();save();$('s1').textContent=W.snd?'Ήχος: ανοιχτός':'Ήχος: κλειστός'};
@@ -897,7 +903,7 @@ reveal(){W.G.rev=1}};
 document.addEventListener('click',e=>{const b=e.target.closest('#app [data-a]');if(!b||b.disabled)return;const[f,x]=b.dataset.a.split(':'),k=b.dataset.a,y0=scrollY;A[f](x);if(!$('ov').hidden){save();return}if(f==='hear')return;render();const n=[...document.querySelectorAll('#app [data-a]')].find(q=>q.dataset.a===k);if(n&&!n.disabled)n.focus({preventScroll:true});
 if(['show','secret','gift','talk','go','lie','phr','proof'].includes(f)){const r=$('scene').getBoundingClientRect();if(r.top<56||(f!=='go'&&r.top>innerHeight*.5)||r.top>innerHeight-150)$('scene').scrollIntoView({block:'start'})}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ov').hidden&&$('ov-x'))shut()});
-const start=d=>{let o=d&&d.done?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}if(o&&o.done)W={...W,...o};if(W.G&&(!story(W.G.sid)||W.G.ver!==2)){W.G=null;if(W.v==='play')W.v='home'}render()};
+const start=d=>{let o=d&&d.done?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}if(o&&o.done)W={...W,...o};if(W.G&&(!story(W.G.sid)||W.G.ver!==2)){W.G=null;if(W.v==='play')W.v='home'}W.v='home';render()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>W);hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script><script>if('serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{})</script></body></html>

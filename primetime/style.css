@@ -110,3 +110,7 @@ input[type=text],textarea,select{width:100%;min-height:50px;border:var(--bw) sol
 .paper{padding-block:10px;background:#fff8e6;color:#1c1442}.paper b{display:block;font-size:17px;line-height:1.25}.paper .dim{color:#5a4a2a}
 .party{text-align:center;background:#c8f3d8;color:#1c1442}.party svg{margin-bottom:6px;width:100%}
 .stick{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:3}.flt+*{margin-top:0}
+
+/* αρχική: τι είναι το παιχνίδι */
+.abt{color:#fff;font-size:16px;line-height:1.42}.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tv.fr{padding:10px;margin-inline:22px}.tv.fr .strip{display:none}
+@media(max-height:700px){.tv.fr{margin-inline:90px}.hm .word{font-size:44px}.abt{font-size:15px;line-height:1.36}}

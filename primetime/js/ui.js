@@ -48,8 +48,9 @@ const SCR = {
   start() {
     const r = load(REC) || [], sv = load(KEY), wh = sv && (sv.phase === 'prep' ? 'προετοιμασία' : sv.phase === 'end' ? 'τέλος σεζόν' : 'εβδομάδα ' + sv.week);
     return `<div class="hero hm"><a class="allg" href="../" aria-label="Άλλα παιχνίδια: Σειρά σου!"><img src="all-games.png" alt=""></a><button type="button" class="gear" data-a="menu" aria-label="Μενού">${GEAR}</button><h1 class="word">Prime<br>Time</h1></div>
-<section class="tv"><div class="scr"><svg viewBox="0 0 390 294" role="img" aria-label="Η Μελίνα Ρούσσου στο πλατό">${memphis(['#12a5a0', '#ff5c8f', '#ff8a3c', '#2a3fd0'])}${bust(PEOPLE[2].look)}</svg></div><div class="strip"><span>1994. Ένα μικρό κανάλι ψάχνει διευθυντή.</span><i></i></div></section>
-${sv ? btn('cont', `Συνέχεια: ${strip(sv.name)}, ${sv.year ? sv.year + ', ' : ''}${wh}`, 'go') + btn('new', 'Νέα καριέρα') : btn('new', 'Ανάλαβε το κανάλι', 'go')}${btn('how', 'Πώς παίζεται')}
+<section class="tv fr"><div class="scr"><svg viewBox="0 8 390 200" role="img" aria-label="Η Μελίνα Ρούσσου στο πλατό">${memphis(['#12a5a0', '#ff5c8f', '#ff8a3c', '#2a3fd0'])}${bust(PEOPLE[2].look)}</svg></div><div class="strip"><span>1994. Ένα μικρό κανάλι ψάχνει διευθυντή.</span><i></i></div></section>
+<p class="abt">Διευθύνεις ένα τηλεοπτικό κανάλι, από το 1994 ως το 2026. Το καλοκαίρι αγοράζεις σειρές, φτιάχνεις δικές σου εκπομπές και κλείνεις παρουσιαστές. Μετά στήνεις το πρόγραμμα: τι παίζει το πρωί, το μεσημέρι και το βράδυ. Κάθε εβδομάδα βγαίνουν τα νούμερα και βλέπεις αν σε είδε ο κόσμος ή διάλεξε άλλο κανάλι. Με τα λεφτά από τις διαφημίσεις διορθώνεις, κόβεις ή ρισκάρεις κάτι καινούριο. Σκοπός σου είναι να πιάσεις τους στόχους του ιδιοκτήτη και να βγεις πρώτος.</p>
+${sv ? btn('cont', `Συνέχεια: ${strip(sv.name)}, ${sv.year ? sv.year + ', ' : ''}${wh}`, 'go') + btn('new', 'Νέα καριέρα') : btn('new', 'Πάμε!', 'go')}<div class="duo">${btn('menu', 'Ρυθμίσεις')}${btn('how', 'Πώς παίζεται')}</div>
 ${r.length ? `<section class="card"><h2 class="sec">Οι καλύτερες σεζόν σου</h2>${r.slice(0, 5).map(x => `<div class="row"><span><b>${strip(x.n)}${x.y ? ', ' + +x.y : ''}</b><span class="dim">${DIFFS[x.d].n}, ${RANK[x.r].toLowerCase()}</span></span><span class="r">${pct(x.s)}</span></div>`).join('')}</section>` : ''}`;
   },
   setup() {

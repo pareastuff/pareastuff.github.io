@@ -118,6 +118,15 @@ html.w23 .rwwalk{opacity:0}
 /* lip sync: η δεύτερη queen δεν είναι κουμπί */
 html.tv .duel .dq.b,html.tv .duel .dq.b:active{background:none!important;box-shadow:none!important;min-height:0;transform-origin:50% 100%}
 html.tv .duel .dq.b:before,html.tv .duel .dq.b:after{display:none!important}
+/* αρχική σελίδα */
+#fr23{position:fixed;inset:0;z-index:1500;background:#1b0620;color:#fff;overflow-y:auto;display:flex;flex-direction:column;align-items:center}
+#fr23 .bg{position:absolute;inset:0 0 auto;height:62%;overflow:hidden}#fr23 .bg svg{width:100%;height:100%;object-fit:cover}#fr23 .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(#1b062066,#1b062000 45%,#1b0620)}
+#fr23 .allg{left:14px;top:calc(14px + env(safe-area-inset-top))}#fr23 .allg img{width:100%;height:100%;display:block}
+#fr23 .lg{position:relative;width:min(38vw,17svh,190px);height:auto;margin-top:calc(12px + env(safe-area-inset-top));flex:none;filter:drop-shadow(0 4px 14px #0008)}
+#fr23 .wh{position:relative;flex:1 1 190px;min-height:170px;max-height:380px;display:flex;justify-content:center;align-items:flex-end;gap:0}#fr23 .wh>div{height:100%;margin:0 -8px}#fr23 .wh svg{height:100%!important;width:auto!important;display:block}#fr23 .wh>div:nth-child(2){order:2}
+#fr23 .tx{position:relative;flex:none;width:100%;max-width:520px;box-sizing:border-box;padding:10px 16px calc(14px + env(safe-area-inset-bottom));background:#1b0620}
+@media(max-height:700px){#fr23 p{font-size:14.5px!important;line-height:1.34!important}#fr23 .wh{min-height:110px}}
+#fr23 p{margin:0 0 12px;font:400 15.5px/1.42 Com,system-ui,sans-serif}html #fr23 .b{position:static!important;margin:0 0 8px;width:100%;text-align:center;justify-content:center}
 /* κεντρική σελίδα */
 .lgx{position:relative}.allg{position:absolute;left:0;top:6px;z-index:4;display:block;box-sizing:border-box;width:50px;height:50px;border:3px solid #fff;border-radius:15px;overflow:hidden;box-shadow:0 5px 0 #1d1033;-webkit-tap-highlight-color:transparent}.allg:active{transform:translateY(5px);box-shadow:none}html .lgx .allg img{width:100%;height:100%;display:block;filter:none}
 /* τέλος σεζόν */
@@ -425,4 +434,10 @@ window.newFrom23=()=>{endSeasonHome();newSeasonPick()};
 
 /* κουμπί προς τη «Σειρά σου!», στην αρχική */
 homeV54=(b=>function(){const r=b.apply(this,arguments);try{const e=q('.lgx',$('app'));if(e&&!q('.allg',e))e.insertAdjacentHTML('afterbegin','<a class="allg" href="../" aria-label="Άλλα παιχνίδια: Σειρά σου!"><img src="all-games.png" alt=""></a>')}catch(e){bad(e)}return r})(homeV54);
+
+/* ==== ΑΡΧΙΚΗ ΣΕΛΙΔΑ ==== τι είναι το παιχνίδι, «Πάμε!» και ρυθμίσεις. Όχι μέσα στο Drag Life */
+window.front23=go=>{const f=document.getElementById('fr23');f&&f.remove();document.body.style.overflow='';if(go==='set')settings();else home()};
+if(!DLID)setTimeout(()=>{try{const L=M.queens,w=L.find(x=>x.id===M.feat)||L[0],P=PRESETS.map(p=>p[4]),avs=w?[w.av]:[P[1],P[0],P[2]].filter(Boolean),d=document.createElement('div');d.id='fr23';
+ d.innerHTML=`<div class="bg">${bgSVG('stage')}</div><a class="allg" href="../" aria-label="Άλλα παιχνίδια: Σειρά σου!"><img src="all-games.png" alt=""></a><img class="lg" src="logo.png" alt="Drag Race" width="568" height="575"><div class="wh">${avs.map(a=>`<div>${avatarFull(a,150)}</div>`).join('')}</div><div class="tx"><p>Γίνεσαι drag queen και μπαίνεις στον διαγωνισμό. Φτιάχνεις τη δική σου queen, ή παίρνεις μια έτοιμη, και παίζεις μια ολόκληρη σεζόν απέναντι σε άλλες. Κάθε επεισόδιο έχει μια μικρή δοκιμασία, μια μεγάλη, και μετά πασαρέλα με look που διαλέγεις εσύ. Οι κριτές βγάζουν τη νικήτρια, και οι δύο χειρότερες κάνουν lip sync για να μείνουν. Στα παρασκήνια κάνεις φίλες, εχθρές και πολύ δράμα. Αν φτάσεις στον τελικό, παίζεις για το στέμμα.</p><button class="b pri" onclick="front23()">Πάμε!</button><button class="b" onclick="front23('set')">Ρυθμίσεις</button></div>`;
+ document.body.append(d);document.body.style.overflow='hidden'}catch(e){bad(e)}},0);
 })();
