@@ -116,7 +116,7 @@ function drawPC(){
   const c=[...pos,e].map(p=>[p.x+s/2,p.y+s/2,p.r]);let d=`M${c[0][0]} ${c[0][1]}`;
   for(let i=1;i<c.length;i++){const[a,b,r]=c[i-1],[x,y,q]=c[i];if(r===q){const m=(a+x)/2;d+=`C${m} ${b} ${m} ${y} ${x} ${y}`}else{const o=r%2?-1:1;d+=`C${a+o*cw*.52} ${b} ${x+o*cw*.52} ${y} ${x} ${y}`}}
   const l=(w,k,z='')=>`<path d="${d}" fill="none" stroke="${k}" stroke-width="${w}" ${z}/>`;
-  T.innerHTML=`<svg aria-hidden="true">${l(66,INK)}${l(53,'#fff')}${l(53,'#ff8f6b','stroke-dasharray="36 36"')}</svg>`+D.games.map((g,i)=>{const st=`style="left:${pos[i].x}px;top:${pos[i].y}px;width:${s}px"`;return g.soon?`<div class="tile soon" ${st}><span class="face" style="font-size:${s*.165}px">Έρχεται σύντομα</span><u>${g.name}</u></div>`:`<a class="tile" data-i="${i}" href="${dir(g)}" ${st}><span class="face"><img src="${dir(g)}icon-512.png?v=4" alt=""></span><u>${g.name}</u></a>`}).join('')
+  T.innerHTML=`<svg aria-hidden="true">${l(66,INK)}${l(53,'#fff')}${l(53,'#ff8f6b','stroke-dasharray="36 36"')}</svg>`+D.games.map((g,i)=>{const st=`style="left:${pos[i].x}px;top:${pos[i].y}px;width:${s}px"`;return g.soon?`<div class="tile soon" ${st}><span class="face" style="font-size:${s*.165}px">Έρχεται σύντομα</span><u>${g.name}</u></div>`:`<a class="tile" data-i="${i}" href="${dir(g)}" ${st}><span class="face"><img src="${dir(g)}icon-512.png?v=5" alt=""></span><u>${g.name}</u></a>`}).join('')
    +`<button id="die" aria-label="Ρίξε το ζάρι" style="left:${e.x+s/2-70}px;width:140px;top:${e.y+8}px">${die(pip)}${at<0?'Ρίξε ζάρι':'Ξαναρίξε'}</button>`
    +D.games.map((g,i)=>g.desc?`<button class="say" data-s="${i}" aria-label="Τι είναι: ${g.name}" style="left:${pos[i].x+s-30}px;top:${pos[i].y-20}px"><svg viewBox="0 0 52 48" aria-hidden="true"><path d="M26 3C12 3 3 10 3 20c0 6 3 11 9 14l-2 10 11-7 5 .4c14 0 23-7 23-17S40 3 26 3Z" fill="#fff" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/><g fill="${INK}"><circle cx="16" cy="20" r="3.4"/><circle cx="26" cy="20" r="3.4"/><circle cx="36" cy="20" r="3.4"/></g></svg></button>`:'').join('')
    +D.games.map((g,i)=>g.with&&i?`<span class="plus" aria-hidden="true" style="left:${(c[i-1][0]+c[i][0])/2-21}px;top:${(c[i-1][1]+c[i][1])/2-21}px"></span>`:'').join('')
@@ -133,7 +133,7 @@ function draw(){
   const l=(w,k,e='')=>`<path d="${d}" fill="none" stroke="${k}" stroke-width="${w}" ${e}/>`;
   T.innerHTML=`<svg aria-hidden="true">${l(60,INK)}${l(48,'#fff')}${l(48,'#ff8f6b','stroke-dasharray="32 32"')}</svg>`+D.games.map((g,i)=>{
     const st=`style="left:${pos[i].x}px;top:${pos[i].y}px;width:${s}px"`;
-    return g.soon?`<div class="tile soon" ${st}><span class="face" style="font-size:${s*.165}px">Έρχεται σύντομα</span><u>${g.name}</u></div>`:`<a class="tile" data-i="${i}" href="${dir(g)}" ${st}><span class="face"><img src="${dir(g)}icon-512.png?v=4" alt=""></span><u>${g.name}</u></a>`}).join('')
+    return g.soon?`<div class="tile soon" ${st}><span class="face" style="font-size:${s*.165}px">Έρχεται σύντομα</span><u>${g.name}</u></div>`:`<a class="tile" data-i="${i}" href="${dir(g)}" ${st}><span class="face"><img src="${dir(g)}icon-512.png?v=5" alt=""></span><u>${g.name}</u></a>`}).join('')
     +`<button id="die" aria-label="Ρίξε το ζάρι" style="${(n-1)%2?'left':'right'}:${m+s/2-55}px;width:110px;top:${pos[n-1].y+s*.2+52}px">${die(pip)}${at<0?'Ρίξε ζάρι':'Ξαναρίξε'}</button>`
     +D.games.map((g,i)=>g.desc?`<button class="say" data-s="${i}" aria-expanded="false" aria-label="Τι είναι: ${g.name}" style="left:${g.with?(i%2?pos[i].x+s-38:pos[i].x-14):i%2?pos[i].x-20:pos[i].x+s-32}px;top:${pos[i].y-14}px"><svg viewBox="0 0 52 48" aria-hidden="true"><path d="M26 3C12 3 3 10 3 20c0 6 3 11 9 14l-2 10 11-7 5 .4c14 0 23-7 23-17S40 3 26 3Z" fill="#fff" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/><g fill="${INK}"><circle cx="16" cy="20" r="3.4"/><circle cx="26" cy="20" r="3.4"/><circle cx="36" cy="20" r="3.4"/></g></svg></button>`:'').join('')
     +D.games.map((g,i)=>g.with&&i?`<span class="plus" aria-hidden="true" style="left:${W/2-21}px;top:${pos[i-1].y+s*.84-21}px"></span>`:'').join('')
@@ -176,7 +176,7 @@ $('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
 function count(){const s=+get('seira-seen')||0,n=D.updates.filter(u=>u.n>s).length;$('cnt').hidden=!n;$('cnt').textContent=n}
 $('news').onclick=()=>{if(!D)return;let day='',h='';
   for(const u of [...D.updates].sort((a,b)=>b.n-a.n)){if(u.date!==day)h+=`<p class="d">${day=u.date}</p>`;
-    h+=`<div class="e"><img src="${u.game?dir(D.games.find(g=>g.id===u.game)||{id:u.game}):''}icon-192.png?v=4" alt=""><div><b>${u.title}</b><ul>${u.items.map(i=>`<li>${i}</li>`).join('')}</ul></div></div>`}
+    h+=`<div class="e"><img src="${u.game?dir(D.games.find(g=>g.id===u.game)||{id:u.game}):''}icon-192.png?v=5" alt=""><div><b>${u.title}</b><ul>${u.items.map(i=>`<li>${i}</li>`).join('')}</ul></div></div>`}
   const so=D.games.filter(g=>g.soon);if(so.length)h+=`<p class="d">Έρχεται σύντομα</p><div class="e"><b>${so.map(g=>g.name).join(', ')}</b></div>`;
   open_('Τι νέο υπάρχει',h);set('seira-seen',Math.max(0,...D.updates.map(u=>u.n)));count()};
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e});

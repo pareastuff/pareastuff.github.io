@@ -126,3 +126,7 @@ input[type=text],textarea,select{width:100%;min-height:50px;border:var(--bw) sol
 .sheet{align-items:center!important}.sheet>div{border-radius:var(--r)!important;margin:auto}
 button:not(:disabled):hover{filter:brightness(1.06)}
 }
+
+.hm .word{text-shadow:none;line-height:0;font-size:0!important}.hm .word img{width:min(52vw,230px);height:auto}
+@media(max-height:700px){.hm .word img{width:170px}}
+@media(min-width:1000px){.hm .word img{width:340px}}
