@@ -2290,6 +2290,11 @@ function backupImport(){const inp=document.createElement('input');inp.type='file
     try{await ntDbClear();for(const [k,u] of Object.entries(d.ph||{})){const b=await (await fetch(u)).blob();await ntDbPut(k,b)}}catch(e){}
     alert('Έγινε! Το παιχνίδι ξαναφορτώνει.');location.reload()};inp.click()}
 
+/* καθαρισμός: μόνο τα δεδομένα αυτού του παιχνιδιού */
+async function wipeAll(){if(!confirm('Να ξεκινήσετε από την αρχή; Θα σβηστούν ρεκόρ, προφίλ, δικές σας ερωτήσεις και φωτογραφίες. Δεν γυρνάνε πίσω.'))return;
+  for(const [open,st] of [[ntDB,'ph'],[bbDB,'v']])try{const db=await open();if(db)await new Promise(r=>{const t=db.transaction(st,'readwrite');t.objectStore(st).clear();t.oncomplete=t.onerror=t.onabort=()=>r()})}catch(e){}
+  Object.keys(localStorage).filter(k=>/^(tvshow|tvgames|ptxo-us)/.test(k)).forEach(k=>localStorage.removeItem(k));location.reload()}
+
 /* οθόνη «Ρεκόρ & ρυθμίσεις» */
 function recScreen(){const L=profList().filter(p=>p.g>0).sort((a,b)=>b.w-a.w||b.g-a.g||a.n.localeCompare(b.n,'el')),F=lsGet(FKEY,[]);
   const fav=p=>{const e=Object.entries(p.by||{}).sort((a,b)=>b[1]-a[1])[0];return e?FLOWN[e[0]]:'—'};
@@ -2304,7 +2309,9 @@ function recScreen(){const L=profList().filter(p=>p.g>0).sort((a,b)=>b.w-a.w||b.
    <h3 class="rech">🔁 Ερωτήσεις που έχουν παιχτεί</h3><p>Έχουν παιχτεί περίπου <b>${seenCount()}</b> ερωτήσεις και κάρτες σε προηγούμενες βραδιές (από ${tot.toLocaleString('el-GR')} ερωτήσεις συνολικά). Αυτές μπαίνουν τελευταίες, για να μη βλέπετε τα ίδια.</p>
    <div class="row"><button class="soft" id="snReset">Μηδενισμός</button></div>
    <h3 class="rech">⚠️ Ερωτήσεις για διόρθωση (${F.length})</h3>${F.length?`<pre class="flagl">${esc(flagText())}</pre><div class="row"><button class="go" id="flSh">📤 Στείλε τη λίστα</button><button class="soft" id="flCl">Άδειασμα</button></div>`:'<p>Όταν κάποια ερώτηση είναι λάθος, πατήστε ☰ και μετά «⚠️ Λάθος ερώτηση». Όταν είναι ανοιχτή κάρτα, το ⚠️ είναι πάνω αριστερά.</p>'}
+   <h3 class="rech">🧹 Από την αρχή</h3><p>Σβήνει τα πάντα από αυτό το κινητό: ρεκόρ, προφίλ, δικές σας ερωτήσεις, φωτογραφίες και βίντεο. Κρατήστε πρώτα ένα αντίγραφο με την «Εξαγωγή», αν δεν είστε σίγουροι.</p><div class="row"><button class="soft" id="wipeAll">Καθαρισμός δεδομένων</button></div>
    <div class="row"><button class="go" id="recX" style="flex:1">Κλείσιμο</button></div>`);
+  $('wipeAll').onclick=wipeAll;
   $('recX').onclick=close2;$('cgOpen').onclick=()=>cgScreen();if($('instGo'))$('instGo').onclick=()=>{INSTALLEV.prompt();INSTALLEV.userChoice.finally(()=>{INSTALLEV=null;recScreen()})};$('bkEx').onclick=backupExport;$('bkIm').onclick=backupImport;
   $('snReset').onclick=()=>{if(confirm('Να ξεχάσει το παιχνίδι ποιες ερωτήσεις έχουν παιχτεί;')){seenReset();recScreen()}};
   document.querySelectorAll('[data-rdel]').forEach(b=>b.onclick=()=>{if(!confirm('Να σβηστεί το προφίλ «'+b.dataset.rdel+'» και τα ρεκόρ του;'))return;lsSet(PKEY,profList().filter(p=>p.n!==b.dataset.rdel));recScreen()});

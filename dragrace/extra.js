@@ -415,10 +415,12 @@ seasonEnd=(b=>function(){const S=G.season,first=!S.cele;if(auto()||!tvOn())retur
 R=(b=>function(h,...z){try{const S=G&&G.season;if(S&&S.stage==='end'&&!S.cele&&typeof h==='string'&&!auto())h=h.replace(/(🏁 <b>Finale:<\/b>)[^<]*/,'$1 δύο queens, ένα τραγούδι. Η στέψη ξεκινά τώρα.')}catch(e){bad(e)}return b.call(this,h,...z)})(R);
 
 /* ==== ΤΕΛΟΣ ΣΕΖΟΝ ==== μένουν τα βασικά. Αφίσα, looks, κάρτες και Drag Awards μαζεύονται στις «Αναμνήσεις» */
-seasonEnd=(b=>function(){const r=b.apply(this,arguments);try{const a=$('app'),S=G&&G.season;if(!S||!S.saved||q('.mem23',a)||!q('[onclick*="endSeasonHome"]',a))return r;
+seasonEnd=(b=>function(){const r=b.apply(this,arguments);try{const a=$('app'),S=G&&G.season;if(DLID||!S||!S.saved||q('.mem23',a)||!q('[onclick*="endSeasonHome"]',a))return r;
  const all=[...a.querySelectorAll('button.b')].filter(e=>!e.closest('.keepg')),by=k=>all.find(e=>(e.getAttribute('onclick')||'').includes(k)),news=by('newsScreen('),hm=by('endSeasonHome('),rest=all.filter(e=>e!==news&&e!==hm);
  const m=document.createElement('details');m.className='mem23';m.innerHTML='<summary>Αναμνήσεις της σεζόν</summary>';m.insertAdjacentHTML('beforeend',btn('🏆 Drag Awards της χρονιάς','dragAwards()'));rest.forEach(e=>{e.classList.remove('gold','pri');m.append(e)});
- const box=document.createElement('div');box.className='end23';box.innerHTML=btn('💖 Ζήσε τη ζωή της στο Drag Life',"location.href='zoi/'",'gold')+btn('▶️ Νέα σεζόν','newFrom23()','pri');a.append(box);news&&box.append(news);hm&&(hm.classList.remove('pri'),box.append(hm));box.append(m);a.querySelectorAll('.b.stick').forEach(e=>e.classList.remove('stick'))}catch(e){bad(e)}return r})(seasonEnd);
+ const box=document.createElement('div');box.className='end23';box.innerHTML=btn('💖 Ζήσε τη ζωή της στο Drag Life','toLife23()','gold')+btn('▶️ Νέα σεζόν','newFrom23()','pri');a.append(box);news&&box.append(news);hm&&(hm.classList.remove('pri'),box.append(hm));box.append(m);a.querySelectorAll('.b.stick').forEach(e=>e.classList.remove('stick'))}catch(e){bad(e)}return r})(seasonEnd);
+/* παίρνει μαζί αυτή την queen, ως αντίγραφο. Εδώ δεν αλλάζει τίποτα */
+window.toLife23=()=>{try{const w=M.queens.find(x=>x.id===G.me.id)||G.me,n=w.av.n||QX&&dif21(st21({...w.av})),c={};for(const k of['id','name','roles','arch','st','money','fans','history','crowns'])c[k]=w[k];c.av={n};localStorage.setItem('dl-bring',JSON.stringify(c))}catch(e){bad(e)}location.href='zoi/'};
 window.newFrom23=()=>{endSeasonHome();newSeasonPick()};
 
 /* κουμπί προς τη «Σειρά σου!», στην αρχική */

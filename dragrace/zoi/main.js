@@ -72,4 +72,4 @@ const begin=()=>{const n=newLife();Object.assign(n,{id:L.id,seed:L.seed,made:L.m
 document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('g[data-id]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();place(b.dataset.id)}if(e.key==='Escape'&&!$('sh').hidden){shut();ui(1)}});
 load();DB.lives.forEach(l=>{migrate(l);mig3(l);mig4(l)});L=DB.lives[DB.cur]||DB.lives[0]||null;if(L)DB.cur=DB.lives.indexOf(L);applySet();U.menu=1;
 if(L){if(L.intro===9){L.dn?firstShow():(L.intro=8)}else if(!L.dn&&L.intro==null)L.intro=8;U.pg=HOMES[L.home][1]}
-ui();if('serviceWorker'in navigator&&location.protocol==='https:'&&!/claude|usercontent/.test(location.host))navigator.serviceWorker.register('sw.js').catch(()=>{});
+ui();fromDR();if('serviceWorker'in navigator&&location.protocol==='https:'&&!/claude|usercontent/.test(location.host)){navigator.serviceWorker.register('sw.js').catch(()=>{});/* η σεζόν είναι το Drag Race: να ανοίγει και χωρίς ίντερνετ */navigator.serviceWorker.register('../sw.js').catch(()=>{})}
