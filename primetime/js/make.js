@@ -25,6 +25,7 @@ function reg(S) {
   S.own.forEach(o => CAT.push({ ...stdProg(o.id, [o.t, o.g, o.cost, o.q, o.eps, o.pres, o.d], { aff: o.aff, fit: o.fit }), len: o.len, host: o.host, own: 1, sea: o.sea, rule: o.rule, ready: o.ready, spec: o.spec }));
   (S.nights || []).forEach(n => { const N = NIGHTS[n.k]; if (!H[n.f.host] || S.at[n.f.host] !== 0) n.f.host = nightHosts(S, n.k)[0].id; const p = stdProg('s_' + n.k, [N.t, N.g, N.bud[n.f.bud], nightQ(S, n), 1, n.k === 'elec' ? 90 : 55, N.txt], { ...NFIT, more: { sp: n.k, host: n.f.host, len: 8 } }); CAT.push(p); S.spec[n.w] = { all: 1, c: 0, d: N.d, id: p.id, ps: n.ps, m: N.m }; });
   CAT.forEach(p => { if (S.qm && S.qm[p.id]) p.q = clamp(p.q + S.qm[p.id], 20, 98); });
+  CAT.forEach(p => { if (p.pk && S.left && S.left[p.id] != null) p.now = Math.min(p.eps, S.left[p.id]); });
   P = Object.fromEntries(CAT.map(p => [p.id, p]));
   const load = {}; CAT.forEach(p => { if (p.host && p.host !== '?' && S.at[p.host] === 0) load[p.host] = (load[p.host] || 0) + 1; });
   CAT.forEach(p => {
@@ -77,7 +78,7 @@ const profit = S => S.cash - S.cash0;
 const goalOk = (S, g) => g.t === 'share' ? avgShare(S) >= g.v : g.t === 'cash' ? profit(S) >= g.v : g.t === 'pres' ? S.pres >= g.v : g.t === 'top' ? S.hist.some(r => r.top.filter(t => !t.c).length >= g.v) : (S.specWon || 0) >= g.v;
 function seasonInit(S) {
   S.era = Math.floor((S.season - 1) / 3); S.year = ERAS[S.era].years[(S.season - 1) % 3];
-  Object.assign(S, { phase: 'prep', prep: 1, week: 1, last: null, habit: {}, promo: [], hist: [], ev: mkEvents(), packs: [], won: [], bids: {}, spec: {}, boost: [], crisis: null, tip: null, tipw: -9, nights: [], qm: {}, awd: null, adp: S.adp || [], cont: S.cont || {}, lk: {}, used: [], news: [], offers: [], spent: 0, specWon: 0, fail: null, rec: false, tried: {}, deal: null, cash0: S.cash, soldOut: 0 });
+  Object.assign(S, { phase: 'prep', prep: 1, week: 1, last: null, habit: {}, promo: [], hist: [], ev: mkEvents(), packs: [], won: [], bids: {}, spec: {}, boost: [], crisis: null, tip: null, tipw: -9, nights: [], qm: {}, awd: null, left: {}, out: [], bet: null, lv: null, lvw: 0, top1: 0, adp: S.adp || [], cont: S.cont || {}, lk: {}, used: [], news: [], offers: [], spent: 0, specWon: 0, fail: null, rec: false, tried: {}, deal: null, cash0: S.cash, soldOut: 0 });
   S.won = Object.keys(S.cont).filter(k => S.cont[k] >= S.season); reg(S); mkRivals(S); S.nights = mkNights(S); reg(S); S.goals = mkGoals(S); S.offers = mkOffers(S, 3);
   const old = S.sched, ok = b => ({ l: b.l, p: b.p.map(id => id && P[id] && avail(S, P[id]) ? id : null) }); S.sched = old ? { wk: old.wk.map(ok), we: old.we.map(ok), eve: old.eve.map(ok) } : emptySched();
 }
@@ -150,7 +151,7 @@ function lateSpecials(S) { Object.entries(SPECIALS).forEach(([k, s]) => { if (S.
 /* ---------- κρίσεις ---------- */
 function drawCrisis(S) {
   const on = Object.keys(airings(S.sched)).filter(i => P[i].host), hs = [...new Set(on.map(i => P[i].host))]; if (!on.length) return;
-  const L = CRISES.filter(c => !S.used.includes(c.n) && (c.from || 0) <= S.era && (c.to == null || c.to >= S.era) && (!c.h || hs.length >= c.h) && !(c.n === 'feud' && hs.length < 4) && (!c.need || c.need.some(x => on.includes(x))) && !(c.n === 'asst' && S.asst)); if (!L.length) return;
+  const L = CRISES.filter(c => !c.man && !S.used.includes(c.n) && (c.from || 0) <= S.era && (c.to == null || c.to >= S.era) && (!c.h || hs.length >= c.h) && !(c.n === 'feud' && hs.length < 4) && (!c.need || c.need.some(x => on.includes(x))) && !(c.n === 'asst' && S.asst)); if (!L.length) return;
   const c = pick(L), h = pick(hs), h2 = pick(hs.filter(x => x !== h)), ps = on.filter(i => c.h ? P[i].host === h : true), p = c.need ? c.need.find(x => on.includes(x)) : pick(ps);
   S.used.push(c.n); S.crisis = { n: c.n, h, h2, p, p2: on.find(i => P[i].host === h2), r: rnd(Math.min(4, S.riv.length)) };
 }
@@ -160,6 +161,7 @@ function answer(S, i) {
   if (e0.gamble) t += e === e0.gamble[0] ? ' Βγήκε σε καλό.' : ' Αυτή τη φορά δεν βγήκε.';
   if (e.cash) { S.cash += e.cash; S.spent -= e.cash; } if (e.pres) S.pres = clamp(S.pres + e.pres, 0, 100); if (e.boss) S.boss = clamp(S.boss + e.boss, 1, 100);
   if (e.star) { S.sd[x.h] = (S.sd[x.h] || 0) + e.star; } if (e.b) S.boost.push({ id: x.p, f: e.b, u }); if (e.b2 && x.p2) S.boost.push({ id: x.p2, f: e.b2, u }); if (e.ch) S.boost.push({ id: '*', f: e.ch, u }); if (e.news) S.boost.push({ id: 'news', f: e.news, u });
+  if (e.bet) S.bet = { c: x.r + 1, amt: e.bet, end: S.week + 3, from: S.week };
   if (e.asst) { S.asst = 1; t += ` Στη θέση ήρθε η ${ASSTS[1].n}: ${ASSTS[1].d}.`; }
   if (e.lose) { const nm = H[x.h].name; S.at[x.h] = x.r + 1; const mine = CAT.filter(p => p.host === x.h).map(p => p.id); mine.forEach(p => { delete S.hosts[p]; }); S.own.forEach(o => { if (o.host === x.h) { o.q -= 6; } }); reg(S); S.own.forEach(o => { if (P[o.id]) o.host = P[o.id].host; }); S.boost.push({ id: x.p, f: .92, u: S.week + 4 }); t += ` ${nm}: τώρα στο κανάλι ${S.riv[x.r].n}. Στη θέση μπήκε: ${(H[P[x.p].host] || {}).name || 'κανείς'}.`; }
   else reg(S);
@@ -171,6 +173,8 @@ function afterWeek(S, R, w) {
   const sp = S.spec[w]; if (sp && sp.c === 0) S.news.push(`${P[sp.id].t}: ${pct(R.mine[sp.id].s)}. Η βραδιά ήταν δική σου.`);
   if (w === 9 && S.won.includes('agonas')) { const out = Math.random() < .45; S.qm.agonas = out ? -15 : 6; S.news.push(out ? 'Η ελληνική ομάδα αποκλείστηκε από την Ευρώπη. Ο αγώνας της Τετάρτης θα τραβάει λιγότερο.' : 'Η ελληνική ομάδα πέρασε στους επόμενους γύρους. Οι Τετάρτες σου ανεβαίνουν.'); }
   const nx = (S.nights || []).find(n => n.w === S.week || n.w === S.week + 1); if (nx && !nx.done) S.news.push(`${NIGHTS[nx.k].t}: ${nx.w === S.week ? 'αυτή την εβδομάδα' : 'την επόμενη εβδομάδα'}. Στήσε τη βραδιά από το γραφείο.`);
+  if (S.bet && w >= S.bet.end) { const h = S.hist.filter(r => r.week >= S.bet.from), a = h.reduce((q, r) => q + r.share[0], 0), b = h.reduce((q, r) => q + r.share[S.bet.c], 0), ok = a > b; S.cash += ok ? S.bet.amt : -S.bet.amt; S.spent -= ok ? S.bet.amt : -S.bet.amt; if (ok) S.pres = clamp(S.pres + 2, 0, 100); S.news.push(ok ? `Κέρδισες το στοίχημα με το κανάλι ${S.riv[S.bet.c - 1].n}: ${money(S.bet.amt)}. Πλήρωσαν με επιταγή και χωρίς χαμόγελο.` : `Έχασες το στοίχημα με το κανάλι ${S.riv[S.bet.c - 1].n}: ${money(S.bet.amt)}. Έστειλαν και ευχαριστήρια κάρτα.`); S.bet = null; S.betd = w; }
+  (S.out || []).forEach(i => S.news.push(`Τελείωσαν τα νέα επεισόδια: ${P[i].t}. Από εδώ και πέρα παίζει σε επανάληψη, εκτός αν πάρεις κι άλλα από την αγορά.`));
   // βιβλίο ρεκόρ
   const B = S.book, rec = (k, v, o) => { if (!B[k] || v > B[k].v) B[k] = { v, ...o, y: S.year, w }; }; rec('share', R.share[0], {}); rec('net', R.net, {}); Object.entries(R.mine).forEach(([id, q]) => { rec('view', q.v, { t: P[id].t, g: P[id].g, h: P[id].host }); });
   // αν κάτι δικό σου κυριαρχεί, κάποιος απαντάει
@@ -178,7 +182,53 @@ function afterWeek(S, R, w) {
   if (strong.length && Math.random() < .16 && S.week < 19) { const k = pick(strong)[0], d = +k[1], c = rnd(Math.min(3, S.riv.length)), g = pick(['ser', 'show', 'game']), p = genProg(titleOf(S, g, 'e' + d, 42), g, 84 + rnd(6)); S.plan.push({ c, w: S.week, d, p, hit: kGet(S.sched, k) }); S.news.push(`${artN(S.riv[c].n)} βάζει «${p.t}» ${DAYFULL[d]}, απέναντι στο δικό σου «${P[kGet(S.sched, k)].t}».`); }
   S.offers.forEach(o => { if (o.f.g !== 'kids' && o.f.g !== 'mag' && Math.random() < .16) { const c = rnd(Math.min(4, S.riv.length)), q = clamp(judge(o.f).q + o.luck, 50, 92); S.plan.push({ c, w: S.week + 1, d: rnd(7), p: genProg(o.f.t, o.f.g, q) }); S.news.push(`Το «${o.f.t}» που άφησες πήγε στο κανάλι ${S.riv[c].n}.`); } });
   if (S.deal && (w === 10 || w === 20)) { const L = S.hist.slice(-10), a = L.reduce((x, r) => x + r.share[0], 0) / L.length, ok = a >= S.deal.v; if (!ok) { S.cash -= S.deal.pen; R.pen = S.deal.pen; } S.news.push(ok ? `Κράτησες την υπόσχεση στους διαφημιστές: ${pct(a)}.` : `Υποσχέθηκες ${pct(S.deal.v)} και έφερες ${pct(a)}. Επιστρέφεις ${money(S.deal.pen)}.`); }
-  if (S.week <= 20) { applyPlan(S); S.offers = mkOffers(S, 2 + rnd(2)); S.boost = S.boost.filter(b => b.u >= S.week); S.tried = {}; const wk = weak(S); S.tip = wk && !freeWeek(S.week) && S.week - (S.tipw || -9) >= 4 ? wk.i : null; if (S.tip) S.tipw = S.week; if (S.week > 2 && Math.random() < .4) drawCrisis(S); }
+  if (S.week <= 20) { applyPlan(S); S.offers = mkOffers(S, 2 + rnd(2)); S.boost = S.boost.filter(b => b.u >= S.week); S.tried = {}; const wk = weak(S); S.tip = wk && !freeWeek(S.week) && S.week - (S.tipw || -9) >= 4 ? wk.i : null; if (S.tip) S.tipw = S.week; if (!S.bet && S.week > 4 && S.week < 16 && !S.used.includes('bet') && Math.random() < .16) { const a = R.share.slice(1, 5), c = a.map((v, i) => [Math.abs(v - R.share[0]), i]).sort((p, q) => p[0] - q[0])[0][1]; S.used.push('bet'); S.crisis = { n: 'bet', r: c }; } else if (S.week > 2 && Math.random() < .27) drawCrisis(S); }
+  R.hl = headline(S, R);
+}
+// Το πρωτοσέλιδο του «Τηλεπαρατηρητή»
+// κάθε τίτλος έχει κλειδί, ώστε να μην ξαναβγεί το ίδιο αστείο σύντομα: [κλειδί, βάρος, κείμενο]
+function headline(S, R) {
+  const N = S.name, k = rankOf(R), pv = S.hist[S.hist.length - 2], d = pv ? R.share[0] - pv.share[0] : 0, ms = Object.entries(R.mine).filter(([i]) => P[i] && !P[i].sp).sort((a, b) => b[1].s - a[1].s), a = pick(ms.slice(0, 4)), t = P[a[0]], q = pct(a[1].s), h = H[t.host], w = P[ms[ms.length - 1][0]], r = pick(S.riv.slice(0, 5)).n, L = [], n = `«${t.t}»`;
+  const sp = S.spec[R.week]; if (sp && sp.c === 0 && P[sp.id]) L.push(['sp' + R.week, 30, `${P[sp.id].t}: μια βραδιά, ένα κανάλι, όλη η χώρα`]);
+  if (R.ev === 'xmas') L.push(['xm', 6, 'Γιορτές στην τηλεόραση: πάλι το χιόνι ήταν από χαρτί']);
+  if (k === 1) L.push(['k1a', 5, `${N}: πρώτο, και το λέει σε όλους`], ['k1b', 4, `Στο κανάλι ${S.riv[0].n} ψάχνουν τι έφταιξε. Ξεκίνησαν από την καφετέρια`], ['k1c', 4, `Ποιος σταματάει το κανάλι ${N};`], ['k1d', 3, `${N}: τόσο ψηλά, που ζητούν και θέση για παρκάρισμα`]);
+  if (k === S.riv.length + 1) L.push(['kl1', 5, `${N}: τελευταίο, αλλά με ωραίο λογότυπο`], ['kl2', 4, `Κάποιος να ανάψει ένα φως στο κανάλι ${N}`], ['kl3', 4, `${N}: «Χτίζουμε σιγά σιγά». Πολύ σιγά`]);
+  if (d > .015) L.push(['up1', 8, `Ανεβαίνει το κανάλι ${N}. Οι απέναντι λένε ότι δεν ανησυχούν. Το είπαν τρεις φορές`], ['up2', 7, `${N}: κάτι άλλαξε, και φαίνεται`], ['up3', 7, `Έκτακτη σύσκεψη στο κανάλι ${r}. Θέμα: ${N}`]);
+  if (d < -.015) L.push(['dn1', 8, `${N}: «Τα νούμερα δεν μας ενδιαφέρουν», είπαν κοιτάζοντας τα νούμερα`], ['dn2', 7, `Βουτιά για το κανάλι ${N}. Φταίει ο καιρός, λένε`], ['dn3', 7, `Στο κανάλι ${N} περπατάνε στους διαδρόμους πιο σιγά`]);
+  if (h) L.push(['h1', 3, `${h.name}: «Το ${n} είναι σαν παιδί μου». Το παιδί κάνει ${q}`], ['h2', 2, `${h.name} σε κεντρικό εστιατόριο. Έφαγε σαλάτα`], ['h3', 3, `${h.name}: «Δεν βλέπω ποτέ τον εαυτό μου». Τον έχει γραμμένο σε κασέτες`.replace('κασέτες', S.era < 2 ? 'κασέτες' : 'τρεις δίσκους')], ['h4', 3, `Τι λένε τα χέρια: ειδικός αναλύει πώς κάθεται στην καρέκλα ${h.name}`], ['h5', 3, `${h.name}: «Η επιτυχία δεν με άλλαξε». Άλλαξε το σακάκι`], ['h6', 2, `${h.name} μιλάει για όλα. Το «όλα» είναι κυρίως το πρόγραμμα`], ['h7', 2, `Νέο κούρεμα: ${h.name}. Η χώρα το συζητάει`]);
+  if (w.g === 'cheap') L.push(['w1', 3, `«${w.t}»: ποιος το βλέπει τελικά; Βρήκαμε έναν`], ['w2', 3, `Αναγνώστης αποκοιμήθηκε με το «${w.t}». Μας γράφει για να ευχαριστήσει`]);
+  if (t.g === 'ser' || t.g === 'soap') L.push(['s1', 4, `${n}: ο γιατρός ξέρει, αλλά δεν λέει. Ούτε κι εμείς`], ['s2', 4, `Σε λαϊκή αγορά φώναξαν στην κακιά της σειράς ${n}. Της έκαναν και έκπτωση`], ['s3', 3, `${n}: ζητούν από τους σεναριογράφους να τον συγχωρέσει`]);
+  if (t.g === 'game') L.push(['g1', 4, `${n}: το σαλόνι ήξερε την απάντηση, ο παίκτης όχι`], ['g2', 3, `Οικογένεια χώρισε σε δύο ομάδες για το ${n}. Τρώνε ξανά μαζί`]);
+  if (t.g === 'sport') L.push(['b1', 4, `${n}: δέκα εκατομμύρια προπονητές, ένα παιχνίδι`]);
+  if (t.g === 'show') L.push(['x1', 4, `${n}: το μπαλέτο έχει περισσότερα φτερά από πέρυσι`], ['x2', 3, `Το σκηνικό στο ${n} έχει πιο πολλές σκάλες από πολυκατοικία`]);
+  if (t.g === 'for' || t.g === 'mov') L.push(['f1', 4, `${n}: το ξέρουν απ’ έξω και το ξαναβλέπουν`]);
+  if (t.g === 'news' || t.g === 'info') L.push(['i1', 4, `${n}: το ρεπορτάζ της εβδομάδας έφερε και απαντήσεις`], ['i2', 3, `${n}: έξι παράθυρα, μία ερώτηση, καμία απάντηση`]);
+  if (S.cash < 0) L.push(['c1', 6, `${N}: κόβουν και τα κουλουράκια από τις συσκέψεις`], ['c2', 5, `${N}: ένα φως στα δύο ανάβει στο κτίριο. Για ατμόσφαιρα, λένε`]);
+  if (S.pres > 65) L.push(['p1', 4, `Οι κριτικοί συμφωνούν για το κανάλι ${N}. Πρώτη φορά συμφωνούν`]); if (S.pres < 35) L.push(['p2', 5, `Κριτικός είδε μία ώρα το κανάλι ${N}. Αναρρώνει`]);
+  L.push(['a1', 2, `${n}: γιατί το βλέπουν πολλοί και το παραδέχονται λίγοι`], ['a2', 2, `Στο κανάλι ${r} άλλαξαν καναπέδες. Τα νούμερα όχι`], ['a3', 2, 'Έρευνα: το τηλεκοντρόλ το κρατάει πάντα ο ίδιος'], ['a4', 2, `Στο κανάλι ${r} ετοιμάζουν κάτι μεγάλο. Δεν ξέρουν ακόμα τι`], ['a5', 2, 'Κεραία σε ταράτσα γύρισε από τον αέρα. Τρεις όροφοι είδαν άλλο έργο'], ['a6', 2, `Γιαγιά από την Κοζάνη στέλνει κάθε μήνα πίτα στο κανάλι ${N}. Φτάνει μισή`], ['a7', 2, `Διευθυντής στο κανάλι ${r}: «Αντιγραφή; Εμείς;»`], ['a8', 2, 'Έρευνα: δύο στους τρεις κοιμούνται πριν μάθουν τον δολοφόνο'], ['a9', 2, `Φήμες για μεγάλη μεταγραφή στο κανάλι ${r}. Τις διέδωσε το κανάλι ${r}`]);
+  const old = S.hls || [], F = L.filter(x => !old.includes(x[0])), U2 = F.length ? F : L; let z = Math.random() * U2.reduce((s, x) => s + x[1], 0), x = U2[0]; for (x of U2) if ((z -= x[1]) <= 0) break;
+  S.hls = [...old.slice(-15), x[0]]; return x[2];
+}
+/* ---------- το κοντρόλ ---------- */
+const LVG = { sport: 's', news: 'i', info: 'i', show: 'x', game: 'x', rea: 'x', talk: 'x', mag: 'x' };
+function wantLive(S) {
+  if (S.lvw === S.week || S.lv) return !!S.lv; const sp = S.spec[S.week]; let id = sp && sp.c === 0 ? sp.id : null;
+  if (!id && S.week > 1 && S.week - S.lvw >= 4 && Math.random() < .5) { const L = [...new Set(cellsOf(S.sched).filter(c => c.z[0] === 'e' && P[c.id] && LVG[P[c.id].g] && P[c.id].host).map(c => c.id))]; id = L.length ? pick(L) : null; }
+  if (!id) return false; const g = LVG[P[id].g] || 'x', A = LIVE.map((m, i) => i).filter(i => LIVE[i][0] === g && !(S.lvu || []).includes(i)), B = LIVE.map((m, i) => i).filter(i => LIVE[i][0] === 'a' && !(S.lvu || []).includes(i)), sh = a => a.sort(() => Math.random() - .5);
+  let ms = sh([...sh(A).slice(0, 2), ...sh(B).slice(0, 2)]).slice(0, 3); if (ms.length < 3) { S.lvu = []; ms = sh(LIVE.map((m, i) => i).filter(i => LIVE[i][0] === g || LIVE[i][0] === 'a')).slice(0, 3); }
+  S.lvu = [...(S.lvu || []), ...ms]; S.lvw = S.week; S.lv = { id, ms, i: 0, m: 50, res: null }; return true;
+}
+function liveAns(S, j) { const L = S.lv, [, lo, hi, good, bad] = LIVE[L.ms[L.i]][2][j], skill = H[P[L.id].host] ? (H[P[L.id].host].skill - 70) * .06 : 0, v = Math.round(clamp(lo + Math.random() * (hi - lo) + skill, -20, 26)); L.m = clamp(L.m + v, 5, 100); L.res = { v, t: v > (lo + hi) / 2 ? good : bad }; }
+function liveEnd(S, skip) { const L = S.lv, f = skip ? 1 : 1 + (L.m - 50) / 50 * .18; if (!skip) { S.boost.push({ id: L.id, f, u: S.week }); if (P[L.id] && !P[L.id].sp) S.boost.push({ id: L.id, f: 1 + (f - 1) * .4, u: S.week + 2 }); if (L.m >= 80) S.pres = clamp(S.pres + 2, 0, 100); } S.lv = null; }
+// Τρέχει εβδομάδες μέχρι να συμβεί κάτι που αξίζει να το δεις
+function runUntil(S) {
+  let n = 0, why = '', c0 = S.cash; const k0 = rankOf(S.hist[S.hist.length - 1]);
+  while (n < 5 && S.phase === 'air') {
+    const R = runWeek(S); n++; reg(S); if (S.phase !== 'air') { why = 'Τέλος σεζόν'; break; }
+    if (S.crisis) why = 'Κάτι έγινε στο κανάλι'; else if (S.betd === R.week) why = 'Κρίθηκε το στοίχημα'; else if ((S.out || []).length) why = 'Τελείωσαν νέα επεισόδια'; else if (S.nights.some(x => !x.done && x.w === S.week)) why = 'Έρχεται μεγάλη βραδιά'; else if (S.week === 8) why = 'Εβδομάδα ανανέωσης'; else if (AUCS(S).length && !S.aucw) { S.aucw = 1; why = 'Ζητούν προσφορά'; } else if (S.tip) why = 'Κάτι πάει χαμηλά'; else if (S.cash < 0 && c0 >= 0) why = 'Το ταμείο είναι στο μείον'; else if (rankOf(R) < k0) why = 'Ανέβηκες θέση'; else if (S.spec[S.week] && S.spec[S.week].c === 0) why = 'Η μεγάλη σου βραδιά';
+    if (!AUCS(S).length) S.aucw = 0; if (why) break;
+  }
+  return { n, why };
 }
 const DEALS = S => [['Σίγουρη', .9, 12, 14], ['Λογική', 1.03, 26, 34], ['Τολμηρή', 1.2, 46, 70]].map(([n, m, get, pen]) => ({ n, v: Math.round(S.goals[0].v * m * 1000) / 1000, get, pen }));
 

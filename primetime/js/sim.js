@@ -22,11 +22,13 @@ const hhmm = h => String(Math.floor(h / 2) % 24).padStart(2, '0') + (h % 2 ? ':3
 const timeOf = (s, k) => { const [z, i] = split(k); return hhmm(startOf(z) + zoneOf(s, z).l.slice(0, i).reduce((a, b) => a + b, 0)); };
 // διάρκεια: ό,τι κόβεται πολύ ή τραβιέται πολύ χάνει. Σειρές, παιδικά και ταινίες απλώς παίζουν περισσότερα
 const lenF = (p, bl) => bl < p.len - 1 ? .85 : ELASTIC[p.g] ? 1 : clamp(1 - .045 * (bl - p.len - 1), .72, 1);
+// νέα επεισόδια που μπορούν να παίξουν τώρα: στα ξένα πακέτα τελειώνουν
+const epN = p => p.now == null ? p.eps : p.now;
 const costOf = (p, bl) => { const r = bl / p.len; return p.cost * (p.cost < 0 || ELASTIC[p.g] ? r : r < 1 ? Math.max(.7, r) : r ** .7); };
 function costs(s) {
   const lft = {}, by = {}; let sum = 0;
   cellsOf(s).forEach(c => {
-    if (!c.id) return; const p = P[c.id]; if (lft[c.id] == null) lft[c.id] = p.eps;
+    if (!c.id) return; const p = P[c.id]; if (lft[c.id] == null) lft[c.id] = epN(p);
     const f = Math.min(c.n, lft[c.id]); lft[c.id] -= f;
     const k = costOf(p, c.bl) * (f + (p.cost < 0 ? c.n - f : (c.n - f) * .12)); sum += k; by[c.id] = (by[c.id] || 0) + k;
   });
@@ -64,7 +66,7 @@ function simulate(S, sched, est) {
     const mk = id + z + bl; if (memo[mk]) return memo[mk];
     const p = P[id], f = {};
     f.star = starF(H[p.host]); f.habit = p.sp ? 1.05 : S.last ? (S.habit[z + id] || .88) : .95; f.fresh = freshOf(S.age[id] || 0, p.fat);
-    f.rerun = 1 - .38 * Math.max(0, air[id] - p.eps) / air[id]; f.promo = S.promo.includes(id) ? 1.09 : 1; f.event = ev.g[p.g] || 1; f.len = lenF(p, bl); f.boost = bst(id); f.luck = noise('m' + id) * (est ? 1 : (S.lk || {})[id] || 1);
+    f.rerun = 1 - .38 * Math.max(0, air[id] - epN(p)) / air[id]; f.promo = S.promo.includes(id) ? 1.09 : 1; f.event = ev.g[p.g] || 1; f.len = lenF(p, bl); f.boost = bst(id); f.luck = noise('m' + id) * (est ? 1 : (S.lk || {})[id] || 1);
     return memo[mk] = { p, id, f, m: Object.values(f).reduce((x, y) => x * y, 1) };
   }
   const rival = (p, c) => memo['r' + c + p.t] || (memo['r' + c + p.t] = { p, m: 1.03 * freshOf(p.age, gfat(p)) * (ev.g[p.g] || 1) * S.riv[c].k * D.k * (est ? 1 : p.lk || 1) * noise('r' + c + p.t) });
@@ -149,6 +151,7 @@ function runWeek(S) {
   const nh = {}; cellsOf(S.sched).forEach(c => { const k = c.z + c.id; nh[k] = Math.min(1.07, (S.habit[k] || (S.last ? .88 : .95)) + .02); }); S.habit = nh;
   const on = airings(S.sched); Object.keys(S.age).forEach(id => { if (!on[id]) S.age[id] = Math.max(0, S.age[id] - 1); }); Object.keys(on).forEach(id => { S.age[id] = (S.age[id] || 0) + 1; });
   S.riv.forEach(r => [...r.wk, ...r.we, ...r.eve].forEach(b => b.p.forEach(p => { p.age++; })));
+  S.out = []; Object.keys(on).forEach(id => { if (P[id].pk && S.left && S.left[id] > 0) { S.left[id] = Math.max(0, S.left[id] - Math.min(on[id], P[id].eps)); if (!S.left[id]) S.out.push(id); } });
   S.last = copy(S.sched); S.hist.push(R); S.week++;
   S.boss = clamp(S.boss + clamp((R.share[0] - S.goals[0].v) * 45, -2.5, 2.5) + (R.net > 0 ? .7 : -1), 0, 100);
   afterWeek(S, R, w);
@@ -176,7 +179,7 @@ function quick(S, p, I) {
 }
 const guess = (S, id, k) => quick(S, P[id], slotInfo(S, k));
 function value(S, p, I, used) {
-  const e = quick(S, p, I), fr = Math.min(I.days, Math.max(0, p.eps - (used[p.id] || 0))), over = 1 - .5 * (I.days - fr) / I.days, c = costOf(p, I.bl) * (fr + (I.days - fr) * .12);
+  const e = quick(S, p, I), fr = Math.min(I.days, Math.max(0, epN(p) - (used[p.id] || 0))), over = 1 - .5 * (I.days - fr) / I.days, c = costOf(p, I.bl) * (fr + (I.days - fr) * .12);
   return (e.rev * over + e.view / 1000 * 1.25 * over) * (ASSTS[S.asst || 0].taste[p.g] || 1) - c * 1.05 + p.pres * .004 * I.h * I.days;
 }
 // Μέρα και ώρα που δέχεται ένα πρόγραμμα
@@ -194,7 +197,7 @@ function autofill(S, zs) {
   const L = CAT.filter(p => avail(S, p)), T = { ...S, sched: s }; let used = airings(s);
   zz.forEach(z => zoneOf(s, z).p.forEach((_, i) => {
     const k = z + '-' + i, I = slotInfo(T, k), prev = i ? zoneOf(s, z).p[i - 1] : null; let b = null, bv = -1e9;
-    L.forEach(p => { if (p.id === prev || (used[p.id] || 0) + I.days > p.eps || (z[0] === 'w' && used[p.id] && !isNews(k)) || (isNews(k) && p.g !== 'news') || !okAt(T, p, k)) return; const v = value(S, p, I, used) * (1 + (Math.random() - .5) * .08); if (v > bv) { bv = v; b = p.id; } });
+    L.forEach(p => { if (p.id === prev || (used[p.id] || 0) + I.days > epN(p) || (z[0] === 'w' && used[p.id] && !isNews(k)) || (isNews(k) && p.g !== 'news') || !okAt(T, p, k)) return; const v = value(S, p, I, used) * (1 + (Math.random() - .5) * .08); if (v > bv) { bv = v; b = p.id; } });
     if (!b) b = L.filter(p => p.id !== prev && okAt(T, p, k)).sort((x, y) => value(S, y, I, used) - value(S, x, I, used))[0].id;
     zoneOf(s, z).p[i] = b; used = airings(s);
   }));
@@ -205,7 +208,7 @@ function suggest(S) {
   const used = airings(S.sched), out = [], L = CAT.filter(p => avail(S, p) && !used[p.id]), min = freeWeek(S.week) ? .7 : 1.1;
   cellsOf(S.sched).forEach(c => {
     if (!c.id || (S.age[c.id] || 0) < 4) return; const u = { ...used, [c.id]: used[c.id] - c.n }, I = slotInfo(S, c.k), now = value(S, P[c.id], I, u) * (S.habit[c.z + c.id] || .95) ** 1.5 * ((S.lk || {})[c.id] || 1) ** 2;
-    L.forEach(p => { if (c.n > p.eps || (isNews(c.k) && p.g !== 'news') || !okAt(S, p, c.k)) return; const fee = !freeWeek(S.week) && !u[c.id] && P[c.id].host ? P[c.id].cost * Math.min(c.n, P[c.id].eps) * 1.5 : 0, g = value(S, p, I, used) * .88 - now - fee / Math.max(3, 21 - S.week); if (g > min) out.push({ k: c.k, from: c.id, to: p.id, g }); });
+    L.forEach(p => { if (c.n > epN(p) || (isNews(c.k) && p.g !== 'news') || !okAt(S, p, c.k)) return; const fee = !freeWeek(S.week) && !u[c.id] && P[c.id].host ? P[c.id].cost * Math.min(c.n, P[c.id].eps) * 1.5 : 0, g = value(S, p, I, used) * .88 - now - fee / Math.max(3, 21 - S.week); if (g > min) out.push({ k: c.k, from: c.id, to: p.id, g }); });
   });
   return out.sort((a, b) => b.g - a.g)[0] || null;
 }
