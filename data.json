@@ -3,27 +3,51 @@
   {
    "id": "giatinparea",
    "name": "Για την Παρέα",
-   "desc": "Μαζευτήκατε; Ωραία, το βράδυ σώθηκε! Σπάστε το κεφάλι σας στο «Ποιος Τα Ξέρει Όλα;», γυρίστε τον Τροχό των Λέξεων, ξεφύγετε από τον Κυνηγό, κλείστε συμφωνία με τον Dealer και βρείτε τον προδότη της παρέας. Και αν δεν συμφωνείτε, διαλέγει η τύχη.",
+   "desc": "Μαζευτήκατε; Ωραία, το βράδυ σώθηκε! Βρείτε πρώτοι το τραγούδι στο Name That Tune και δώστε ρέστα στο Lip Sync Battle. Βγείτε στην πασαρέλα στο Next Top Model της Παρέας, σπάστε το κεφάλι σας στο «Ποιος Τα Ξέρει Όλα;», κλείστε συμφωνία με τον Dealer και επιβιώστε στον Άγιο Καναπέ. Δεν συμφωνείτε; Διαλέγει η τύχη!",
    "tags": [
     "1 έως 20 παίκτες",
     "23 παιχνίδια"
    ],
    "shots": [
     [
-     "assets/shots/giatinparea-1.webp",
+     "assets/shots/party-1.webp",
      "Ποιος Τα Ξέρει Όλα;"
     ],
     [
-     "assets/shots/giatinparea-2.webp",
+     "assets/shots/party-2.webp",
+     "Name That Tune"
+    ],
+    [
+     "assets/shots/party-3.webp",
+     "Lip Sync Battle"
+    ],
+    [
+     "assets/shots/party-4.webp",
+     "Next Top Model της Παρέας"
+    ],
+    [
+     "assets/shots/party-5.webp",
+     "Georgie's Drag Race"
+    ],
+    [
+     "assets/shots/party-6.webp",
+     "Dealer"
+    ],
+    [
+     "assets/shots/party-7.webp",
      "Ο Τροχός των Λέξεων"
     ],
     [
-     "assets/shots/giatinparea-3.webp",
-     "Το Κυνηγητό"
+     "assets/shots/party-8.webp",
+     "Survivor: Άγιος Καναπές"
     ],
     [
-     "assets/shots/giatinparea-4.webp",
-     "Georgie's Drag Race"
+     "assets/shots/party-9.webp",
+     "Ο Εργένης της Παρέας"
+    ],
+    [
+     "assets/shots/party-10.webp",
+     "Το Κυνηγητό"
     ]
    ]
   },
