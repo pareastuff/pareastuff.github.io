@@ -24,9 +24,9 @@ function mgRun(k,el,o,cb){mgStop();
 if(window.__auto!=null){cb(mcl(window.__auto+Math.random()*.4-.2));return}
 let on=true;const c=[];mgStop=()=>{on=false;c.forEach(f=>f());c.length=0};
 MG[k]({el,o,on:()=>on,q:s=>el.querySelector(s),
-raf(f){let t0;const l=t=>{if(!on)return;t0??=t;if(f(t-t0)!==false)requestAnimationFrame(l)};requestAnimationFrame(l)},
-later(f,ms){const i=setTimeout(()=>on&&f(),ms);c.push(()=>clearTimeout(i))},
-count(n,tick,end){const T=n;const i=setInterval(()=>{if(!on||document.hidden)return;n--;tick(n,n/T);if(n<=0){clearInterval(i);end()}},1000);c.push(()=>clearInterval(i))},
+raf(f){let t0,p;const l=t=>{if(!on)return;if(window.PAUSE){if(t0!=null)t0+=t-p;p=t;return requestAnimationFrame(l)}p=t;t0??=t;if(f(t-t0)!==false)requestAnimationFrame(l)};requestAnimationFrame(l)},
+later(f,ms){let q=performance.now();const i=setInterval(()=>{const n=performance.now();if(!window.PAUSE)ms-=n-q;q=n;if(ms<=0){clearInterval(i);if(on)f()}},40);c.push(()=>clearInterval(i))},
+count(n,tick,end){n+=o.xt||0;tick(n,1);const T=n;const i=setInterval(()=>{if(!on||document.hidden||window.PAUSE)return;n--;tick(n,n/T);if(n<=0){clearInterval(i);end()}},1000);c.push(()=>clearInterval(i))},
 hold(b,down,up){let h=false;const d=e=>{if(!on||h)return;e.preventDefault();h=true;down()},u=()=>{if(h){h=false;if(on)up()}};b.addEventListener('pointerdown',d);b.addEventListener('contextmenu',e=>e.preventDefault());b.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat)d(e)});b.addEventListener('keyup',u);for(const v of ['pointerup','pointercancel','blur'])window.addEventListener(v,u);c.push(()=>{for(const v of ['pointerup','pointercancel','blur'])window.removeEventListener(v,u)})},
 end(s,m){if(!on)return;on=false;c.forEach(f=>f());c.length=0;s=mcl(s);el.insertAdjacentHTML('beforeend',`<div class="mgr"><div class="stars" role="img" aria-label="${Math.round(s*5)} στα 5">${[0,1,2,3,4].map(i=>`<i class="${i<Math.round(s*5)?'y':''}" style="animation-delay:${i*.1}s"></i>`).join('')}</div><p><b>${m}</b></p><button class="go">Συνέχεια</button></div>`);const b=el.querySelector('.mgr button');b.onclick=()=>cb(s);b.focus({preventScroll:true});b.scrollIntoView({block:'nearest'})}})}
 const MG={

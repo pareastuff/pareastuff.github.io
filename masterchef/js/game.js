@@ -226,7 +226,7 @@ over:()=>sg(base('gold')+at(200,440,1.5,P(S.pod[0],{p:'cheer',m:'big',a:'hop'}))
 const CHEF='masterchef-chef',crT=()=>(S.pk==='tm'?10:0)+[22,17,12][S.df];
 const topk=()=>Object.keys(STAT).reduce((a,b)=>stats()[b]>stats()[a]?b:a);
 const setJ=()=>{if(S.js.length===3)JUDGE=S.js.map(i=>JUDGES[i])};
-const mgo=k=>({w:Math.max(.55,(1+(stats()[COOKS[k]?.[2]||'calm']-5)*.07+(S.pk==='tm'?.3:0))*[1.3,1,.82][S.df]),sp:[.85,1,1.15][S.df],beep});
+const mgo=k=>({w:Math.max(.55,(1+(stats()[COOKS[k]?.[2]||'calm']-5)*.07+(S.pk==='tm'?.3:0))*[1.3,1,.82][S.df]),sp:[.85,1,1.15][S.df]*(window.XT?.72:1),xt:window.XT||0,beep});
 function audSel(){const o=Object.keys(TRAIT).sort((a,b)=>(S.pt[b]||0)-(S.pt[a]||0)||R()-.5),ix=AUD.map((_,i)=>i),t=[...shuf(ix.filter(i=>AUD[i].tr===o[0])),...shuf(ix.filter(i=>AUD[i].tr===o[1]))],a=[t[0],t[1],(S.pt[o[1]]?t.find(i=>AUD[i].tr===o[1]):t[2])],b=pick(ix.filter(i=>AUD[i].r===0&&!a.includes(i)));const c=pick(ix.filter(i=>AUD[i].r===2&&!a.includes(i)&&i!==b));return shuf([...a,b,c])}
 function startJQ(){const q=shuf(POOLQ);S.jl=[...JUDGE.map((j,i)=>[i,pick([{q:j.q,a:j.a},...(j.qs||[])])]),...JUDGE.map((j,i)=>[i,q[i]])];S.jx=0;S.re='';go('jq')}
 function doVote(){const d=AUD[S.ad],t={};for(const k in TRAIT)t[k]=(S.tt[k]||0)+(S.pt[k]||0)*.45;S.ty=Object.keys(t).sort((a,b)=>t[b]-t[a])[0];S.vy=JUDGE.map((j,i)=>5.1+skl(d)+roll(d)*.6+(S.am||0)+S.lk[i]*.9+j.o+R()*1.4-.7>=5?1:0);S.wm='';if(S.vy.every(x=>x)){const k=topk();S.up[k]++;S.wm=`Τρία «ναι»: ${STAT[k]} +1 για όλη τη σεζόν.`}S.book=[{...d,p:21,e:d.e||0,sig:1}];go('vote')}
@@ -262,7 +262,7 @@ vm:i=>{S.vmi=+i;S.mod=eff(serv().m[i]);S.vn=S.mg?1:2;cooking('vil',serv().m[i],'
 fn:i=>{if(S.mg&&S.fc===2&&!S.fd1){S.fi=+i;const o=fopts()[i];cooking('fin',o,o.mi||'p')}else OA.fn(i)},
 leave2:()=>{if(S.ab){S.ab=0;if(S.hits>=4)S.wm='Κέρδισες την τελευταία ποδιά με το σπαθί σου.';else{S.up.calm--;S.wm='Σε πήραν την τελευταία στιγμή ως αναπληρωματικό. Ψυχραιμία −1.'}return go('white')}OA.leave2()}});
 function go(s){S.sc=s;save(KEY,s==='over'||s==='podium'?null:S);boom();draw(1)}
-function count(n,end){const T=n;timer=setInterval(()=>{if(document.hidden)return;n--;const c=$('clk'),r=$('ring');c.textContent=n;if(r)r.style.strokeDashoffset=427.3*(1-n/T);if(n<4){c.classList.add('hot');if(r)r.style.stroke='#ff6b5e';beep(880,.08)}if(n<=0){clearInterval(timer);end()}},1000)}
+function count(n,end){n+=window.XT||0;$("clk").textContent=n;const T=n;timer=setInterval(()=>{if(document.hidden||window.PAUSE)return;n--;const c=$('clk'),r=$('ring');c.textContent=n;if(r)r.style.strokeDashoffset=427.3*(1-n/T);if(n<4){c.classList.add('hot');if(r)r.style.stroke='#ff6b5e';beep(880,.08)}if(n<=0){clearInterval(timer);end()}},1000)}
 let TM=[];const later=(f,ms)=>TM.push(setTimeout(f,ms));
 function draw(move,focus){clearInterval(timer);TM.forEach(clearTimeout);TM=[];mgStop();const s=S.sc,t=merged()?'m':S.team||'';document.body.className=t;$('ph').textContent=(S.NE&&S.tr[-1]!==undefined|0||S.ep>1||['hub','clap'].includes(s)||S.team&&s!=='start'?`Επ. ${Math.min(S.ep,S.NE)}: `:'')+PH[s];
 const st=$('stage');st.className='stage'+(s==='start'?' big':'');st.innerHTML=ST[s]?ST[s]():'';st.hidden=!ST[s];document.body.classList.toggle('nost',!ST[s]);app.innerHTML=V[s]();
@@ -273,7 +273,7 @@ if(s==='verdict'||s==='vote'){st.classList.add('dim');[0,1,2].forEach(i=>later((
 if(s==='play')mgRun(S.mn,$('mg'),mgo(S.mn),testDone);if(s==='lrp'){const o=mgo(S.lr.k);mgRun(S.lr.k,$('mg'),{...o,w:o.w*1.25,sp:o.sp*.82},s=>lrEnd(s))}if(s==='cmp')mgRun(S.cm[S.cx],$('mg'),mgo(S.cm[S.cx]),cmDone)}
 app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.i)});
 app.addEventListener('input',e=>{if(e.target.id==='name')S.name=e.target.value});
-$('snd').onclick=()=>{snd=!snd;if(snd){try{ac=ac||new AudioContext();ac.resume();boom()}catch{snd=false}}$('snd').textContent='Ήχος: '+(snd?'ναι':'όχι');$('snd').setAttribute('aria-pressed',snd)};
+
 Object.assign(PH,{castv:'Το καστ'});
 Object.assign(V,{
 set:()=>`${h2('Στήσε τη σεζόν σου')}${seg('np','Παίκτες',[12,14,16,18,20].map(n=>[n,n]))}${seg('fs','Διάρκεια',[[0,'Κανονική'],[1,'Γρήγορη']])}<p class="gold">${nEp(S.np,S.fs)} επεισόδια${S.fs?', με διπλές αποχωρήσεις':''}</p>${seg('df','Δυσκολία',[[0,'Ερασιτέχνης'],[1,'Σεφ'],[2,'Εφιάλτης']])}<div class="fld"><b>Φορματ</b><div class="opts">${FMT.map((f,i)=>`<button class="opt" data-a="opt" data-i="fo:${i}" aria-pressed="${S.fo===i}"><b>${f[0]}</b><span>${i===1&&S.fs?'Μόνος σου από την αρχή, με ψηφοφορία. Στη γρήγορη σεζόν δεν επιστρέφει κανείς.':f[1]}</span></button>`).join('')}</div></div>${seg('mg','Μίνι γκέιμς στο μαγείρεμα',[[0,'Κλειστά'],[1,'1 ανά πιάτο'],[2,'2 ανά πιάτο']])}${seenL().length?b1('lrall','Δείξε ξανά τα δοκιμαστικά','alt'):''}${go1('jp','Διάλεξε κριτές')}`,
@@ -408,6 +408,27 @@ mvcp:async()=>{const t=$('mvc'),ok='Αντιγράφηκε! Άνοιξε τον 
 mvin:async()=>{MV=await mvRead($('mvi').value);if(MV)local('mv2');else $('mve').textContent='Δεν το αναγνωρίζω. Αντίγραψε ολόκληρο το link και δοκίμασε ξανά.'},
 mvy:()=>{MVK.forEach((k,i)=>save(k,MV[i]));MV=null;S=fresh();setJ();local('start')}});
 async function mvHash(){if(!/^#k=/.test(location.hash))return;const h=location.hash;try{history.replaceState(null,'',location.pathname+location.search)}catch{}MV=await mvRead(h);if(MV)local('mv2');else{local('mv');$('mve').textContent='Το link δεν ήταν ολόκληρο. Αντίγραψέ το ξανά.'}}
+/* ---------- μενού και ρυθμίσεις ---------- */
+{const PK='masterchef-set',P=Object.assign({snd:0,tm:0},load(PK)||{}),dlg=$('menu'),ask={v:'main'};window.XT=P.tm?6:0;
+const sndOn=y=>{snd=y;if(snd){try{ac=ac||new AudioContext();ac.resume();boom()}catch{snd=false}}};
+/* Ο browser αφήνει ήχο μόνο μετά από άγγιγμα */
+if(P.snd)addEventListener('pointerdown',()=>{if(P.snd&&!snd)sndOn(true)},{once:true});
+const busy=()=>!['start','mv','mv2','podium','over'].includes(S.sc),row=(k,l,a,v,n='')=>`<div class="fld"><b>${l}</b><div class="seg">${a.map(([x,t])=>`<button data-m="${k}:${x}" aria-pressed="${v===x}">${t}</button>`).join('')}</div>${n?`<p class="soft">${n}</p>`:''}</div>`,bt=(m,l,c='')=>`<button class="go ${c}" data-m="${m}">${l}</button>`;
+const VW={
+main:()=>`<h2 tabindex="-1">Μενού</h2>${bt('close',busy()?'Συνέχισε το παιχνίδι':'Κλείσιμο')}${busy()?bt('home','Αρχική του MasterChef','alt')+'<p class="soft mid">Η σεζόν σώζεται. Τη βρίσκεις στο «Συνέχισε».</p>':''}${bt('set','Ρυθμίσεις','alt')}${busy()?bt('new','Νέα σεζόν','alt'):''}${window.WEB?'<a class="go alt" href="../">Άλλα παιχνίδια</a>':''}`,
+set:()=>`<h2 tabindex="-1">Ρυθμίσεις</h2>${row('snd','Ήχος',[[1,'Ναι'],[0,'Όχι']],P.snd?1:0)}${row('tm','Χρόνος στα μίνι, στα κουίζ και στις κρίσεις',[[0,'Κανονικός'],[1,'Χαλαρός']],P.tm?1:0,'Στον χαλαρό έχεις 6 δευτερόλεπτα παραπάνω και τα μίνι τρέχουν πιο αργά.')}${row('mg','Μίνι γκέιμς σε κάθε πιάτο',[[0,'Κανένα'],[1,'Ένα'],[2,'Δύο']],S.mg,busy()?'Ισχύει από το επόμενο πιάτο.':'')}${row('lr','Δοκιμαστικά πριν από τα μίνι',[[1,'Δείξε τα όλα'],[0,'Κρύψε τα όλα']],seenL().length?(Object.keys(HOW).every(k=>seenL().includes(k))?0:-1):1)}${bt('close','Έτοιμο')}${bt('back','Πίσω στο μενού','alt')}`,
+ask:()=>`<h2 tabindex="-1">Νέα σεζόν;</h2><p class="mid">Η σεζόν που παίζεις τώρα θα σβηστεί. Οι νίκες και ο σεφ σου μένουν.</p>${bt('close','Όχι, κράτα τη σεζόν μου')}${bt('newy','Ναι, ξεκίνα καινούργια','alt')}`};
+const show=v=>{ask.v=v;$('menuIn').innerHTML=VW[v]();if(!dlg.open){window.PAUSE=true;dlg.showModal()}dlg.scrollTop=0;dlg.querySelector('h2').focus({preventScroll:true})},shut=()=>{if(dlg.open)dlg.close()};
+dlg.addEventListener('close',()=>window.PAUSE=false);
+const home=()=>{S.prac=0;local('start')},on=A.new;
+A.new=()=>{const s=load(KEY);if(s&&s.v===4&&(s.ep>1||s.team||s.ty)&&window.__auto==null)show('ask');else on()};
+const act={close:shut,back:()=>show('main'),set:()=>show('set'),new:()=>show('ask'),newy:()=>{shut();on()},home:()=>{shut();home()},
+snd:v=>{P.snd=+v;sndOn(!!P.snd);save(PK,P);show('set')},tm:v=>{P.tm=+v;window.XT=P.tm?6:0;save(PK,P);show('set')},
+mg:v=>{S.mg=+v;const s=load(KEY);if(s&&busy()){s.mg=+v;save(KEY,s)}show('set');if(S.sc==='set')redo('')},
+lr:v=>{save(LEARN,+v?null:Object.keys(HOW));show('set')}};
+dlg.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){const [m,v]=b.dataset.m.split(':');act[m](v)}else if(e.target===dlg)shut()});
+$('mn').onclick=()=>show('main');A.sets=()=>show('set');
+{const o=V.start;V.start=()=>o().replace('<button class="go alt" data-a="mvo"','<button class="go alt" data-a="sets">Ρυθμίσεις</button><button class="go alt" data-a="mvo"')}}
 
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
 const boot=d=>{S=d&&d.v===4&&V[d.sc]?fix4(d):fresh();setJ();draw(0)};

@@ -111,3 +111,5 @@ body:has(.czt) .stage{position:sticky;top:0;z-index:4;height:clamp(230px,38svh,4
 .cd.mine{background:#2c2350}
 textarea{width:100%;background:#14111c;border:2px solid var(--line);border-radius:12px;color:var(--soft);font:14px/1.4 ui-monospace,monospace;padding:12px;resize:none;word-break:break-all}a.go{display:grid;place-items:center;text-decoration:none;text-align:center}
 .box>.tot{display:flex;justify-content:space-between;gap:12px;border:0;padding:0;font-weight:400;color:var(--ink)}
+header{position:sticky;top:0;z-index:6;background:#0d0a16;max-width:600px}body:has(.czt) header{position:relative}header #mn{font-weight:700;padding:0 18px;color:#fff;background:#241d33}
+#menu{background:#15111f;color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:0;width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 40px);overflow:auto}#menu::backdrop{background:#07050dfa}#menuIn{display:grid;gap:14px;padding:22px 18px}#menu h2{font-size:42px;text-align:center;outline:0}#menu .fld p{margin:0}
