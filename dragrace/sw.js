@@ -1,0 +1,8 @@
+const CACHE='dragrace-202612220408-v21';
+const CORE=['./','index.html','queens.js','songs.json','manifest.webmanifest','icon-192.png','icon-512.png'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)));self.skipWaiting();});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('dragrace-')&&k!==CACHE).map(k=>caches.delete(k))))).then(()=>self.clients.claim());});
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new URL(e.request.url);
+const net=fetch(e.request).then(r=>{if(r.ok&&u.origin===location.origin){const c=r.clone();caches.open(CACHE).then(x=>x.put(e.request,c));}return r;});
+e.respondWith(caches.match(e.request).then(hit=>{if(!hit)return net.catch(()=>caches.match('index.html'));
+const t=new Promise(res=>setTimeout(()=>res(hit),2500));return Promise.race([net.catch(()=>hit),t]);}));});

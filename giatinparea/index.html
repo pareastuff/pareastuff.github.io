@@ -658,13 +658,14 @@ body.dl header h1{font-size:clamp(20px,6vw,28px)}body.dl header h1 small{font-si
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 #intro .lnk{background:none;color:#fff;text-decoration:underline;margin-top:14px;position:relative;font-size:16px;min-height:44px}
 body.intro header{visibility:hidden}
+#intro h2.lg{position:relative;z-index:2;margin:10px auto 24px;font-size:0;line-height:0}#intro .lg img{display:block;width:min(66vw,270px,28vh);height:auto;border-radius:22.5%;box-shadow:0 0 0 6px #ffd23c,0 14px 0 4px rgba(60,8,6,.4)}
 @media (max-height:780px){#intro .tiles{display:none}}#intro h2{font-size:clamp(40px,min(13vw,13vh),104px)}#intro .stats{margin-bottom:14px}
 </style>
 <section id="intro">
   <div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div><div class="beam b4"></div><div class="floorglow"></div>
   <div class="tiles" aria-hidden="true"><span>100</span><span>200</span><span>300</span><span>400</span><span>500</span></div>
   <div class="badge">Ultimate Show</div><div class="pre">Το τηλεπαιχνίδι της παρέας</div>
-  <div class="bulbs"><h2>Για την<em>Παρέα</em></h2></div>
+  <h2 class="lg"><img src="icon-512.png" alt="Για την Παρέα" width="512" height="512"></h2>
   <p class="sub">Κατηγορίες, κρυφά παιχνίδια, γύρος έκπληξη και μεγάλος τελικός.</p>
   <p class="stats" id="introStats"></p><p class="champ" id="introChamp"></p>
   <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;position:relative"><button class="start" id="introGo" disabled>Φορτώνει…</button><button class="start hide" id="introMenu" style="background:#fff;animation:none">Μενού</button></div>
