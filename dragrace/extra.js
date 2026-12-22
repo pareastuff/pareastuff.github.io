@@ -78,17 +78,16 @@ html.tv #app.rw23 .st22.full .rwstage{height:calc(100% - 112px - env(safe-area-i
 .zm23 footer button{padding:0 4px;font-size:.95rem}
 .zm23 footer .on{background:#fff;color:#1c0c22}
 /* 7. αλλαγή στιγμής */
-.tr23{position:fixed;inset:0;z-index:9990;overflow:hidden;display:grid;place-content:center;text-align:center;color:var(--on);animation:tr23o .28s 1.35s ease-in both}
-.tr23:before{content:"";position:absolute;inset:-10% -40%;background:var(--p);border:0 solid var(--q);border-width:0 26px;transform:skewX(-12deg);animation:tr23b .34s cubic-bezier(.2,.8,.2,1) both}
-.tr23>*{position:relative;padding:0 24px;animation:tr23t .4s .16s cubic-bezier(.2,.9,.2,1) both}
-.tr23 b{font:900 3.7rem/1 Sof;color:var(--on)}
-.tr23 span{font:600 1.25rem/1.35 Com;margin-top:10px;animation-delay:.26s;color:var(--on)}
-@keyframes tr23b{from{transform:translateX(-140%) skewX(-12deg)}}
-@keyframes tr23t{from{opacity:0;transform:translateX(-60px)}}
-@keyframes tr23o{to{opacity:0;transform:translateX(100%)}}
+.tr23{position:fixed;inset:0;z-index:9990;display:grid;place-content:center;text-align:center;background:#1f0d1f;color:#f3dfe6;opacity:0;transition:opacity .45s ease-in-out}
+.tr23.in{opacity:1}
+.tr23.out{opacity:0;transition-duration:.7s;pointer-events:none}
+.tr23>*{padding:0 24px;opacity:0;animation:tr23t .7s .2s ease-out forwards}
+.tr23 b{font:900 3.1rem/1.05 Sof;color:#f3dfe6}
+.tr23 span{font:500 1.15rem/1.4 Com;margin-top:10px;color:#cdb3c3;animation-delay:.35s}
+@keyframes tr23t{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 html.w23 .rwwalk,html.w23 .rwwalk *,html.w23 .rwflash{animation:none!important}
 html.w23 .rwwalk{opacity:0}
-@media(prefers-reduced-motion:reduce){.tr23,.tr23:before,.tr23>*{animation-name:none}}
+@media(prefers-reduced-motion:reduce){@keyframes tr23t{to{opacity:1}}}
 </style>`);
 (()=>{
 const q=(s,r=document)=>r.querySelector(s),bad=e=>console.error('extra',e),auto=()=>{try{return typeof AUTO!=='undefined'&&!!AUTO}catch(e){return false}};
@@ -97,8 +96,13 @@ const q=(s,r=document)=>r.querySelector(s),bad=e=>console.error('extra',e),auto=
 function phase(){const S=G&&G.season,c=S&&S.cur;if(!c||NAV==='menu')return;const n=CH[c.type]?CH[c.type].n:'',th=c.theme?c.theme[0]:'',st=S.stage;
  const P={intro:['ep','Επεισόδιο '+S.ep,c.title||''],mini:['mini','Mini Challenge',''],challenge:['maxi','Maxi Challenge',n],walk:['maxi','Maxi Challenge',n],work:['maxi','Maxi Challenge',n],perf:['maxi','Maxi Challenge',n],runway:c.look?['show','Category is…',th]:['rw','Runway','Ώρα για το look σου'],judge:['judge','Οι κριτές','Τι είπαν για σένα'],untucked:['unt','Untucked',''],results:['res','Η απόφαση',''],lipsync:['ls','Lip Sync','']}[st];
  return P&&[S.no+'-'+S.ep+'-'+P[0],P[1],P[2]]}
-function curtain(){const p=phase();if(!p||G.season.ph23===p[0])return;G.season.ph23=p[0];document.querySelectorAll('.tr23').forEach(e=>e.remove());const H=document.documentElement;H.classList.remove('w23');if(auto()||M.set&&M.set.fast||!tvOn())return;
- const o=document.createElement('div');o.className='tr23';o.innerHTML=`<b>${esc(p[1])}</b>${p[2]?`<span>${esc(p[2])}</span>`:''}`;document.body.append(o);H.classList.add('w23');const end=()=>{if(o.isConnected||H.classList.contains('w23')){o.remove();if(!q('.tr23'))H.classList.remove('w23')}};o.onclick=end;setTimeout(end,1640)}
+const calm=()=>auto()||M.set&&M.set.fast||!tvOn();
+/* swap: σβήνει απαλά η παλιά οθόνη, αλλάζει από πίσω, και ανοίγει απαλά η νέα */
+function curtain(swap){const p=phase();if(!p||G.season.ph23===p[0])return false;G.season.ph23=p[0];document.querySelectorAll('.tr23').forEach(e=>e.remove());const H=document.documentElement;H.classList.remove('w23');if(calm())return false;
+ const o=document.createElement('div');o.className='tr23';if(!swap){o.style.transition='none';o.classList.add('in')}o.innerHTML=`<b>${esc(p[1])}</b>${p[2]?`<span>${esc(p[2])}</span>`:''}`;document.body.append(o);H.classList.add('w23');let ready=!swap,gone=0;
+ const end=()=>{if(gone||!ready)return;gone=1;o.style.transition='';void o.offsetWidth;o.classList.add('out');if(document.querySelectorAll('.tr23:not(.out)').length===0)H.classList.remove('w23');setTimeout(()=>o.remove(),720)};
+ if(swap){void o.offsetWidth;o.classList.add('in');setTimeout(()=>{ready=1;try{swap()}catch(e){bad(e)}},470)}o.onclick=end;setTimeout(end,swap?1750:1500);return true}
+resume=(b=>function(){const A=arguments;try{if(curtain(()=>b.apply(this,A)))return}catch(e){bad(e)}return b.apply(this,A)})(resume);
 R=(b=>function(){const a=$('app');a&&a.classList.remove('rw23');document.querySelectorAll('.zm23').forEach(e=>e.remove());const r=b.apply(this,arguments);try{curtain()}catch(e){bad(e)}return r})(R);
 
 /* ---- 3. παρασκήνια: το πολύ μία φορά ανά 3-4 επεισόδια ---- */
