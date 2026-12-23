@@ -10,7 +10,7 @@ js=re.findall(r'<script>(.*?)</script>',h,re.S);assert len(js)>=5
 sys.path.insert(0,str(T));from diorthoseis import fix
 game=fix(js[-1]);mark='window.__t=';assert game.count(mark)==1,'δεν βρέθηκε το σημείο που μπαίνει το site.js'
 # το save είναι const: το site.js το τυλίγει, άρα γίνεται let
-assert game.count('const save=')==1;game=game.replace('const save=','let save=').replace(mark,(T/'site.js').read_text('utf8')+mark)
+assert game.count('const save=')==1;game=game.replace('const save=','let save=').replace(mark,(T/'skini3d.js').read_text('utf8')+(T/'site.js').read_text('utf8')+mark)
 body=re.search(r'<main id="app">.*?</dialog>',h,re.S).group(0)
 (D/'js').mkdir(exist_ok=True)
 (D/'style.css').write_text(css.replace('<\\/','</'),'utf8');(D/'js/data.js').write_text('\n;'.join(js[:-1]),'utf8');(D/'js/game.js').write_text(game,'utf8')
@@ -25,12 +25,14 @@ v=time.strftime('%Y%m%d%H%M')
 {body}
 <noscript>Το παιχνίδι χρειάζεται JavaScript.</noscript>
 <script src="js/data.js"></script>
+<script src="js/pals.js"></script>
+<script src="js/arena.js"></script>
 <script src="js/game.js"></script>
 <script>if('serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{{}})</script>
 <script defer src="/assets/tvbtn.js"></script>
 </body></html>
 ''','utf8')
 (D/'manifest.webmanifest').write_text(json.dumps({"name":NAME,"short_name":NAME,"lang":"el","id":"/douze/","start_url":"./","scope":"./","display":"standalone","background_color":"#1b3be0","theme_color":"#10153a","icons":[{"src":f"icon-{s}.png","sizes":f"{s}x{s}","type":"image/png"} for s in(192,512)]+[{"src":"icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]},ensure_ascii=False),'utf8')
-core=['./','index.html','style.css','js/data.js','js/game.js','manifest.webmanifest','title.png','all-games.png','icon-180.png','icon-192.png','icon-512.png','icon-maskable-512.png']+sorted('fonts/'+f.name for f in (D/'fonts').iterdir())
+core=['./','index.html','style.css','js/data.js','js/game.js','js/pals.js','js/arena.js','js/three.min.js','manifest.webmanifest','title.png','all-games.png','icon-180.png','icon-192.png','icon-512.png','icon-maskable-512.png']+sorted('fonts/'+f.name for f in (D/'fonts').iterdir())
 sw=(D.parent/'koumpi/sw.js').read_text('utf8');sw=re.sub(r"const CACHE='[^']*';const CORE=\[.*?\];const REST=\[.*?\];",lambda m:f"const CACHE='douze-{v}';const CORE={json.dumps(core)};const REST=[];",sw,flags=re.S).replace("'koumpi-'","'douze-'")
 assert 'koumpi' not in sw;(D/'sw.js').write_text(sw,'utf8');print('έτοιμο',v)
