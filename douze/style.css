@@ -264,3 +264,4 @@ dialog>.two .b:not(.go){background:#edf0ff}
 @media(min-width:860px){body.start:has(.hm){min-height:100vh}.start main:has(.hm){max-width:1180px;padding:0 32px 0 0}.start .hm{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-content:start;align-items:start;min-height:100vh;padding:40px 0}
 .start .hm .home,.start .hm.fr .home{grid-column:1;grid-row:1/span 30;position:sticky;top:0;height:100vh;margin:-40px 0;padding:0 24px 28px}.start .hm>:not(.home){grid-column:2}.start .hm.fr{align-content:center}.start .hm.fr .home{grid-row:1/span 3}.start .hm.fr .ent{padding-top:max(0px,calc(50vh - 260px))}
 .logoi img{width:min(480px,62vh)}.intr{font-size:20px;line-height:1.5}.allg{left:24px}.allg,.gear{top:22px}.gear{right:20px}}
+/* διοργάνωση: το «Οι προηγούμενες» σε δική του γραμμή */.hrow:has([data-a=hback]){flex-wrap:wrap}.hrow [data-a=hback]{flex:1 0 100%}
