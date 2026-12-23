@@ -9134,6 +9134,34 @@ body.mn header #hdMenu button{background:#fff;color:var(--fzk);border-radius:14p
 .menu .mbtn.mcard{padding:20px 22px 20px!important;display:flex!important;flex-direction:column;align-items:flex-start;justify-content:flex-start;transition:transform .14s}.mgrid .mcard .mic,.menu .mcard .mic{position:static!important;margin:0 0 14px!important;flex:none}.menu .mbtn.mcard:hover{transform:translateY(-4px)}.menu .mbtn.mcard .mtag{margin-top:auto}.menu .mbtn.mcard small{margin-bottom:12px}
 }
 </style>
+<style>
+/* υπολογιστής με μεγάλη οθόνη: μαζί με το pc.js */
+.pcm body>section:not(#intro):not(#menu),body.pcm>section:not(#intro):not(#menu){padding-bottom:14px!important}
+body.pcm{overflow-x:hidden}body.pcm>header{max-width:min(1500px,96vw)!important;width:auto!important}
+body.pcm #board .tile,body.pcm #game .board .tile{aspect-ratio:auto!important;min-height:0!important;height:92px!important}
+body.pcm .quip{top:4px!important;width:auto!important;max-width:min(760px,60vw)!important;padding:3px 14px 3px 5px!important;border-width:3px!important;border-radius:15px!important;font-size:16px!important;gap:9px!important;box-shadow:0 4px 0 var(--fzk)!important}body.pcm .quip .qf{width:40px;height:40px;border-width:3px;border-radius:11px}body.pcm .quip .qf svg{width:28px}
+/* ποιος τα ξέρει όλα */
+body.pcm #game .players{display:flex!important;flex-wrap:nowrap;max-width:none!important}body.pcm #game .pl{flex:1 1 0;min-width:0}body.pcm #game .board{max-width:none!important}body.pcm #board .tile,body.pcm #game .board .tile{height:clamp(54px,8.4vh,78px)!important}
+body.pcm #ov .stage{width:1040px;max-width:none}body.pcm #ov .flip{height:600px!important}
+/* μονομαχία: χρόνοι στα πλάγια, εικόνα στη μέση */
+body.pcm #panel.flfull{max-width:min(1500px,96vw);display:grid;grid-template-columns:minmax(190px,1fr) minmax(0,3fr) minmax(190px,1fr);grid-template-rows:auto minmax(0,1fr) auto;column-gap:26px;row-gap:10px;padding:20px 24px 18px}
+body.pcm #panel.flfull>*{grid-column:1/-1;width:min(980px,100%);margin-inline:auto!important}
+body.pcm #panel.flfull .fc{grid-row:2;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center!important}body.pcm #panel.flfull #fc0{grid-column:1}body.pcm #panel.flfull #fc1{grid-column:3}
+body.pcm #panel.flfull .fc .fcw{zoom:var(--pf,1.4);order:-2}body.pcm #panel.flfull .fc>span:not(.fcw){font-size:min(5.4vw,10vh,104px);order:-1;align-self:center}body.pcm #panel.flfull .fc b{font-size:min(32px,4vh);align-self:center}
+body.pcm #panel.flfull .flcat{grid-row:1;grid-column:2;font-size:30px;font-weight:900;text-align:center}body.pcm #panel.flfull .fitem{grid-row:2;grid-column:2;width:100%;height:100%;min-height:0;overflow:hidden}
+body.pcm #panel.flfull .fitem>*{zoom:min(1.9,1.9)}body.pcm #panel.flfull .fans{font-size:26px;min-height:34px;text-align:center}
+body.pcm .panel.dlfull>*{zoom:var(--pz,1.3)}
+body.pcm #panel.flfull button{min-height:62px;font-size:21px}
+body.pcm #brn .tvcard div:has(>.ovopt+.ovopt+.ovopt){display:grid;grid-template-columns:1fr 1fr;gap:10px}body.pcm #brn .tvcard div:has(>.ovopt+.ovopt)>.ovopt{margin:0!important}
+body.pcm #hub .hbgrid{grid-template-columns:repeat(6,minmax(0,1fr))}
+body.pcm #panel .modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+body.pcm #floor .modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+/* μακριές σελίδες: δύο στήλες, για να μη θέλουν κύλισμα */
+body.pcm :is(.tvcard,.ntcard,.uscard):has(.pod),body.pcm #ntm .ntcard:has(.nttimer):has(.ntcam){columns:2;column-gap:30px}
+body.pcm :is(.tvcard,.ntcard,.uscard):has(.pod)>*,body.pcm #ntm .ntcard:has(.nttimer):has(.ntcam)>*{break-inside:avoid}
+body.pcm :is(.tvcard,.ntcard,.uscard):has(.pod)>:is(h2,.row:last-child),body.pcm #ntm .ntcard:has(.nttimer):has(.ntcam)>:is(.ntkick,#ntDone){column-span:all}
+</style>
+<script defer src="pc.js"></script>
 <script defer src="/assets/tvbtn.js"></script>
 </body>
 </html>
