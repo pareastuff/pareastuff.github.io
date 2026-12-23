@@ -109,13 +109,15 @@ dialog{margin:auto;max-width:760px;max-height:88vh;border-radius:30px}.in{paddin
   </div>
   <button class="big" id="play" hidden></button>
   <div class="card" id="day" hidden></div>
-  <div id="two"><button id="tro"></button><button id="pwb"></button></div>
+  <div id="two"><button id="tro"></button><button id="pwb"></button><button id="me" hidden></button></div>
   <section id="dev" hidden><h2>Παιχνίδια υπό ανάπτυξη</h2><p>Παίζουν κανονικά, αλλά αλλάζουν ακόμα.</p><div id="devs"></div></section>
   <button class="big" id="news">Τι νέο υπάρχει <i id="cnt" hidden></i></button>
   <button class="big" id="dl">Βάλε το στο κινητό σου</button>
 </main>
 <dialog id="dlg"><div class="in" id="dlgIn"></div></dialog>
 <script src="assets/plus.js"></script>
+<script src="assets/cloud-config.js"></script>
+<script src="assets/cloud.js"></script>
 <script>
 /* Παιχνίδια και νέα: αλλάζουν μόνο στο data.json. Το μεγαλύτερο "n" είναι το πιο πρόσφατο νέο. */
 const $=i=>document.getElementById(i),INK='#1d1033';
@@ -189,7 +191,7 @@ async function roll(){
   const g=D.games[at];mark(at);$('say').textContent=`Έφερες ${k}! Παίζετε ${g.name}.`;
   const p=$('play');p.textContent='Παίξε '+g.name;p.hidden=false;hush(900);p.scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'});p.onclick=()=>{opened(g.id);location.href=dir(g)};busy=false;
 }
-function open_(t,h){$('dlgIn').innerHTML=`<div class="hd"><h2>${t}</h2><button class="x">Κλείσιμο</button></div>`+h;$('dlgIn').querySelector('.x').onclick=()=>$('dlg').close();$('dlg').showModal();$('dlg').scrollTop=0}
+function open_(t,h){$('dlgIn').innerHTML=`<div class="hd"><h2>${t}</h2><button class="x">Κλείσιμο</button></div>`+h;$('dlgIn').querySelector('.x').onclick=()=>$('dlg').close();if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
 $('dlg').addEventListener('close',()=>hush(450));
 $('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
 function count(){const s=+get('seira-seen')||0,n=D.updates.filter(u=>u.n>s).length;$('cnt').hidden=!n;$('cnt').textContent=n}
@@ -207,7 +209,7 @@ $('dl').onclick=()=>{
   const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   open_('Βάλε το στο κινητό',(inst?'<button class="big" id="now">Εγκατάσταση τώρα</button>':'')+(ios?HOW.ios+HOW.and:HOW.and+HOW.ios)+'<p class="tip"><b>Άνοιξες το link από Messenger, Instagram ή Viber;</b> Άνοιξέ το πρώτα στον browser του κινητού.</p><p class="tip">Με τα ίδια βήματα βάζεις και κάθε παιχνίδι ξεχωριστά, με το δικό του εικονίδιο.</p>');
   const n=$('now');if(n)n.onclick=()=>{inst.prompt();inst.userChoice.finally(()=>{inst=null;$('dlg').close()})}};
-fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;plus();draw();drawDev();count();$('fb').onclick=()=>{const o=$('flt').hidden;$('flt').hidden=!o;$('fb').setAttribute('aria-expanded',o)};$('qz').onclick=()=>quiz();$('tro').onclick=shelf;$('pwb').onclick=pawnBox;let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w&&!busy){w=innerWidth;drawSeason();draw()}})}).catch(()=>{$('say').textContent='Δεν φόρτωσαν τα παιχνίδια. Κάνε ανανέωση.'});
+fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;plus();draw();drawDev();count();$('fb').onclick=()=>{const o=$('flt').hidden;$('flt').hidden=!o;$('fb').setAttribute('aria-expanded',o)};$('qz').onclick=()=>quiz();$('tro').onclick=shelf;$('pwb').onclick=pawnBox;Cloud.start();let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w&&!busy){w=innerWidth;drawSeason();draw()}})}).catch(()=>{$('say').textContent='Δεν φόρτωσαν τα παιχνίδια. Κάνε ανανέωση.'});
 if('serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>

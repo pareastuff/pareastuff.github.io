@@ -1,0 +1,199 @@
+@font-face{font-family:"Geologica";font-weight:100 900;font-display:swap;src:url(../fonts/geologica-greek-wght-normal.woff2) format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:"Geologica";font-weight:100 900;font-display:swap;src:url(../fonts/geologica-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--bg1:#171B31;--bg2:#0B0D18;--pn:#21263F;--pn2:#161A2D;--ink:#F2F3F8;--ink2:#C5CADB;--gold:#EDB84C;--dark:#14172A;--pink:#C9506F;--soft:#EE95A5;--vio:#5F74C4;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg2);-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--ink);font:400 17px/1.5 'Geologica','Noto Sans','Segoe UI',system-ui,sans-serif;background:linear-gradient(180deg,var(--bg1),var(--bg2)) fixed;overflow-x:hidden}
+#beams{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+#beams i{position:absolute;top:-6%;height:112%;width:58%;clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);opacity:.1}
+#beams i:nth-child(1){left:-22%;background:linear-gradient(var(--pink),transparent 85%)}#beams i:nth-child(2){left:22%;background:linear-gradient(var(--gold),transparent 80%);opacity:.08}#beams i:nth-child(3){right:-22%;background:linear-gradient(var(--vio),transparent 88%)}
+.bulbs{height:20px;background:radial-gradient(circle at 50% 50%,#F7E3B0 0 4px,#EDB84C44 4.500px 9px,transparent 9.500px) 0 0/44px 20px repeat-x;position:relative}
+.bulbs:after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#F7E3B0 0 4px,#EDB84C44 4.500px 9px,transparent 9.500px) 22px 0/44px 20px repeat-x;animation:blink 4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+#app{max-width:1060px;margin:0 auto;padding:0 16px 48px}
+h1,h2,h3{font-weight:800;line-height:1.12;margin:0;color:var(--ink);text-wrap:balance}
+h1{font-weight:900;font-size:clamp(54px,17vw,120px);line-height:.92;color:var(--gold);text-shadow:none}
+h2{font-size:clamp(28px,7.400vw,44px);margin:14px 0 8px}
+h3{font-size:20px}
+p{margin:0 0 10px}.big{font-size:20px;line-height:1.45}.dim{color:var(--ink2)}.sm{font-size:16px}.c{text-align:center}.hot{color:var(--soft);font-weight:700}.gold{color:var(--gold);font-weight:700}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button[disabled]{opacity:.42;cursor:not-allowed}.btn.p[disabled]{opacity:1;background:#5B5136;color:#CFC9E8;box-shadow:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:11px 22px;border-radius:28px;background:var(--pn);font-weight:700;text-align:center;line-height:1.2}
+.btn.p{background:var(--gold);color:var(--dark);box-shadow:0 4px 0 #8A6420}.btn.p:active{transform:translateY(3px);box-shadow:0 1px 0 #8A6420}
+.btn.k{background:var(--soft);color:var(--dark)}.btn.g{background:none;border:2px solid #4C567F}.btn.w{width:100%}.btn.s{min-height:44px;padding:8px 16px;font-size:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row.nw{flex-wrap:nowrap}.sp{justify-content:space-between}.grow{flex:1}
+.stk{display:grid;gap:10px}.mt{margin-top:18px}.mt2{margin-top:30px}
+.ic{flex:none;vertical-align:-.2em}
+.foot{position:sticky;bottom:0;z-index:5;padding:26px 16px calc(12px + env(safe-area-inset-bottom));margin:6px -16px 0;background:linear-gradient(#0B0D1800,#0B0D18F2 26px)}
+.opt{display:block;width:100%;min-height:54px;background:var(--pn);border-radius:16px;padding:13px 18px;line-height:1.35;border:2px solid transparent}
+.opt b{display:block}.opt small,.sub{font-size:16px;color:var(--ink2);display:block;font-weight:400}
+.opt.on,.chip.on{background:var(--gold);color:var(--dark)}.opt.on small{color:var(--dark)}
+@media(hover:hover){.opt:hover:not([disabled]):not(.on),.chip:hover:not([disabled]):not(.on){border-color:var(--pink)}}
+.chip{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:7px 16px;border-radius:24px;background:var(--pn);border:2px solid transparent;font-size:16px;line-height:1.2}
+.tag{display:inline-block;background:var(--gold);color:var(--dark);font-weight:700;border-radius:18px;padding:3px 13px;font-size:16px;line-height:1.35}.tag.v{background:#3A4370;color:var(--ink)}.tag.r{background:var(--soft)}
+/* κεφαλίδα σεζόν */
+.top{display:flex;align-items:center;gap:8px;padding:10px 0;justify-content:space-between}
+.top .wk{line-height:1.15}.top .wk b{color:var(--gold);display:block;font-weight:800}.top .wk span{font-size:16px;color:var(--ink2)}
+.ib{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:var(--pn)}
+.dots{display:flex;gap:4px;margin:2px 0 8px}.dots i{flex:1;height:5px;border-radius:3px;background:#2C3350}.dots i.on{background:var(--gold)}.dots i.now{background:var(--pink)}
+/* πρόσωπα */
+.face{display:block;width:100%;height:auto;border-radius:16px}
+.pf{width:118px;flex:none}.pf.l{width:min(56vw,230px)}.pf.s{width:54px}.pf.s .face{border-radius:10px}.pf.m{width:82px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:12px 6px}
+.fc{position:relative;display:block;text-align:center;font-size:16px;line-height:1.2;border-radius:18px;padding:4px 0 8px;border:3px solid transparent}.fc .face{margin-bottom:6px}.fc.on{border-color:var(--gold);background:#EDB84C22}.fc.off{opacity:.38}.fc small{display:block;color:var(--ink2);font-size:16px}.fc .bdg{position:absolute;top:8px;right:8px;background:var(--gold);color:var(--dark);border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-weight:800}
+/* τηλεοπτική ταινία */
+.l3{display:inline-block;background:var(--gold);color:var(--dark);font-weight:800;font-size:22px;padding:7px 22px 7px 16px;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%);line-height:1.2}.l3+.l4{display:table;background:var(--pink);color:#14172A;font-weight:600;font-size:16px;padding:4px 24px 5px 16px;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%);margin-top:-1px}
+.card{background:var(--pn);border-radius:22px;padding:18px}.quote{font-size:21px;line-height:1.4;font-weight:600}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}.duo3{grid-template-columns:1fr 1fr 1fr}
+/* ακρόαση */
+.chairs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:520px;margin:4px auto}.chairs div{text-align:center;font-size:16px;line-height:1.15;overflow-wrap:anywhere}.chairb{width:100%;max-width:92px;margin:0 auto;display:block;transition:transform .5s}.chairb.on{transform:rotateY(180deg)}.chairs .me{color:var(--gold);font-weight:700}
+.wave{width:100%;height:84px;display:block}.wave rect{fill:#5A54A8}.wave rect.p{fill:var(--soft)}
+.heard{min-height:196px;display:flex;flex-direction:column;justify-content:center;gap:10px}.heard p{font-size:20px;line-height:1.42;margin:0;color:var(--ink2);animation:rise .5s both}.heard p:last-child{color:var(--ink);font-weight:600}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.kbtn{display:block;width:min(100%,340px);margin:0 auto;border-radius:60px}.koumpi{display:block;width:100%}.kcap{transition:transform .09s}.kbtn:active .kcap,.koumpi.down .kcap{transform:translateY(20px)}.kbtn[disabled] .koumpi{filter:saturate(.3) brightness(.6)}
+/* η αποκάλυψη: το πρόσωπο έχει δικό του χώρο, η ταινία πατάει στο κάτω χείλος */
+.rcard{width:min(52vw,210px);margin:4px auto 0;position:relative}.rcard .pf{width:100%}.rcard .face{border-radius:20px;box-shadow:0 0 0 3px #EDB84C,0 10px 40px #C9506F55;animation:facein .45s cubic-bezier(.2,.9,.3,1.2) both}
+.cap3{position:relative;margin-top:-16px;display:grid;justify-items:center;width:min(92vw,420px);left:50%;transform:translateX(-50%);animation:rise .4s .15s both}.cap3>div{max-width:100%}
+@keyframes facein{from{transform:scaleX(.04)}}
+.rwait{text-align:center;padding-top:8vh}.turnc .chairb{max-width:none;width:100%;animation:turnc 1.7s cubic-bezier(.5,0,.8,.4) both}@keyframes turnc{0%{transform:scaleX(1)}30%{transform:scaleX(.93) rotate(-1deg)}100%{transform:scaleX(.03)}}
+.verd{margin:14px 0 10px;border-radius:18px;padding:11px 16px;text-align:center;line-height:1.3;animation:rise .4s .3s both}.verd b{display:block;font-size:25px;font-weight:900}.verd.g{background:var(--gold);color:var(--dark)}.verd.v{background:#3A4370}.verd.b{background:#93344F}
+.rres{margin:0 0 8px}.rres .big{margin:0}.ear{display:inline-flex;gap:8px;align-items:center;color:var(--ink2);font-size:16px}
+.pick4 .pf{width:72px;animation:pk 1s ease-in-out infinite alternate}.pick4 .pf:nth-child(even){animation-delay:-.5s}@keyframes pk{from{transform:none;filter:brightness(.55)}to{transform:translateY(-8px);filter:none}}
+/* η κόντρα */
+.riv{min-height:70px;display:flex;gap:12px;align-items:center;border-radius:16px;padding:6px 10px;background:#161A2D66;transition:background .3s}.riv p{margin:0 auto}.riv.on{background:#5A2A43}.riv.hot2{background:#93344F}.riv b{font-size:16px;line-height:1.2;display:block}
+.trk{position:relative;height:32px;margin-top:2px}.trk i{position:absolute;left:0;top:-1px;transition:left .12s linear}.trk u{position:absolute;right:0;bottom:2px;width:46px;height:16px;border-radius:50%;background:var(--gold);box-shadow:0 6px 0 #8A6420}.trk u.dn{box-shadow:0 1px 0 #8A6420;transform:translateY(5px)}
+.chairs .hit .chairb{animation:hit .5s both}@keyframes hit{0%{transform:scaleX(.1)}60%{transform:scale(1.18)}}
+/* προσπέραση */
+.skr{display:flex;align-items:center;gap:6px;margin:0 0 6px;color:var(--ink2)}.skr span{padding-right:2px}.skc{min-height:44px;padding:6px 13px;border-radius:22px;border:2px solid #3A4370;font-size:16px;line-height:1.1}
+.fc.off2 .face{filter:grayscale(1) brightness(.6)}
+/* σκηνή */
+.stagev{display:block;width:100%;height:auto;border-radius:20px;background:#0A0C17}
+.fallp{animation:fall 6s linear infinite}@keyframes fall{from{translate:0 -120px}to{translate:0 260px}}
+.blb{animation:blink 4s ease-in-out infinite}.wv{animation:wv 5s ease-in-out infinite alternate}@keyframes wv{to{transform:translateX(-46px)}}
+.dancef{animation:dnc .9s ease-in-out infinite alternate;transform-origin:100px 420px}@keyframes dnc{from{transform:rotate(-4deg)}to{transform:rotate(4deg) translateY(-6px)}}.walkf{animation:wlk 3s ease-in-out infinite alternate}@keyframes wlk{from{transform:translateX(-22px)}to{transform:translateX(22px)}}.beams{animation:bm 5s ease-in-out infinite alternate}@keyframes bm{from{opacity:.75}to{opacity:1}}
+/* ψήφοι */
+.vr{display:grid;grid-template-columns:44px 1fr auto;gap:4px 12px;align-items:center;padding:8px 0;border-bottom:1px solid #2C3350}.vr .pf{width:44px;grid-row:span 2}.vr .bar{height:12px;border-radius:7px;background:#2C3350;overflow:hidden;grid-column:2}.vr .bar i{display:block;height:100%;background:var(--vio);border-radius:7px;animation:grow 1.1s ease-out both;transform-origin:left}@keyframes grow{from{transform:scaleX(0)}}.vr.out .bar i{background:var(--soft)}.vr.out .nm{color:var(--soft)}.vr.mine .bar i{background:var(--gold)}.vr .pc{font-weight:800;font-size:19px;font-variant-numeric:tabular-nums}.vr .why{grid-column:3;font-size:16px;text-decoration:underline;min-height:34px;color:var(--ink2)}
+.nm{font-weight:700}
+.meter{display:grid;grid-template-columns:112px 1fr 34px;gap:10px;align-items:center;font-size:16px;margin:5px 0}.meter i{height:9px;border-radius:5px;background:#2C3350;overflow:hidden}.meter i b{display:block;height:100%;background:var(--soft);border-radius:5px}.meter span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.fx{display:flex;gap:8px;flex-wrap:wrap}.fx span{background:#3A4370;border-radius:18px;padding:5px 13px;font-size:16px;font-weight:600;animation:rise .4s both}.fx .up{background:#1F7A55}.fx .dn{background:#93344F}
+/* ρυθμίσεις */
+.set{padding:16px 0;border-top:2px solid #3A4370}.set>b{display:block;margin-bottom:9px;font-size:18px}.set .sub{margin:-5px 0 9px}
+.steps{display:flex;gap:6px;margin:12px 0}.steps button{flex:1;min-height:48px;border-radius:12px;background:var(--pn2);padding:6px 4px;font-size:16px;font-weight:600;line-height:1.15;text-align:center}.steps button.on{background:var(--gold);color:var(--dark)}
+.stat{border-radius:16px;padding:12px 16px;background:#174D3C;margin:10px 0}.stat.bad{background:#7A2344}
+.flow{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center;font-size:16px}.flow b{color:var(--gold);font-size:20px}
+.seg{display:inline-flex;border-radius:22px;background:var(--pn2);padding:3px}.seg button{min-height:44px;padding:6px 15px;border-radius:20px;font-size:16px}.seg button.on{background:var(--gold);color:var(--dark);font-weight:700}
+input[type=text],input[type=search],input[type=number],select,textarea{font:inherit;font-size:17px;width:100%;min-height:48px;border-radius:14px;border:2px solid #4C567F;background:var(--pn2);color:var(--ink);padding:9px 14px}input::placeholder{color:#9FA6BF}input[type=range]{width:100%;height:44px;accent-color:var(--gold)}
+.pl{display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid #2C3350}.pl .pf{width:58px}
+.sw{width:44px;height:44px;border-radius:50%;border:3px solid transparent}.sw.on{border-color:var(--ink);outline:3px solid var(--gold)}
+.dlg{position:fixed;inset:0;background:#070912E6;z-index:20;overflow:auto;padding:18px 14px;display:grid;place-items:center}.dlg>div{background:linear-gradient(180deg,#21263F,#161A2D);border-radius:24px;padding:22px 18px;width:100%;max-width:620px;animation:rise .25s both;position:relative}.dlg .x{position:absolute;right:10px;top:10px}
+.tip{background:#3A4370;border-radius:18px;padding:13px 16px;margin:10px 0;display:grid;gap:9px;animation:rise .4s both}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--gold);color:var(--dark);font-weight:700;padding:11px 20px;border-radius:24px;z-index:30;max-width:92vw;text-align:center;animation:rise .3s both}
+.tl{list-style:none;margin:0;padding:0}.tl li{padding:9px 0 9px 22px;border-left:3px solid #3A4370;position:relative}.tl li:before{content:'';position:absolute;left:-8px;top:18px;width:13px;height:13px;border-radius:50%;background:#3A4370}.tl li.b:before{background:var(--gold)}
+.cover{display:block;width:100%;max-width:520px;margin:0 auto}.home{display:grid;gap:8px}
+.lyr{border-bottom:1px solid #2C3350;padding:12px 0}.lyr .q{font-size:20px;line-height:1.35}
+label.ck{display:flex;gap:12px;align-items:center;min-height:46px;font-size:17px}label.ck input{width:26px;height:26px;accent-color:var(--gold);flex:none}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-size:16px;text-align:center;margin:6px 0}.cal span{padding:7px 0;border-radius:9px;background:var(--pn2);color:#9FA6BF}.cal .on{background:var(--gold);color:var(--dark);font-weight:700}
+.zone{position:relative;height:200px;border-radius:20px;background:#0A0C17;overflow:hidden;touch-action:none}
+@media(min-width:860px){.cols{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}.home{grid-template-columns:1fr 1fr;align-items:center;min-height:82vh}.heard p{font-size:22px}.wide2{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}.fgrid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}}
+.calm *,.calm *:before,.calm *:after{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}
+
+.fc>.pf{width:100%}
+.steps.t6{display:grid;grid-template-columns:repeat(3,1fr)}
+h3+.stk,h3+.fgrid{margin-top:10px}
+/* η ακρόαση χωράει σε μία οθόνη κινητού */
+.aud .foot{position:static;background:none;margin-top:2px;padding-top:0}.aud .stk{gap:6px}.aud .wave{height:54px}.aud .heard{min-height:176px;gap:6px}.aud .heard p{font-size:23px;line-height:1.28;font-weight:700}.aud .heard p.old{font-size:16px;opacity:.7;font-weight:400}
+.aud .chairs{max-width:380px;gap:4px;margin:0 auto}.aud .chairb{max-width:52px}.aud .kbtn{width:min(74%,280px)}.aud .koumpi{margin-top:-4px}.aud .row{gap:8px}
+@media(max-height:760px){.aud .heard{min-height:88px}.aud .heard p{font-size:20px}.aud .heard p.old{display:none}.aud .kbtn{width:min(54%,200px)}.aud .wave{height:38px}}
+@media(min-width:860px){.aud .chairb{max-width:92px}.aud .chairs{max-width:560px}.aud .heard p{font-size:23px}}
+.fc,.fc small{overflow-wrap:anywhere}
+[hidden]{display:none!important}
+.opt.row{display:flex}
+.card .chip:not(.on){background:#161A2D}
+.toast{width:max-content}
+
+.pick4{margin-top:16px}.fgrid .fc>.pf{padding:0 4px}
+@media(max-height:760px){.rcard{width:min(42vw,160px)}.verd{margin:10px 0 8px;padding:8px 14px}.verd b{font-size:22px}}
+.f3{grid-template-columns:1fr 1fr}.f3 .btn.p{grid-column:1/-1;order:-1}.f3 .btn.g{padding:8px 10px;font-size:16px}
+/* πώς πήγαν οι ομάδες */
+.tcard{display:grid;grid-template-columns:20px 44px 1fr auto;gap:6px 10px;align-items:center;width:100%;background:var(--pn);border-radius:16px;padding:9px 12px;border:2px solid transparent;line-height:1.25}.tcard.mine{border-color:var(--gold)}.tcard[disabled]{opacity:.7}.tcard .pf.s{width:44px}.tcard .rk{font-size:24px;font-weight:900;color:var(--gold)}.tcard small{display:block;font-size:16px;color:var(--ink2)}.tav{text-align:right}.tav b{font-size:21px}.tav i{display:flex;align-items:center;justify-content:flex-end;gap:3px;font-style:normal;font-weight:700;font-size:16px}.mvu{color:#7BE0AE}.mvd{color:var(--soft)}
+.tfs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:5px}.tfs:empty{display:none}.tf{width:36px}.tf.big{width:58px;flex:none}.tf .pf{width:100%}.tf .face{border-radius:8px}.tf.out .face{filter:grayscale(1) brightness(.55)}
+.tcard .pf.s{grid-row:span 1}.tcard .tfs{grid-column:2/-1;gap:4px}.tcard .tf{width:32px}.tcard{padding:7px 12px;gap:4px 10px}
+/* καρτέλα παίκτη */
+.plab{display:inline-block;border-radius:12px;padding:2px 10px;font-size:16px;font-weight:700;line-height:1.3;background:#3A4370;color:var(--ink)}.plab.g{background:var(--gold);color:var(--dark)}.plab.u{background:#1F7A55}.plab.r{background:#93344F}
+.pcb{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;width:100%;min-height:46px;border-radius:14px;border:2px solid #3A4370;padding:7px 12px;font-size:16px;line-height:1.25;text-align:left}.pcb u{margin-left:auto;color:var(--ink2)}.pcb i,.prow i{display:inline-flex;align-items:center;gap:2px;font-style:normal;font-weight:700}
+.prow{display:grid;grid-template-columns:20px 54px 1fr auto;gap:10px;align-items:center;width:100%;padding:9px 0;border-bottom:1px solid #3A4370;line-height:1.3}.prow .pf{width:54px}.prow .rk{font-weight:900;color:var(--gold);font-size:20px}.prow small{display:block;font-size:16px;color:var(--ink2);margin-top:2px}.prow .tav i{justify-content:flex-end}
+.pboxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px;margin-top:14px}.pbox{background:var(--pn2);border-radius:14px;padding:9px 10px;line-height:1.2}.pbox span,.pbox small{display:block;font-size:16px;color:var(--ink2)}.pbox b{display:block;font-size:24px;margin:2px 0;color:var(--gold)}.pbox small{font-size:16px}
+.pline{display:block;width:100%;height:auto;margin:6px 0}.pwork{background:var(--pn2);border-radius:14px;padding:11px 14px;margin-top:12px}.pwork p{margin:2px 0}
+.prow.hd .tav b{font-size:16px}.pcb{margin-top:8px}.row>.grow>.pcb,.c>.pcb{margin-top:0}
+/* μπάρα κάτω */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:repeat(3,1fr);background:#0B0D18;border-top:1px solid #2C3350;padding:4px 10px calc(4px + env(safe-area-inset-bottom))}.nav button{display:grid;justify-items:center;gap:1px;min-height:52px;align-content:center;font-size:16px;line-height:1.1;color:#9FA6BF}.nav button.on{color:var(--gold);font-weight:700}
+.hasnav #app{padding-bottom:calc(76px + env(safe-area-inset-bottom))}.hasnav .foot{bottom:calc(60px + env(safe-area-inset-bottom));padding-bottom:10px}.hasnav .toast{bottom:150px}
+@media(min-width:860px){.nav{left:50%;transform:translateX(-50%);max-width:480px;border-radius:18px 18px 0 0}}
+/* κάρτα τραγουδιού */
+.scard{position:relative;background:var(--pn);border-radius:18px;overflow:hidden}.scm{display:grid;grid-template-columns:48px 1fr;gap:8px 12px;width:100%;padding:13px 14px 13px 12px;align-items:center;border-left:5px solid var(--g)}.sci{width:48px;height:48px;border-radius:12px;background:var(--g);color:#fff;display:grid;place-items:center}.sct{padding-right:50px;line-height:1.2}.sct b{font-size:20px;display:block}.sct small{font-size:16px;color:var(--ink2)}
+.scs{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:16px;line-height:1.3;color:var(--ink2)}.st5{display:flex;gap:1px}.st5 i{color:#ffffff26;line-height:0}.st5 i.on{color:var(--gold)}
+.sctg{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}.sctg em{font-style:normal;font-size:16px;font-weight:700;border-radius:10px;padding:1px 9px;background:#ffffff1f}.sctg .g{background:var(--gold);color:var(--dark)}.sctg .r{background:#93344F}.sctg .u{background:#1F7A55}
+.scp{position:absolute;right:12px;top:14px;width:46px;height:46px;border-radius:50%;background:#ffffff1f;display:grid;place-items:center}
+.pred{grid-column:1/-1;font-size:16px;line-height:1.3}.pred b{font-size:18px}.pred.big2{background:var(--pn2);border-radius:14px;padding:10px 14px}.pred.big2 b{font-size:24px;color:var(--gold)}.ptr{position:relative;height:9px;border-radius:5px;background:#ffffff1f;margin-top:5px;overflow:hidden}.ptr i{position:absolute;top:0;bottom:0;border-radius:5px;background:linear-gradient(90deg,var(--soft),var(--gold));transition:left .3s,width .3s}
+.gfl{display:flex;gap:7px;overflow-x:auto;padding-bottom:6px}.gfl button{flex:none;display:inline-flex;gap:6px;align-items:center;min-height:44px;padding:6px 13px;border-radius:22px;background:var(--pn2);border:2px solid var(--g,#4C567F);font-size:16px;white-space:nowrap}.gfl button.on{background:var(--g,var(--gold));color:#fff;font-weight:700}
+.who{display:flex;gap:12px;align-items:center}.who .pcb{margin-top:0}
+/* πρόβα και σκηνή */
+.hleft{text-align:right;color:var(--gold);font-weight:900;font-size:36px;line-height:1}.hleft small{display:block;font-size:16px;font-weight:400;color:var(--ink2)}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:6px;margin:8px 0}.tabs button{text-align:center;border-radius:14px;padding:6px 4px;background:var(--pn2);border:2px solid transparent;font-size:16px;line-height:1.2}.tabs .pf{width:52px;margin:0 auto 4px}.tabs .on{border-color:var(--gold)}.tabs small{display:block;color:var(--ink2);font-size:16px}
+.hrs{margin:10px 0}.hr{display:flex;align-items:center;gap:8px;min-height:58px;border-bottom:1px solid #2C3350;line-height:1.2}.hr small{display:block;font-size:16px;color:var(--ink2)}.hr.best .gn{background:var(--gold);color:var(--dark)}.hn{width:20px;text-align:center;font-size:20px}
+.gn{flex:none;min-width:44px;text-align:center;font-weight:700;border-radius:10px;padding:2px 7px;background:#ffffff14;font-size:16px}.gn.up{color:#8BE3B4}.gn.dn{color:var(--soft)}
+.abil,.sopt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border-radius:16px;padding:12px 14px;line-height:1.25;background:var(--pn);border:2px solid transparent}.abil{border-color:var(--gold);margin:12px 0}.abil>span:first-child{color:var(--gold)}.abil small,.sopt small{display:block;font-size:16px;color:var(--ink2)}.abil em,.sopt em{font-style:normal;font-size:16px;color:var(--ink2);white-space:nowrap}.abil.on{background:var(--gold);color:var(--dark)}.abil.on *{color:var(--dark)}.sopt.on{border-color:var(--gold);background:#EDB84C1f}
+.steps.t5{display:grid;grid-template-columns:repeat(3,1fr)}
+/* γιατί */
+.prts{display:grid;gap:0;margin-top:10px}.prt{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #ffffff14;font-size:16px;line-height:1.3}.prt.up b{color:#8BE3B4}.prt.dn b{color:var(--soft)}.bigsc{font-size:28px;font-weight:900;color:var(--gold)}
+/* σχέδιο */
+.pli{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;flex:none;background:#C9503F}.pli.love{background:#C04A78}.pli.diff{background:#3F86A8}
+.plg{display:grid;gap:8px;margin:12px 0}.plg>div,.pbx{display:flex;gap:12px;align-items:center;line-height:1.25}.plg small,.pbx small{display:block;font-size:16px;color:var(--ink2)}.pbx{align-items:flex-start;background:var(--pn2);border-radius:14px;padding:12px;margin:8px 0}
+.plr{padding:12px 0;border-top:1px solid #2C3350;line-height:1.25}.pls{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.pls button{display:grid;justify-items:center;gap:2px;min-height:62px;align-content:center;border-radius:14px;background:var(--pn2);border:2px solid transparent;font-size:16px;padding:6px 2px;line-height:1.15}.pls i{font-style:normal;font-size:16px;color:var(--ink2)}.pls .on{border-color:var(--gold);background:#EDB84C22}
+
+/* πιο ήσυχη σκηνή: οι λάμπες μένουν μόνο στην αρχή */
+.hasnav .bulbs{height:4px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7}.hasnav .bulbs:after{display:none}
+/* κάθε φάση έχει το δικό της χρώμα */
+body{transition:background-color .6s}
+body[data-ph=blind]{--bg1:#171B31;--pn:#21263F;--pn2:#161A2D}
+body[data-ph=battle],body[data-ph=knock]{--bg1:#301A24;--bg2:#120B10;--pn:#3A2430;--pn2:#271720}
+body[data-ph=playoffs],body[data-ph=cross]{--bg1:#132B30;--bg2:#081114;--pn:#1E383E;--pn2:#13262B}
+body[data-ph=live]{--bg1:#2A1C40;--bg2:#0F0A19;--pn:#33264A;--pn2:#221833}
+body[data-ph=final]{--bg1:#3A2A12;--bg2:#130D06;--pn:#43331C;--pn2:#2C2011}
+.nav,.foot{--b:var(--bg2)}.nav{background:var(--bg2);border-color:#ffffff1f}.foot{background:linear-gradient(transparent,var(--bg2) 26px)}
+.hr,.prt,.plr,.prow{border-color:#ffffff1a}.dlg>div{background:var(--pn2)}.ib{background:#ffffff14}.card .chip:not(.on){background:#ffffff14}
+.mtg{display:inline-block;font-style:normal;font-size:16px;color:var(--gold)}
+.dlg .l3{font-size:19px;padding:6px 18px 6px 13px}
+.f2{grid-template-columns:1fr 1.25fr}.f2 .btn{padding:8px 12px;font-size:16px}.f2 .btn.p:first-child{order:2}.aud .f2{grid-template-columns:1fr}
+.fgrid .fc small{letter-spacing:-.4px;margin:0 -4px}
+/* η φωνή σαν φως */
+.rb{display:block;width:100%;height:clamp(130px,25vh,230px);border-radius:16px;background:linear-gradient(#ffffff08,#00000030);transition:box-shadow .5s}.rb.glow{box-shadow:0 0 34px #EDB84C88}.rb.fail{box-shadow:0 0 22px #E8606E66}
+.ainf{margin-bottom:4px}.agen{display:inline-flex;align-items:center;gap:7px;background:var(--g);color:#fff;border-radius:12px;padding:3px 11px;font-weight:700;font-size:16px}.atim{font-weight:700;font-size:16px}.needl{margin:0 0 6px;line-height:1.3}.needl b{color:var(--gold)}.needl b.hit{background:var(--gold);color:var(--dark);border-radius:8px;padding:0 7px}
+.aline{min-height:44px;margin:6px 0;font-size:17px;line-height:1.28;font-weight:600;display:grid;align-items:center}
+.lgd{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.lgd>div{display:flex;gap:9px;align-items:center;background:var(--pn);border-radius:14px;padding:8px 10px;line-height:1.15;font-size:17px}.lgd small{display:block;font-size:16px;color:var(--ink2)}.lgd svg{flex:none}
+.curt{display:block;width:100%;text-align:center;padding-top:5vh}.curt svg{width:100%;border-radius:18px;display:block}.cur{transition:none}.cur.l{animation:cl 1.1s .9s cubic-bezier(.6,0,.2,1) both}.cur.r{animation:cr 1.1s .9s cubic-bezier(.6,0,.2,1) both}@keyframes cl{to{transform:translateX(-150px)}}@keyframes cr{to{transform:translateX(150px)}}.walk{animation:wk 1.7s ease-out both}@keyframes wk{from{transform:translateX(120px)}}
+/* η μάχη */
+.arn{display:grid;gap:7px;margin:10px 0}.abr{display:flex;gap:10px;align-items:center;line-height:1.2;border-radius:14px;padding:5px 8px;background:var(--pn2);border:2px solid transparent}.abr .pf.s{width:40px}.abr.lead{border-color:var(--gold)}.abt{height:14px;border-radius:7px;background:#ffffff1a;overflow:hidden;margin-top:4px}.abt i{display:block;height:100%;border-radius:7px;background:#7C86A8;transition:width .7s cubic-bezier(.2,.9,.3,1.1)}.abr.me .abt i{background:var(--gold)}.abr.up{animation:abu .5s}.abr.dn{animation:abd .4s}@keyframes abu{40%{transform:scale(1.03)}}@keyframes abd{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.bub{display:flex;gap:10px;align-items:flex-start;min-height:62px}.bub p{margin:0;background:var(--pn);border-radius:4px 16px 16px 16px;padding:9px 13px;font-size:17px;line-height:1.35}.bub .pf.s{width:44px}
+body:has(.aud) .bulbs{height:4px}body:has(.aud) .bulbs:after{display:none}
+.vs{position:relative;margin-top:4px}.vs .chairs{padding:2px 0}.vs .riv{position:absolute;inset:0;min-height:0;opacity:0;pointer-events:none;transition:opacity .2s;background:#5A2A43}.vs .riv.on{opacity:1}.vs .riv.hot2{background:#93344F}
+.aud .row .btn.s{padding:7px 12px}.aud .kbtn{width:min(60%,230px)}.aud .foot{margin-top:0}.aud .foot .stk{gap:4px}
+@media(max-height:700px){.rb{height:118px}.aline{font-size:16px;min-height:42px;margin:3px 0}}
+@media(min-height:800px){.aud .chairb{max-width:66px}.aud .kbtn{width:min(74%,280px)}}
+
+/* ---------- κοινά με τα άλλα παιχνίδια ---------- */
+.home{position:relative}
+.allg,.gear{position:absolute;top:10px;z-index:4;width:50px;height:50px;border:3px solid #fff;border-radius:15px;overflow:hidden;box-shadow:0 5px 0 #07091a}
+.allg{left:0;display:block}.allg img{display:block;width:100%;height:100%}.gear{right:0;display:grid;place-items:center;background:#1d1033;color:#fff}.allg:active,.gear:active{transform:translateY(5px);box-shadow:none}
+.logoi{font-size:0;line-height:0;margin:-34px auto 4px;position:relative}.logoi img{display:block;width:min(74vw,320px);height:auto}
+.home .cover{max-width:330px;width:78%}.home.fr .cover{width:min(56%,30vh)}
+.intr{font-size:17px;line-height:1.45;margin:0 0 4px}
+.mnb{flex:none}.top.only{padding-bottom:0}.top>.mnb:only-child{margin-left:auto}
+/* το όνομα κάτω από την καρέκλα ανεβαίνει ίσια, χωρίς να γλιστράει από το πλάι */
+.cap3{left:0;transform:none;margin-left:calc(50% - min(46vw,210px))}
+/* iPhone: τίποτα κάτω από το ρολόι ή τη γραμμή */
+body{padding-top:env(safe-area-inset-top)}.dlg{padding-top:calc(18px + env(safe-area-inset-top));padding-bottom:calc(18px + env(safe-area-inset-bottom))}.toast{bottom:calc(92px + env(safe-area-inset-bottom))}
+@media(max-height:720px) and (max-width:859px){.home.fr .cover{width:min(44%,24vh)}.logoi img{width:min(58vw,240px)}.intr{font-size:16px;line-height:1.38}}
+@media(min-width:860px){.home .cover,.home.fr .cover{width:100%;max-width:min(520px,70vh)}.logoi{margin:0 0 14px}.logoi img{width:min(420px,46vh)}.intr{font-size:19px;line-height:1.5}.allg,.gear{top:18px}}
