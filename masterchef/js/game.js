@@ -386,7 +386,7 @@ const T=['skt','Παράλειψη, χωρίς πλεονέκτημα'],C=['skc'
 add('test',()=>T);add('play',()=>T);add('quiz',()=>S.prac?null:T);add('cm',()=>C);add('cmp',()=>C);add('lrn',()=>S.lr.to==='watch'?null:S.lr.to==='cmp'?C:T);
 Object.assign(A,{skt:()=>{S.ms=0;S.po=[];S.prac=0;A.pk('none')},skc:()=>{S.prac=0;mgStop();cmDone(.5)}})}
 /* ---------- μεταφορά προόδου ---------- */
-const SITE='https://pareastuff.github.io/masterchef/',MVK=[KEY,HALL,'masterchef-chef','masterchef-learn','masterchef-past'];
+const SITE='https://pareastuff.gr/masterchef/',MVK=[KEY,HALL,'masterchef-chef','masterchef-learn','masterchef-past'];
 let MV=null;
 const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},u64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const pipe=async(u,s)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(s)).arrayBuffer());
