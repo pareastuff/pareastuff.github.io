@@ -214,3 +214,9 @@ html.nomo *,html.nomo *::before,html.nomo *::after{animation:none!important;tran
 button:not(:disabled):hover{filter:brightness(1.07)}
 }
 .pad>.tb{padding-left:0;padding-right:0}
+
+/* Μενού σε κάθε οθόνη */
+#nav{grid-template-columns:repeat(5,1fr)}
+.mb4{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:12px;background:#ffffff24;color:#fff;border:0}.mb4 svg{width:24px;height:24px}.lv2 .mb4{margin-left:10px}
+#mb{position:absolute;top:72px;right:12px;z-index:6}#mb[hidden]{display:none}#mb .mb4{background:var(--ink);border:2px solid #fff}
+@media (min-width:1000px) and (min-height:520px){#nav{grid-template-columns:1fr}}
