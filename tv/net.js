@@ -11,10 +11,10 @@ async function start(){if(db)return uid;
   if(!au.currentUser)await au.signInAnonymously();
   uid=au.currentUser.uid;db=firebase.database();db.goOnline();db.ref('.info/serverTimeOffset').on('value',s=>off=s.val()||0);return uid}
 const AB='ΑΒΓΔΕΖΗΘΚΛΜΝΞΠΡΣΤΦΧΨΩ',LA='ABGDEZHQKLMNJPRSTFXYW';
-/* ο κωδικός γράφεται με ελληνικά ή λατινικά, το ίδιο είναι */
-const code=()=>Array.from(crypto.getRandomValues(new Uint8Array(5)),x=>LA[x%LA.length]).join('');
-const show=c=>[...c].map(x=>AB[LA.indexOf(x)]||x).join('');
-const read=s=>[...String(s||'').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')].map(x=>{const i=AB.indexOf(x);return i>=0?LA[i]:LA.includes(x)?x:''}).join('').slice(0,5);
+/* ο κωδικός: 5 αριθμοί */
+const code=()=>String(10000+crypto.getRandomValues(new Uint32Array(1))[0]%90000);
+const show=c=>c;
+const read=s=>String(s||'').replace(/\D/g,'').slice(0,5);
 /* ίδιο όνομα με άλλους τόνους ή κεφαλαία = ίδιος άνθρωπος */
 const norm=s=>String(s||'').trim().toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ');
 /* αλλαγές σε σχέση με μια πλήρη οθόνη: στέλνουμε μόνο ό,τι άλλαξε */
