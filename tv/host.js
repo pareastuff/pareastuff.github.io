@@ -82,7 +82,7 @@ function route(z){const ph=S.phase,o2=!z&&$('ov2').classList.contains('show'),o1
   case'chase':{const C=G,P_=C.P&&C.P[C.pi],i=P_?P_.i:-1,f=C.ph;if(f==='hand'||f==='money')return{judge:1,play:[i],hide:'.chans,.chmk',big:1};
     if(['chhand','chq','chlock'].includes(f))return{p:[C.cid],sec:1,tv:'Ο Κυνηγός απαντάει κρυφά…'};if(f==='offers'||f==='duel')return{p:[i]};
     if(f==='fteam')return{judge:1,play:C.F.team,hide:'.chans,.chmk',big:1};if(f==='fchase')return{judge:1,play:C.F.push?C.F.team:[C.cid],hide:'.chans:not(.bad),.chmk',big:1};return{}}
-  case'ppz':{const c=G.cur;if(G.ph==='hand')return{p:[c.who],sec:1};if(G.ph==='go')return c.kind==='do'?{judge:1,play:[c.who]}:{p:[c.who],sec:1,full:1,hide:'.pzword,.pzforb,.pzwsm,.pztools,.chmk'};
+  case'ppz':{const c=G.cur;if(G.ph==='hand')return{p:[c.who],sec:1};if(G.ph==='go')return c.kind==='do'?{judge:1,play:[c.who],hide:'.chmk'}:{p:[c.who],sec:1,full:1,hide:'.pzword,.pzforb,.pzwsm,.pztools,.chmk'};
     const t=S.p.map((p,i)=>i).filter(i=>G.tm[i]===G.T);if(['roll','land','cat','swapc'].includes(G.ph))return{p:c&&G.ph==='cat'?[c.who]:t};if(G.ph==='steal')return{p:[c.who]};return{}}
   case'lift':{const f=G.ph;if(G.mode==='duel'&&(f==='dhand'||f==='q'))return{p:[lfWho()],sec:1,full:1,hide:'.trthand button,.lfx'};if(G.mode==='surv'&&f==='q')return{mine:d('sv','i')};if(f==='aud')return{mine:d('av','i')};return{p:[G.mode==='surv'?-1:G.mode==='duel'&&f==='deck'?G.pairs[G.di][0]:G.pi]}}
   case'bach':{const f=G.ph,B=G.B;if(['grpH','grpV','cerH','cerS','chemH','chemB','decH','dec'].includes(f))return{p:[B],sec:1,tv:nm_(B)+' αποφασίζει κρυφά… 🌹'};if(f==='chemH2'||f==='chemS')return{p:[G.ct],sec:1,tv:nm_(G.ct)+' μαντεύει κρυφά… 💞'};
@@ -105,17 +105,18 @@ function poll(){if($('ov2').classList.contains('show')||$('ov').classList.contai
   else if(ph==='us'){const U=S.us,it=U.plan&&U.plan[U.k];if(U.st==='play'&&it&&/^(who|lie|hot)$/.test(it.r)){const own=it.r==='who'?it.o:it.x,k='us'+U.k+it.r+(it.n||0);
     if(!it.rev)o={key:k,who:it.r==='who'?S_():S_().filter(i=>i!==own),ask:it.r==='who'?'Ποιος το είπε;':it.r==='lie'?'Αλήθεια ή ψέμα;':'Τι απάντησε;',opts:it.r==='who'?S_().map(i=>[String(i),nm_(i)]):it.r==='lie'?[['1','✅ Αλήθεια'],['0','🤥 Ψέμα']]:it.opts.map(v=>[v,v]),skip:it.r==='who'?own:null};
     else o={key:k,who:[],after:A=>{if(it._pl||!Object.keys(A).length)return;it._pl=1;it.sel=S_().filter(i=>i!==own&&A[i]!=null&&(it.r==='who'?+A[i]===own:it.r==='lie'?(A[i]==='1')===!!it.truth:usNorm(A[i])===usNorm(it.v)));usRender()}}}}
-  else if(ph==='lsb'){const L=S.lsb,m=L.m;if(L.st==='vote'&&L.vote==='quick'&&m){let w=S_().filter(i=>i!==m.a&&i!==m.b);if(!w.some(has))w=S_();o={key:'ls'+m.a+'-'+m.b+'-'+L.hist.length,who:w,ask:'Ποιος κέρδισε;',opts:[[String(m.a),'👑 '+nm_(m.a)],[String(m.b),'👑 '+nm_(m.b)]],
+  else if(ph==='lsb'){const L=S.lsb,m=L.m;if((L.st==='perf'||L.st==='song')&&m){const w=S_().filter(i=>i!==m.a&&i!==m.b);if(w.some(has))o={key:'lv'+m.a+'-'+m.b+'-'+L.hist.length,who:w,live:1,ask:'Ποιον στηρίζεις;',opts:[[String(m.a),nm_(m.a)],[String(m.b),nm_(m.b)]]}}
+    if(L.st==='vote'&&L.vote==='quick'&&m){let w=S_().filter(i=>i!==m.a&&i!==m.b);if(!w.some(has))w=S_();o={key:'ls'+m.a+'-'+m.b+'-'+L.hist.length,who:w,ask:'Ποιος κέρδισε;',opts:[[String(m.a),'👑 '+nm_(m.a)],[String(m.b),'👑 '+nm_(m.b)]],
     end:A=>{const c=[m.a,m.b].map(x=>Object.values(A).filter(v=>+v===x).length);PL.txt=nm_(m.a)+' '+c[0]+' - '+c[1]+' '+nm_(m.b);if(c[0]!==c[1]&&w.every(has))setTimeout(()=>{if(L.st==='vote'&&L.m===m){lsbFinishMatch(c[0]>c[1]?m.a:m.b);snd('win');lsbRender()}},1800)}}}}
   else if(ph==='trt'){const T=S.trt;if(T.st==='mis'&&!T.ms.show)o={buzz:1,who:T.alive||S_()}}
   else if(ph==='bb'){const B=S.bb;if(B.st==='hoh'&&!B.hq.show)o={buzz:1,who:B.alive||S_()}}
   if(!o)return null;if(o.buzz&&!o.key)o.key=ph+hash((roots()[0]||{}).innerText?roots().map(e=>[...e.querySelectorAll('p,h2')].map(x=>x.textContent).join('|')).join():'');
-  if(PL.key!==o.key){PL.key=o.key;PL.ans={};PL.first=-1;PL.txt='';PL.fin=0}
+  if(PL.key!==o.key){const lv=PL.key==='lv'+o.key.slice(2)&&/^ls/.test(o.key)?PL.ans:{};PL.key=o.key;PL.ans=lv;PL.first=-1;PL.txt='';PL.fin=0}
   o.on=o.who.filter(has);o.n=o.on.filter(i=>PL.ans[i]!=null).length;return o}
-const pollFor=(o,i)=>o&&o.who.includes(i)&&(o.buzz?PL.first<0:PL.ans[i]==null);
-const pollH=o=>o.buzz?'<div class="tvmine"><button class="tvbz" data-poll="1">✋ Το ξέρω!</button></div>':`<div class="tvpoll"><h2>${tx(o.ask)}</h2>${o.opts?`<div class="tvmine">${o.opts.map(([v,l])=>`<button class="tvop" data-poll="${at(v)}">${tx(l)}</button>`).join('')}</div>`:'<input data-pin maxlength="60" autocomplete="off" placeholder="Η απάντησή μου"><button class="tvop" data-poll="">Κλείδωσε 🔒</button>'}</div>`;
+const pollFor=(o,i)=>o&&o.who.includes(i)&&(o.live?true:o.buzz?PL.first<0:PL.ans[i]==null);
+const pollH=(o,i)=>o.buzz?'<div class="tvmine"><button class="tvbz" data-poll="1">✋ Το ξέρω!</button></div>':`<div class="tvpoll"><h2>${tx(o.ask)}</h2>${o.opts?`<div class="tvmine">${o.opts.map(([v,l])=>`<button class="tvop${o.live&&PL.ans[i]===v?' on':''}" data-poll="${at(v)}">${tx(l)}</button>`).join('')}</div>`:'<input data-pin maxlength="60" autocomplete="off" placeholder="Η απάντησή μου"><button class="tvop" data-poll="">Κλείδωσε 🔒</button>'}</div>`;
 function pollIn(i,v,key){const o=poll();if(!o||o.key!==key||!pollFor(o,i))return;v=String(v||'').slice(0,60);if(!o.buzz&&!v.trim())return;if(o.buzz){PL.first=i;snd('tvbuzz')}else PL.ans[i]=v;kick(1)}
-const pollT=o=>o.buzz?(PL.first>=0?'✋ '+nm_(PL.first)+' το ξέρει!':''):PL.txt?PL.txt:o.who.length?'Απάντησαν '+o.n+' από '+o.on.length:'';
+const pollT=o=>o.live?'':o.buzz?(PL.first>=0?'✋ '+nm_(PL.first)+' το ξέρει!':''):PL.txt?PL.txt:o.who.length?'Απάντησαν '+o.n+' από '+o.on.length:'';
 /* ---------- από την οθόνη σε κείμενο ---------- */
 const im={},cvs=new WeakMap();let imN=0;
 const hash=s=>{let a=5381,b=52711;for(let i=0;i<s.length;i+=s.length>4000?7:1){const c=s.charCodeAt(i);a=a*33^c;b=b*31^c;a|=0;b|=0}return(a>>>0).toString(36)+(b>>>0).toString(36)+s.length.toString(36)};
@@ -169,8 +170,8 @@ function build(){const L=live(),me=myI(),out={},pv=par();let R={},tv,cover=null;
     if(!R.judge&&ok.includes(i))return{h:page({act:1,els,hide:R.sec?null:R.hide}),els,m:{k:R.sec?'sec':'turn'}};
     return{m:{k:'wait'}}};
   const pl=S.p&&S.phase!=='menu'&&S.phase!=='setup'?poll():null;if(pl){if(pl.after)setTimeout(()=>pl.after(PL.ans),0);else if(pl.end&&pl.on.length&&pl.n>=pl.on.length&&pl.on.length===pl.who.length&&!PL.fin){PL.fin=1;setTimeout(()=>{pl.end(PL.ans);kick()},300)}
-    else if(pl.end&&S.phase==='lsb'&&pl.n>=pl.on.length&&!PL.fin){PL.fin=1;pl.end(PL.ans)}const t=pollT(pl);if(t)tv.m={k:'bar',who:[],x:t}}
-  for(const x of L)if(x.u!==uidMe)out[x.u]=pollFor(pl,x.i)&&!(R.p&&R.p.includes(x.i))?{h:pollH(pl),m:{k:pl.buzz?'buzz':'pick',key:pl.key}}:pl&&pl.who.includes(x.i)&&!pl.buzz?{m:{k:'done',n:pl.n,of:pl.on.length}}:mk(x.u,x.i);
+    else if(pl.end&&S.phase==='lsb'&&pl.n>=pl.on.length&&!PL.fin){PL.fin=1;pl.end(PL.ans)}if(pl.live){const o=pl.opts.map(x=>x[0]);tv.v=o.map(k=>Object.values(PL.ans).filter(v=>v===k).length)}const t=pollT(pl);if(t)tv.m={k:'bar',who:[],x:t}}
+  for(const x of L)if(x.u!==uidMe)out[x.u]=pollFor(pl,x.i)&&!(R.p&&R.p.includes(x.i))?{h:pollH(pl,x.i),m:{k:pl.buzz?'buzz':'pick',key:pl.key}}:pl&&pl.who.includes(x.i)&&!pl.buzz?{m:{k:'done',n:pl.n,of:pl.on.length}}:mk(x.u,x.i);
   if(base.g==='how')for(const u in out)out[u]={m:{k:'hw',t:PHN[howG]||''}};
   paintPoll(pl&&pollFor(pl,me)&&!pres?pl:null);
   if(!nat&&((R.sec&&ok.length&&!ok.includes(me))||pres)){const v=pres?mk('',me):{m:{k:'wait'}};cover={...v,els:v.els?v.els:[],own:1,sg,who:pres?(L.find(x=>x.u===pres)||{}).n:ok.map(nm_).join(', '),why:pres?'judge':'sec'}}
@@ -178,7 +179,9 @@ function build(){const L=live(),me=myI(),out={},pv=par();let R={},tv,cover=null;
   if(R.sec&&ok.length&&!ok.includes(me)&&!nat){const b=roots().flatMap(r=>[...r.querySelectorAll('button')]).find(b=>/^\s*(Είμαι (ο|η|ο\/η)\s|Είμαι ο|Είμαι η)/.test(b.textContent)&&vis(b));if(b){fin(base,{h:'',m:tv.m&&tv.m.k==='hand'?tv.m:{k:'hand',t:R.tv,who:ok.map(nm_)}},Object.fromEntries(L.filter(x=>x.u!==uidMe).map(x=>[x.u,{m:{k:'wait'}}])),cover);const y=scrollY;setTimeout(()=>{b.isConnected&&b.click();scrollTo(0,y)},0);return}}
   return fin(base,tv,out,cover)}
 const PGRND_=()=>{try{if(S.phase==='wl')renderWL();else if(S.phase==='ntm')renderNT();else if(S.phase==='us'){if(S.us.st==='pass'||S.us.st==='fill'||S.us.st==='play')usRender()}else if(PGRND[S.phase])PGRND[S.phase]()}catch(e){}};
-function fin(base,tv,out,cover){const ps=S.p&&S.phase!=='menu'&&S.phase!=='setup'?S.p.map((p,i)=>({n:p.n,on:has(i)?1:0})):live().map(x=>({n:x.n,on:1}));
+/* όνομα, σκορ και πρόσωπο του καθενός, για τις διατάξεις της μεγάλης οθόνης */
+const pinf=(p,i)=>{const o={n:p.n,on:has(i)?1:0};try{const g=S.phase==='game',d=document.createElement('div');d.innerHTML=faceAny(p.n,i,60);const e=d.firstChild,m=e.querySelector('img');o.k=e.style.getPropertyValue('--k');if(m)o.f=pic(m.getAttribute('src'));else o.l=e.textContent;if(g||['cplay','hub'].includes(S.phase))o.s=p.s||0;if(g){o.pc=FLCOL[i%FLCOL.length];if(i===S.turn)o.t=1}}catch(e){}return o};
+function fin(base,tv,out,cover){const ps=S.p&&S.phase!=='menu'&&S.phase!=='setup'?S.p.map((p,i)=>pinf(p,i)):live().map(x=>({n:x.n,on:1}));
   stage.send({...base,...tv,p:ps});
   for(const u in out){const v=out[u];views[u]=views[u]||[];const w={els:v.els||[],par:v.par};let O=outs[u]=outs[u]||new TVNet.Out(room.child('c/'+u));
     const o={...base,h:v.h||'',m:v.m||null};const prev=views[u][views[u].length-1];const same=O.last&&prev&&O.last===JSON.stringify({...o,v:prev.v});w.v=same?prev.v:(prev?prev.v+1:1);if(same)prev.els=w.els;else{views[u].push(w);if(views[u].length>4)views[u].shift();O.send({...o,v:w.v})}}
@@ -210,7 +213,7 @@ function runPar(i,s,a,fl){const p=par();if(!p||!p.who.includes(i)||p.isDone(i)||
 const CV=document.createElement('div');CV.id='tvCover';CV.className='hide';CV.setAttribute('role','dialog');
 const BAR=document.createElement('button');BAR.id='tvBar';BAR.type='button';
 const PB=document.createElement('div');PB.id='tvPollB';PB.className='hide';let pbK='';
-function paintPoll(o){const h=o?pollH(o):'';if(h+PL.key===pbK)return;pbK=h+PL.key;PB.innerHTML=h;PB.classList.toggle('hide',!o);document.body.style.paddingBottom=o?PB.offsetHeight+20+'px':''}
+function paintPoll(o){const h=o?pollH(o,myI()):'';if(h+PL.key===pbK)return;pbK=h+PL.key;PB.innerHTML=h;PB.classList.toggle('hide',!o);document.body.style.paddingBottom=o?PB.offsetHeight+20+'px':''}
 PB.addEventListener('click',e=>{const b=e.target.closest('[data-poll]');if(b){const i=PB.querySelector('[data-pin]');pollIn(myI(),i?i.value:b.dataset.poll,PL.key)}});
 let cEls=[],cPar=null,cSg='',cKey='';
 function paintCover(c){document.documentElement.classList.toggle('tvcov',!!c);if(!c){CV.classList.add('hide');cKey='';return}CV.classList.remove('hide');cEls=c.els||[];cPar=c.par!=null?c.par:null;cSg=c.sg||'';let h='';
