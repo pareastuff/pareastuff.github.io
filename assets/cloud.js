@@ -15,7 +15,7 @@ const pack=async s=>{const u=new TextEncoder().encode(s);return self.Compression
 const unpack=async s=>{const u=un(s.slice(2));return new TextDecoder().decode(s[0]==='g'?await pipe(u,new DecompressionStream('gzip')):u)};
 const js=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error('net'));document.head.append(s)});
 const load=()=>ready=ready||(async()=>{if(!self.firebase){await js('assets/fb/app.js');await Promise.all([js('assets/fb/auth.js'),js('assets/fb/database.js')])}firebase.initializeApp(CLOUD);au=firebase.auth();au.languageCode='el';db=firebase.database();db.goOffline();
-  await new Promise(ok=>{let f=1;au.onAuthStateChanged(u=>{me=u;if(f){f=0;ok()}btn_()})})})().catch(e=>{ready=null;throw e});
+  await new Promise(ok=>{let f=1;au.onAuthStateChanged(u=>{me=u&&!u.isAnonymous?u:null;if(f){f=0;ok()}btn_()})})})().catch(e=>{ready=null;throw e});
 const at=p=>db.ref('u/'+me.uid+(p?'/'+p:''));
 const slow=(p,ms=25000)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error('net')),ms))]);
 const base=()=>{const L=J('seira-cloud',{});return L.u===me.uid?L:{u:me.uid,g:{},n:''}};
@@ -28,8 +28,8 @@ async function pull(id,r,L){let s='';if(r.h){const v=(await slow(at('s/'+id).get
 async function mine(L){const v=safe(()=>null)||(await slow(at('me').get())).val(),R=v?safe(()=>JSON.parse(v),{}):{},o=J('seira-open',{}),s=st(),u=(a,b)=>[...new Set([...(a||[]),...(b||[])])];
   const tro=u(J('seira-tro',[]),R.tro),op={...o};for(const k in R.open||{})op[k]=Math.max(op[k]||0,R.open[k]);const S={rolls:Math.max(s.rolls||0,(R.st||{}).rolls||0),days:Math.max(s.days||0,(R.st||{}).days||0)};
   const lp=J('seira-pawn'),pawn=!lp||L.pw&&JSON.stringify(lp)===L.pw?R.pawn||lp:lp,n=L.nn||R.n||(me.displayName||'').split(' ')[0]||'Παίκτης';
-  JS('seira-tro',tro);JS('seira-open',op);JS('seira-st',S);if(pawn){JS('seira-pawn',pawn);L.pw=JSON.stringify(pawn)}L.n=n;delete L.nn;JS('seira-cloud',L);
-  const w=JSON.stringify({n,tro:[...tro].sort(),open:op,st:S,pawn:pawn||null});if(w!==v)await slow(at('me').set(w))}
+  const lf=J('seira-fav'),fav=!lf||L.fv&&JSON.stringify(lf)===L.fv?R.fav||lf:lf;if(fav){JS('seira-fav',fav);L.fv=JSON.stringify(fav)}JS('seira-tro',tro);JS('seira-open',op);JS('seira-st',S);if(pawn){JS('seira-pawn',pawn);L.pw=JSON.stringify(pawn)}L.n=n;delete L.nn;JS('seira-cloud',L);
+  const w=JSON.stringify({n,tro:[...tro].sort(),open:op,st:S,pawn:pawn||null,fav:fav||null});if(w!==v)await slow(at('me').set(w))}
 /* ---- συγχρονισμός ---- */
 function sync(loud){if(!me)return Promise.resolve();if(run)return run;run=(async()=>{note='Ελέγχω…';show();let came=[],sent=0,ask=[];
   try{db.goOnline();const L=base(),M=(await slow(at('m').get())).val()||{};await mine(L);
@@ -50,8 +50,10 @@ const choose=(id,r)=>new Promise(ok=>{open_('Ποια κρατάμε;',`<div cla
   let d=0;const end=k=>{if(d)return;d=1;$('dlg').removeEventListener('close',no);if(k)$('dlg').close();ok(k)},no=()=>end('');$('dlg').addEventListener('close',no);document.querySelectorAll('.pcl .op').forEach(b=>b.onclick=()=>end(b.dataset.k))});
 /* ---- οθόνες ---- */
 const G='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45 24.500c0-1.600-.1-2.800-.4-4H24v7.500h12c-.2 2-1.500 4.900-4.400 6.900l6.800 5.200c4-3.700 6.600-9.200 6.600-15.600Z"/><path fill="#34A853" d="M24 46c5.900 0 10.900-2 14.500-5.300l-6.900-5.300c-1.800 1.300-4.300 2.200-7.600 2.200-5.800 0-10.700-3.800-12.500-9.100l-7.100 5.500C8 41.100 15.400 46 24 46Z"/><path fill="#FBBC05" d="M11.500 28.500c-.5-1.400-.7-2.900-.7-4.500s.3-3.100.7-4.500L4.400 14C2.900 17 2 20.400 2 24s.9 7 2.400 10l7.100-5.500Z"/><path fill="#EA4335" d="M24 10.400c4.100 0 6.900 1.800 8.500 3.300l6.100-6C34.900 4.200 29.900 2 24 2 15.400 2 8 6.900 4.400 14l7.100 5.500c1.800-5.300 6.700-9.100 12.500-9.100Z"/></svg>';
-const PER='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="13" r="8" fill="#ffcd38" stroke="#1d1033" stroke-width="4"/><path d="M5 36Q6 24 20 24T35 36Z" fill="#ff4f6d" stroke="#1d1033" stroke-width="4" stroke-linejoin="round"/></svg>';
-let up=0;const btn_=()=>{const b=$('me');if(!b)return;b.hidden=!CLOUD;b.innerHTML=PER+(me?`<span>${H(base().n||'Το προφίλ σου')}</span>`:'<span>Φτιάξε προφίλ</span>')};
+let up=0;const btn_=()=>{if(D)drawBar()};
+const name=()=>{const L=J('seira-cloud',{});return CLOUD&&J('seira-cloud-on',0)?L.n||'Το προφίλ σου':''};
+/* επισκέπτης χωρίς προφίλ: μόνο για γνώμη και ψήφο */
+async function guest(f){await load();if(!au.currentUser)await slow(au.signInAnonymously());db.goOnline();try{return await slow(f(db,au.currentUser.uid))}finally{if(!run)db.goOffline()}}
 function show(){if(up&&$('dlg').open&&$('pfb'))body()}
 function body(){const b=$('pfb');if(!b)return;
   if(!me){b.innerHTML=`<p class="lead">Συνδέσου και οι παρτίδες σου θα σε βρίσκουν σε κάθε κινητό και υπολογιστή.</p><button class="ggl" id="gg" ${au?'':'disabled'}>${G}Συνέχεια με Google</button><p class="note" id="pn" role="status">${H(note)}</p><p class="tip">Δεν είναι υποχρεωτικό. Χωρίς προφίλ παίζεις όπως πάντα.</p><p class="tip">Κρατάω μόνο το όνομα που θα διαλέξεις, το πιόνι, τα τρόπαια και τις παρτίδες σου. Τα σβήνεις όποτε θέλεις.</p>`;$('gg').onclick=enter;return}
@@ -63,5 +65,5 @@ function body(){const b=$('pfb');if(!b)return;
 async function enter(){note='';try{const P=new firebase.auth.GoogleAuthProvider();P.setCustomParameters({prompt:'select_account'});const r=await au.signInWithPopup(P);me=r.user;JS('seira-cloud-on',1);body();btn_();sync()}
   catch(e){const c=e.code||'';note=/closed|cancelled/.test(c)?'Το παράθυρο έκλεισε πριν τελειώσεις.':/blocked/.test(c)?'Ο browser έκλεισε το παράθυρο της Google. Επίτρεψέ το και ξαναπάτα.':/unauthorized-domain/.test(c)?'Λείπει μια ρύθμιση στο Firebase: η διεύθυνση της σελίδας.':/network/.test(c)?'Δεν υπάρχει ίντερνετ.':'Δεν έγινε η σύνδεση. Αν άνοιξες τη σελίδα από Messenger, Instagram ή Viber, άνοιξέ τη στο Safari ή στο Chrome.';body()}}
 function open(){up=1;open_('Το προφίλ σου','<div id="pfb" class="pfb"></div>');body();load().then(body).catch(()=>{note='Δεν υπάρχει ίντερνετ τώρα.';body()})}
-function start(){btn_();if(!CLOUD)return;$('me').onclick=open;const go=()=>{if(J('seira-cloud-on',0)&&!document.hidden&&Date.now()-last>15000)load().then(()=>sync()).catch(()=>{})};go();document.addEventListener('visibilitychange',go);addEventListener('pageshow',e=>{if(e.persisted){last=0;go()}})}
-return{start,sync,SV}})();
+function start(){btn_();if(!CLOUD)return;$('me').onclick=()=>name()?menu():open();const go=()=>{if(J('seira-cloud-on',0)&&!document.hidden&&Date.now()-last>15000)load().then(()=>sync()).catch(()=>{})};go();document.addEventListener('visibilitychange',go);addEventListener('pageshow',e=>{if(e.persisted){last=0;go()}})}
+return{start,sync,SV,name,guest,G,on:!!CLOUD,open:()=>{open();back_()}}})();
