@@ -16,7 +16,7 @@ body=re.search(r'<main id="app">.*?</dialog>',h,re.S).group(0)
 common=re.search(r'<style>\*\{touch-action.*?</script>',(D.parent/'koumpi/index.html').read_text('utf8'),re.S).group(0)
 v=time.strftime('%Y%m%d%H%M')
 (D/'index.html').write_text(f'''<!DOCTYPE html>
-<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">{common}
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script src="/assets/bigpc.js"></script>{common}
 <title>{NAME}</title><!--og--><meta property="og:title" content="{NAME}"><meta property="og:description" content="{DESC}"><meta property="og:type" content="website"><meta property="og:url" content="https://pareastuff.gr/douze/"><meta property="og:image" content="https://pareastuff.gr/douze/icon-512.png"><meta name="twitter:card" content="summary"><!--/og-->
 <meta name="description" content="{DESC}"><meta name="theme-color" content="#10153a">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="{NAME}">

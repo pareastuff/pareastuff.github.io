@@ -33,18 +33,23 @@ def title(cx,y,s=1):
     out='';A=[(-34,0,66,'From Demo to','#ffd23d'),(10,112,142,'Douze','#fff')]
     st=f'fill="{I}" stroke="{I}" stroke-width="42" stroke-linejoin="round"'
     return f'<g transform="translate({cx} {y}) rotate(-5) scale({s})"><path d="M-120 0H100V30H140V95H-110Z" fill="{I}"/>'+''.join(t(a,b,f,st,tx) for a,b,f,tx,c in A)+''.join(t(a,b,f,f'fill="{c}"',tx) for a,b,f,tx,c in A)+'</g>'
+# αυτοκόλλητο «A Eurovision game»
+def badge(x,y,r=76):
+    p=' '.join(f'{(r if k%2 else r*.9)*math.cos(math.pi*k/18):.1f},{(r if k%2 else r*.9)*math.sin(math.pi*k/18):.1f}' for k in range(36))
+    t=lambda yy,fs,tx,c:f'<text y="{yy}" text-anchor="middle" font-family="X" font-weight="900" font-size="{fs}" fill="{c}">{tx}</text>'
+    return f'<g transform="translate({x} {y}) rotate(9) scale({r/76})"><polygon points="{p}" fill="#19d3c5" stroke="{I}" stroke-width="11" stroke-linejoin="round"/>'+t(-23,29,'A',I)+f'<rect x="-73" y="-19" width="146" height="42" rx="7" fill="{I}"/>'+t(14,40,'Eurovision','#fff')+t(49,31,'game',I)+'</g>'
 def svg(w,h,vb,body):return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="{vb}">{body}</svg>'
 sky=f'<rect x="-200" y="-200" width="912" height="912" fill="#ff4f9a"/>'+rays(250,220)
 deco=star(46,54,19)+star(352,44,13)+star(478,262,15)+star(28,282,12)+note(148,58,.8,-10,'#ffd23d')+note(474,212,.62,12,'#19d3c5') 
-full=sky+deco+f'<g transform="translate(6 -8) scale(.99)">{masc}</g>'+title(256,366)
+full=sky+deco+f'<g transform="translate(6 -8) scale(.99)">{masc}</g>'+title(200,372,.93)+badge(420,402)
 css=''.join(f"@font-face{{font-family:X;src:url(sofia-sans-extra-condensed-{k}-wght-normal.woff2);font-weight:1 1000;unicode-range:{u}}}" for k,u in [('latin','U+0-FF'),('greek','U+370-3FF')])
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome')
     def shot(n,w,h,vb,body,tr=False,sc=1):
         pg=b.new_page(viewport={'width':w,'height':h},device_scale_factor=sc);open('t.html','w').write(f'<meta charset=utf-8><style>{css}body{{margin:0}}svg{{display:block}}</style>'+svg(w,h,vb,body));pg.goto('file://'+__import__("os").getcwd()+'/t.html');pg.evaluate('document.fonts.ready');pg.wait_for_timeout(200);pg.screenshot(path=n,omit_background=tr);pg.close()
     shot('i2.png',512,512,'0 0 512 512',full,sc=2)
-    shot('m2.png',512,512,'-64 -64 640 640',full,sc=2)
-    shot('ti.png',900,500,'-190 -100 900 500',title(256,120),True,2)
+    shot('m2.png',512,512,'-104 -104 720 720',full,sc=2)
+    shot('ti.png',900,500,'-190 -100 900 500',title(256,120)+badge(505,112,88),True,2)
     b.close()
 from PIL import Image
 i=Image.open('i2.png').convert('RGB');L=Image.LANCZOS
