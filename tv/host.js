@@ -144,7 +144,7 @@ const cls=()=>document.body.className.replace(/\b(intro|mn)\b/g,'');
 /* ---------- τι βλέπει ο καθένας ---------- */
 const card=(ic,t,s)=>`<div class="tvmsg"><i>${ic}</i><b>${tx(t)}</b>${s?`<span>${tx(s)}</span>`:''}</div>`;
 function build(){const L=live(),me=myI(),out={},pv=par();let R={},tv,cover=null;
-  const base={b:cls(),t:$('turn')?$('turn').textContent:'',g:S.phase==='setup'&&$('ov2').classList.contains('show')&&/^\s*(\S+\s+)?Πώς παίζεται/.test(($('panel').querySelector('h2')||{}).textContent||'')?'how':S.phase};
+  const base={b:cls(),t:$('turn')?$('turn').textContent:'',g:S.phase==='setup'&&$('ov2').classList.contains('show')&&$('htGo')?'how':S.phase};
   if(pv){const A=pv.who,dn=A.filter(pv.isDone);if(dn.length===A.length){setTimeout(()=>{pv.end();TVV=null;VT.key='';kick()},0);return null}
     tv={h:'',m:{k:'par',n:dn.length,of:A.length,who:A.map(nm_)}};
     const snap=i=>{const els=[];let h='';hold(()=>pv.view(i,()=>{try{uiPass()}catch(e){}h=page({act:1,els})}));return{h,els:els.map(sig)}};
