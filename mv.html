@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Σειρά σου!</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;text-align:center;background:#0f1240;color:#fff;font:700 20px/1.4 system-ui,sans-serif;padding:20px;box-sizing:border-box}</style></head><body><p>Τακτοποιώ τις παρτίδες σου…</p>
+<script>
+/* Δέχεται τις παρτίδες από την παλιά διεύθυνση. Ό,τι υπάρχει ήδη εδώ δεν το πειράζει ποτέ. */
+(async()=>{const q=new URLSearchParams(location.search).get('to')||'/',to=/^\/(?![\/\\])/.test(q)?q:'/',h=location.hash.slice(1);
+const G=['tvshow-','tvgames-','ptxo-','drq2-','dragLife','dl-','topmodel-save','masterchef','primetime.','to-teleftaio-ploio','velonia-','to-rififi','protoTrapezi.','soldout','koumpi','xoris-eisitirio','ep7:','seira-'];
+/* οι παρτίδες Drag Race και Drag Life πάνε μαζί, το ίδιο και του «Για την Παρέα» */
+const M={'tvgames-':'tvshow-','ptxo-':'tvshow-','dragLife':'drq2-','dl-':'drq2-'},own=k=>{const g=G.find(p=>k.startsWith(p));return g?M[g]||g:k};
+try{if(h.length>1){history.replaceState(null,'',location.pathname+location.search);let u=Uint8Array.from(atob(h.slice(1).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+ if(h[0]==='g')u=new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+ const d=JSON.parse(new TextDecoder().decode(u)),has=new Set(Object.keys(localStorage).map(own));
+ for(const k in d)if(typeof d[k]==='string'&&G.some(p=>k.startsWith(p))&&!k.startsWith('seira-cloud')&&!has.has(own(k)))try{localStorage.setItem(k,d[k])}catch(e){}}}catch(e){}
+location.replace(to)})()
+</script></body></html>

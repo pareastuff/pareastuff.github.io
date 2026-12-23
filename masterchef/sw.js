@@ -1,3 +1,4 @@
+importScripts('/assets/mv-sw.js');
 const CACHE='masterchef-202612221600';const CORE=['./', 'index.html', 'style.css', 'manifest.webmanifest', 'icon-192.png','all-games.png', 'icon-512.png', 'js/art.js', 'js/cast.js', 'js/data.js', 'js/data2.js', 'js/game.js', 'js/minis.js', 'js/more.js', 'js/topfood.js', 'fonts/commissioner-greek.woff2', 'fonts/commissioner-latin.woff2', 'fonts/sofia-sans-extra-condensed-greek.woff2', 'fonts/sofia-sans-extra-condensed-latin.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'no-cache'})))));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('masterchef-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

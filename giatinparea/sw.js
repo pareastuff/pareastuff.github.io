@@ -1,3 +1,4 @@
+importScripts('/assets/mv-sw.js');
 /* Για την Παρέα: παίζει χωρίς internet. Με internet δείχνει πάντα τη νεότερη έκδοση: πρώτα το site, και το αντίγραφο μόνο αν αργεί ή δεν υπάρχει σύνδεση. */
 const C='ptxo-v'+'202612221600';
 const CORE=['./','index.html','questions.json','floor.json','floorflags.json','drag.json','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png','icon-180.png','all-games.png','fonts/zen-greek.woff2','fonts/zen-latin.woff2'];

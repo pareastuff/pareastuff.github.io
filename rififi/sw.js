@@ -1,3 +1,4 @@
+importScripts('/assets/mv-sw.js');
 const CACHE='rififi-202612221600';const CORE=["./", "index.html", "manifest.webmanifest", "title.png", "all-games.png", "icon-192.png", "icon-512.png", "fonts/commissioner-greek.woff2", "fonts/commissioner-latin.woff2", "fonts/mynerve-greek.woff2", "fonts/mynerve-latin.woff2", "fonts/sofia-sans-extra-condensed-greek.woff2", "fonts/sofia-sans-extra-condensed-latin.woff2"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'no-cache'})))));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('rififi-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

@@ -1,3 +1,4 @@
+importScripts('/assets/mv-sw.js');
 const CACHE='dragrace-202612221945';
 const CORE=['./','index.html','queens.js','songs.json','extra.js','bridge.js','manifest.webmanifest','icon-192.png','all-games.png','icon-512.png','icon-180.png','logo.png','icon-maskable-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'no-cache'})))));self.skipWaiting();});

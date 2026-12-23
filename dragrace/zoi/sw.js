@@ -1,3 +1,4 @@
+importScripts('/assets/mv-sw.js');
 /* Drag Life · δουλεύει και χωρίς ίντερνετ. Άλλαζε το όνομα CACHE σε κάθε έκδοση. Δεν αγγίζει την cache του Drag Race. */
 const CACHE='drag-life-202612231128',CORE=['./','index.html','style.css','fonts.css','manifest.webmanifest','icon-192.png','all-games.png','icon-512.png','title.png','../queens.js','../icon-192.png',...['fast','looks','data1','data2','data3','data4','data5','sisters','sisters2','city','rooms','game','ui1','ui2','ui3','shops','cities','stage2','stage3','stage4','stage5','bars','stage6','people7','stage7','stage8','menu','main'].map(f=>f+'.js')];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)));self.skipWaiting()});

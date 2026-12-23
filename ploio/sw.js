@@ -1,3 +1,4 @@
+importScripts('/assets/mv-sw.js');
 const CACHE='ploio-202612230115';const CORE=["./", "index.html", "manifest.webmanifest", "title.png", "all-games.png", "icon-192.png", "icon-512.png", "fonts/alegreya-greek-700.woff2", "fonts/alegreya-greek-800.woff2", "fonts/alegreya-latin-700.woff2", "fonts/alegreya-latin-800.woff2", "fonts/commissioner-greek-400.woff2", "fonts/commissioner-greek-600.woff2", "fonts/commissioner-greek-700.woff2", "fonts/commissioner-latin-400.woff2", "fonts/commissioner-latin-600.woff2", "fonts/commissioner-latin-700.woff2"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'no-cache'})))));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('ploio-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
