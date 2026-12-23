@@ -228,8 +228,8 @@ runwayShow=(b=>function(){const r=b.apply(this,arguments);try{const a=$('app'),c
 /* η σκηνή παίρνει το αρχικό της μέγεθος και το κρατάει όσο μένεις στην ίδια οθόνη */
 let FK='',FV=null;
 fitS22=(b=>function(){const a=$('app');if(a&&a.classList.contains('rw23'))return;try{once23(a)}catch(e){bad(e)}const r=b.apply(this,arguments);try{const st=a&&q(':scope>.st22',a);if(!st)return r;const n=q('.in22',st),S=G&&G.season,k=S&&NAV!=='menu'?[S.no,S.ep,S.stage,(q('.top .tt',a)||{}).textContent,(q('.tt22',a)||{}).textContent,st.className,innerWidth,innerHeight].join('|'):'';
- if(st.classList.contains('fn23')){const H=Math.max(parseFloat(st.style.height),Math.min(400,innerHeight*.46));st.style.height=H+'px';st.style.setProperty('--fh',Math.round(H-66-30-(q('.top',a)||{offsetHeight:62}).offsetHeight-6)+'px');return r}
- if(k&&k===FK&&FV){st.style.height=FV[0];if(n)n.style.transform=FV[1]}else{if(q('.eprog',st)&&a.getBoundingClientRect().height>innerHeight+2)st.style.height=parseFloat(st.style.height)+24+'px';FK=k;FV=[st.style.height,n?n.style.transform:'']}}catch(e){bad(e)}return r})(fitS22);
+ if(st.classList.contains('fn23')){const H=Math.max(parseFloat(st.style.height),Math.min(400,innerHeight/(window.BIGZ||1)*.46));st.style.height=H+'px';st.style.setProperty('--fh',Math.round(H-66-30-(q('.top',a)||{offsetHeight:62}).offsetHeight-6)+'px');return r}
+ if(k&&k===FK&&FV){st.style.height=FV[0];if(n)n.style.transform=FV[1]}else{if(q('.eprog',st)&&a.offsetHeight>innerHeight/(window.BIGZ||1)+2)st.style.height=parseFloat(st.style.height)+24+'px';FK=k;FV=[st.style.height,n?n.style.transform:'']}}catch(e){bad(e)}return r})(fitS22);
 
 /* ---- 9β. κριτική: look χωρίς βαθμό, challenge με βαθμό ---- */
 /* ==== ΚΕΙΜΕΝΑ ΚΡΙΤΩΝ ==== g καλό, m μέτριο, b κακό */

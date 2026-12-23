@@ -125,7 +125,7 @@ header b{margin-right:auto}.allg{display:block;box-sizing:border-box;width:46px;
 @media (min-width:1000px) and (min-height:520px){
 body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px);grid-template-rows:auto 1fr;column-gap:40px;max-width:1360px;margin:0 auto;padding:0 32px;align-items:start}
 header{grid-column:1/-1;max-width:none!important;width:100%;padding:14px 0;box-sizing:border-box}
-body .stage,body.front .stage,body:has(.czt) .stage{grid-column:1;position:sticky;top:78px;width:100%;max-width:none;margin:0;height:calc(100vh - 106px);border-radius:26px}
+.czt{top:70px}body .stage,body.front .stage,body:has(.czt) .stage{grid-column:1;position:sticky;top:78px;width:100%;max-width:none;margin:0;height:calc(100vh - 106px);border-radius:26px}
 body.front .stage>svg{height:100%}
 main{grid-column:2;width:100%;max-width:none;margin:0;padding:0 0 48px}
 body:has(.stage[hidden]) main{grid-column:1/-1;max-width:860px;margin:0 auto;padding-top:10px}
