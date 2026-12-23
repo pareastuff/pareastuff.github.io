@@ -44,15 +44,19 @@ var L=[
   else{bg(24,16,1232,h,'face','border-radius:34px;background:#fff');var im=q('.qmid .pic,.qmid .spq,.qmid img'),st=q('.stealbar');
     put(q('#pbar'),50,34,460,74,{nw:300,l:1});if(st)put(st,540,38,540,66);else if(q('#sbar'))put('#sbar',540,40,380,60);if(q('#qr'))put('#qr',1100,30,120,120);
     var spq=q('.qmid .spq');if(spq)im=null;var Q=need(q('.qmid .q'));if(im){txt(Q,70,136,1120,76,{max:60,st:'color:#22102e;font-weight:900'});put(im,90,216,1100,h-216-14+0,im.tagName==='IMG'?{}:{})}else txt(Q,90,142,1100,h-172,{max:100,st:'color:#22102e;font-weight:900'});
-    var tg=q('#front .tag');if(tg)txt(tg,520,98,570,36,{max:27})}
+    var tg=q('#front .tag');if(tg)txt(tg,520,st?107:98,570,st?28:36,{max:27})}
   if(sc)strip()}],
 /* 2. The Floor και κάθε μονομαχία: ίδιο στήσιμο, πιο μεγάλο */
-['.flfull #fit',function(){bg(300,70,680,530,'fitem','background:#fff;border-radius:28px;display:block');var F=q('#fit'),im=F.querySelector('img,svg,.flemo,.flsw'),pre=F.querySelector('.flpre'),t=F.querySelector('.fltxt,.big2'),y=90;
-  txt('.flcat',300,6,680,56,{max:44,st:'color:#fff'});if(pre){txt(pre,320,84,640,t&&!im?120:70,{max:46,st:'color:#6a5878;font-weight:700'});y=t&&!im?210:160}
-  if(im){if(im.tagName==='svg')put(im,324,y,632,590-y,{nw:300,st:'height:300px;max-height:none;color:#22102e'});else put(im,324,y,632,590-y,im.tagName==='IMG'?{}:{})}else if(t)txt(t,326,y,628,590-y,{max:120,st:'color:#22102e;font-weight:900'});
-  ['0','1'].forEach(function(k){var i=+k,c=need(q('#fc'+k)),x=i?994:16,on=c.classList.contains('on'),lo=c.classList.contains('low'),f=c.querySelector('.fcw'),b=c.querySelector('b');if(f){f.style.cssText=f.style.cssText.replace(/(width|height|font-size):[^;]+;?/g,'')+';width:92px;height:92px;font-size:42px';put(f,x+35,56,200,200,{bs:on?'':'opacity:.45'})}
-    txt(q('#ft'+k),x,272,270,140,{max:104,st:'font-weight:900;color:'+(lo?'#ffd23f':'#fff')+(on?'':';opacity:.55')});txt(b,x,420,270,70,{max:46,st:'color:#fff;font-weight:900'+(on?'':';opacity:.55')})});
-  var a=q('#fans');if(a&&a.textContent.replace(/\u00a0/g,'').trim())txt(a,300,606,680,58,{max:46,st:'color:#ffd23f;font-weight:900'})}],
+['.flfull #fit',function(){var on1=need(q('#fc1')).classList.contains('on'),dur=parseFloat((q('.fd')||{getAttribute:function(){}}).getAttribute('data-dur'))||45;
+  bg(0,0,1280,670,'','background:'+(on1?'radial-gradient(circle at 50% 40%,#d63a9b,#b0207a 60%,#7a1455)':'radial-gradient(circle at 50% 40%,#27a9cc,#0e7f9f 60%,#07506a)'));
+  bg(262,74,756,506,'fitem','background:#fff;border-radius:40px;display:block;box-shadow:0 12px 0 rgba(0,0,0,.22)');var F=q('#fit'),im=F.querySelector('img,svg,.flemo,.flsw'),pre=F.querySelector('.flpre'),t=F.querySelector('.fltxt,.big2'),y=92;
+  bg(340,10,600,52,'','background:#22102e;border-radius:99px');txt('.flcat',360,10,560,52,{max:34,z:2,st:'color:#ffd23c;text-transform:none;letter-spacing:0'});if(pre){txt(pre,290,88,700,t&&!im?110:64,{max:44,st:'color:#6a5878;font-weight:700'});y=t&&!im?200:158}
+  if(im){if(im.tagName==='svg')put(im,290,y,700,566-y,{nw:300,st:'height:300px;max-height:none;color:#22102e'});else put(im,290,y,700,566-y,im.tagName==='IMG'?{}:{})}else if(t)txt(t,292,y,696,566-y,{max:124,st:'color:#22102e;font-weight:900'});
+  ['0','1'].forEach(function(k){var i=+k,c=need(q('#fc'+k)),x=i?1048:24,on=c.classList.contains('on'),lo=c.classList.contains('low'),f=c.querySelector('.fcw'),b=c.querySelector('b'),T0=q('#ft'+k),p=Math.max(0,Math.min(100,100*parseFloat(T0.textContent)/dur)),o=on?'':'opacity:.6;';
+    bg(x,104,208,466,'','background:rgba(255,255,255,.18);border:7px solid #fff;border-radius:34px;overflow:hidden;'+o).innerHTML='<div style="position:absolute;left:0;right:0;bottom:0;height:'+p.toFixed(1)+'%;background:'+(on?lo?'#ff5a36':'#ffd23c':'rgba(255,255,255,.4)')+'"></div>';
+    if(f){f.style.cssText=f.style.cssText.replace(/(width|height|font-size):[^;]+;?/g,'')+';width:92px;height:92px;font-size:42px';put(f,x+40,16,128,128,{z:3,bs:on?'':'opacity:.8'})}
+    var dk=on&&p>46;txt(T0,x+8,270,192,110,{max:78,z:2,st:'font-weight:900;color:'+(dk?'#22102e':'#fff')+(on?'':';opacity:.85')});txt(b,x-14,578,236,72,{max:42,st:'color:#fff;font-weight:900'+(on?'':';opacity:.7')})});
+  var a=q('#fans');if(a&&a.textContent.replace(/\u00a0/g,'').trim())txt(a,268,592,744,72,{max:44,st:'color:#ffd23f;font-weight:900'})}],
 /* 3. Ένας Εναντίον Όλων: ερώτηση αριστερά, τοίχος δεξιά */
 ['#ovs .ovarc',function(){var o=qq('.ovopt'),Q=q('.ovq');put('.ovarc',670,120,590,340,{nw:420});put('.ovpl',690,484,550,80);if(q('.timer'))txt('.timer',890,16,150,90,{max:84});
   if(!Q){bg(24,60,630,540,'tvcard');put(need(q('.tvcat')),64,200,550,250);txt('.tvsub',50,90,580,90,{max:36});return}

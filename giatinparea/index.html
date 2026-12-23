@@ -2482,7 +2482,7 @@ function openQ(k,skip){snd('open');
     $('step').innerHTML=`<b>${esc(S.p[ni].n)}</b>, πες κι εσύ απάντηση πριν τη δούμε! Αν ${gArt(S.p[pi].n)}${esc(S.p[pi].n)} κάνει λάθος, παίρνεις <b>${v/2}</b> πόντους. 20''.`;
     $('frow').innerHTML=`<button class="soft" id="pass">Πάσο</button><button class="go" id="ready">Έτοιμο, δείξε απάντηση</button>`;
     $('pass').onclick=()=>{cur.steal=false;reveal()};
-    $('ready').onclick=reveal;
+    $('ready').onclick=reveal;if(window.TVSTL)TVSTL();
     countdown('qt',20,reveal);
     setTimeout(()=>{const f=$('front');if(f)f.scrollTop=f.scrollHeight},60);
   };
@@ -3477,7 +3477,11 @@ function floorDuel(a,b,ci,dur,done){
   const go=()=>{
   const c=FLOOR.cats[ci],t=[dur,dur],who=[a,b];let cur=0,it=null,paused=false,judging=false,last=Date.now(),over=false;
   const fmt=x=>Math.max(0,x).toFixed(1);
-  const intro=()=>{const H=S.flHost!==false;
+  const TF=()=>window.TVFLO?TVFLO(a,b):null;
+  const intro=()=>{const tf=TF();if(tf){open2(`<h2>The Floor</h2><p class="big2">${nm(a)} εναντίον ${nm(b)}</p><p>Κατηγορία: <b>${esc(c.n)}</b>. ${dur}'' ο καθένας. Ξεκινάει ${nm(a)}.</p>
+   <ul><li>Κοίτα την τηλεόραση και πες δυνατά τι βλέπεις. Δεν το ξέρεις; Πάτα «Πάσο» στο κινητό σου.</li><li>${tf.j==null?'Κρίνει ο αντίπαλος: βλέπει τη σωστή απάντηση στο κινητό του και πατάει «Σωστό». Μετά αλλάζετε, με καινούρια εικόνα.':`Κρίνει ${nm(tf.j)}: βλέπει τις σωστές απαντήσεις και πατάει «Σωστό». Οι δύο που παίζουν βλέπουν μόνο την τηλεόραση.`}</li><li>Λάθος απάντηση: −3''. Όποιος μείνει από χρόνο χάνει.</li></ul>
+   <div class="row"><button class="go" id="fstart">Ξεκίνα!</button></div>`);$('fstart').onclick=play;return}
+  const H=S.flHost!==false;
   open2(`<h2>The Floor</h2><p class="big2">${nm(a)} εναντίον ${nm(b)}</p><p>Κατηγορία: <b>${esc(c.n)}</b>. ${dur}'' ο καθένας. Ξεκινάει ${nm(a)}.</p>
    <div class="modes" style="grid-template-columns:1fr 1fr"><button data-fh="1" class="${H?'on':''}"><b>Με παρουσιαστή</b><small>Βλέπει την απάντηση όποτε θέλει και πατάει «Σωστό» ή «Πάσο».</small></button><button data-fh="0" class="${H?'':'on'}"><b>Χωρίς παρουσιαστή</b><small>Λες την απάντηση, πατάς «Απάντησα» και βγαίνει η σωστή.</small></button></div>
    <ul>${H?`<li>Σωστή απάντηση: ο παρουσιαστής πατάει «Σωστό», σταματάει το ρολόι σου και τρέχει του αντιπάλου.</li><li>«Δες απάντηση»: ο παρουσιαστής ρίχνει μια ματιά στην απάντηση, χωρίς να σταματήσει ο χρόνος.</li><li>«Σταμάτα χρόνο»: το ρολόι παγώνει και βγαίνει η απάντηση. Μετά πατάει «Σωστό» ή «Λάθος» (−3'').</li>`
@@ -3486,24 +3490,24 @@ function floorDuel(a,b,ci,dur,done){
    <div class="row"><button class="go" id="fstart">Ξεκίνα!</button></div>`);
   P.querySelectorAll('[data-fh]').forEach(x=>x.onclick=()=>{S.flHost=x.dataset.fh==='1';save();intro()});
   $('fstart').onclick=play;};
-  const play=()=>{const H=S.flHost!==false;P.classList.add('flfull');$('ov2').classList.add('flo');
-    P.innerHTML=`<div class="fd"><div class="fc on" id="fc0">${faceAny(S.p[a].n,a,92)}<b>${esc(S.p[a].n)}</b><span id="ft0">${fmt(dur)}</span></div><div class="fc" id="fc1">${faceAny(S.p[b].n,b,92)}<b>${esc(S.p[b].n)}</b><span id="ft1">${fmt(dur)}</span></div></div>
+  const play=()=>{const H=!!TF()||S.flHost!==false;P.classList.add('flfull');$('ov2').classList.add('flo');
+    P.innerHTML=`<div class="fd" data-dur="${dur}"><div class="fc on" id="fc0">${faceAny(S.p[a].n,a,92)}<b>${esc(S.p[a].n)}</b><span id="ft0">${fmt(dur)}</span></div><div class="fc" id="fc1">${faceAny(S.p[b].n,b,92)}<b>${esc(S.p[b].n)}</b><span id="ft1">${fmt(dur)}</span></div></div>
      <p class="flcat">${esc(c.n)}</p><div class="fitem" id="fit"></div><p class="fans" id="fans">&nbsp;</p>
      <div class="row" id="frow">${H?`<button class="soft2" id="fpass">Πάσο</button><button class="ok" id="fok" style="flex:1">✓ Σωστό</button>`
        :`<button class="soft2" id="fpass">Πάσο</button><button class="go" id="fans2" style="flex:1">Απάντησα!</button>`}<button class="soft2" id="fpause">Παύση</button></div>
      <div class="row hide" id="fjudge"><button class="no" id="fno" style="flex:1">✗ Λάθος (−3'')</button><button class="ok" id="fyes" style="flex:1">✓ ${H?'Σωστό':'Το βρήκα'}</button></div>
-     ${H?`<div id="fhrow"><button class="go fstop" id="fstop">✋ Σταμάτα χρόνο &amp; δες απάντηση</button><button class="soft2 fpeek" id="fpeek">👁 Δες απάντηση</button><p class="fhost hide" id="fhostp">Απάντηση: <b id="fhost"></b></p></div>`:''}`;
+     ${H?`<div id="fhrow"><button class="go fstop" id="fstop">✋ Σταμάτα χρόνο &amp; δες απάντηση</button><button class="soft2 fpeek" id="fpeek">👁 Δες απάντηση</button><p class="fhost hide" id="fhostp">Απάντηση: <b id="fhost"></b></p><button class="hide" id="fbad"></button></div>`:''}`;
     const draw=()=>{for(const k of [0,1]){$('ft'+k).textContent=fmt(t[k]);$('fc'+k).classList.toggle('on',k===cur);$('fc'+k).classList.toggle('low',t[k]<=10)}};
     const next=()=>{it=flItem(ci);$('fit').innerHTML=flShow(ci,it);if($('fhost')){$('fhost').textContent=it.a;$('fhostp').classList.add('hide');$('fpeek').textContent='👁 Δες απάντηση'}};
     const end=()=>{if(over)return;over=true;P.classList.remove('flfull');snd('end');setTimeout(()=>snd('win'),700);clearInterval(FLT);FLT=null;const l=t[0]<=0?0:1,W=who[1-l],L=who[l];
       P.innerHTML=`<h2>The Floor</h2><p class="podium big2">Νικητής: ${nm(W)}!</p><p>${nm(L)} έμεινε από χρόνο. Η τελευταία απάντηση ήταν: <b>${esc(it.a)}</b></p><div class="row"><button class="go" id="fend">Συνέχεια</button></div>`;
       $('fend').onclick=()=>done(W,L)};
     const tick=()=>{if(!$('ft0')){clearInterval(FLT);FLT=null;return}const n=Date.now(),dt=(n-last)/1000;last=n;if(paused||over||judging)return;const before=Math.ceil(t[cur]);t[cur]-=dt;const now=Math.ceil(t[cur]);if(now<before&&now>0&&now<=5)snd('tick');draw();if(t[cur]<=0)end()};
-    const right=()=>{$('fans').innerHTML='✓ '+esc(it.a);cur=1-cur;last=Date.now();next();draw()};
+    let lr=0;const right=()=>{if(Date.now()-lr<450)return;lr=Date.now();$('fans').innerHTML='✓ '+esc(it.a);cur=1-cur;last=Date.now();next();draw()};
     const pass=(msg,pen)=>{t[cur]-=pen||0;$('fans').innerHTML=msg+' <b>'+esc(it.a)+'</b>';draw();if(t[cur]<=0)return end();last=Date.now();next()};
     const judge=on=>{judging=on;$('frow').classList.toggle('hide',on);$('fjudge').classList.toggle('hide',!on);if($('fhrow'))$('fhrow').classList.toggle('hide',on);last=Date.now()};
     const reveal=q=>{if(over||paused||judging)return;judge(true);$('fans').innerHTML='Σωστή απάντηση: <b class="freveal">'+esc(it.a)+'</b><br><small>'+q+'</small>'};
-    if(H){$('fok').onclick=()=>{if(over||paused||judging)return;right()};
+    if(H){$('fok').onclick=()=>{if(over||paused||judging)return;right()};$('fbad').onclick=()=>{if(over||paused||judging)return;if(Date.now()-lr<450)return;lr=Date.now();snd('no');pass('Λάθος, ήταν:',3)};
       $('fstop').onclick=()=>reveal('Ο χρόνος σταμάτησε. Το είπε σωστά;');
       $('fpeek').onclick=()=>{const h=$('fhostp').classList.toggle('hide');$('fpeek').textContent=h?'👁 Δες απάντηση':'🙈 Κρύψε απάντηση'}}
     else $('fans2').onclick=()=>reveal('Το είπες σωστά;');
