@@ -59,6 +59,8 @@ body.nvy{background:#14123c!important}body.nvy::before,body.nvy::after{display:n
 
 /* διατάξεις μεγάλης οθόνης (lay.js) */
 #layh,#lbh{position:absolute;left:0;top:0;width:1280px;height:670px;transform-origin:0 0}#lbh{visibility:hidden;z-index:-1;overflow:hidden}#tvfit.tvly{left:0!important;top:0!important;width:1280px!important;height:670px!important;transform:none!important}
-.lyon #stg>#tvfit{display:none!important}.wnm{position:absolute;left:56px;top:22px}.lyon #now{bottom:auto;top:.7vh;padding:.35vh 2.4vh;font-size:2.5vh;border-width:.35vh;box-shadow:none;z-index:8}
+.lyon #stg>#tvfit{display:none!important}.wnm{position:absolute;left:56px;top:22px}.ptv #now{bottom:auto;top:.7vh;padding:.35vh 2.4vh;font-size:2.5vh;border-width:.35vh;box-shadow:none;z-index:8}
 .tvop.on{background:#ffd23c!important}
 #tvfit.tvly .dlcol span,#tvfit.tvly .dlbox,#tvfit.tvly .chrow{min-height:0!important}
+#tvfit.tvly .pzcell{aspect-ratio:auto!important}
+.ptv #tvfit .chmk,.ptv #tvfit .lfbtns,.ptv #tvfit .lfsm,.ptv #tvfit .lfex{display:none!important}
