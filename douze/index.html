@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>*{touch-action:manipulation}</style><script>/* διπλό πάτημα: όχι ζουμ */document.addEventListener("dblclick",function(e){e.preventDefault()},{passive:false});/* το δεύτερο γρήγορο πάτημα από την προηγούμενη σελίδα δεν μετράει, και η επιστροφή στο μενού δεν αφήνει το παιχνίδι πίσω της */(function(){var t=performance.now()+500;addEventListener("pageshow",function(){t=performance.now()+500});document.addEventListener("click",function(e){if(e.isTrusted&&performance.now()<t){e.preventDefault();e.stopPropagation()}},true);document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a&&!e.defaultPrevented&&a.origin===location.origin&&a.pathname==="/"){e.preventDefault();location.replace(a.href)}})})()</script>
+<title>From Demo to Douze</title><!--og--><meta property="og:title" content="From Demo to Douze"><meta property="og:description" content="Από το πρώτο ντέμο ως το τελευταίο δωδεκάρι: διάλεξε τραγούδι, στήσε τη σκηνή και περίμενε τους βαθμούς."><meta property="og:type" content="website"><meta property="og:url" content="https://pareastuff.gr/douze/"><meta property="og:image" content="https://pareastuff.gr/douze/icon-512.png"><meta name="twitter:card" content="summary"><!--/og-->
+<meta name="description" content="Από το πρώτο ντέμο ως το τελευταίο δωδεκάρι: διάλεξε τραγούδι, στήσε τη σκηνή και περίμενε τους βαθμούς."><meta name="theme-color" content="#10153a">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="From Demo to Douze">
+<link rel="stylesheet" href="style.css"></head><body>
+<main id="app"></main>
+<nav id="nav" aria-label="Κύριο μενού" hidden><button data-a="tab" data-v="season">Σεζόν</button><button data-a="tab" data-v="host" id="navh" hidden>Διοργάνωση</button><button data-a="tab" data-v="year">Τραγούδια</button><button data-a="tab" data-v="roster">Καλλιτέχνες</button><button data-a="tab" data-v="kosm">Κόσμος</button><button data-a="tab" data-v="menu">Μενού</button></nav>
+<dialog id="sheet"></dialog>
+<noscript>Το παιχνίδι χρειάζεται JavaScript.</noscript>
+<script src="js/data.js"></script>
+<script src="js/game.js"></script>
+<script>if('serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+<script defer src="/assets/tvbtn.js"></script>
+</body></html>
