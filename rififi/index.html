@@ -704,4 +704,5 @@ addEventListener('keydown',e=>{if(W.v!=='play'||!$('ov').hidden)return;const d={
 const start=d=>{let o=d&&d.eyes?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}if(o&&o.eyes){if(o.ver!==2)o={eyes:o.eyes,all:o.all,snd:o.snd};W={...W0(),...o}}if(W.ph==='night'&&W.N&&W.N.bad===undefined)W.ph='plan';/* ξεκινάει πάντα από την αρχική σελίδα */if(W.v!=='home'){A.home();FR=1}render()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>W);hot?.ready?hot.ready(start):start(hot?.data);
 }
-</script><script>if('serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{})</script></body></html>
+</script><script>if('serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{})</script><script defer src="/assets/tvbtn.js"></script>
+</body></html>

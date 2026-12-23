@@ -3,7 +3,8 @@
 const A=document.getElementById('app'),E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e},H=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const ls={g:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 const hashC=()=>TVNet.read(decodeURIComponent(location.hash.slice(1)));
-const small=matchMedia('(pointer:coarse)').matches&&Math.min(innerWidth,innerHeight)<600;
+const TVU=/smart-?tv|web0s|webos|tizen(?!.*mobile)|netcast|hbbtv|googletv|android ?tv|bravia|aft[a-z]{1,3}\b|crkey|viera|vidaa|hisense|roku/i.test(navigator.userAgent);
+const small=matchMedia('(pointer:coarse)').matches&&Math.min(innerWidth,innerHeight)<600&&!TVU;
 const SITE=location.host.replace(/^www\./,'')+location.pathname.replace(/index\.html$/,'').replace(/\/$/,'');
 let room,code='',im={},frame=null;
 const netBar=()=>TVNet.ref('.info/connected').on('value',s=>{clearTimeout(netBar.t);if(s.val())document.getElementById('net').className='off';else netBar.t=setTimeout(()=>document.getElementById('net').className='',2500)});
@@ -84,6 +85,6 @@ function draws(p){const c=p.querySelector('#pzCv');if(c&&!c._ok){c._ok=1;c.width
 /* ---------- αρχή ---------- */
 const c0=hashC(),role=ls.g('tv-role');
 if(c0){const n=ls.g('tv-name');if(n&&ls.g('tv-in')===c0)enter(c0,n);else join()}
-else if(small&&role!=='tv')join();else{screen().catch(e=>{console.error(e);A.innerHTML=msg('😕','Δεν συνδέθηκε','Δες το ίντερνετ της τηλεόρασης και ξαναφόρτωσε τη σελίδα.')});if(role!=='tv'){const b=E('button','sw','Μπαίνω με αυτή τη συσκευή ως παίκτης');b.onclick=()=>{ls.s('tv-role','p');join()};document.body.append(b)}}
+else if(small&&role!=='tv')join();else{screen().catch(e=>{console.error(e);A.innerHTML=msg('😕','Δεν συνδέθηκε','Δες το ίντερνετ της τηλεόρασης και ξαναφόρτωσε τη σελίδα.')});if(role!=='tv'&&!TVU){const b=E('button','sw','Μπαίνω με αυτή τη συσκευή ως παίκτης');b.onclick=()=>{ls.s('tv-role','p');join()};document.body.append(b)}}
 if(role==='p'&&!c0&&!small)join();
 })();

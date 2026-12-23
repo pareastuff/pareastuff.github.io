@@ -219,5 +219,6 @@ function instBox(){
 fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;D0={games:j.games,dev:j.dev||[]};applySet();setCity();plus();draw();drawDev();count();$('fb').onclick=()=>{const o=$('flt').hidden;$('flt').hidden=!o;$('fb').setAttribute('aria-expanded',o)};$('qz').onclick=()=>quiz();$('mb').onclick=menu;$('pn').onclick=()=>{pawnDo($('pn'),'pj');setTimeout(pawnBox,still?0:420)};Cloud.start();drawBar();let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w&&!busy){w=innerWidth;setCity();drawSeason();draw()}})}).catch(()=>{$('say').textContent='Δεν φόρτωσαν τα παιχνίδια. Κάνε ανανέωση.'});
 if('serviceWorker'in navigator&&isSecureContext){navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.getRegistrations().then(R=>R.forEach(r=>r.update().catch(()=>{}))).catch(()=>{})}
 </script>
+<script defer src="/assets/tvbtn.js"></script>
 </body>
 </html>

@@ -890,4 +890,5 @@ document.addEventListener('click',e=>{const b=e.target.closest('#app [data-a]');
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ov').hidden)shut()});
 const start=d=>{let o=d&&d.done?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}if(o&&o.done)W={...W,...o};if(W.G&&!cs(W.G.id))W.G=null;W.v='home';render()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>W);hot?.ready?hot.ready(start):start(hot?.data);
-}</script><script>if('serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{})</script></body></html>
+}</script><script>if('serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{})</script><script defer src="/assets/tvbtn.js"></script>
+</body></html>
