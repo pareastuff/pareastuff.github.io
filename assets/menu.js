@@ -1,5 +1,5 @@
 /* Πάνω μέρος, μενού με πλακάκια, αγαπημένα, οδηγίες, νούμερα, ρυθμίσεις, κοινοποίηση, γνώμη, ψηφοφορία */
-const SET=()=>Object.assign({calm:0,epoxi:'auto'},J('seira-set',{}));
+const SET=()=>Object.assign({calm:0,epoxi:'auto',th:'city',ora:'auto'},J('seira-set',{}));
 function applySet(){const s=SET();document.body.classList.toggle('calm',!!s.calm);still=stillOS||!!s.calm}
 const mi=p=>`<svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#1d1033" stroke-width="3.600" stroke-linejoin="round" stroke-linecap="round">${p}</svg>`;
 const MI={tro:mi('<path d="M11 6h18v9q0 10-9 10T11 15ZM17 25h6v6h-6Z" fill="#ffcd38"/><path d="M11 10H5q0 9 7 10M29 10h6q0 9-7 10"/><path d="M12 31h16v4H12Z" fill="#6b3fd6"/>'),
@@ -41,11 +41,15 @@ function numBox(){const o=opens(),L=Object.entries(o).filter(([k])=>byId(k)).sor
 function sendBox(){open_('Στείλ’ το σε φίλο',`<p class="lead">Είναι δίπλα σου; Ας το σκανάρει με την κάμερα.</p><img class="qr" src="assets/qr.svg" alt="Κωδικός QR για τη σελίδα" width="240" height="240"><p class="adr">pareastuff.github.io</p><button class="ggl y" id="sb">${SEND}Στείλε το link</button>`);$('sb').onclick=async()=>{const u=location.origin+'/',t='Μπες στο «Σειρά σου!» και διάλεξε παιχνίδι.';if(navigator.share)try{await navigator.share({title:'Σειρά σου!',text:t,url:u})}catch(e){if(e.name!=='AbortError')copy_(t+' '+u)}else copy_(t+' '+u)}}
 /* ---------- ρυθμίσεις ---------- */
 const EPX=[['auto','Αυτόματη'],['xmas','Χριστούγεννα'],['winter','Χειμώνας'],['spring','Άνοιξη'],['summer','Καλοκαίρι'],['autumn','Φθινόπωρο']];
-function setBox(){const s=SET();open_('Ρυθμίσεις',`<div class="stg"><b>Εμφάνιση</b><div class="chs">${EPX.map(([k,n])=>`<button data-e="${k}" aria-pressed="${s.epoxi===k}">${n}</button>`).join('')}</div><p>Η αυτόματη αλλάζει μόνη της με τον μήνα.</p></div>
- <div class="stg"><label class="swt"><input type="checkbox" id="cl" ${s.calm?'checked':''}><span><b>Λιγότερη κίνηση</b>Χωρίς χιόνι και πηδήματα σε αυτή τη σελίδα.</span></label></div>
+function setBox(){const s=SET();open_('Ρυθμίσεις',`<div class="stg"><b>Θέμα</b><div class="chs">${[["city","Πόλη"],["old","Ταμπλό"]].map(([k,n])=>`<button data-th="${k}" aria-pressed="${s.th===k}">${n}</button>`).join('')}</div></div>
+ <div class="stg" id="sora" ${s.th==='old'?'hidden':''}><b>Ώρα της ημέρας</b><div class="chs">${[["auto","Αυτόματη"],...ORA.map(o=>[o,ORN[o]])].map(([k,n])=>`<button data-o="${k}" aria-pressed="${s.ora===k}">${n}</button>`).join('')}</div><p>Η αυτόματη ακολουθεί τον ήλιο. Αν διαλέξεις άλλη, μένει έτσι.</p></div>
+ <div class="stg"><b>Εποχή</b><div class="chs">${EPX.map(([k,n])=>`<button data-e="${k}" aria-pressed="${s.epoxi===k}">${n}</button>`).join('')}</div><p>Η αυτόματη αλλάζει μόνη της με τον μήνα.</p></div>
+ <div class="stg"><label class="swt"><input type="checkbox" id="cl" ${s.calm?'checked':''}><span><b>Λιγότερη κίνηση</b>Χωρίς χιόνι, σύννεφα που περνάνε και πηδήματα σε αυτή τη σελίδα.</span></label></div>
  <div class="stg"><b>Αντίγραφο</b><p>Ένα αρχείο με όλες τις παρτίδες σου, για να τις πας σε άλλη συσκευή χωρίς προφίλ.</p><div class="chs"><button id="bx">Κατέβασε αντίγραφο</button><button id="bi">Φόρτωσε αντίγραφο</button></div><input type="file" id="bf" accept=".json,application/json" hidden></div>
  <div class="stg"><b>Καθαρισμός</b><p>Σβήνει τρόπαια, πιόνι, αγαπημένα και νούμερα αυτής της σελίδας. Οι παρτίδες μένουν: τις καθαρίζεις μέσα από κάθε παιχνίδι.</p><div class="chs"><button id="wp">Καθάρισε τη σελίδα</button></div></div>`);back_();
- const redo=()=>{drawSeason();if(!busy)draw()};
+ const pick=(a,k)=>document.querySelectorAll(`[data-${a}]`).forEach(b=>b.tagName==='BUTTON'&&(b.onclick=()=>{JS('seira-set',{...SET(),[k]:b.dataset[a]});if(k==='ora')localStorage.removeItem('seira-ora');document.querySelectorAll(`button[data-${a}]`).forEach(x=>x.setAttribute('aria-pressed',x===b));$('sora').hidden=!isCity();redo()}));
+ const redo=()=>{setCity();drawSeason();if(!busy)draw()};
+ pick('th','th');pick('o','ora');
  document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{JS('seira-set',{...SET(),epoxi:b.dataset.e});document.querySelectorAll('[data-e]').forEach(x=>x.setAttribute('aria-pressed',x===b));redo()});
  $('cl').onchange=e=>{JS('seira-set',{...SET(),calm:e.target.checked?1:0});applySet()};
  $('bx').onclick=async()=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^seira-(?!cloud)/.test(k)||Object.values(Cloud.SV).flat().some(p=>k.startsWith(p)))o[k]=localStorage.getItem(k)}const f=new File([JSON.stringify({seira:1,t:Date.now(),d:o})],'seira-sou-antigrafo.json',{type:'application/json'});if(/iphone|ipad/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]}))try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();flash('Το αντίγραφο κατέβηκε.')};

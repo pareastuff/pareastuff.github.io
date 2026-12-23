@@ -1,0 +1,49 @@
+/* Θέμα «Πόλη». Όλα είναι κάτω από body[data-th=city], ώστε το θέμα «Ταμπλό» να μένει όπως ήταν. */
+#cty,#ora,#orp,h1 .t1{display:none}
+body[data-th=city]{--tx:#1d1033;--b1:#b9a8d8;--b2:#9a86c4;--b3:#f2c9a8;--w1:#d6c9ea;--w2:#c3b4e0;--w3:#fff0dc;--lit:0;--hl:#d8b6c8;--tm:#fff3e0;--gr:#8fbf7a;--rd:#7a7f98;--rd2:#fff;--wire:#6d5c94;--ts:#ff7a59;--t1:#ffd257;--t2:#fff;--cl:#fff;--clo:.9;--ts0:0;--n2:#c08f74;background:#ffc9a6;transition:background 1s}
+body[data-th=city][data-w=noon]{--b1:#a9cdf0;--b2:#7fb0e6;--b3:#ffe3b8;--w1:#cfe5fa;--w2:#b3d3f5;--w3:#9fd4ee;--hl:#b5d6a8;--tm:#fff;--gr:#6fbf5a;--rd:#6f7488;--rd2:#ffe14d;--wire:#4a6a9e;--ts:#e5283f;--t1:#ffe14d;--clo:1;--n2:#d1a878;background:#5dbdf3}
+body[data-th=city][data-w=sunset]{--tx:#fff;--b1:#a5528f;--b2:#7a3a86;--b3:#54296e;--w1:#c46f9e;--w2:#98509a;--w3:#724085;--lit:.75;--hl:#c25a80;--tm:#ffd9a0;--gr:#3d2458;--rd:#43285f;--rd2:#ffc15c;--wire:#3a1c55;--ts:#8a2f8c;--t1:#ffd257;--t2:#ffb3c8;--cl:#ffb7a8;--clo:.75;--ts0:.35;--n2:#43205c;background:#47318f}
+body[data-th=city][data-w=night]{--tx:#fff;--b1:#34377c;--b2:#272a68;--b3:#1b1d4f;--w1:#40448f;--w2:#33377a;--w3:#282b63;--lit:1;--hl:#3b3478;--tm:#ffe9b0;--gr:#12143c;--rd:#3a3f8f;--rd2:#ffd23c;--wire:#4b4f9c;--ts:#ff3fa4;--t1:#ffd23c;--t2:#5ff0ea;--cl:#6f66b8;--clo:.35;--ts0:1;--n2:#15173f;background:#0f1240}
+body[data-th=city] #cty{display:block;position:fixed;left:0;right:0;top:0;height:100vh;height:100lvh;overflow:hidden;pointer-events:none;z-index:0}
+#cty i{display:block;position:absolute}#cty .sk{inset:0;opacity:0;transition:opacity 1.1s}
+.sk-dawn{background:linear-gradient(#ffc9a6,#ffdfc0 28%,#ffeed9 48%,#d9ecff 75%)}.sk-noon{background:linear-gradient(#5dbdf3,#a5defd 45%,#e2f6ff 75%)}.sk-sunset{background:linear-gradient(#47318f,#a93f93 26%,#f0667a 44%,#ffa55e 60%,#ffcf7a 78%)}.sk-night{background:linear-gradient(#0f1240,#2c2068 30%,#6a3288 52%,#b84f90 72%)}
+[data-w=dawn] .sk-dawn,[data-w=noon] .sk-noon,[data-w=sunset] .sk-sunset,[data-w=night] .sk-night{opacity:1!important}
+#cty .str{position:absolute;left:0;top:0;opacity:var(--ts0);transition:opacity 1.1s}
+#cty .sun,#cty .moon{left:0;top:0;width:76px;height:76px;margin:-38px;border-radius:50%;transition:transform 1.2s cubic-bezier(.4,.1,.3,1),background 1.2s,box-shadow 1.2s;transform:translate(var(--x),var(--y))}
+#cty .sun{background:#ffd23c;box-shadow:0 0 0 20px #ffd23c44;--x:86vw;--y:30vh}#cty .moon{background:radial-gradient(circle at 34% 36%,#e6d48e 0 7px,transparent 8px),radial-gradient(circle at 64% 62%,#e6d48e 0 10px,transparent 11px),radial-gradient(circle at 62% 26%,#e6d48e 0 4px,transparent 5px),#fff3b8;box-shadow:0 0 0 18px #fff3b822;--x:40vw;--y:115vh}
+[data-w=dawn] #cty .sun{--x:10vw;--y:46vh;background:#ffb14f;box-shadow:0 0 0 22px #ffb14f40}[data-w=sunset] #cty .sun{--x:90vw;--y:46vh;background:#ffdf7c;box-shadow:0 0 0 26px #ffdf7c3d}[data-w=night] #cty .sun{--x:96vw;--y:115vh}[data-w=night] #cty .moon{--x:86vw;--y:30vh}[data-w=dawn] #cty .moon{--x:100vw;--y:115vh}
+#cty .cd{width:86px;opacity:var(--clo);transition:opacity 1s;animation:cdr 60s linear infinite}#cty .cd svg{display:block;width:100%;fill:var(--cl);transition:fill 1s}@keyframes cdr{from{transform:translateX(-120px)}to{transform:translateX(calc(100vw + 60px))}}
+#cty .c1{top:17vh;animation-delay:-14s;animation-duration:85s}#cty .c2{top:36vh;width:64px;animation-delay:-50s;animation-duration:110s}#cty .c3{top:3vh;width:58px;animation-delay:-66s;animation-duration:95s}#cty .c4{top:28vh;width:104px;animation-delay:-96s;animation-duration:130s}
+#cty .twn{position:absolute;left:0;bottom:0;display:block}#cty .twn path,#cty .twn circle,#cty .twn rect{transition:fill 1s,opacity 1s,stroke 1s}
+.b1{fill:var(--b1)}.b2{fill:var(--b2)}.b3{fill:var(--b3)}.w1{fill:var(--w1)}.w2{fill:var(--w2)}.w3{fill:var(--w3)}.l{fill:#ffd86b;opacity:var(--lit)}.l1{fill:#a9a4ee}[data-w=sunset] .l1{fill:#ffc27a}.hl{fill:var(--hl)}.tm{fill:var(--tm)}.gr{fill:var(--gr)}.n2{fill:var(--n2)}.tank{fill:var(--w1)}.wire{stroke:var(--wire);stroke-width:2.500;fill:none}
+.lp{stroke:#2a2350;stroke-width:4;fill:none;stroke-linecap:round}.gl1{fill:#ffe9a8}.gl2{fill:#ffe27a;opacity:calc(var(--lit)*.28)}.sn{fill:#fff}[data-w=night] .sn{fill:#cdd6ff}[data-w=sunset] .sn{fill:#ffdce6}[data-w=night] #cty .twn g[transform]>g[fill],[data-w=night] #cty .sea{filter:brightness(.62)}[data-w=sunset] #cty .sea{filter:brightness(.8) hue-rotate(12deg)}.smk{fill:#fff;opacity:.55}[data-w=night] .smk{opacity:.18}
+.glow{animation:glw 2.6s ease-in-out infinite}@keyframes glw{50%{opacity:.55}}
+body[data-th=city][data-s=winter]:is([data-w=noon],[data-w=dawn]) #cty .sk{filter:saturate(.6)}body[data-th=city][data-s=autumn][data-w=noon] #cty .sk{filter:saturate(.62) brightness(.97)}
+#sky .lf{border-radius:80% 0 80% 0;opacity:.9;animation-name:lff}@keyframes lff{25%{transform:translate(28px,25vh) rotate(120deg)}50%{transform:translate(-14px,50vh) rotate(220deg)}75%{transform:translate(30px,76vh) rotate(330deg)}to{transform:translate(0,calc(100vh + 30px)) rotate(460deg)}}
+/* ---------- η σελίδα πάνω στην πόλη ---------- */
+body[data-th=city] #gar{display:none}body[data-th=city] #board{background:none;border:0;border-radius:0;overflow:visible;padding-top:8px;color:var(--tx);transition:color .8s}
+body[data-th=city] h1{font-size:0;line-height:0;-webkit-text-stroke:0}body[data-th=city] h1 .t0{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}body[data-th=city] h1 .t1{display:block;width:min(88%,340px);margin:0 auto;overflow:visible}
+.t1 path{transition:fill .8s,stroke .8s}.t1 .ts{fill:var(--ts);stroke:var(--ts);stroke-width:26;stroke-linejoin:round}.t1 .to{fill:#1d1033;stroke:#1d1033;stroke-width:24;stroke-linejoin:round}.t1 .c0{fill:#fff}.t1 .c1{fill:var(--t1)}.t1 .c2{fill:var(--t2)}
+body[data-th=city] #say{font-weight:700;margin-top:9px}body[data-th=city]:is([data-w=night],[data-w=sunset]) #say{text-shadow:0 0 3px #1d1033,0 1px 5px #1d1033,0 0 9px #1d1033}
+body[data-th=city] :is(#knd,#tls) button{color:#1d1033}body[data-th=city] #tls #fb[aria-expanded=true]{color:#fff}
+@media(max-width:999px){body[data-th=city] #knd{margin:0 -14px;padding-left:20px;padding-right:20px}}
+body[data-th=city] .card,body[data-th=city] #me.who{background:#fffaf0}
+body[data-th=city] .tile u{background:#fff;color:#1d1033;border:3px solid #1d1033;border-radius:11px;padding:2px 9px}
+body[data-th=city] .face{border-radius:26%}
+body[data-th=city] #track>svg path{transition:stroke .9s}body[data-th=city] #track>svg path:nth-child(1){stroke:#1d1033}body[data-th=city] #track>svg path:nth-child(2){stroke:var(--rd)}body[data-th=city] #track>svg path:nth-child(3){stroke:var(--rd2);stroke-width:5px;stroke-dasharray:16 18;stroke-linecap:round}
+body[data-th=city] #die span{display:inline-block;background:#fff;color:#1d1033;border:3px solid #1d1033;border-radius:11px;padding:3px 11px}
+body[data-th=city] #flt,body[data-th=city] #bub{color:#1d1033}
+body[data-th=city] #dev{background:#1d1033d9;border-color:#ffd257}
+body[data-th=city] main{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+body[data-th=city][data-w=night] :is(#knd,#tls) button:not([aria-pressed=true]):not(#qz){background:#33246f;color:#fff}body[data-th=city][data-w=night] #knd button:not([aria-pressed=true]) em{color:#ffd23c}body[data-th=city][data-w=night] #fb[aria-expanded=true]{background:#fff!important;color:#1d1033!important}
+body[data-th=city][data-w=night] .tile u{background:#140b38;color:#fff;border-color:#fff}body[data-th=city][data-w=night] .tile u small{color:#ffd23c}body[data-th=city][data-w=night] #track .face{box-shadow:0 7px 0 #1d1033,0 0 22px #ffffff4d}
+body[data-th=city] #knd button,body[data-th=city] #tls button{transition:background .8s,color .8s,transform .12s}
+/* ---------- η μπάλα ---------- */
+body[data-th=city] #ora{display:block;position:fixed;right:calc(14px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:20;width:64px;height:64px;padding:0;border:4px solid #1d1033;border-radius:50%;box-shadow:0 5px 0 #1d1033;cursor:pointer;overflow:hidden;background:#ffc9a6;animation:bob 3.6s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+#ora svg{position:absolute;inset:0;width:100%;height:100%;display:none}#ora[data-w=dawn] .o-dawn,#ora[data-w=noon] .o-noon,#ora[data-w=sunset] .o-sunset,#ora[data-w=night] .o-night{display:block}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-6px) rotate(7deg)}}
+body[data-th=city] #ora.go{animation:orl .92s cubic-bezier(.45,.05,.4,1)}@keyframes orl{0%{transform:translateX(0) rotate(0)}46%{transform:translateX(96px) rotate(250deg)}50%{transform:translateX(96px) rotate(-250deg)}88%{transform:translateX(-7px) rotate(12deg)}100%{transform:none}}
+body[data-th=city] #orp{display:block;position:fixed;right:calc(92px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));z-index:20;background:#fff;color:#1d1033;border:4px solid #1d1033;border-radius:16px;padding:7px 14px 8px;box-shadow:0 4px 0 #1d1033;pointer-events:none;opacity:0;transform:translateX(14px);transition:opacity .25s,transform .25s}#orp.on{opacity:1!important;transform:none!important}#orp b{display:block;font-size:17px;line-height:1.2}#orp span{font-size:14px}
+@media(min-width:1000px){body[data-th=city] #ora{width:80px;height:80px;right:26px;bottom:26px}body[data-th=city] #ora:hover{box-shadow:0 8px 0 #1d1033}body[data-th=city] #orp{right:122px;bottom:36px}body[data-th=city] h1 .t1{width:440px}#cty .sun,#cty .moon{width:112px;height:112px;margin:-56px}#cty .cd{width:130px}#cty .c4{width:170px}body[data-th=city] #board{padding-top:20px}}
+@media (prefers-reduced-motion:reduce){#cty *,#ora{transition:none!important}}
+@media(max-width:999px){body[data-th=city] #die{margin-top:18px}body[data-th=city] #track{margin-bottom:26px}}
