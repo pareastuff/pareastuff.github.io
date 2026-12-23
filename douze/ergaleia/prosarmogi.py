@@ -7,7 +7,8 @@ T=pathlib.Path(__file__).resolve().parent;D=T.parent;h=open(sys.argv[1],encoding
 NAME='From Demo to Douze';DESC='Από το πρώτο ντέμο ως το τελευταίο δωδεκάρι: διάλεξε τραγούδι, στήσε τη σκηνή και περίμενε τους βαθμούς.'
 css='\n'.join(re.findall(r'<style>(.*?)</style>',h,re.S))+'\n'+(T/'site.css').read_text('utf8')
 js=re.findall(r'<script>(.*?)</script>',h,re.S);assert len(js)>=5
-game=js[-1];mark='window.__t=';assert game.count(mark)==1,'δεν βρέθηκε το σημείο που μπαίνει το site.js'
+sys.path.insert(0,str(T));from diorthoseis import fix
+game=fix(js[-1]);mark='window.__t=';assert game.count(mark)==1,'δεν βρέθηκε το σημείο που μπαίνει το site.js'
 # το save είναι const: το site.js το τυλίγει, άρα γίνεται let
 assert game.count('const save=')==1;game=game.replace('const save=','let save=').replace(mark,(T/'site.js').read_text('utf8')+mark)
 body=re.search(r'<main id="app">.*?</dialog>',h,re.S).group(0)
