@@ -2073,7 +2073,7 @@ body.lt #ntm :is(.ntovr b,.ntovavg,.ntovavg small,.ntovr span:not(.fcw),.nthero 
 .fcw{place-items:center!important;align-content:center!important;text-align:center!important}.fcw.in{display:inline-grid!important}.svtorches .fcw{display:grid;margin:0 auto}
 body.lt #ntm .nthero :is(p,div:not(.ph),span:not(.fcw),small,h3){color:var(--ink)!important}
 body.brD{--ink:#fff;--cd:#1f4e79;background:#0b1220!important;color:#fff}body.brD #brn .tvcard{background:#16324f!important;color:#fff}body.brD #brn .ovopt{background:#24507c}body.brD :is(#backBtn,.turn,header .hdr>button){background:#1f4e79!important;color:#fff}
-.lfwrap .tvsub{padding:0 4px}
+.lfwrap .tvsub{padding:0 4px}.lfwrap.one{grid-template-columns:minmax(0,1fr)!important}
 body.tvT .tvlogo{text-align:center}body.tvT .tvlogo b{font-family:inherit;letter-spacing:.01em}
 #game:has(.pl:nth-child(9)) .players{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:5px}#game:has(.pl:nth-child(9)) .pl{padding:6px 2px}#game:has(.pl:nth-child(9)) .pl b{font-size:12.5px}#game:has(.pl:nth-child(9)) .pl .fcw~span{font-size:17px}#game:has(.pl:nth-child(9)) .board.rows{gap:4px}#game:has(.pl:nth-child(9)) .board.rows .tile{font-size:clamp(11px,3.5vw,26px);padding:0;border-radius:8px}
 .svtribes>div{min-width:0}.svtribes>div span:not(.fcw){font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.flc b{overflow:visible!important}.flc .fcw .pfc{width:100%!important;height:100%!important}@media(max-width:360px){.flc b{font-size:11.5px!important}.trtring small{font-size:12px}#game .cat{font-size:12px}}
@@ -8616,13 +8616,13 @@ function lfPlay(){const L=S.lift,R=L.R,ph=L.ph,me=lfWho(),P=me>=0?L.P[me]:null;l
   const deck=LFD[R.deck];const top=`<div class="ovqtop"><span class="tvchip">${deck.e} ${deck.n}</span>${L.mode!=='surv'?`<span class="tvchip">🛗 ${R.fl}</span>`:''}</div>`;
   if(ph==='dhand')return h+`<div class="tvcard tvcen">${pgHand(me,'Απάντησε κρυφά! Ο αντίπαλος δεν κοιτάει.','dgo')}</div>`;
   if(ph==='q'){const surv=L.mode==='surv';
-    return h+`<div class="lfwrap">${surv?'':lfBld(R)}<div class="tvcard">${top}${surv?'':`<p class="tvsub">Παίζει ${tvG('{ο|η} <b>{n}</b>',me)}</p>`}${lfCard(R.cur)}<div class="lfvs">Το επόμενο είναι…</div>${lfCard(R.nxt,1)}
+    return h+`<div class="lfwrap${surv?' one':''}">${surv?'':lfBld(R)}<div class="tvcard">${top}${surv?'':`<p class="tvsub">Παίζει ${tvG('{ο|η} <b>{n}</b>',me)}</p>`}${lfCard(R.cur)}<div class="lfvs">Το επόμενο είναι…</div>${lfCard(R.nxt,1)}
       ${surv?`<div class="lfsv">${L.al.map(i=>`<div><b>${esc(S.p[i].n)}</b><div class="tvseg"><button data-a="sv" data-i="${i}" data-v="up" class="${R.g[i]==='up'?'on':''}">⬆️</button><button data-a="sv" data-i="${i}" data-v="dn" class="${R.g[i]==='dn'?'on':''}">⬇️</button></div></div>`).join('')}</div><div class="row"><button class="go big" data-a="svok" ${L.al.every(i=>R.g[i])?'':'disabled'}>Αποκάλυψη ▶</button></div>`:
       `${R.aud?`<p class="tvsub tvcen">👥 Το κοινό: ⬆️ ${R.aud.u} · ⬇️ ${R.aud.d}</p>`:''}<div class="lfex"><input id="lfEx" inputmode="decimal" placeholder="🎯 Ακριβώς; (προαιρετικά)" value="${R.ex??''}"></div>
       <div class="lfbtns"><button class="up" data-a="g" data-v="up">⬆️ Πάνω</button><button class="dn" data-a="g" data-v="dn">⬇️ Κάτω</button></div>
       <div class="lfsm"><button data-a="g" data-v="eq">🟰 Ίδιο</button><button data-a="sw" ${P.sw?'disabled':''}>🔁 Άλλαξε κάρτα</button>${S.p.length>1&&L.mode==='ind'?`<button data-a="aud" ${P.aud||R.aud?'disabled':''}>👥 Ρώτα το κοινό</button>`:''}</div>`}</div></div>`}
   if(ph==='aud')return h+`<div class="tvcard tvcen"><p class="tvhost">👥 Το κοινό ψηφίζει: πάνω ή κάτω;</p>${lfCard(R.cur)}<div class="lfsv">${S.p.map((p,i)=>i===me?'':`<div><b>${esc(p.n)}</b><div class="tvseg"><button data-a="av" data-i="${i}" data-v="up" class="${R.av[i]==='up'?'on':''}">⬆️</button><button data-a="av" data-i="${i}" data-v="dn" class="${R.av[i]==='dn'?'on':''}">⬇️</button></div></div>`).join('')}</div><div class="row"><button class="go big" data-a="audok">Δείξε το ποσοστό ▶</button></div></div>`;
-  if(ph==='rev'){return h+`<div class="lfwrap">${L.mode==='surv'?'':lfBld(R)}<div class="tvcard">${top}${lfCard(R.cur)}<div class="lfvs">${R.cmp}</div>${lfCard(R.nxt,1,1)}<p class="tvsub tvcen">📚 Πηγή: ${esc(R.nxt.s)}</p>
+  if(ph==='rev'){return h+`<div class="lfwrap${L.mode==='surv'?' one':''}">${L.mode==='surv'?'':lfBld(R)}<div class="tvcard">${top}${lfCard(R.cur)}<div class="lfvs">${R.cmp}</div>${lfCard(R.nxt,1,1)}<p class="tvsub tvcen">📚 Πηγή: ${esc(R.nxt.s)}</p>
       <div class="ovres ${R.ok?'good':'bad'}">${R.msg}</div>${L.ev.length?`<p class="tvhost">${L.ev.join('<br>')}</p>`:''}
       <div class="row">${R.ok&&!R.end?`<button class="go" data-a="cont">⬆️ Συνεχίζω</button>${L.mode==='ind'?`<button class="soft" data-a="leave">🚪 Βγαίνω με ${R.fl}</button>`:''}`:`<button class="go big" data-a="next">Συνέχεια ▶</button>`}</div></div></div>`}
   return ''}
@@ -9063,6 +9063,8 @@ const QF=[['king','#ff4f6d'],['cool','#ffc52e'],['wink','#19b89b'],['shock','#5b
 qFace=()=>{const [f,c]=QF[Math.floor(Math.random()*QF.length)];return `<span class="qf" style="background:${c}">${face(f)}</span>`};
 })();
 
+/* στην τηλεόραση: φορτώνει μόνο όταν ο αρχηγός έρχεται από το /tv, και βλέπει ό,τι βλέπει και το παιχνίδι */
+if(/[?&]tv=/.test(location.search))(async()=>{await new Promise((ok,no)=>{const e=document.createElement('script');e.src='../tv/net.js';e.onload=ok;e.onerror=no;document.body.append(e)});const t=await(await fetch('../tv/host.js')).text();eval(t+'\n//# sourceURL=host.js')})().catch(e=>console.error(e));
 }
 </script>
 <style id="fatsesMenu">
