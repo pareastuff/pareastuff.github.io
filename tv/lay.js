@@ -2,7 +2,7 @@
    Αν κάτι δεν ταιριάζει, το TVLAY γυρίζει false και η σελίδα δείχνει την οθόνη με τον παλιό τρόπο. */
 (function(){
 var W0=1280,H0=670,old,H,miss,cacheT={},cacheP={},dim={},onload=null,host=null;
-function E(h){var d=document.createElement('div');d.innerHTML=h.trim();return d.firstElementChild}
+function E(h){var d=document.createElement('div');d.innerHTML=h.trim();if(window.TVEM)TVEM(d);return d.firstElementChild}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
 function q(s){return old.querySelector(s)}
 function qq(s){return [].slice.call(old.querySelectorAll(s))}

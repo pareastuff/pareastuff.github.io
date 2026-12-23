@@ -10,14 +10,21 @@ let room,code='',im={},frame=null;
 const netBar=()=>TVNet.ref('.info/connected').on('value',s=>{clearTimeout(netBar.t);if(s.val())document.getElementById('net').className='off';else netBar.t=setTimeout(()=>document.getElementById('net').className='',2500)});
 /* εικόνες που ήρθαν μία φορά και ξαναχρησιμοποιούνται */
 function pics(root){root.querySelectorAll('img').forEach(e=>{const s=e.getAttribute('src')||'';if(s.startsWith('tvim:')){const h=s.slice(5);if(im[h]&&im[h]!==1)e.setAttribute('src',im[h]);else{e.removeAttribute('src');e.dataset.w=h;if(!im[h]){im[h]=1;const get=()=>room.child('im/'+h).once('value').then(v=>{const x=v.val();if(!x)return void setTimeout(get,700);im[h]=x;document.querySelectorAll('img[data-w="'+h+'"]').forEach(q=>{q.src=x;delete q.dataset.w})});get()}}}
-  else if(s.startsWith('tvcv:')){e.setAttribute('src',im.cv||'');e.dataset.cvs=1}})}
+  else if(s.startsWith('tvcv:')){e.setAttribute('src',im.cv||'');e.dataset.cvs=1}});if(document.body.classList.contains('ptv'))EM(root)}
+/* πολλές τηλεοράσεις δεν ζωγραφίζουν τα emoji: στη μεγάλη οθόνη γίνονται κανονικές εικόνες (Twemoji, CC-BY 4.0) */
+let EMJ=null;const EMR=/[\u2139\u203c\u2049\u2194-\u21aa\u231a-\u23fa\u25aa-\u27bf\u2934\u2935\u2b05-\u2b55\u3030\u303d\u3297\u3299\u{1F000}-\u{1FAFF}]\ufe0f?[\u{1F3FB}-\u{1F3FF}]?[\u{E0020}-\u{E007F}]*(?:\u200d[\u2190-\u2bff\u{1F000}-\u{1FAFF}]\ufe0f?[\u{1F3FB}-\u{1F3FF}]?)*|[0-9#*]\ufe0f?\u20e3/gu;
+const emK=e=>{const a=[...e].map(c=>c.codePointAt(0).toString(16));return(a.includes('200d')?a:a.filter(x=>x!=='fe0f')).join('-')};
+function EM(root){if(!EMJ)return;const w=document.createTreeWalker(root,4),L=[];while(w.nextNode())if(/[\u2139-\u3299\ud83c-\ud83e\u20e3]/.test(w.currentNode.data)&&!(w.currentNode.parentElement&&w.currentNode.parentElement.closest('svg,style,script,textarea')))L.push(w.currentNode);
+  for(const n of L){const t=n.data;let i=0,f=null;EMR.lastIndex=0;for(const m of t.matchAll(EMR)){const v=EMJ[emK(m[0])];if(!v)continue;f=f||document.createDocumentFragment();f.append(t.slice(i,m.index));const g=document.createElement('img');g.className='tvem';g.alt=m[0];g.setAttribute('src',v);f.append(g);i=m.index+m[0].length}if(f){f.append(t.slice(i));n.replaceWith(f)}}}
+window.TVEM=EM;
+const emLoad=()=>fetch('../assets/em.json').then(r=>r.json()).then(j=>{for(const k in j)j[k]='data:image/svg+xml,'+encodeURIComponent(j[k]);EMJ=j;if(A._s&&frame)stage();else EM(A)}).catch(()=>setTimeout(emLoad,4000));
 const watchCv=()=>room.child('cv').on('value',s=>{im.cv=s.val()||'';document.querySelectorAll('img[data-cvs]').forEach(e=>e.src=im.cv)});
 function paint(el,h){const t=document.createElement('template');t.innerHTML=h;const qp=document.getElementById('qp');if(qp&&el.id==='tvfit'){const d=E('div');d.append(...t.content.querySelectorAll('.quip'));tvMorph(qp,d)}else t.content.querySelectorAll('.quip').forEach(e=>e.remove());pics(t.content);const d=E('div');d.append(t.content);tvMorph(el,d);if(window.TVOLD)TVOLD(el)}
 const dots=(n,of)=>`<div class="dots">${Array.from({length:of||0},(_,i)=>`<u class="${i<n?'on':''}"></u>`).join('')}</div>`;
 const msg=(i,b,s,x)=>`<div class="tvmsg"><i>${i}</i><b>${H(b)}</b>${s?`<span>${H(s)}</span>`:''}${x||''}</div>`;
 const body=c=>{document.body.className=c};
 /* ---------- τηλεόραση ---------- */
-async function screen(){body('tvp ptv nvy');A.innerHTML=msg('📺','Μισό λεπτό…');await TVNet.start();netBar();
+async function screen(){body('tvp ptv nvy');emLoad();A.innerHTML=msg('📺','Μισό λεπτό…');await TVNet.start();netBar();
   const old=ls.g('tv-room');code='';
   if(old&&/^\d{5}$/.test(old)){const r=TVNet.ref('r/'+old),t=(await r.child('t').once('value').catch(()=>({val:()=>null}))).val();if(t&&t.u===TVNet.uid()&&TVNet.now()-t.t<6*36e5){code=old;room=r}else if(t&&t.u===TVNet.uid())r.remove().catch(()=>{})}
   if(!code)for(let k=0;k<6&&!code;k++){const c=TVNet.code(),r=TVNet.ref('r/'+c),t=(await r.child('t').once('value')).val();if(t&&TVNet.now()-t.t<12*36e5)continue;try{await r.remove().catch(()=>{});await r.child('t').set({u:TVNet.uid(),t:firebase.database.ServerValue.TIMESTAMP});code=c;room=r}catch(e){}}
@@ -114,7 +121,7 @@ function wire(u){const pad_=e=>e.target.closest&&e.target.closest('#pad');
   A.addEventListener('click',e=>{const b=e.target.closest('[data-a=clr],[data-a=undo]'),c=document.getElementById('pzCv');if(b&&c){c._re=1;setTimeout(()=>{const i=new Image;i.onload=()=>{const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height)};if(im.cv)i.src=im.cv},700)}})}
 function draws(p){const c=p.querySelector('#pzCv');if(c&&!c._ok){c._ok=1;c.width=c.clientWidth*2;c.height=c.clientHeight*2;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height)}}
 /* ---------- αρχή ---------- */
-if(window.__TVTEST)window.TVX={get f(){return frame},get im(){return im},show(f,i){Object.assign(im,i);frame=f;stage()},wel(p,h){code='79294';welcome(p,h)}};if(window.__TVDEMO)return;
+if(window.__TVTEST)emLoad();if(window.__TVTEST)window.TVX={get f(){return frame},get im(){return im},show(f,i){Object.assign(im,i);frame=f;stage()},wel(p,h){code='79294';welcome(p,h)}};if(window.__TVDEMO)return;
 const c0=hashC(),role=ls.g('tv-role');
 if(c0){const n=ls.g('tv-name');if(n&&ls.g('tv-in')===c0)enter(c0,n);else join()}
 else if(small&&role!=='tv'||role==='p')join();else{screen().catch(e=>{console.error(e);A.innerHTML=msg('😕','Δεν συνδέθηκε','Δες το ίντερνετ της τηλεόρασης και ξαναφόρτωσε τη σελίδα.')});if(role!=='tv'&&!TVU){const b=E('button','sw','Μπαίνω με αυτή τη συσκευή ως παίκτης');b.onclick=()=>{ls.s('tv-role','p');join()};document.body.append(b)}}
