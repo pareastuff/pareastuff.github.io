@@ -138,3 +138,4 @@ body.dk{background:var(--k);color:var(--m)}body.dk .sec{border-color:var(--p)}bo
 /* iPhone: τίποτα κάτω από το ρολόι ή τη γραμμή */
 .hud{padding-top:env(safe-area-inset-top);min-height:calc(52px + env(safe-area-inset-top))}.title .menu{background:var(--k);padding:12px;box-sizing:border-box}.hasmb #app{padding-top:env(safe-area-inset-top)}.toast{bottom:calc(82px + env(safe-area-inset-bottom))}.toast.top{top:calc(14px + env(safe-area-inset-top));margin-right:64px}.sticky{top:calc(52px + env(safe-area-inset-top))}
 @media(min-width:1000px) and (min-height:520px){.title .menu,.title .tkt{width:620px}.title .tkt .abt{font-size:19px;line-height:1.5}.logoi img{width:min(420px,46vh)}.allg{left:22px;top:22px}.gear{right:22px;top:22px}.mbt{right:max(16px,calc(50vw - 590px));top:14px}}
+#app:has(>.title){padding-bottom:0}
