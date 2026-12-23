@@ -16,7 +16,7 @@ const dots=(n,of)=>`<div class="dots">${Array.from({length:of||0},(_,i)=>`<u cla
 const msg=(i,b,s,x)=>`<div class="tvmsg"><i>${i}</i><b>${H(b)}</b>${s?`<span>${H(s)}</span>`:''}${x||''}</div>`;
 const body=c=>{document.body.className=c};
 /* ---------- τηλεόραση ---------- */
-async function screen(){body('tvp ptv');A.innerHTML=msg('📺','Μισό λεπτό…');await TVNet.start();netBar();
+async function screen(){body('tvp ptv nvy');A.innerHTML=msg('📺','Μισό λεπτό…');await TVNet.start();netBar();
   const old=ls.g('tv-room');code='';
   if(old){const r=TVNet.ref('r/'+old),t=(await r.child('t').once('value').catch(()=>({val:()=>null}))).val();if(t&&t.u===TVNet.uid()&&TVNet.now()-t.t<6*36e5){code=old;room=r}else if(t&&t.u===TVNet.uid())r.remove().catch(()=>{})}
   if(!code)for(let k=0;k<6&&!code;k++){const c=TVNet.code(),r=TVNet.ref('r/'+c),t=(await r.child('t').once('value')).val();if(t&&TVNet.now()-t.t<12*36e5)continue;try{await r.remove().catch(()=>{});await r.child('t').set({u:TVNet.uid(),t:firebase.database.ServerValue.TIMESTAMP});code=c;room=r}catch(e){}}
@@ -40,7 +40,7 @@ function fit(){const F=document.getElementById('tvfit'),S=document.getElementByI
   F.style.width=bw+'px';const h=F.scrollHeight*best;F.style.transform=`translate(${-bw*best/2}px,${Math.max(0,(Hh-h)/2)}px) scale(${best})`}
 const Hn=()=>document.getElementById('now').offsetHeight*1.25;
 /* ---------- κινητό ---------- */
-function join(err){body('tvp phn');const c=hashC();A.innerHTML=`<form class="jn"><h1>Μπες στην παρέα</h1><label>Κωδικός της τηλεόρασης<input class="cdi" id="jc" maxlength="7" autocomplete="off" autocapitalize="characters" value="${H(TVNet.show(c||''))}" placeholder="ΑΒΓΔΕ"></label><label>Το όνομά σου<input id="jnm" maxlength="18" autocomplete="off" value="${H(ls.g('tv-name')||'')}"></label><p class="err" aria-live="polite">${H(err||'')}</p><button class="jb">Μπαίνω</button><button type="button" class="jb w" id="jt">Αυτή είναι η τηλεόραση</button></form>`;
+function join(err){body('tvp phn nvy');const c=hashC();A.innerHTML=`<form class="jn"><h1>Μπες στην παρέα</h1><label>Κωδικός της τηλεόρασης<input class="cdi" id="jc" maxlength="7" autocomplete="off" autocapitalize="characters" value="${H(TVNet.show(c||''))}" placeholder="ΑΒΓΔΕ"></label><label>Το όνομά σου<input id="jnm" maxlength="18" autocomplete="off" value="${H(ls.g('tv-name')||'')}"></label><p class="err" aria-live="polite">${H(err||'')}</p><button class="jb">Μπαίνω</button><button type="button" class="jb w" id="jt">Αυτή είναι η τηλεόραση</button></form>`;
   A.querySelector('#jt').onclick=()=>{ls.s('tv-role','tv');location.hash='';location.reload()};
   A.querySelector('form').onsubmit=e=>{e.preventDefault();const c=TVNet.read(A.querySelector('#jc').value),n=A.querySelector('#jnm').value.trim().replace(/\s+/g,' ');const er=t=>A.querySelector('.err').textContent=t;if(c.length!==5)return er('Ο κωδικός έχει 5 γράμματα.');if(!n)return er('Γράψε το όνομά σου.');ls.s('tv-name',n);location.hash=c;ls.s('tv-in',c);enter(c,n)}}
 async function enter(c,n){code=c;A.innerHTML=msg('📱','Μπαίνω…');try{await TVNet.start();room=TVNet.ref('r/'+c);const t=(await room.child('t').once('value')).val();if(!t)return join('Δεν βρήκα τηλεόραση με αυτόν τον κωδικό.')}catch(e){return join('Δεν συνδέθηκα. Δες το ίντερνετ και ξαναπροσπάθησε.')}
@@ -53,9 +53,9 @@ async function enter(c,n){code=c;A.innerHTML=msg('📱','Μπαίνω…');try{a
   TVNet.watch(room.child('c/'+u),x=>{f=x;frame=x;document.body.classList.remove('busy');draw()});watchCv();wire(u);
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}}
 const game=n=>new URL('../giatinparea/',location.href).href+'?tv='+code+'&n='+encodeURIComponent(n);
-function lobby(h,n){body('tvp phn');A._p=0;A.innerHTML=`<div class="jn"><h1>Μπήκες, ${H(n)}!</h1>${h?'<p>Το κινητό του αρχηγού αποσυνδέθηκε. Αν κλείδωσε η οθόνη του, ας την ανοίξει.</p>':'<p>Κάποιος πρέπει να είναι αρχηγός: από το δικό του κινητό τρέχει το παιχνίδι και διαλέγει τι θα παίξετε.</p>'}<a class="jb${h?' w':''}" href="${H(game(n))}">${h?'Γίνομαι εγώ αρχηγός':'Εγώ είμαι ο αρχηγός'}</a><p>${h?'':'Αλλιώς περίμενε εδώ. Μόλις αρχίσει, θα σου βγει μόνο του.'}</p></div>`}
+function lobby(h,n){body('tvp phn nvy');A._p=0;A.innerHTML=`<div class="jn"><h1>Μπήκες, ${H(n)}!</h1>${h?'<p>Το κινητό του αρχηγού αποσυνδέθηκε. Αν κλείδωσε η οθόνη του, ας την ανοίξει.</p>':'<p>Κάποιος πρέπει να είναι αρχηγός: από το δικό του κινητό τρέχει το παιχνίδι και διαλέγει τι θα παίξετε.</p>'}<a class="jb${h?' w':''}" href="${H(game(n))}">${h?'Γίνομαι εγώ αρχηγός':'Εγώ είμαι ο αρχηγός'}</a><p>${h?'':'Αλλιώς περίμενε εδώ. Μόλις αρχίσει, θα σου βγει μόνο του.'}</p></div>`}
 const LB={turn:'Σειρά σου',sec:'Κρυφό, μην το δείξεις',judge:'Εσύ κρίνεις',buzz:'Έτοιμος;',pick:'Διάλεξε',wait:'Κοίτα την τηλεόραση',done:'Έτοιμο'};
-let lk='';function pad(f,n){const k=f&&f.m?f.m.k:'wait';body('tvp phn '+(f?f.b:''));if(!A._p){A.innerHTML='<div class="pt"><b></b><i></i></div><div id="pad"></div>';A._p=1}
+let lk='';function pad(f,n){const k=f&&f.m?f.m.k:'wait';body('tvp phn '+(f&&f.b||'nvy'));if(!A._p){A.innerHTML='<div class="pt"><b></b><i></i></div><div id="pad"></div>';A._p=1}
   const t=A.querySelector('.pt');t.className='pt '+k;t.querySelector('b').textContent=n;t.querySelector('i').textContent=LB[k]||'';
   const h=f&&f.h?f.h:k==='done'?msg('✅','Έτοιμο!',f.m.of?f.m.n+' από '+f.m.of+' τελείωσαν':''):msg('📺','Κοίτα την τηλεόραση',f&&f.g==='menu'||!f?'Ο αρχηγός διαλέγει παιχνίδι':'');
   const pd=A.querySelector('#pad');paint(pd,h);
