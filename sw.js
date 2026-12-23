@@ -1,6 +1,6 @@
 /* Αρχική «Σειρά σου!»: πρώτα το δίκτυο, αλλιώς το αντίγραφο. Δεν αγγίζει τα παιχνίδια, που έχουν δικό τους sw.js. */
-const C='seira-202612231250';
-const CORE=['./','data.json','manifest.webmanifest','icon-192.png','icon-512.png','assets/zen-greek.woff2','assets/zen-latin.woff2'];
+const C='seira-202612231335';
+const CORE=['./','data.json','manifest.webmanifest','icon-192.png','icon-512.png','assets/plus.js','assets/plus.css','assets/zen-greek.woff2','assets/zen-latin.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('seira-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

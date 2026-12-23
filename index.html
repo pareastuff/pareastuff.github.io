@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>*{touch-action:manipulation}</style><script>/* διπλό πάτημα: όχι ζουμ */document.addEventListener("dblclick",function(e){e.preventDefault()},{passive:false})</script>
 <meta name="robots" content="noindex">
-<title>Σειρά σου!</title>
+<title>Σειρά σου!</title><!--og--><meta property="og:title" content="Σειρά σου!"><meta property="og:description" content="Ρίξε ζάρι ή διάλεξε παιχνίδι."><meta property="og:type" content="website"><meta property="og:url" content="https://pareastuff.github.io/"><meta property="og:image" content="https://pareastuff.github.io/icon-512.png"><meta name="twitter:card" content="summary"><!--/og-->
 <meta name="theme-color" content="#0f7b6c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Σειρά σου!">
@@ -93,20 +93,29 @@ dialog{margin:auto;max-width:760px;max-height:88vh;border-radius:30px}.in{paddin
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="assets/plus.css">
 </head>
 <body>
+<div id="sky" aria-hidden="true"></div>
 <main>
+  <a class="card" id="cont" hidden></a>
   <div id="board">
+    <div id="gar" aria-hidden="true"></div>
     <h1>Σειρά σου!</h1>
     <p id="say" aria-live="polite">Ρίξε ζάρι ή διάλεξε παιχνίδι.</p>
+    <div id="tls"><button id="fb" aria-expanded="false" aria-controls="flt">Φίλτρα</button><button id="qz">Δεν ξέρω τι να παίξω</button></div>
+    <div id="flt" hidden></div>
     <div id="track"></div>
   </div>
   <button class="big" id="play" hidden></button>
+  <div class="card" id="day" hidden></div>
+  <div id="two"><button id="tro"></button><button id="pwb"></button></div>
   <section id="dev" hidden><h2>Παιχνίδια υπό ανάπτυξη</h2><p>Παίζουν κανονικά, αλλά αλλάζουν ακόμα.</p><div id="devs"></div></section>
   <button class="big" id="news">Τι νέο υπάρχει <i id="cnt" hidden></i></button>
   <button class="big" id="dl">Βάλε το στο κινητό σου</button>
 </main>
 <dialog id="dlg"><div class="in" id="dlgIn"></div></dialog>
+<script src="assets/plus.js"></script>
 <script>
 /* Παιχνίδια και νέα: αλλάζουν μόνο στο data.json. Το μεγαλύτερο "n" είναι το πιο πρόσφατο νέο. */
 const $=i=>document.getElementById(i),INK='#1d1033';
@@ -118,36 +127,36 @@ const dir=g=>g.path||g.id+'/'; /* φάκελος παιχνιδιού */
 const die=n=>`<svg viewBox="0 0 78 78" aria-hidden="true"><rect x="4" y="4" width="70" height="70" rx="16" fill="#ff4f6d" stroke="${INK}" stroke-width="6"/>${PIP[n].map(([x,y])=>`<circle cx="${22+x*17}" cy="${22+y*17}" r="6.5" fill="#fff"/>`).join('')}</svg>`;
 const PC=()=>innerWidth>=1000;
 /* σε υπολογιστή ο δρόμος απλώνεται σε σειρές των πέντε */
-function drawPC(){
-  const T=$('track'),W=T.clientWidth,n=D.games.length,C=5,cw=W/C,s=Math.min(cw*.7,168),rh=s+92,at_=i=>{const r=Math.floor(i/C),k=i%C,c=r%2?C-1-k:k;return{x:cw*(c+.5)-s/2,y:18+r*rh+(k%2?16:0),r}};
+function drawPC(){if(!D.games.length){$('track').innerHTML='';$('track').style.height='10px';TH=10;return}
+  const T=$('track'),W=T.clientWidth,n=D.games.length,C=5,cw=W/C,s=Math.min(cw*.7,168),rh=s+(D.games.some(g=>prog(g.id))?114:92),at_=i=>{const r=Math.floor(i/C),k=i%C,c=r%2?C-1-k:k;return{x:cw*(c+.5)-s/2,y:18+r*rh+(k%2?16:0),r}};
   pos=D.games.map((g,i)=>at_(i));const e=at_(n),H=(Math.floor(n/C)+1)*rh+44;T.style.height=H+'px';TH=H;
   const c=[...pos,e].map(p=>[p.x+s/2,p.y+s/2,p.r]);let d=`M${c[0][0]} ${c[0][1]}`;
   for(let i=1;i<c.length;i++){const[a,b,r]=c[i-1],[x,y,q]=c[i];if(r===q){const m=(a+x)/2;d+=`C${m} ${b} ${m} ${y} ${x} ${y}`}else{const o=r%2?-1:1;d+=`C${a+o*cw*.52} ${b} ${x+o*cw*.52} ${y} ${x} ${y}`}}
   const l=(w,k,z='')=>`<path d="${d}" fill="none" stroke="${k}" stroke-width="${w}" ${z}/>`;
-  T.innerHTML=`<svg aria-hidden="true">${l(66,INK)}${l(53,'#fff')}${l(53,'#ff8f6b','stroke-dasharray="36 36"')}</svg>`+D.games.map((g,i)=>{const st=`style="left:${pos[i].x}px;top:${pos[i].y}px;width:${s}px"`;return g.soon?`<div class="tile soon" ${st}><span class="face" style="font-size:${s*.165}px">Έρχεται σύντομα</span><u>${g.name}</u></div>`:`<a class="tile" data-i="${i}" href="${dir(g)}" ${st}><span class="face"><img src="${dir(g)}icon-512.png?v=6" alt=""></span><u>${g.name}</u></a>`}).join('')
+  T.innerHTML=`<svg aria-hidden="true">${l(66,INK)}${l(53,'#fff')}${l(53,ROAD[season()],'stroke-dasharray="36 36"')}</svg>`+D.games.map((g,i)=>{const st=`style="left:${pos[i].x}px;top:${pos[i].y}px;width:${s}px"`;return g.soon?`<div class="tile soon" ${st}><span class="face" style="font-size:${s*.165}px">Έρχεται σύντομα</span><u>${g.name}</u></div>`:`<a class="tile" data-i="${i}" href="${dir(g)}" ${st}><span class="face"><img src="${dir(g)}icon-512.png?v=6" alt=""></span><u>${g.name}${sub(g)}</u></a>`}).join('')
    +`<button id="die" aria-label="Ρίξε το ζάρι" style="left:${e.x+s/2-70}px;width:140px;top:${e.y+8}px">${die(pip)}${at<0?'Ρίξε ζάρι':'Ξαναρίξε'}</button>`
    +D.games.map((g,i)=>g.desc?`<button class="say" data-s="${i}" aria-label="Τι είναι: ${g.name}" style="left:${pos[i].x+s-30}px;top:${pos[i].y-20}px"><svg viewBox="0 0 52 48" aria-hidden="true"><path d="M26 3C12 3 3 10 3 20c0 6 3 11 9 14l-2 10 11-7 5 .4c14 0 23-7 23-17S40 3 26 3Z" fill="#fff" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/><g fill="${INK}"><circle cx="16" cy="20" r="3.4"/><circle cx="26" cy="20" r="3.4"/><circle cx="36" cy="20" r="3.4"/></g></svg></button>`:'').join('')
-   +D.games.map((g,i)=>g.with&&i?`<span class="plus" aria-hidden="true" style="left:${(c[i-1][0]+c[i][0])/2-21}px;top:${(c[i-1][1]+c[i][1])/2-21}px"></span>`:'').join('')
-   +`<div id="pawn"><svg viewBox="0 0 30 46" aria-hidden="true"><path d="M15 2a9 9 0 0 1 6 16c1 9 3 15 7 19v7H2v-7c4-4 6-10 7-19A9 9 0 0 1 15 2Z" fill="#5b46e0" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/></svg></div>`;
+   +D.games.map((g,i)=>g.with&&i&&D.games[i-1].id==='dragrace'?`<span class="plus" aria-hidden="true" style="left:${(c[i-1][0]+c[i][0])/2-21}px;top:${(c[i-1][1]+c[i][1])/2-21}px"></span>`:'').join('')
+   +`<div id="pawn">${pawnSvg()}</div>`;
   $('die').onclick=roll;document.querySelectorAll('.say').forEach(b=>b.onclick=()=>{const g=D.games[+b.dataset.s];about(g)});
   const w=$('pawn');w.style.transition='none';put(at);void w.offsetWidth;w.style.transition='';if(at>=0)mark(at);
 }
-const about=g=>open_(g.name,`<div class="pcd">${g.shots?`<div class="shots">${g.shots.map(([f,t])=>`<button tabindex="-1"><img src="${f}" alt="">${t}</button>`).join('')}</div>`:''}<p>${g.desc}</p>${g.tags?`<div class="tg">${g.tags.map(t=>`<span>${t}</span>`).join('')}</div>`:''}${g.soon?'':`<a class="go" href="${dir(g)}">Παίξε</a>`}</div>`);
-function drawDev(){const L=D.dev||[];$('dev').hidden=!L.length;$('devs').innerHTML=L.map((g,i)=>`<div class="t"><a class="tile" href="${dir(g)}"><span class="face"><img src="${dir(g)}icon-512.png?v=6" alt=""></span><b>${g.name}</b></a><button class="say" data-d="${i}" aria-label="Τι είναι: ${g.name}"><svg viewBox="0 0 52 48" aria-hidden="true"><path d="M26 3C12 3 3 10 3 20c0 6 3 11 9 14l-2 10 11-7 5 .4c14 0 23-7 23-17S40 3 26 3Z" fill="#fff" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/><g fill="${INK}"><circle cx="16" cy="20" r="3.4"/><circle cx="26" cy="20" r="3.4"/><circle cx="36" cy="20" r="3.4"/></g></svg></button></div>`).join('');document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>about(L[+b.dataset.d]))}
+const about=g=>open_(g.name,`<div class="pcd">${g.shots?`<div class="shots">${g.shots.map(([f,t])=>`<button tabindex="-1"><img src="${f}" alt="">${t}</button>`).join('')}</div>`:''}<p>${g.desc}</p>${g.tags?`<div class="tg">${g.tags.map(t=>`<span>${t}</span>`).join('')}</div>`:''}${goRow(g)}</div>`);
+function drawDev(){const L=D.dev||[];$('dev').hidden=!L.length;$('devs').innerHTML=L.map((g,i)=>`<div class="t"><a class="tile" href="${dir(g)}"><span class="face"><img src="${dir(g)}icon-512.png?v=6" alt=""></span><b>${g.name}</b>${sub(g)}</a><button class="say" data-d="${i}" aria-label="Τι είναι: ${g.name}"><svg viewBox="0 0 52 48" aria-hidden="true"><path d="M26 3C12 3 3 10 3 20c0 6 3 11 9 14l-2 10 11-7 5 .4c14 0 23-7 23-17S40 3 26 3Z" fill="#fff" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/><g fill="${INK}"><circle cx="16" cy="20" r="3.4"/><circle cx="26" cy="20" r="3.4"/><circle cx="36" cy="20" r="3.4"/></g></svg></button></div>`).join('');document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>about(L[+b.dataset.d]))}
 function draw(){
   if(PC())return drawPC();
-  const T=$('track'),W=T.clientWidth,s=Math.min(W*.385,150),m=W*.06,n=D.games.length,ys=[];D.games.forEach((g,i)=>ys.push(i?Math.max(ys[i-1]+s*(g.with?.42:.8),i>1?ys[i-2]+s+62:0):14));const H=ys[n-1]+Math.max(s+58,s*.2+182);
+  const T=$('track'),W=T.clientWidth,s=Math.min(W*.385,150),m=W*.06,n=D.games.length,ys=[];if(!n){T.innerHTML='';T.style.height='10px';TH=10;return}D.games.forEach((g,i)=>ys.push(i?Math.max(ys[i-1]+s*(g.with&&D.games[i-1].id==='dragrace'?.42:.8),i>1?ys[i-2]+s+(prog(D.games[i-2].id)?80:62):0):14));const H=ys[n-1]+Math.max(s+(prog(D.games[n-1].id)?78:58),s*.2+182+(n>1&&prog(D.games[n-2].id)?20:0));
   T.style.height=H+'px';TH=H;pos=D.games.map((g,i)=>({x:i%2?W-m-s:m,y:ys[i]}));
   const c=pos.map(p=>[p.x+s/2,p.y+s/2]);let d=`M${c[0]}`;
   for(let i=1;i<n;i++){const[a,b]=c[i-1],[x,y]=c[i],o=i%2?1:-1;d+=`C${a+o*s*1.25} ${b-s*.1} ${x+o*s*.12} ${y-s*1.05} ${x} ${y}`}
   const l=(w,k,e='')=>`<path d="${d}" fill="none" stroke="${k}" stroke-width="${w}" ${e}/>`;
-  T.innerHTML=`<svg aria-hidden="true">${l(60,INK)}${l(48,'#fff')}${l(48,'#ff8f6b','stroke-dasharray="32 32"')}</svg>`+D.games.map((g,i)=>{
+  T.innerHTML=`<svg aria-hidden="true">${l(60,INK)}${l(48,'#fff')}${l(48,ROAD[season()],'stroke-dasharray="32 32"')}</svg>`+D.games.map((g,i)=>{
     const st=`style="left:${pos[i].x}px;top:${pos[i].y}px;width:${s}px"`;
-    return g.soon?`<div class="tile soon" ${st}><span class="face" style="font-size:${s*.165}px">Έρχεται σύντομα</span><u>${g.name}</u></div>`:`<a class="tile" data-i="${i}" href="${dir(g)}" ${st}><span class="face"><img src="${dir(g)}icon-512.png?v=6" alt=""></span><u>${g.name}</u></a>`}).join('')
-    +`<button id="die" aria-label="Ρίξε το ζάρι" style="${(n-1)%2?'left':'right'}:${m+s/2-55}px;width:110px;top:${pos[n-1].y+s*.2+52}px">${die(pip)}${at<0?'Ρίξε ζάρι':'Ξαναρίξε'}</button>`
-    +D.games.map((g,i)=>g.desc?`<button class="say" data-s="${i}" aria-expanded="false" aria-label="Τι είναι: ${g.name}" style="left:${g.with?(i%2?pos[i].x+s-38:pos[i].x-14):i%2?pos[i].x-20:pos[i].x+s-32}px;top:${pos[i].y-14}px"><svg viewBox="0 0 52 48" aria-hidden="true"><path d="M26 3C12 3 3 10 3 20c0 6 3 11 9 14l-2 10 11-7 5 .4c14 0 23-7 23-17S40 3 26 3Z" fill="#fff" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/><g fill="${INK}"><circle cx="16" cy="20" r="3.4"/><circle cx="26" cy="20" r="3.4"/><circle cx="36" cy="20" r="3.4"/></g></svg></button>`:'').join('')
-    +D.games.map((g,i)=>g.with&&i?`<span class="plus" aria-hidden="true" style="left:${W/2-21}px;top:${pos[i-1].y+s*.84-21}px"></span>`:'').join('')
-    +`<div id="pawn"><svg viewBox="0 0 30 46" aria-hidden="true"><path d="M15 2a9 9 0 0 1 6 16c1 9 3 15 7 19v7H2v-7c4-4 6-10 7-19A9 9 0 0 1 15 2Z" fill="#5b46e0" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/></svg></div>`;
+    return g.soon?`<div class="tile soon" ${st}><span class="face" style="font-size:${s*.165}px">Έρχεται σύντομα</span><u>${g.name}</u></div>`:`<a class="tile" data-i="${i}" href="${dir(g)}" ${st}><span class="face"><img src="${dir(g)}icon-512.png?v=6" alt=""></span><u>${g.name}${sub(g)}</u></a>`}).join('')
+    +`<button id="die" aria-label="Ρίξε το ζάρι" style="${(n-1)%2?'left':'right'}:${m+s/2-55}px;width:110px;top:${pos[n-1].y+s*.2+52+(n>1&&prog(D.games[n-2].id)?20:0)}px">${die(pip)}${at<0?'Ρίξε ζάρι':'Ξαναρίξε'}</button>`
+    +D.games.map((g,i)=>g.desc?`<button class="say" data-s="${i}" aria-expanded="false" aria-label="Τι είναι: ${g.name}" style="left:${g.with&&i&&D.games[i-1].id==='dragrace'?(i%2?pos[i].x+s-38:pos[i].x-14):i%2?pos[i].x-20:pos[i].x+s-32}px;top:${pos[i].y-14}px"><svg viewBox="0 0 52 48" aria-hidden="true"><path d="M26 3C12 3 3 10 3 20c0 6 3 11 9 14l-2 10 11-7 5 .4c14 0 23-7 23-17S40 3 26 3Z" fill="#fff" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/><g fill="${INK}"><circle cx="16" cy="20" r="3.4"/><circle cx="26" cy="20" r="3.4"/><circle cx="36" cy="20" r="3.4"/></g></svg></button>`:'').join('')
+    +D.games.map((g,i)=>g.with&&i&&D.games[i-1].id==='dragrace'?`<span class="plus" aria-hidden="true" style="left:${W/2-21}px;top:${pos[i-1].y+s*.84-21}px"></span>`:'').join('')
+    +`<div id="pawn">${pawnSvg()}</div>`;
   $('die').onclick=roll;document.querySelectorAll('.say').forEach(b=>b.onclick=e=>{e.stopPropagation();b.getAttribute('aria-expanded')==='true'?shut():tell(+b.dataset.s,b)});const w=$('pawn');w.style.transition='none';put(at,s);void w.offsetWidth;w.style.transition='';if(at>=0)mark(at);
 }
 /* Κανένα παιχνίδι δεν ανοίγει κατά λάθος:
@@ -164,7 +173,7 @@ document.addEventListener('click',()=>{if(armed)guard()});
 addEventListener('popstate',()=>{hush();if($('dlg').open)$('dlg').close();if(viaGame)guard();armed=true});
 function shut(){const b=$('bub');if(b){b.remove();$('track').style.height=TH+'px'}document.querySelectorAll('.say').forEach(x=>x.setAttribute('aria-expanded','false'))}
 function tell(i,b){shut();const g=D.games[i],T=$('track'),e=document.createElement('div');e.id='bub';e.setAttribute('role','dialog');e.setAttribute('aria-label',g.name);
-  e.innerHTML=`<button class="cl" aria-label="Κλείσιμο">✕</button><b>${g.name}</b>${g.shots?`<div class="shots">${g.shots.map(([f,c],k)=>`<button data-z="${k}"><img src="${f}" alt="" loading="lazy">${c}</button>`).join('')}</div>`:''}<p>${g.desc}</p>${g.tags?`<div class="tg">${g.tags.map(t=>`<span>${t}</span>`).join('')}</div>`:''}${g.soon?'':`<a class="go" href="${dir(g)}">Παίξε</a>`}`;
+  e.innerHTML=`<button class="cl" aria-label="Κλείσιμο">✕</button><b>${g.name}</b>${g.shots?`<div class="shots">${g.shots.map(([f,c],k)=>`<button data-z="${k}"><img src="${f}" alt="" loading="lazy">${c}</button>`).join('')}</div>`:''}<p>${g.desc}</p>${g.tags?`<div class="tg">${g.tags.map(t=>`<span>${t}</span>`).join('')}</div>`:''}${goRow(g)}`;
   T.append(e);const y=b.offsetTop,h=e.offsetHeight,fit=y+66+h<=T.clientHeight-10,up=!fit&&y-h-16>=-90;if(!fit&&!up)T.style.height=y+66+h+18+'px';e.classList.toggle('up',up);e.style.top=(up?y-h-16:y+64)+'px';
   e.style.setProperty('--tx',Math.max(24,b.offsetLeft)+'px');b.setAttribute('aria-expanded','true');hush(450);e.querySelector('.cl').onclick=()=>{shut();b.focus()};e.querySelectorAll('[data-z]').forEach(z=>z.onclick=()=>{const [f,c]=g.shots[z.dataset.z];open_(c,`<img class="zoom" src="${f}" alt="">`)});e.scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'})}
 document.addEventListener('click',e=>{if(!e.target.closest('#bub,dialog'))shut()});document.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
@@ -172,13 +181,13 @@ function put(i,s){if(PC()){const p=i<0?{x:pos[0].x-26,y:pos[0].y-30}:{x:pos[i].x
   const p=i<0?{x:W*.06+s+18,y:14}:{x:i%2?pos[i].x+s-24:pos[i].x-16,y:pos[i].y-6};$('pawn').style.transform=`translate(${p.x}px,${p.y}px)`}
 function mark(i){document.querySelectorAll('.tile').forEach(t=>t.classList.toggle('hit',t.dataset.i==i))}
 async function roll(){
-  if(busy)return;busy=true;shut();mark(-1);$('play').hidden=true;
+  if(busy||!D.games.length)return;busy=true;{const s=st();s.rolls++;JS('seira-st',s)}shut();mark(-1);$('play').hidden=true;
   const live=D.games.map((g,i)=>g.soon?-1:i).filter(i=>i>=0),k=1+Math.floor(Math.random()*6),b=$('die');
   $('say').textContent='Για να δούμε…';b.classList.add('roll');await wait(700);b.classList.remove('roll');
   pip=k;b.innerHTML=die(k)+'Ξαναρίξε';$('say').textContent=`Έφερες ${k}!`;
   for(let j=0,q=live.indexOf(at);j<k;j++){q=(q+1)%live.length;at=live[q];const w=$('pawn');w.classList.remove('hop');void w.offsetWidth;w.classList.add('hop');put(at);await wait(300)}
   const g=D.games[at];mark(at);$('say').textContent=`Έφερες ${k}! Παίζετε ${g.name}.`;
-  const p=$('play');p.textContent='Παίξε '+g.name;p.hidden=false;hush(900);p.scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'});p.onclick=()=>location.href=dir(g);busy=false;
+  const p=$('play');p.textContent='Παίξε '+g.name;p.hidden=false;hush(900);p.scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'});p.onclick=()=>{opened(g.id);location.href=dir(g)};busy=false;
 }
 function open_(t,h){$('dlgIn').innerHTML=`<div class="hd"><h2>${t}</h2><button class="x">Κλείσιμο</button></div>`+h;$('dlgIn').querySelector('.x').onclick=()=>$('dlg').close();$('dlg').showModal();$('dlg').scrollTop=0}
 $('dlg').addEventListener('close',()=>hush(450));
@@ -186,7 +195,7 @@ $('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
 function count(){const s=+get('seira-seen')||0,n=D.updates.filter(u=>u.n>s).length;$('cnt').hidden=!n;$('cnt').textContent=n}
 $('news').onclick=()=>{if(!D)return;let day='',h='';
   for(const u of [...D.updates].sort((a,b)=>b.n-a.n)){if(u.date!==day)h+=`<p class="d">${day=u.date}</p>`;
-    h+=`<div class="e"><img src="${u.game?dir(D.games.find(g=>g.id===u.game)||{id:u.game}):''}icon-192.png?v=6" alt=""><div><b>${u.title}</b><ul>${u.items.map(i=>`<li>${i}</li>`).join('')}</ul></div></div>`}
+    h+=`<div class="e"><img src="${u.game?dir(byId(u.game)||{id:u.game}):''}icon-192.png?v=6" alt=""><div><b>${u.title}</b><ul>${u.items.map(i=>`<li>${i}</li>`).join('')}</ul></div></div>`}
   const so=D.games.filter(g=>g.soon);if(so.length)h+=`<p class="d">Έρχεται σύντομα</p><div class="e"><b>${so.map(g=>g.name).join(', ')}</b></div>`;
   open_('Τι νέο υπάρχει',h);set('seira-seen',Math.max(0,...D.updates.map(u=>u.n)));count()};
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e});
@@ -198,7 +207,7 @@ $('dl').onclick=()=>{
   const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   open_('Βάλε το στο κινητό',(inst?'<button class="big" id="now">Εγκατάσταση τώρα</button>':'')+(ios?HOW.ios+HOW.and:HOW.and+HOW.ios)+'<p class="tip"><b>Άνοιξες το link από Messenger, Instagram ή Viber;</b> Άνοιξέ το πρώτα στον browser του κινητού.</p><p class="tip">Με τα ίδια βήματα βάζεις και κάθε παιχνίδι ξεχωριστά, με το δικό του εικονίδιο.</p>');
   const n=$('now');if(n)n.onclick=()=>{inst.prompt();inst.userChoice.finally(()=>{inst=null;$('dlg').close()})}};
-fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;draw();drawDev();count();let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w&&!busy){w=innerWidth;draw()}})}).catch(()=>{$('say').textContent='Δεν φόρτωσαν τα παιχνίδια. Κάνε ανανέωση.'});
+fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;plus();draw();drawDev();count();$('fb').onclick=()=>{const o=$('flt').hidden;$('flt').hidden=!o;$('fb').setAttribute('aria-expanded',o)};$('qz').onclick=()=>quiz();$('tro').onclick=shelf;$('pwb').onclick=pawnBox;let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w&&!busy){w=innerWidth;drawSeason();draw()}})}).catch(()=>{$('say').textContent='Δεν φόρτωσαν τα παιχνίδια. Κάνε ανανέωση.'});
 if('serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
