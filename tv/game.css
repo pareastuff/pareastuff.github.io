@@ -1,6 +1,6 @@
 *{touch-action:manipulation}
 
-:root{color-scheme:light dark;--bg:light-dark(#e2372c,#8e1a14);--card:light-dark(#ffffff,#fff7f4);--ink:#fff;--dark:#22102e;--acc:#ffd23f;--dim:light-dark(#f0594f,#ad2a22)}
+:root{color-scheme:light dark;--bg:#e2372c;--card:#ffffff;--ink:#fff;--dark:#22102e;--acc:#ffd23f;--dim:#f0594f}@media(prefers-color-scheme:dark){:root{--bg:#8e1a14;--card:#fff7f4;--dim:#ad2a22}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Commissioner,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
@@ -378,7 +378,8 @@ body.mn{background-image:radial-gradient(ellipse at 15% -10%,rgba(255,210,63,.35
 .scrin{animation:scrin .32s cubic-bezier(.2,.8,.3,1) both}@keyframes scrin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .cheer{position:fixed;bottom:-40px;z-index:9998;font-size:30px;pointer-events:none;animation:cheer 1.6s ease-out forwards}@keyframes cheer{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-60vh) translateX(var(--dx)) scale(1.1) rotate(var(--rt));opacity:0}}
 /* θέμα για Game night (παιχνίδια ένα-ένα και custom) */
-body.hb{--bg:light-dark(#5a2bc4,#33137a);--dim:light-dark(#7547dc,#47229a);--acc:#5ff2ff;background-image:radial-gradient(circle at 15% 0%,rgba(95,242,255,.22),transparent 45%),radial-gradient(circle at 90% 20%,rgba(255,79,163,.25),transparent 40%);background-attachment:fixed}
+body.hb{--bg:#5a2bc4;--dim:#7547dc;--acc:#5ff2ff;background-image:radial-gradient(circle at 15% 0%,rgba(95,242,255,.22),transparent 45%),radial-gradient(circle at 90% 20%,rgba(255,79,163,.25),transparent 40%);background-attachment:fixed}@media(prefers-color-scheme:dark){/* θέμα για Game night (παιχνίδια ένα-ένα και custom) */
+body.hb{--bg:#33137a;--dim:#47229a}}
 body.hb .quip{border-color:#5ff2ff}
 
 body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
@@ -578,7 +579,7 @@ body.dl header h1{font-size:clamp(20px,6vw,28px)}body.dl header h1 small{font-si
 #menuBtn,#helpBtn,#homeBtn,#backBtn{background:rgba(255,255,255,.16);color:#fff;min-height:40px}
 
 
-#intro{position:fixed;inset:0;z-index:8;background:radial-gradient(ellipse at 50% 0%,light-dark(#ff6a4d,#c4362b) 0%,var(--bg) 55%,light-dark(#9e1d16,#4d0c08) 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 18px;overflow:hidden}
+#intro{position:fixed;inset:0;z-index:8;background:radial-gradient(ellipse at 50% 0%,#ff6a4d 0%,var(--bg) 55%,#9e1d16 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 18px;overflow:hidden}@media(prefers-color-scheme:dark){#intro{background:radial-gradient(ellipse at 50% 0%,#c4362b 0%,var(--bg) 55%,#4d0c08 100%)}}
 #intro.hide{display:none}
 #intro .beam{position:absolute;top:-20%;width:38vw;height:140%;background:linear-gradient(180deg,rgba(255,230,140,.32),rgba(255,230,140,0) 75%);filter:blur(8px);transform-origin:50% 0;pointer-events:none}
 #intro .b1{left:2%;animation:sweep 7s ease-in-out infinite alternate}
