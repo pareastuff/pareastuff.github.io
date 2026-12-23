@@ -52,7 +52,7 @@ const byName=t=>{const x=N(t);return S.p.findIndex(p=>x.includes(N(p.n)))};
 function route(z){const ph=S.phase,o2=!z&&$('ov2').classList.contains('show'),o1=$('ov').classList.contains('show');
   if(o2){const P2=$('panel'),h=(P2.querySelector('h2')||{}).textContent||'';
     if($('ft0')){const a=byName($('fc0').textContent),b=byName($('fc1').textContent),c=$('fc0').classList.contains('on')?a:b,H=!!$('fhrow'),jd=!$('fjudge').classList.contains('hide');
-      return{judge:H,play:[a,b],hide:'#fhrow,#frow,#fjudge',big:1,mine:i=>i===c&&!jd?(H?['#fpass']:['#fans2','#fpass']):!H&&jd&&i!==c&&(i===a||i===b)?['#fyes','#fno']:[]}}
+      const an=$('fans')&&$('fans').querySelector('.freveal');return{judge:H,play:[a,b],vs:[a,b,c],ttl:i=>i===c?'Παίζεις! Πες το δυνατά':`Το βρήκε; Σωστή απάντηση: ${tx(an?an.textContent:'')}`,hide:'#fhrow,#frow,#fjudge',big:1,mine:i=>i===c&&!jd?(H?['#fpass']:['#fans2','#fpass']):!H&&jd&&i!==c&&(i===a||i===b)?['#fyes','#fno']:[]}}
     if(P2.querySelector('[data-cc]')){const b=P2.querySelectorAll('p b');return{p:[byName((b[2]||{}).textContent||'')]}}
     const pi=passName(P2);if(pi>=0)return{p:[pi],sec:1};
     if(ph==='deal'&&S.dl&&S.dl.g){if(P2.querySelector('[data-pk],#dlph'))return{p:[S.dl.g.pi],sec:1};return{p:[S.dl.g.pi]}}
@@ -89,12 +89,17 @@ function route(z){const ph=S.phase,o2=!z&&$('ov2').classList.contains('show'),o1
     if(f==='vote'||f==='voteS')return{p:[G.out[G.vi]],sec:1,tv:'Ψηφίζουν όσοι έφυγαν… 🗳️'};if(f==='first')return{p:[B]};if(f==='cerR')return{p:[G.order[G.rj]]};return{}}
   case'deal':return G.g?{p:[G.g.pi]}:{};
   case'wl':if(G.st==='play')return{judge:1,play:[G.cur],pref:i=>!G.alive.includes(i),hide:'.wlq .ans,.wlbtns,#wlP',mine:i=>i===G.cur?['#wlB']:[],big:1};if(G.st==='final')return{judge:1,play:G.fp||[],hide:'.ans,.wlbtns'};if(G.st==='tie')return{p:[G.strong]};return{};
-  case'ntm':{const E=G.ep;if(G.st==='ov'||$('ntm').querySelector('[data-ovj]'))return{mine:i=>[`[data-ovj="${i}"]`]};const u=E&&E.units&&E.units[E.k];if(u&&u.st==='crit'&&$('ntCardOk')){const J=ntJudges(u);return{p:[J[u.cj]]}}return{}}
+  case'ntm':{const E=G.ep;if(G.st==='ov'||$('ntm').querySelector('[data-ovj]')){const v=E&&G.ov&&E.units[G.ov.k];return{on:v?v.m:[],ttl:i=>v?`Βαθμός για: ${tx(v.m.map(nm_).join(' & '))}`:'',mine:i=>[`[data-ovj="${i}"]`]}}const u=E&&E.units&&E.units[E.k];if(G.st==='perf'&&u&&u.st!=='crit')return{on:u.m,cam:camW(u),ttl:i=>`${u.m.length>1?'Είστε':'Είσαι'} στη σκηνή!<small>${[...document.querySelectorAll('#ntm .ntvar span')].map(e=>tx(e.textContent)).join('<br>')}</small>`,mine:i=>u.m.includes(i)?['#drDnIn','[data-drdn]','#ntTgo','#ntRV','#ntRC','#ntDone']:[]};if(u&&u.st==='crit'&&$('ntCardOk')){const J=ntJudges(u);return{p:[J[u.cj]]}}return{}}
   case'us':{const it=G.plan&&G.plan[G.k];if(G.st!=='play'||!it)return{};if(it.r==='know')return{p:[it.g]};if(it.r==='pair'&&it.qs)return{p:[(it.qs[it.i]||{}).g]};return{}}
   case'lsb':return{mine:i=>[`[data-a=jv][data-j="${i}"]`]};
   }
   const sec=[...document.querySelectorAll('body>section')].find(vis);if(sec){const i=passName(sec);if(i>=0)return{p:[i],sec:1}}
   return{}}
+/* ο φωτογράφος της ημέρας τραβάει από το δικό του κινητό */
+const camW=u=>{const g=S.nt.ep.phg;return u.m.includes(g)?S.p.findIndex((p,i)=>!u.m.includes(i)):g};
+const camI=j=>{let e=$('tvcam'+j);if(!e){e=document.createElement('input');e.type='file';e.accept='image/*';e.setAttribute('capture','environment');e.id='tvcam'+j;e.style.display='none';document.body.appendChild(e);
+  e.addEventListener('change',()=>{const f=e.files&&e.files[0],E=S.nt&&S.nt.ep,u=E&&E.units[E.k];if(!f||!u||S.nt.st!=='perf'||u.st==='crit')return;const c=ntCamera;try{ntCamera=cb=>cb(f);ntTakePhoto(u,j)}finally{ntCamera=c}})}return e};
+const camH=els=>{const u=S.nt.ep.units[S.nt.ep.k],n=ntNP(u),a=ntPhs(u);return`<div class="tvpoll"><h2>📷 ${tx(u.m.map(nm_).join(' & '))}<small>Εσύ τραβάς τις φωτογραφίες</small></h2><div class="tvmine tvcams">${Array.from({length:n},(x,j)=>{els.push(camI(j));return`<label class="tvcamb${a[j]?' ok':''}">${a[j]?'✓':'📷'} ${tx(n>1?drSlot(u,j):a[j]?'Ξανά φωτογραφία':'Τράβα φωτογραφία')}<input type="file" accept="image/*" capture="environment" hidden data-tvn="${els.length-1}"></label>`}).join('')}</div></div>`};
 const art=i=>gArt?gArt(nm_(i))+nm_(i):nm_(i);
 /* ---------- όλοι μαζί από το κινητό: απάντηση ή «Το ξέρω!» ---------- */
 const PL={key:'',ans:{},first:-1};const S_=()=>S.p.map((p,i)=>i);
@@ -165,13 +170,19 @@ function build(){const L=live(),me=myI(),out={},pv=par();let R={},tv,cover=null;
   if(R.judge&&(R.play||[]).length===1&&(R.play||[])[0]>=0)tv.m={k:'bar',who:[nm_(R.play[0])]};
   const mineOf=i=>{if(!R.mine||i<0)return null;const q=R.mine(i);if(!q||!q.length)return null;const e=roots().flatMap(r=>[...r.querySelectorAll(q.join())]).filter(x=>!x.disabled&&vis(x));return e.length?e:null};
   const mk=(u,i)=>{const els=[];if(u===pres)return{h:page({act:1,els}),els,m:{k:'judge'}};
-    const mn=mineOf(i);if(mn){const h=mn.map(e=>ser(e,{act:1,els})).join('');return{h:`<div class="tvmine">${h}</div>`,els,m:{k:mn.length===1?'buzz':'pick'}}}
+    const mn=mineOf(i);if(mn){const h=mn.map(e=>ser(e,{act:1,els})).join('');return{h:`<div class="tvpoll">${R.ttl?`<h2>${R.ttl(i)}</h2>`:''}<div class="tvmine${mn.length===10?' ten':R.cam!=null?' one':''}">${h}</div></div>`,els,m:{k:mn.length===1?'buzz':'pick'}}}
+    if(i>=0&&R.cam===i)return{h:camH(els),els,m:{k:'pick'}};
     if(R.sec&&!ok.includes(i))return{m:{k:'wait'}};
     if(!R.judge&&ok.includes(i))return{h:page({act:1,els,hide:R.sec?null:R.hide}),els,m:{k:R.sec?'sec':'turn'}};
     return{m:{k:'wait'}}};
   const pl=S.p&&S.phase!=='menu'&&S.phase!=='setup'?poll():null;if(pl){if(pl.after)setTimeout(()=>pl.after(PL.ans),0);else if(pl.end&&pl.on.length&&pl.n>=pl.on.length&&pl.on.length===pl.who.length&&!PL.fin){PL.fin=1;setTimeout(()=>{pl.end(PL.ans);kick()},300)}
     else if(pl.end&&S.phase==='lsb'&&pl.n>=pl.on.length&&!PL.fin){PL.fin=1;pl.end(PL.ans)}if(pl.live){const o=pl.opts.map(x=>x[0]);tv.v=o.map(k=>Object.values(PL.ans).filter(v=>v===k).length)}const t=pollT(pl);if(t)tv.m={k:'bar',who:[],x:t}}
   for(const x of L)if(x.u!==uidMe)out[x.u]=pollFor(pl,x.i)&&!(R.p&&R.p.includes(x.i))?{h:pollH(pl,x.i),m:{k:pl.buzz?'buzz':'pick',key:pl.key}}:pl&&pl.who.includes(x.i)&&!pl.buzz?{m:{k:'done',n:pl.n,of:pl.on.length}}:mk(x.u,x.i);
+  /* όποιος περιμένει βλέπει το πρόσωπό του, τους πόντους του και ποιος παίζει */
+  for(const x of L){const o=out[x.u];if(!o||x.i<0||!o.m||o.m.k!=='wait'||!S.p[x.i])continue;const f=pinf(S.p[x.i],x.i),N9=S.phase==='ntm'&&S.nt,F9=S.phase==='floor'&&S.fl;let t='',w=(R.p||[]).length?R.p:R.judge?R.play||[]:R.on||[];w=w.filter(i=>i>=0);
+    if(R.vs)t=x.i===R.vs[2]?'Παίζεις εσύ!':R.vs.slice(0,2).includes(x.i)?'Περίμενε! Τρέχει ο χρόνος: '+nm_(R.vs[2]):'Μονομαχία: '+nm_(R.vs[0])+' εναντίον '+nm_(R.vs[1]);else if(w.length&&w.length<4)t=w.includes(x.i)?'Τώρα εσύ!':'Τώρα: '+w.map(nm_).join(' & ');
+    let sc=f.s!=null?f.s+' πόντοι':'';if(N9&&N9.tot&&N9.st!=='cfg')sc=N9.tot[x.i]+' πόντοι'+(N9.alive&&!N9.alive.includes(x.i)?' · κριτής':'');if(F9&&F9.m==='board'&&F9.own){const q=F9.own.filter(o=>o===x.i).length;sc=q?q+(q===1?' τετράγωνο':' τετράγωνα'):'Εκτός παιχνιδιού'}else if(F9&&F9.m&&F9.w)sc=F9.w[x.i]+(F9.w[x.i]===1?' νίκη':' νίκες');
+    o.m={k:'wait',f:f.f,l:f.l,c:f.k,t,s:sc}}
   if(base.g==='how')for(const u in out)out[u]={m:{k:'hw',t:PHN[howG]||''}};
   paintPoll(pl&&pollFor(pl,me)&&!pres?pl:null);
   if(!nat&&((R.sec&&ok.length&&!ok.includes(me))||pres)){const v=pres?mk('',me):{m:{k:'wait'}};cover={...v,els:v.els?v.els:[],own:1,sg,who:pres?(L.find(x=>x.u===pres)||{}).n:ok.map(nm_).join(', '),why:pres?'judge':'sec'}}
@@ -243,7 +254,7 @@ const PHN={classic:'Στη σειρά σου διαλέγεις κάρτα απ�
  hub:'Το κινητό σου ανάβει όταν έρθει η σειρά σου. Τις λέξεις για παντομίμα και Ταμπού τις βλέπεις μόνο εσύ.',custom:'Το κινητό σου ανάβει όταν έρθει η σειρά σου. Τις λέξεις για παντομίμα και Ταμπού τις βλέπεις μόνο εσύ.',
  floor:'Όταν μονομαχείς, λες την απάντηση δυνατά και πατάς «Πάσο» από το κινητό σου. Ένας που δεν παίζει βλέπει τις απαντήσεις και πατάει «Σωστό».',
  deal:'Όταν παίζεις εσύ, ανοίγεις κουτιά και απαντάς στον τραπεζίτη από το κινητό σου.',
- ntm:'Βαθμολογείς τους άλλους από το κινητό σου. Χρόνο και φωτογραφίες τα πατάει ο αρχηγός.',drag:'Βαθμολογείς τις άλλες από το κινητό σου. Χρόνο και φωτογραφίες τα πατάει ο αρχηγός.',
+ ntm:'Στη σειρά σου ξεκινάς τον χρόνο από το κινητό σου. Ο φωτογράφος τραβάει με το δικό του. Μετά βαθμολογείς τους άλλους.',drag:'Στη σειρά σου ξεκινάς τον χρόνο από το κινητό σου. Ο φωτογράφος τραβάει με το δικό του. Μετά βαθμολογείς τις άλλες.',
  wl:'Στη σειρά σου απαντάς δυνατά και πατάς «Τράπεζα» όποτε θέλεις. Ένας άλλος βλέπει την απάντηση και κρίνει. Στο τέλος του γύρου ψηφίζεις κρυφά.',
  tvl:'Στη σειρά σου διαλέγεις κατηγορία, απάντηση και βοήθειες από το κινητό σου.',tvw:'Στη σειρά σου γυρνάς τον τροχό και διαλέγεις γράμμα από το κινητό σου.',
  tvt:'Στη σειρά σου βάζεις την κάρτα στη θέση της από το κινητό σου. Αν κάποιος κάνει λάθος, πάτα πρώτος το ✋ για να την κλέψεις.',
