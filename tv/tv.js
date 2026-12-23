@@ -83,8 +83,8 @@ async function enter(c,n){code=c;body('tvp phn nvy');A.innerHTML=mbg()+`<div cla
   for(const k in all)if(k!==u&&TVNet.norm(all[k].n)===TVNet.norm(n)&&all[k].on)return join('Υπάρχει ήδη «'+n+'». Γράψε κάτι λίγο διαφορετικό.');
   const mine=P.child(u),hi=()=>{mine.update(myP?{n,on:1,w:myP}:{n,on:1});mine.child('on').onDisconnect().set(0)};TVNet.ref('.info/connected').on('value',s=>s.val()&&hi());
   let h=null,f=null,last={},ppl={};P.on('value',s=>{ppl=s.val()||{};if(!h||!h.on)draw()});const draw=()=>{if(!h||!h.on)return lobby(h,n,ppl);LEAD=(ppl[h.u]||{}).n||'';pad(f,n)};
-  room.child('h').on('value',s=>{h=s.val();if(h&&h.u===u&&h.on)return void(location.href=game(n));draw()});room.child('t').on('value',s=>{if(!s.val()){join('Η τηλεόραση έκλεισε το δωμάτιο.')}});
-  TVNet.watch(room.child('c/'+u),x=>{f=x;frame=x;document.body.classList.remove('busy');draw()});watchCv();wire(u);
+  room.child('h').on('value',s=>{const h0=h;h=s.val();if(h&&h.u===u&&h.on)return void(location.href=game(n));if(h&&h.on&&(!h0||!h0.on||h0.t!==h.t))setTimeout(()=>{const x=memGet();if(x)room.child('a').push({u,k:'mem',x}).catch(()=>{})},600);draw()});room.child('t').on('value',s=>{if(!s.val()){join('Η τηλεόραση έκλεισε το δωμάτιο.')}});
+  TVNet.watch(room.child('c/'+u),x=>{f=x;if(x&&x.fm)memAdd(x.fm);frame=x;document.body.classList.remove('busy');draw()});watchCv();wire(u);
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}}
 const game=n=>new URL('../giatinparea/',location.href).href+'?tv='+code+'&n='+encodeURIComponent(n);
 /* μπήκες με λάθος όνομα: ξαναγράφεις και συνεχίζεις στο ίδιο δωμάτιο */
@@ -122,6 +122,11 @@ function wire(u){const pad_=e=>e.target.closest&&e.target.closest('#pad');
 function draws(p){const c=p.querySelector('#pzCv');if(c&&!c._ok){c._ok=1;c.width=c.clientWidth*2;c.height=c.clientHeight*2;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height)}}
 /* ---------- αρχή ---------- */
 if(window.__TVTEST)emLoad();if(window.__TVTEST)window.TVX={get f(){return frame},get im(){return im},show(f,i){Object.assign(im,i);frame=f;stage()},wel(p,h){code='79294';welcome(p,h)}};if(window.__TVDEMO)return;
+/* τι ερωτήσεις έχει δει αυτό το κινητό: ίδια μνήμη με το παιχνίδι (tvshow-mem) */
+function memGet(){const t=ls.g('tvshow-mem');if(!t)return'';try{const o=JSON.parse(t);return JSON.stringify({f:o.f||{},m:o.m||{}})}catch(e){return''}}
+const memD=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4-9*36e5)/864e5);
+function memAdd(t){if(t===memAdd.l)return;memAdd.l=t;let o=null;try{o=JSON.parse(ls.g('tvshow-mem'))}catch(e){}if(!o||!o.f)o={f:{},m:{},a:{},n:[]};const d=memD();o.m=o.m||{};o.n=o.n||[];if(o.n[o.n.length-1]!==d)o.n=o.n.concat(d).slice(-12);
+  t.split(' ').forEach(x=>{const p=x.split(':');if(p[0])o.f[p[0]]=d;if(p[1])x.slice(p[0].length+1).split(',').forEach(k=>{o.m[k]=d})});ls.s('tvshow-mem',JSON.stringify(o))}
 const c0=hashC(),role=ls.g('tv-role');
 if(c0){const n=ls.g('tv-name');if(n&&ls.g('tv-in')===c0)enter(c0,n);else join()}
 else if(small&&role!=='tv'||role==='p')join();else{screen().catch(e=>{console.error(e);A.innerHTML=msg('😕','Δεν συνδέθηκε','Δες το ίντερνετ της τηλεόρασης και ξαναφόρτωσε τη σελίδα.')});if(role!=='tv'&&!TVU){const b=E('button','sw','Μπαίνω με αυτή τη συσκευή ως παίκτης');b.onclick=()=>{ls.s('tv-role','p');join()};document.body.append(b)}}

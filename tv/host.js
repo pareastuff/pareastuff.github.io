@@ -168,7 +168,7 @@ const cls=()=>document.body.className.replace(/\b(intro|mn)\b/g,'');
 /* ---------- τι βλέπει ο καθένας ---------- */
 const card=(ic,t,s)=>`<div class="tvmsg"><i>${ic}</i><b>${tx(t)}</b>${s?`<span>${tx(s)}</span>`:''}</div>`;
 function build(){const L=live(),me=myI(),out={},pv=par();let R={},tv,cover=null;
-  const base={b:cls(),t:$('turn')?$('turn').textContent:'',g:S.phase==='setup'&&$('ov2').classList.contains('show')&&$('htGo')?'how':S.phase};
+  const base={fm:window.FMEM?FMEM.news().slice(-160).map(x=>x[0]+(x[1]?':'+x[1]:'')).join(' '):'',b:cls(),t:$('turn')?$('turn').textContent:'',g:S.phase==='setup'&&$('ov2').classList.contains('show')&&$('htGo')?'how':S.phase};
   if(pv){const A=pv.who,dn=A.filter(pv.isDone);if(dn.length===A.length){setTimeout(()=>{pv.end();TVV=null;VT.key='';kick()},0);return null}
     tv={h:'',m:{k:'par',n:dn.length,of:A.length,who:A.map(nm_)}};
     const snap=i=>{const els=[];let h='';hold(()=>pv.view(i,()=>{try{uiPass()}catch(e){}h=page({act:1,els})}));return{h,els:els.map(sig)}};
@@ -233,7 +233,7 @@ function doOn(e,a){if(!e)return;if(a.k==='dn'||a.k==='up'){e.dispatchEvent(new P
   if(a.k==='cv'){const r=e.getBoundingClientRect(),pt=(t,q)=>{const v=new PointerEvent(t,{bubbles:true,cancelable:true,pointerId:1,clientX:r.left+q[0]*r.width,clientY:r.top+q[1]*r.height});Object.defineProperty(v,'getCoalescedEvents',{value:null});e.dispatchEvent(v)};a.x.forEach(q=>q[2]===0?pt('pointerdown',q):q[2]===2?pt('pointerup',q):pt('pointermove',q));return}
   if(e.disabled)return;e.click()}
 const seen={};
-function run(u,a){if(a.k==='poll'&&a.key==='who'){whoIn(u,a.x);return}if(a.k==='poll'){const x=live().find(x=>x.u===u);if(x&&x.i>=0)pollIn(x.i,a.x,a.key);return}const L=views[u];if(!L)return;const w=L.find(x=>x.v===a.v)||null;if(!w)return;if(a.id&&seen[u]===a.id)return;seen[u]=a.id;
+function run(u,a){if(a.k==='mem'){if(window.FMEM)FMEM.merge(a.x);return}if(a.k==='poll'&&a.key==='who'){whoIn(u,a.x);return}if(a.k==='poll'){const x=live().find(x=>x.u===u);if(x&&x.i>=0)pollIn(x.i,a.x,a.key);return}const L=views[u];if(!L)return;const w=L.find(x=>x.v===a.v)||null;if(!w)return;if(a.id&&seen[u]===a.id)return;seen[u]=a.id;
   const fl=a.f||{};
   if(w.par!=null){runPar(w.par,w.els[a.n],a,Object.entries(fl).map(([n,v])=>[w.els[n],v]));return}
   const cur_=L[L.length-1],ok=e=>e&&cur_.els.some(x=>x===e||e.contains&&x&&JSON.stringify(sig(x))===JSON.stringify(sig(e)));

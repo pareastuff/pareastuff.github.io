@@ -2157,10 +2157,10 @@ function pickFor(ci,used){
   for(const r of rowsOf(ci)){
     let pool=[];
     for(const d of [0,-1,1,-2,2,-3,3,-4,4,-5,5]){const L=cellL(ci,r)+d;if(L<1||L>5)continue;
-      const sn=seenGet().c,all=spAll(c).filter(q=>q.l===L&&!used.has(id(q)));pool=all.filter(q=>!sn.includes(qhash(id(q))));if(!pool.length)pool=all;if(pool.length)break}
+      pool=spAll(c).filter(q=>q.l===L&&!used.has(id(q)));if(pool.length)break}
     if(!pool.length)pool=spAll(c).slice();
     if(!pool.length){out.push({q:'Δεν υπάρχει ερώτηση σε αυτή την κατηγορία.',a:'—'});continue}
-    pool=fFresh(pool,x=>x.q);const q=pool[Math.floor(Math.random()*pool.length)];used.add(id(q));fMark(q.q);{const h=qhash(id(q)),sn=seenGet().c;if(!sn.includes(h)){sn.push(h);seenSave()}}
+    pool=fFresh(pool,x=>x.q);const q=pool[Math.floor(Math.random()*pool.length)];used.add(id(q));fHold(q.q,q.a);
     out.push({q:q.q,a:q.a,emo:q.emo,img:q.img,sp:q.sp});
   }
   return out;
@@ -2173,13 +2173,11 @@ function fixFair(){
   S.turn=S.used.length%N;
 }
 const bonusN=t=>t<=24?3:t<=32?4:t<=40?5:6;
-function takeU(key,arr,n){S.gu=S.gu||{};let used=S.gu[key]||[];let free=arr.map((x,i)=>i).filter(i=>!used.includes(i));
-  if(free.length<n){used=[];free=arr.map((x,i)=>i)}
-  const G=seenGet(),gk=(G.k[key]=(G.k[key]||[]).filter(i=>i<arr.length));let fresh=free.filter(i=>!gk.includes(i));
-  if(fresh.length<n){G.k[key]=gk.filter(i=>!free.includes(i));fresh=free}
-  const got=shuffle(fresh).slice(0,n);got.forEach(i=>{if(!G.k[key].includes(i))G.k[key].push(i)});seenSave();
-  S.gu[key]=used.concat(got);save();return got.map(i=>arr[i])}
-function makePicks(){S.pick={};const used=new Set();S.cats.forEach(ci=>pickFor(ci,used).forEach((q,r)=>S.pick[ci+'-'+r]=q))}
+function takeU(key,arr,n){S.gu=S.gu||{};const inf=x=>key==='qk'?fInfo(x[0],x[1]):kInfo(key,kTxt(x));let used=new Set((S.gu[key]||[]).filter(x=>typeof x==='string'));const out=[],took=new Set();
+  while(out.length<Math.min(n,arr.length)){let L=[];arr.forEach((x,i)=>{if(!took.has(i)&&!used.has(inf(x).g))L.push(i)});if(!L.length){used=new Set();arr.forEach((x,i)=>{if(!took.has(i))L.push(i)})}
+    const i=pick(fBest(L,j=>inf(arr[j]))),o=inf(arr[i]);took.add(i);used.add(o.g);fPut(o);out.push(arr[i])}
+  S.gu[key]=[...used];save();return out}
+function makePicks(){S.pick={};fRelease();const used=new Set();S.cats.forEach(ci=>pickFor(ci,used).forEach((q,r)=>S.pick[ci+'-'+r]=q))}
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 /* δικές σας ερωτήσεις: μπαίνουν στην κατηγορία τους και στις συνδυαστικές κατηγορίες που την περιέχουν */
 const tagShare=(n,t)=>{const b=CATS.find(c=>!c.virt&&c.n===n);if(!b)return 0;const o=b.q.filter(q=>!q.mine);return o.length?o.filter(q=>(q.tag||[]).includes(t)).length/o.length:0};
@@ -2259,13 +2257,9 @@ function shareBlob(blob,name,type){const f=new File([blob],name.replace(/[^\p{L}
   const a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=f.name;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},4000)}
 
 /* ερωτήσεις που έχουν παιχτεί σε προηγούμενες βραδιές */
-let SEEN=null;
-function seenGet(){if(!SEEN){SEEN=lsGet(SKEY,null);if(!SEEN||SEEN.v!==BANKVER)SEEN={v:BANKVER,c:[],k:{}}}return SEEN}
-const seenSave=()=>lsSet(SKEY,seenGet());
 const qhash=t=>{let h=5381;t=String(t);for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return (h>>>0).toString(36)};
-function seenCount(){const s=seenGet();return s.c.length+Object.values(s.k).reduce((a,b)=>a+b.length,0)+['l','w'].reduce((a,k)=>a+lsGet('tvgames-seen-'+k,[]).length,0)}
-function seenReset(){SEEN={v:BANKVER,c:[],k:{}};seenSave();FSEEN=new Set();lsSet('tvshow-facts',[]);Object.keys(localStorage).filter(k=>/^tvgames-seen-/.test(k)).forEach(k=>localStorage.removeItem(k))}
-
+function seenCount(){return Object.keys(fMem().f).length}
+function seenReset(){FM={f:{},m:{},a:{},n:[]};FOV.f={};FOV.m={};fSaveNow();lsSet('tvshow-facts',[]);['tvshow-wl-seen',SKEY].forEach(k=>localStorage.removeItem(k));Object.keys(localStorage).filter(k=>/^tvgames-(seen-|agents-seen|ppz-seen|lift-seen)/.test(k)).forEach(k=>localStorage.removeItem(k))}
 /* λάθος ερώτηση: μαζεύει όσες θέλουν διόρθωση */
 function flagCandidates(){const sec=['game','hub','cplay','floor','quick','deal','wl','ntm','tvl','tvw','tvt','ntt','trt'].map($).find(s=>s&&!s.classList.contains('hide'));
   const roots=[...document.querySelectorAll('.ov.show')].concat(sec?[sec]:[]),out=[];
@@ -2461,7 +2455,7 @@ function openQ(k,skip){snd('open');
   if(!skip&&(S.bonus||[]).includes(k)&&!(S.bdone||[]).includes(k)){S.bdone=(S.bdone||[]).concat(k);save();bonusIntro(k);return}
   const [ci,r]=k.split('-').map(Number);
   const pi=S.turn,ni=(S.turn+1)%S.p.length,v=cellV(ci,r),q=getQ(ci,r);
-  cur={k,ci,r,pi,ni,v,q,steal:true};
+  cur={k,ci,r,pi,ni,v,q,steal:true};fMark(q.q,q.a);
   $('flip').classList.remove('r');$('front').classList.remove('stealing');
   const pcol=i=>FLCOL[i%FLCOL.length],canSteal=!solo();
   $('front').innerHTML=`<div class="qhead"><div class="pbar" id="pbar" style="--pc:${pcol(pi)}">🎤 <b>${esc(S.p[pi].n)}</b><small>παίζει</small></div>${canSteal?`<div class="sbar" id="sbar">⚡ Κλέβει: <b>${esc(S.p[ni].n)}</b></div>`:''}</div>
@@ -2718,7 +2712,7 @@ function ladder(){
   P.scrollTop=0;$('ov2').classList.add('show');player();
 }
 function closest(){
-  const KK=K(),qs=shuffle(NUM).slice(0,KK.cn);let qi=0;const tot=S.p.map(()=>0);
+  const KK=K(),qs=takeU('num',NUM,KK.cn);let qi=0;const tot=S.p.map(()=>0);
   const round=()=>{
     if(qi>=qs.length){snap();S.p.forEach((p,i)=>p.s+=tot[i]);winner('Μετά το «Πιο κοντά»',ranked());return}
     const [q,a,u]=qs[qi];
@@ -2797,7 +2791,7 @@ const drDN=i=>{const N=S&&S.nt;return N&&N.dr&&N.dn&&N.dn[i]?N.dn[i]:''};
 const pnS=i=>esc(drDN(i)||S.p[i].n);
 const pnL=i=>{const d=drDN(i);return d?esc(d)+' <small class="drreal">('+esc(S.p[i].n)+')</small>':esc(S.p[i].n)};
 function mime(A,B){A=A||200;B=B||200;
-  const w=pick(MIME);
+  const w=takeU('mime',MIME,1)[0];
   P.innerHTML=`<h2>Παντομίμα</h2><p>${isT()?'Ένας από την ομάδα '+nm(bpi)+' κοιτάει την οθόνη και παίζει. Μαντεύει η ομάδα του.':'Μόνο '+nm(bpi)+' κοιτάει την οθόνη!'} Πάτα για να δεις τη λέξη.</p>
    <div class="row"><button class="go" id="mshow">Δείξε μου τη λέξη</button></div>`;
   $('mshow').onclick=()=>{
@@ -2815,7 +2809,7 @@ function mime(A,B){A=A||200;B=B||200;
   };
 }
 function taboo(){
-  const deck=shuffle(TABOO);let i=0,got=0;
+  const deck=takeU('tab',TABOO,14);let i=0,got=0;
   P.innerHTML=`<h2>Ταμπού</h2><p>${isT()?'Ένας από την ομάδα '+nm(bpi)+' περιγράφει και μαντεύει η ομάδα του.':nm(bpi)+' περιγράφει, οι άλλοι μαντεύουν.'} Τα κουμπιά τα πατάει όποιος κάθεται δίπλα του και βλέπει την οθόνη.</p><div class="row"><button class="go" id="tgo">Ξεκίνα 45''</button></div>`;
   $('tgo').onclick=()=>{
     const draw=()=>{const c=deck[i%deck.length];
@@ -3571,7 +3565,7 @@ function flSolo(){const F=S.fl;S.flrec=S.flrec||{};
      <div class="modes">${opts.map(ci=>`<button data-sc="${ci}"><b>${esc(FLOOR.cats[ci].n)}</b><small>Ρεκόρ σου: ${S.flrec[ci]||0}</small></button>`).join('')}</div>
      <div class="row"><button class="soft2" id="scx">🎲 Άλλες κατηγορίες</button></div>`);
     $('scx').onclick=()=>{opts=pickCats();choose()};P.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>run(+b.dataset.sc))};
-  const run=ci=>{const c=FLOOR.cats[ci],its=shuffle(c.i);let k=0,got=0,t=F.dur,over=false;
+  const run=ci=>{const c=FLOOR.cats[ci],its=shuffle(c.i).sort((a,b)=>kSeen('fl'+c.id,kTxt(a))-kSeen('fl'+c.id,kTxt(b)));let k=0,got=0,t=F.dur,over=false;
     const end=()=>{if(over)return;over=true;stopTimer();const rec=S.flrec[ci]||0,nr=got>rec;if(nr)S.flrec[ci]=got;save();quip(got>=8?'ok':'bad',S.p[0].n);
       P.innerHTML=`<h2>Τέλος χρόνου!</h2><p class="who">${esc(c.n)}</p><p class="podium">${got} σωστά</p><p class="big2">${nr?'🏆 Νέο ρεκόρ!':'Ρεκόρ σου: '+rec}</p>
        <div class="row"><button class="soft2" id="sq">Κλείσιμο</button><button class="go" id="sa">Ξανά</button></div>`;$('sq').onclick=close2;$('sa').onclick=choose};
@@ -3783,7 +3777,7 @@ const dlMoneyOthers=()=>dlOthers().filter(i=>dlG().b[i].v!=null);
 const dlMoneyLeft=()=>{const G=dlG();return G.b.map((x,i)=>i).filter(i=>dlClosed(i)&&G.b[i].v!=null).map(i=>G.b[i].v)};
 function dlQ(levels,nof){const D=S.dl;D.uq=D.uq||[];const dOff=nof?NICHE:cgOff('deal');
   let pool=CATS.filter(c=>!c.virt&&!DLSKIP.includes(c.n)&&!dOff.has(c.n)).flatMap(c=>c.q.filter(q=>levels.includes(q.l)&&!q.emo&&!q.img&&!q.lyr&&q.a.length<=32&&!/κρύβεται|emoji|___/.test(q.q)&&!D.uq.includes(q.q)).map(q=>({q:q.q,a:q.a,c:c.n})));
-  if(!pool.length){if(D.uq.length){D.uq=[];return dlQ(levels,nof)}if(!nof)return dlQ(levels,1)}const cs=[...new Set(pool.map(x=>x.c))].filter(c=>c!==D.lastC);const cc=cs.length?pick(cs):null;const x=pick(cc?pool.filter(y=>y.c===cc):pool);D.lastC=x.c;D.uq.push(x.q);return x}
+  if(!pool.length){if(D.uq.length){D.uq=[];return dlQ(levels,nof)}if(!nof)return dlQ(levels,1)}const cs=[...new Set(pool.map(x=>x.c))].filter(c=>c!==D.lastC);const cc=cs.length?pick(cs):null;const x=fPick(cc?pool.filter(y=>y.c===cc):pool);D.lastC=x.c;D.uq.push(x.q);return x}
 function dlBankQ(){if(QUICK.length&&Math.random()<.5){const [q,a]=takeU('qk',QUICK,1)[0];return {q,a,c:'Γρήγορη ερώτηση'}}return dlQ([1,2,3])}
 function dlNewGame(pi){return {bq:shuffle([0,1,2,3,4,5,6]).slice(0,4),pi,b:null,own:null,op:[],burn:[],saved:[],r:0,left:DLR[0],mult:1,sh:false,offers:[],deal:null,dr:null,won:null,ownV:null,need:null,bu:[]}}
 function initDeal(){S.recId=Date.now().toString(36)+'r';S.dl={st:'mode',mode:'all',order:[],cur:0,res:[],uq:[]};S.phase='deal'}
@@ -4149,8 +4143,6 @@ const wlOutN=n=>S.wl.cfg.out==='auto'&&n>8?Math.min(2,n-8):1;
 const wlDbl=()=>{const W=S.wl,n=W.alive.length;return !!W.cfg.dbl&&n>2&&n-wlOutN(n)===2};
 const wlH=s=>{let h=5381;s=String(s);for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return (h>>>0).toString(36)};
 const wlAns=a=>S.wl.cfg.host===0?`<div class="ans hid" role="button" tabindex="0" onclick="this.classList.add('shown')"><small>ΑΠΑΝΤΗΣΗ</small><span class="tap">👆 Πάτα εδώ για να δεις την απάντηση</span><span class="val">${esc(a)}</span></div>`:`<div class="ans"><small>ΑΠΑΝΤΗΣΗ (μόνο για τον παρουσιαστή)</small>${esc(a)}</div>`;
-function wlSeen(){try{return new Set(JSON.parse(localStorage.getItem('tvshow-wl-seen')||'[]'))}catch(e){return new Set()}}
-function wlSeenSave(set){try{localStorage.setItem('tvshow-wl-seen',JSON.stringify([...set]))}catch(e){}}
 /* ποικιλία: θεματικές ομάδες */
 const WLTH=[['fan',/acotar|άρχοντα|δαχτυλιδ|φαντασ|game of thrones|λογοτεχν|βιβλί/i],['scr',/ταινί|σειρ|κινηματογρ|τηλεόρ/i],['mus',/μουσικ|pop$|ελληνική pop|eurovision/i],
  ['pop',/pop κουλτ|ποπ κουλτ|ψυχαγωγ|rupaul|drag|video|μόδα/i],['geo',/γεωγρ/i],['his',/ιστορ|μυθολογ|πολιτικ|πολιτισμ/i],['sci',/επιστ|τεχνολ/i],['nat',/ζώα|φύση/i],
@@ -4176,14 +4168,12 @@ function wlPools(nof){const hk=S.wl&&S.wl.cfg&&S.wl.cfg.host?1:0;if(WLP&&WLP.hk=
   CATS.forEach(c=>{if(c.virt||off.has(c.n)||/σημαία|τραγούδι/i.test(c.n))return;c.q.forEach(x=>{if(!ok(x))return;if(x.l===1)add(E,x.q,x.a,c.n);else if(x.l===2)add(M,x.q,x.a,c.n);else if(x.l===3)add(F,x.q,x.a,c.n)})});
   F.push(...H.filter((x,i)=>i%2===0));if(!nof&&E.length+M.length<40)return wlPools(1);WLP={E,M,H,F,OX,hk};return WLP}
 let WLREC=[];
-function wlPick(pool){const set=wlSeen();let free=pool.filter(x=>!set.has(wlH(x.q)));free=fFresh(free,x=>x.q);
-  if(!free.length){pool.forEach(x=>set.delete(wlH(x.q)));free=pool.slice()}
-  const by={};free.forEach(x=>(by[x.t]=by[x.t]||[]).push(x));let th=Object.keys(by);
-  const fresh=th.filter(t=>!WLREC.includes(t));if(fresh.length)th=fresh;
-  const t=th[Math.floor(Math.random()*th.length)],grp=by[t];WLREC.push(t);if(WLREC.length>4)WLREC.shift();
-  const x=grp[Math.floor(Math.random()*grp.length)];set.add(wlH(x.q));wlSeenSave(set);fMark(x.q);return x}
+function wlPick(pool){const by={};fFresh(pool,x=>x.q).forEach(x=>(by[x.t]=by[x.t]||[]).push(x));let th=Object.keys(by);const fresh=th.filter(t=>!WLREC.includes(t));if(fresh.length)th=fresh;
+  /* μεγάλα θέματα πιο συχνά από τα μικρά, ποτέ το ίδιο θέμα τρεις φορές κοντά */
+  const w=th.map(t=>Math.pow(by[t].length,.65));let r=Math.random()*w.reduce((a,b)=>a+b,0),i=0;while(i<th.length-1&&(r-=w[i])>0)i++;
+  const t=th[i],x=pick(by[t]);WLREC.push(t);if(WLREC.length>2)WLREC.shift();fMark(x.q,x.a);return x}
 function wlNextQ(){const W=S.wl,P=wlPools(),frac=(W.n0-W.alive.length)/Math.max(1,W.n0-2);
-  const oxP=.2-.1*frac,hP=.05+.3*frac,mP=.25+.25*frac,r=Math.random(),r2=Math.random();
+  const oxP=.08,hP=.07+.16*frac,mP=.28+.14*frac,r=Math.random(),r2=Math.random();
   const pool=r<oxP&&P.OX.length?P.OX:(r2<hP&&P.H.length?P.H:r2<hP+mP&&P.M.length?P.M:P.E);
   const x=wlPick(pool);W.q={q:x.q,a:x.a,ox:pool===P.OX?1:0}}
 function wlSnd(t){if(!S.wl||!S.wl.cfg.fx)return;snd(t)}
@@ -5565,8 +5555,6 @@ const tvName=i=>esc(S.p[i]?S.p[i].n:'');
 const tvG=(t,i)=>gfx(t,S.p[i]?S.p[i].n:'').replace(/\{n\}/g,tvName(i));
 const tvSeen=k=>lsGet('tvgames-seen-'+k,[]);
 function tvMark(k,id,max){const a=tvSeen(k).filter(x=>x!==id);a.push(id);while(a.length>max)a.shift();lsSet('tvgames-seen-'+k,a)}
-function tvPickFrom(ids,k,used){let pool=ids.filter(i=>!used.includes(i));if(!pool.length)pool=ids.slice();
-  const seen=tvSeen(k),fresh=pool.filter(i=>!seen.includes(i));return pick(fresh.length?fresh:pool)}
 function tvEnd(key,title,rows,extra){const T=S[key];T.st='end';
   const ranked=[...S.p].sort((a,b)=>b.s-a.s),rr=rows||ranked.map(p=>({n:p.n,v:tvFmt(p.s)+' π.'}));
   return `<div class="tvcard"><h2 class="tvh">${title}</h2>${podiumHTML(rr)}${extra||''}${endExtras(rr)}
@@ -5653,7 +5641,7 @@ function tvlCats(step){const L=S.tvl,lv=TVL_LV(step),cnt={};TVQ.forEach((q,i)=>{
   let cs=Object.keys(cnt);if(L.lastCat&&cs.length>3)cs=cs.filter(c=>!L.lastCat.includes(c));return shuffle(cs).slice(0,2)}
 function tvlPickQ(step,cat){const L=S.tvl,lv=TVL_LV(step);let ids=TVQ.map((q,i)=>i).filter(i=>TVQ[i][1]===lv&&(!cat||TVQ[i][0]===cat));
   if(!ids.filter(i=>!L.used.includes(i)).length&&cat)ids=TVQ.map((q,i)=>i).filter(i=>TVQ[i][1]===lv);
-  const fr=fFresh(ids,i=>TVQ[i][2]);const i=tvPickFrom(fr.length?fr:ids,'l',L.used);L.used.push(i);tvMark('l',i,600);fMark(TVQ[i][2]);
+  ids=ids.filter(i=>!L.used.includes(i)).length?ids.filter(i=>!L.used.includes(i)):ids;const fr=fFresh(ids,i=>TVQ[i][2]);const i=pick(fr);L.used.push(i);fMark(TVQ[i][2],TVQ[i][3]);
   return {i,ord:shuffle([0,1,2,3]),hide:[],aud:null,sel:null,lock:false,typed:step<14,left:null,dl:0}}
 function tvlSecs(step){return !S.tvl.timer?0:step<5?30:step<10?45:0}
 function tvlPause(){const c=S.tvl&&S.tvl.c;if(c&&c.q&&c.q.dl&&!c.q.lock){c.q.left=Math.max(1,Math.round((c.q.dl-Date.now())/1000));c.q.dl=0}}
@@ -5820,7 +5808,7 @@ const tvwCur=()=>TVW[S.tvw.ph];
 function tvwLetters(){return tvNorm(tvwCur()[1]).replace(/[^Α-Ω]/g,'')}
 function tvwLeft(set){const t=tvwLetters(),o=S.tvw.open;return set.filter(l=>t.includes(l)&&!o.includes(l))}
 function tvwNewRound(){const W=S.tvw;W.r++;const ids=TVW.map((x,i)=>i).filter(i=>W.cats.includes(TVW[i][0]));
-  W.ph=tvPickFrom(ids.length?ids:TVW.map((x,i)=>i),'w',W.done);W.done.push(W.ph);tvMark('w',W.ph,200);
+  {let L=ids.length?ids:TVW.map((x,i)=>i);const f=L.filter(i=>!W.done.includes(i));W.ph=pick(kFresh('tvw',f.length?f:L,i=>TVW[i][1]))}W.done.push(W.ph);kMark('tvw',TVW[W.ph][1]);
   W.open=[];W.used=[];W.rp=S.p.map(()=>0);W.dbl=false;W.seg=null;W.lock=[];W.mode=W.r===3?'flash':'spin';W.msg='';W.turn=(W.r-1)%S.p.length;W.st='round'}
 function tvwBoard(){const W=S.tvw,txt=tvNorm(tvwCur()[1]),o=W.open,all=W.st==='rend'||W.showAll;
   const lines=[];let cur='';txt.split(' ').forEach(w=>{if(!cur)cur=w;else if(cur.length+1+w.length<=16)cur+=' '+w;else{lines.push(cur);cur=w}});lines.push(cur);
@@ -5993,7 +5981,7 @@ function tvtDraw(pi){const T=S.tvt,C=tvtCards(),line=T.lines[pi]||[],used=new Se
   const same=T.th==='all'&&T.lastTh&&Math.random()<.7,span=ks.length?Math.max(...ks)-Math.min(...ks):0;
   const score=i=>{let sc=same&&C[i].th!==T.lastTh?.6:0;if(!ks.length)return sc;const d=Math.min(...ks.map(k=>Math.abs(k-C[i].k)));
     sc+=T.diff==='e'?(d<8?1:d>Math.max(80,span)?.5:0):(d<=25?0:1);return sc+Math.random()*.2};
-  const cand=shuffle(pool).slice(0,60).sort((a,b)=>score(a)-score(b));const i=cand[0];T.deck=T.deck.filter(x=>x!==i);T.lastTh=C[i].th;return i}
+  const cand=shuffle(kFresh('tvt',pool,i=>C[i].e||C[i].t)).slice(0,60).sort((a,b)=>score(a)-score(b));const i=cand[0];kMark('tvt',C[i].e||C[i].t);T.deck=T.deck.filter(x=>x!==i);T.lastTh=C[i].th;return i}
 function tvtSorted(pi){const C=tvtCards();return (S.tvt.lines[pi]||[]).slice().sort((a,b)=>C[a].k-C[b].k)}
 function tvtFits(pi,gap,ci){const C=tvtCards(),L=tvtSorted(pi),k=C[ci].k,lo=gap>0?C[L[gap-1]].k:-Infinity,hi=gap<L.length?C[L[gap]].k:Infinity;return k>=lo&&k<=hi}
 function tvtMiss(pi,gap,ci){const C=tvtCards(),L=tvtSorted(pi),k=C[ci].k,lo=gap>0?C[L[gap-1]].k:-Infinity,hi=gap<L.length?C[L[gap]].k:Infinity;return k<lo?lo-k:k>hi?k-hi:0}
@@ -6544,10 +6532,8 @@ function trtDay(){const T=S.trt,m=T.morn;let h='';
   const fin=T.alive.length<=4;
   return h+`<div class="row"><button class="go big" data-a="${fin?'tofinal':'tomis'}">${fin?'🏁 Στον Τελικό':'🧩 Στην αποστολή'}</button></div>`}
 /* ---- αποστολή ---- */
-function trtQ(){const T=S.trt,cats=cgIdx('trt'),out=[];
-  for(let t=0;t<60;t++){const ci=pick(cats),c=CATS[ci],qi=Math.floor(Math.random()*c.q.length),q=c.q[qi],k=ci+':'+qi;
-    if(!q||!q.q||!q.a||q.img||q.pic||q.ph||T.used.includes(k)||(q.l||1)>3)continue;T.used.push(k);return {k,ci,qi}}
-  return null}
+function trtQ(){const T=S.trt,cats=cgIdx('trt'),L=[];for(const ci of shuffle(cats).slice(0,4))CATS[ci].q.forEach((q,qi)=>{const k=ci+':'+qi;if(q&&q.q&&q.a&&!q.img&&!q.pic&&!q.ph&&!T.used.includes(k)&&(q.l||1)<=3)L.push({k,ci,qi,q:q.q,a:q.a})});
+  if(!L.length)return null;const x=pick(fFresh(L,y=>y.q));T.used.push(x.k);fMark(x.q,x.a);return {k:x.k,ci:x.ci,qi:x.qi}}
 function trtMis(){const T=S.trt,M=T.ms,Q=M.q[M.k],c=Q&&CATS[Q.ci],q=c&&c.q[Q.qi];
   if(!q)return `<p class="tvsub">Δεν βρέθηκαν ερωτήσεις.</p><div class="row"><button class="go" data-a="misdone">Συνέχεια</button></div>`;
   return `<h2 class="tvh">🧩 Αποστολή · Μέρα ${T.day}</h2><div class="trtmq"><span class="tvchip">Ερώτηση ${M.k+1} / ${M.q.length}</span><span class="tvchip">${esc(c.n)}</span></div>
@@ -6771,8 +6757,8 @@ function bbPQDone(){const B=S.bb,P=B.pq;
     const order=Object.keys(np).map(Number).filter(j=>j!==B.hoh).sort((a,b)=>np[b]-np[a]||Math.random()-.5),k=B.alive.length>=7?3:2;
     let cut=np[order[Math.min(k,order.length)-1]];B.nom=order.filter(j=>np[j]>=cut&&np[j]>0).slice(0,k+1);if(B.nom.length<2)B.nom=order.slice(0,2);B.saved=null;B.st='nomres';return}
   if(P.kind==='vote'||P.kind==='jury'){B.vr={order:shuffle(P.order.slice()),k:-1,res:P.res,jury:P.kind==='jury'};B.st='votes';return}}
-function trtQ2(used){const cats=cgIdx('bb');for(let t=0;t<80;t++){const ci=pick(cats),c=CATS[ci],qi=Math.floor(Math.random()*c.q.length),q=c.q[qi],k=ci+':'+qi;
-  if(!q||!q.q||!q.a||q.img||used.includes(k)||(q.l||1)>3)continue;used.push(k);return {ci,qi}}return null}
+function trtQ2(used){let L=[];for(const ci of shuffle(cgIdx('bb')).slice(0,4)){const c=CATS[ci];c.q.forEach((q,qi)=>{const k=ci+':'+qi;if(q&&q.q&&q.a&&!q.img&&!used.includes(k)&&(q.l||1)<=3)L.push({ci,qi,k,q:q.q,a:q.a})})}
+  if(!L.length)return null;const x=pick(fFresh(L,y=>y.q));used.push(x.k);fMark(x.q,x.a);return {ci:x.ci,qi:x.qi}}
 function bbHoh(){const B=S.bb,H=B.hq,Q=H.q[H.k],c=Q&&CATS[Q.ci],q=c&&c.q[Q.qi];
   if(!q||H.k>=H.q.length)return `<p class="tvsub">Η δοκιμασία τελείωσε.</p><div class="row"><button class="go" data-a="hohend">Συνέχεια</button></div>`;
   return `<h2 class="tvh">⚔️ Δοκιμασία Αρχηγού</h2><div class="trtmq"><span class="tvchip">Ερώτηση ${H.k+1} / ${H.q.length}</span><span class="tvchip">${esc(c.n)}</span></div>
@@ -6864,7 +6850,7 @@ function bbAct(a,b){const B=S.bb,P=B.pq;
     if(a==='start'){B.alive=S.p.map((p,i)=>i);B.gone=[];B.day=1;B.cf=[];B.tot={};B.mstat={};B.ent=0;B.st='enter';S.p.forEach(p=>p.s=0);snd('bbding');bbRender();return}return}
   if(a==='tag'){B.tags[B.ent]=b.dataset.v;bbRender();return}
   if(a==='entnext'){B.ent++;if(B.ent>=S.p.length){bbNewDay()}bbRender();return}
-  if(a==='mis'){const pool=BBMIS.filter(m=>m[0]<=B.lvl).map(m=>m[1]),fresh=shuffle(pool.filter(t=>!B.usedM.includes(t)));B.mis={};
+  if(a==='mis'){const pool=BBMIS.filter(m=>m[0]<=B.lvl).map(m=>m[1]),fresh=takeU('bbmis',pool,B.alive.length);B.mis={};
     B.alive.forEach((i,n)=>{const t=fresh[n]||pick(pool);B.usedM.push(t);B.mis[i]={t,ok:null}});bbPQ('mis',B.alive);snd('tak');bbRender();return}
   if(B.st==='pq'&&P){const i=P.order[P.k];
     if(a==='pqopen'){P.open=true;P.tmp=[];bbRender();trtWire();return}
@@ -7569,25 +7555,59 @@ function usEnd(B){const U=S.us;if(!U.done){U.done=1;if(U.tmp)usDropTmp(S.p.map(p
    <p class="ussub">${U.tmp?'🔒 Οι απαντήσεις της βραδιάς σβήστηκαν.':'📁 Οι φάκελοι κρατήθηκαν για την επόμενη φορά.'}</p>
    ${endExtras(rows)}<div class="row"><button class="go" data-a="again">Ξανά!</button><button class="soft" data-a="menu">Στο μενού</button></div>`)}
 /* ===== τέλος «για ΕΜΑΣ» ===== */
-/* ===== κοινή μνήμη «γεγονότων»: ίδια ερώτηση με άλλα λόγια = ίδιο γεγονός ===== */
+/* ===== κλήρωση και μνήμη ερωτήσεων, κοινή για όλα τα παιχνίδια =====
+   Γεγονός: ίδια ερώτηση με άλλα λόγια μετράει μία φορά. Οικογένεια: ό,τι αφορά την ίδια ταινία, σειρά ή πρόσωπο (Σίμπα, Μουφάσα, Πούμπα).
+   Σειρά προτίμησης: ό,τι δεν έχει δει κανείς, μετά το πιο παλιό. Ίδια οικογένεια ή ίδια απάντηση απόψε αποφεύγεται. */
 const fNz=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ς/g,'σ');
 const fStop=new Set('ο η το οι τα του τησ των τον την σε στο στη στην στον και ποιο ποια ποιοσ ποιοι πωσ ποσα ποσοι ποσεσ λεγεται ειναι απο με για που ενα μια ενασ τι ποτε ηταν εχει the of'.split(' '));
 const fTok=q=>new Set((fNz(q).match(/[α-ωa-z0-9]+/g)||[]).filter(w=>w.length>2&&!fStop.has(w)));
 const fAns=a=>fNz(a).replace(/^(ο|η|το|οι|τα|στο|στη|στην|στον|με)\s+/,'').replace(/[«»"'.!]/g,'').trim();
-let FIDX=null;
-function fIndex(){if(FIDX)return FIDX;const items=[],seen=new Set();const add=(q,a)=>{q=String(q||'');const k=fNz(q).trim();if(!k||seen.has(k))return;seen.add(k);items.push({k,a:fAns(a),t:fTok(q)})};
+const FFAM=[['lionking',/σιμπα(?! ινου)|μουφασα|πουμπα|τιμον|ζαζου|βασιλια\S* των λιονταρ|lion king/],['potter',/ποτερ|potter|χογκουαρτσ|hogwarts|βολντεμορτ|ερμιονη|κουιντιτσ|ντομπλντορ/],['frozen',/frozen|ψυχρα κι αναποδα|ελσα|ολαφ/],['starwars',/star wars|πολεμοσ των αστρων|σκαιγουοκερ|νταρθ|γιοντα|χαν σολο/],
+ ['titanic',/τιτανικ|titanic/],['friends',/φιλαρακια|friends|σεντραλ περκ|central perk/],['simpsons',/σιμπσον|σιμσον|simpsons/],['gta',/grand theft|gta|λοσ σαντοσ|los santos/],['mario',/μαριο|mario|λουιτζι|μπαουζερ/],['minecraft',/minecraft|creeper/],['pokemon',/pokemon|πικατσου/],['sponge',/σφουγγαρακ|σποντζ/],
+ ['batman',/μπατμαν|batman|μπρουσ γουειν|γκοθαμ|τζοκερ/],['spider',/σπαιντερμαν|spider-?man|πιτερ παρκερ/],['avengers',/avengers|εκδικητ|θανοσ|iron man|ιρον μαν|τονι σταρκ|καπτεν αμερικα/],['nemo',/νεμο|ντορι(?! )/],['shrek',/σρεκ|shrek/],['toystory',/toy story|γουντι|μπαζ/],['bbad',/breaking bad|γουολτερ γουαιτ|walter white|χαιζενμπεργκ/],
+ ['got',/game of thrones|westeros|stark|lannister|targaryen|hodor|winter is coming/],['lotr',/αρχοντα\S* των δαχτυλιδ|φροντο|γκανταλφ|μορντορ|gollum|σαουρον|aragorn|tolkien|τολκιν/],['acotar',/acotar|rhysand|feyre|cassian|azriel|sarah j/],['drag',/drag race|rupaul/],
+ ['ske',/κωνσταντινου και ελενησ|κατακουζην/],['parapente',/παρα πεντε/],['dyoxenoi',/δυο ξενοι|δυο ξενων|ντενη μαρκορα/],['nisi',/το νησι|σπιναλογκ/],['melisses',/αγριεσ μελισσεσ/],['paparizou',/παπαριζου/],['foureira',/φουρειρα|fuego/],['sakis',/ρουβα/],['vissi',/βισση/],['abba',/abba|waterloo/],['taylor',/taylor swift|swiftie|eras tour/],['gaga',/lady gaga|little monster/],['beyonce',/beyonce/],['queen',/bohemian|freddie|φρεντι μερκιουρι/],['mj',/μαικλ τζακσον|thriller|moonwalk/],['beatles',/beatles|λιβερπουλ/],
+ ['euro04',/euro 2004|2004.{0,20}euro|ρεχαγκελ|χαριστεα/],['giannis',/αντετοκουνμπο/],['tentoglou',/τεντογλου/],['tsitsipas',/τσιτσιπα/],['ath04',/ολυμπιακ\S* .{0,12}2004|αθηνα 2004/],['mona',/μονα λιζα/],['vangogh',/βαν γκογκ/],['napoleon',/ναπολεων|βατερλ/],['caesar',/καισαρ|ρουβικων/],['alexander',/μεγασ? αλεξανδρ|μεγαλου αλεξανδρου|βουκεφαλ/],['odysseus',/οδυσσεα(?! ελυτ)|οδυσσεασ(?! ελυτ)|πηνελοπη|ιθακη|κυκλωπ/],['achilles',/αχιλλε|πατροκλ/],['hercules',/ηρακλησ|ηρακλη |λερναια|αυγεια/],['medusa',/μεδουσα|περσεασ/],['octopus',/χταποδι/],['everest',/εβερεστ/],['moon',/σεληνη|αρμστρονγκ/],['mars',/κοκκινοσ πλανητησ|κοκκινο πλανητη|πλανητησ αρησ/]];
+const fFams=t=>{const n=fNz(t),o=[];for(const[k,re]of FFAM)if(re.test(n))o.push(k);(String(t).match(/«[^»]{3,60}»/g)||[]).forEach(x=>o.push('t'+fNz(x).replace(/[«»\s.,!]/g,'')));return o};
+let FIDX=null,FQA=null;const FCI=new Map();
+function fIndex(){if(FIDX)return FIDX;const items=[],seen=new Set();FQA=new Map();const add=(q,a)=>{q=String(q||'');const k=fNz(q).trim(),A=fAns(a),K=k+'|'+A;if(!k||seen.has(K))return;seen.add(K);if(!FQA.has(k))FQA.set(k,String(a));items.push({k:K,a:A,t:fTok(q)})};
   CATS.forEach(c=>{if(c.virt)return;c.q.forEach(x=>add(x.q,x.a))});(WL||[]).forEach(x=>add(x[0],x[1]));(QUICK||[]).forEach(x=>Array.isArray(x)&&add(x[0],x[1]));
   if(typeof TVQ!=='undefined')TVQ.forEach(x=>add(x[2],x[3]));
   const by={};items.forEach(it=>(by[it.a]=by[it.a]||[]).push(it));const gid=new Map();
   Object.values(by).forEach(L=>{L.forEach((it,i)=>{if(!gid.has(it.k))gid.set(it.k,it.k);for(let j=0;j<i;j++){const o=L[j];const inter=[...it.t].filter(w=>o.t.has(w)).length,uni=new Set([...it.t,...o.t]).size;
       if(uni&&inter/uni>=.4){gid.set(it.k,gid.get(o.k));break}}})});
-  FIDX=gid;return gid}
-const fGid=q=>{const k=fNz(q||'').trim();return fIndex().get(k)||k};
-let FSEEN=null;
-function fSeen(){if(!FSEEN){FSEEN=new Set(lsGet('tvshow-facts',[]))}return FSEEN}
-function fMark(q){const s=fSeen(),g=qhash(fGid(q));s.delete(g);s.add(g);if(s.size>2500){const a=[...s].slice(-2200);FSEEN=new Set(a)}lsSet('tvshow-facts',[...FSEEN])}
-function fFresh(list,getQ){const s=fSeen(),f=list.filter(x=>!s.has(qhash(fGid(getQ(x)))));return f.length?f:list}
-function fPick(list,getQ){if(!list.length)return undefined;const x=pick(fFresh(list,getQ||(y=>y.q)));fMark((getQ||(y=>y.q))(x));return x}
+  FIDX=gid;FCI.clear();return gid}
+/* τι ξέρουμε για μια ερώτηση: γεγονός, απάντηση, οικογένειες */
+function fInfo(q,a){const ck=q+'\u0001'+(a==null?'':a);let o=FCI.get(ck);if(o)return o;const G=fIndex();o=FCI.get(ck);if(o)return o;const k=fNz(q||'').trim(),A=a==null?(FQA.get(k)||''):String(a),K=k+'|'+fAns(A),an=fAns(A);
+  o={g:qhash(G.get(K)||K),a:an.length>1&&!/^(σωστο|λαθοσ|ναι|οχι)$/.test(an)?qhash('a'+an):'',m:fFams(q+' '+A)};FCI.set(ck,o);return o}
+const fGid=q=>fInfo(q).g;
+/* η μνήμη: πότε είδαμε κάθε τι (αριθμός μέρας, η βραδιά αλλάζει στις 9 το πρωί) */
+const fDay=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4-9*36e5)/864e5);
+let FM=null,FMT=0;const FOV={f:{},m:{}},FHOLD={g:new Set(),a:new Set(),m:new Set()};
+function fMem(){if(!FM){FM=lsGet('tvshow-mem',null);if(!FM||!FM.f){FM={f:{},m:{},a:{},n:[]};const d=fDay()-1;lsGet('tvshow-facts',[]).forEach(h=>FM.f[h]=d)}}return FM}
+function fSaveNow(){clearTimeout(FMT);FMT=0;if(FM)lsSet('tvshow-mem',FM)}
+const fSave=()=>{if(!FMT)FMT=setTimeout(fSaveNow,400)};
+addEventListener('pagehide',()=>FMT&&fSaveNow());document.addEventListener('visibilitychange',()=>{if(document.hidden&&FMT)fSaveNow()});
+const FNEW=[];/* όσα βγήκαν τώρα, για να τα μάθουν και τα άλλα κινητά */
+function fPut(o){const M=fMem(),d=fDay();if(M.n[M.n.length-1]!==d){M.n=M.n.concat(d).slice(-12);M.a={}}M.f[o.g]=d;if(o.a)M.a[o.a]=d;(o.m||[]).forEach(k=>M.m[k]=d);FNEW.push([o.g,(o.m||[]).join(',')]);fSave()}
+const fLast=(o,k,x)=>Math.max(o[k][x]==null?-1:o[k][x],FOV[k][x]==null?-1:FOV[k][x]);
+function fScore(o){const M=fMem(),d=fDay();let s=0;const l=fLast(M,'f',o.g);if(FHOLD.g.has(o.g))s+=3000;if(l>=0)s+=1000-Math.min(900,d-l)+(l===d?1000:0);if(o.a&&(M.a[o.a]===d||FHOLD.a.has(o.a)))s+=300;
+  const n3=M.n.filter(x=>x<d).slice(-3)[0];let f=0;for(const k of o.m||[]){const m=fLast(M,'m',k);if(m===d||FHOLD.m.has(k))f=400;else if(m>=0&&n3!=null&&m>=n3)f=Math.max(f,200)}return s+f}
+const fBest=(list,info)=>{let b=Infinity,o=[];for(const x of list){const s=fScore(info(x));if(s<b){b=s;o=[x]}else if(s===b)o.push(x)}return o};
+const fOf=(x,getQ)=>x&&typeof x==='object'&&!Array.isArray(x)&&x.q!=null&&x.a!=null?fInfo(x.q,x.a):fInfo(getQ(x));
+function fMark(q,a){fPut(fInfo(q,a))}
+function fHold(q,a){const o=fInfo(q,a);FHOLD.g.add(o.g);if(o.a)FHOLD.a.add(o.a);o.m.forEach(k=>FHOLD.m.add(k))}
+const fRelease=()=>{FHOLD.g.clear();FHOLD.a.clear();FHOLD.m.clear()};
+function fFresh(list,getQ){return list.length?fBest(list,x=>fOf(x,getQ)):list}
+function fPick(list,getQ){if(!list.length)return undefined;const g=getQ||(y=>y.q),x=pick(fFresh(list,g));fPut(fOf(x,g));return x}
+/* το ίδιο για ό,τι δεν είναι ερώτηση: λέξεις, κάρτες, δοκιμασίες. Κλειδί το περιεχόμενο, όχι η θέση στη λίστα */
+const kTxt=x=>typeof x==='string'?x:Array.isArray(x)?String(x[0]):x.s||x.t||x.w||(x.q!=null&&x.b!=null?x.q+x.a+x.b:null)||x.c&&typeof x.c==='string'&&x.i&&x.c||x.a||JSON.stringify(x).slice(0,200);
+const kInfo=(key,t)=>{const ck='\u0002'+key+'\u0001'+t;let o=FCI.get(ck);if(!o){o={g:'k'+qhash(key+'|'+t),a:'',m:/^(tf|hl|qk)$/.test(key)?fFams(t):[]};FCI.set(ck,o)}return o};
+const kFresh=(key,list,get)=>list.length?fBest(list,x=>kInfo(key,(get||kTxt)(x))):list;
+const kMark=(key,t)=>fPut(kInfo(key,t));
+const kSeen=(key,t)=>fLast(fMem(),'f',kInfo(key,t).g)>=0;
+/* μνήμη ανά άτομο: τα κινητά της παρέας ενώνουν ό,τι έχουν δει */
+window.FMEM={dump:()=>{const M=fMem();return JSON.stringify({f:M.f,m:M.m})},merge:t=>{try{const o=JSON.parse(t);for(const k of ['f','m'])for(const x in o[k]||{})if(!(FOV[k][x]>=o[k][x]))FOV[k][x]=+o[k][x]}catch(e){}},news:()=>FNEW};
 /* ===== Τραγούδια Spotify στο «Ποιος Τα Ξέρει Όλα;» ===== */
 const spAll=c=>c.spq&&c.spq.length?c.q.concat(c.spq):c.q;
 const SPMAP={all:['Pop Divas','Ελληνική Disco','Λαϊκά','Ελληνική ποπ','Eurovision','Ελληνικά Hits','2000s Pop','Girly Pop'],
@@ -7765,9 +7785,9 @@ const OVHOST={fall:['Έπεσε {n}! Ούτε {auto|αυτή} το ήξερε!',
   none:['Κανείς δεν έπεσε! Ο τοίχος είναι ατσάλινος.','Ούτε ένας! Δύσκολη βραδιά για τον παίκτη.'],many:['ΣΕΙΣΜΟΣ! Έπεσαν {x}!','Χάος στον τοίχο: {x} εκτός!']};
 function ovInit(){const old=S.ovs&&S.ovs.st==='cfg'?S.ovs:null;S.ovs={st:'cfg',mode:old?old.mode:(S.p.length>=3?'mix':'npc'),diff:old?old.diff:'norm',tm:old?old.tm:30,dbl:old?old.dbl:true,cats:old?old.cats:[],Q:[],order:[],oi:0,R:null,log:[],surv:{},qf:{}}}
 const ovCatsAll=()=>[...new Set(TVQ.map(x=>x[0]))];
-function ovBuildQ(){const O=S.ovs,cats=O.cats.length?O.cats:ovCatsAll(),used=new Set(),Q=[];const sd='ovs'+Date.now();
+function ovBuildQ(){const O=S.ovs,cats=O.cats.length?O.cats:ovCatsAll(),used=new Set(),Q=[];fRelease();const sd='ovs'+Date.now();
   for(let k=0;k<40;k++){const lv=OVL[O.diff](k);let ids=TVQ.map((x,i)=>i).filter(i=>TVQ[i][1]===lv&&cats.includes(TVQ[i][0])&&!used.has(i));
-    if(!ids.length)ids=TVQ.map((x,i)=>i).filter(i=>TVQ[i][1]===lv&&!used.has(i));const f=fFresh(ids,i=>TVQ[i][2]);const ti=pick(f.length?f:ids);used.add(ti);fMark(TVQ[ti][2]);
+    if(!ids.length)ids=TVQ.map((x,i)=>i).filter(i=>TVQ[i][1]===lv&&!used.has(i));const f=fFresh(ids,i=>TVQ[i][2]);const ti=pick(f.length?f:ids);used.add(ti);fHold(TVQ[ti][2],TVQ[ti][3]);
     const x=TVQ[ti],r=ovRng(sd+k),other=r()<.5?x[5]:x[6],opts=[x[3],x[4],other];const ord=[0,1,2].sort(()=>r()-.5);
     Q.push({ti,opts:ord.map(j=>opts[j]),cor:ord.indexOf(0),trap:ord.indexOf(1),lv})}O.Q=Q}
 function ovMembers(p){const O=S.ovs,fr=S.p.map((x,i)=>i).filter(i=>i!==p).map(i=>({t:'f',i}));
@@ -7779,7 +7799,7 @@ const ovNpc=id=>OVNPC[id];
 function ovNpcAns(m,q){const n=ovNpc(m.id),x=TVQ[q.ti],r=ovRng(x[2]+'|'+n.id);if(n.n==='Ο Τυχερός')return Math.floor(r()*3);
   const kn=(n.k[x[0]]??50)/100,base=[0,.93,.75,.5][q.lv]-(S.ovs.diff==='hard'?.05:0),p=Math.max(.05,Math.min(.99,base+(kn-.55)*.5+(n.leg?.08:0)));
   if(r()<p)return q.cor;return r()<.7?q.trap:[0,1,2].find(j=>j!==q.cor&&j!==q.trap)}
-function ovWallAnswer(){const O=S.ovs,R=O.R,q=O.Q[R.k];R.wans={};R.wall.forEach((m,j)=>{if(R.al[j]&&m.t==='n')R.wans[j]=ovNpcAns(m,q)})}
+function ovWallAnswer(){const O=S.ovs,R=O.R,q=O.Q[R.k];if(q&&TVQ[q.ti])fMark(TVQ[q.ti][2],TVQ[q.ti][3]);R.wans={};R.wall.forEach((m,j)=>{if(R.al[j]&&m.t==='n')R.wans[j]=ovNpcAns(m,q)})}
 const ovFriends=()=>{const R=S.ovs.R;return ovAlive().filter(j=>R.wall[j].t==='f')};
 /* ---- εμφάνιση ---- */
 function ovTile(m,j,R){const dead=!R.al[j],nw=R.fell.includes(j);
@@ -8069,12 +8089,12 @@ Object.assign(HOWTO,{agents:['🕵️ Πώς παίζονται «Οι Πράκ�
 const agOther=t=>t==='r'?'b':'r';
 function agInit(){const o=S.agents||{},n=S.p.length;const keep=o.teams&&o.teams.length===n;
   S.agents={st:'cfg',mode:n<4?'duo':(o.mode||'classic'),diff:o.diff||'norm',tm:o.tm??0,teams:keep?o.teams:S.p.map((p,i)=>i%2?'b':'r'),cap:keep&&o.cap?o.cap:{r:0,b:Math.min(1,n-1)},wins:o.wins||{r:0,b:0},G:null,aw:o.aw||{best:null,ass:[]},games:o.games||0}}
-function agDeal(){const A=S.agents,seen=new Set(lsGet('tvgames-agents-seen',[]));let pool=AGW.filter(w=>A.diff==='fam'?w.d==='fam':true);
+function agDeal(){const A=S.agents,seen={has:w=>kSeen('ag',w)};let pool=AGW.filter(w=>A.diff==='fam'?w.d==='fam':true);
   const fresh=shuffle(pool.filter(w=>!seen.has(w.w))),old=shuffle(pool.filter(w=>seen.has(w.w))),pick25=[],gs=new Set();let dbl=0;
   const want=A.diff==='norm'?6:0;
   for(const w of [...fresh.filter(w=>w.dbl),...old.filter(w=>w.dbl)]){if(dbl>=want)break;if(!gs.has(w.g)){gs.add(w.g);pick25.push(w.w);dbl++}}
   for(const w of [...fresh,...old]){if(pick25.length>=25)break;if(!gs.has(w.g)&&!pick25.includes(w.w)){gs.add(w.g);pick25.push(w.w)}}
-  const words=shuffle(pick25);lsSet('tvgames-agents-seen',[...seen,...words].slice(-350));
+  const words=shuffle(pick25);words.forEach(w=>kMark('ag',w));
   if(A.mode==='duo'){const idx=shuffle([...Array(25).keys()]),key=Array(25).fill('n');idx.slice(0,8).forEach(i=>key[i]='a');idx.slice(8,15).forEach(i=>key[i]='c');idx.slice(15,17).forEach((i,k)=>key[i]=k?'xc':'xa');
     return {words,key,rev:Array(25).fill(0),turn:0,giver:0,st:'clue',clue:null,left:0,log:[],res:null,dl:0,rem:0}}
   const first=Math.random()<.5?'r':'b',key=[...Array(9).fill(first),...Array(8).fill(agOther(first)),...Array(7).fill('n'),'x'];
@@ -8211,7 +8231,7 @@ const chVis=/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\u2B00-\u2BFF]|κρύβεται ε
 function chQuick(n){const out=[];for(let t=0;t<6&&out.length<n;t++)out.push(...takeU('qk',QUICK,n-out.length).filter(([q])=>!chVis.test(q)));return out.map(([q,a])=>({q,a}))}
 function chDuelQ(){const C=S.chase,cats=C.cats.length?C.cats:ovCatsAll();C.used=C.used||[];const lv=C.diff==='e'?[1,2]:[2,3];
   let ids=TVQ.map((x,i)=>i).filter(i=>cats.includes(TVQ[i][0])&&lv.includes(TVQ[i][1])&&!C.used.includes(i));if(!ids.length)ids=TVQ.map((x,i)=>i).filter(i=>!C.used.includes(i));
-  const f=fFresh(ids,i=>TVQ[i][2]),ti=pick(f.length?f:ids);C.used.push(ti);fMark(TVQ[ti][2]);const x=TVQ[ti],o=shuffle([x[3],x[4],Math.random()<.5?x[5]:x[6]]);
+  const f=fFresh(ids,i=>TVQ[i][2]),ti=pick(f.length?f:ids);C.used.push(ti);fMark(TVQ[ti][2],TVQ[ti][3]);const x=TVQ[ti],o=shuffle([x[3],x[4],Math.random()<.5?x[5]:x[6]]);
   const n=chN(),ok=Math.random()<Math.min(.99,chP(x[0])+(x[1]===1?.2:x[1]===2?.04:-.06)),cor=o.indexOf(x[3]);let ca=cor;if(!ok){const w=[0,1,2].filter(j=>j!==cor),tr=o.indexOf(x[4]);ca=Math.random()<.6?tr:pick(w)}
   return {ti,cat:x[0],q:x[2],o,cor,ca,pa:-1,rv:0,think:n.slow?2600:n.fast?1100:1600+Math.random()*1200}}
 /* ---- κατάσταση ---- */
@@ -8435,10 +8455,10 @@ function pzBoard(N){const Z=S.ppz,ks=Object.keys(PZK).filter(k=>Z.kinds[k]),sp=O
   for(let i=1;i<N;i++){if(i%6===3){b.push(sp[si++%sp.length]);continue}b.push(ks[(i+Math.floor(i/ks.length))%ks.length])}b.push('end');return b}
 function pzStart(){const Z=S.ppz;Z.board=pzBoard(Z.len);Z.pos=Array(Z.nt).fill(0);Z.rr=Array(Z.nt).fill(0);Z.T=0;Z.ph='roll';Z.re=0;Z.dbl={};Z.used=[];Z.stats={};Z.gal=[];Z.msg='';Z.st='play';Z.win=-1;
   S.p.forEach(p=>p.s=0);snd('lsbhorn');pzRender()}
-function pzCard(kind,cat){const Z=S.ppz,seen=new Set(lsGet('tvgames-ppz-seen',[])),k=kind==='say'?'say':kind;
+function pzCard(kind,cat){const Z=S.ppz,seen=0,k=kind==='say'?'say':kind;
   let L=PZD.cards.filter(c=>(k==='say'?c.k==='say':c.k!=='say'&&c.k.includes(k==='act'?'p':'d'))&&(cat==='rnd'||c.c===cat)&&(Z.dif==='mix'||c.d===+Z.dif)&&!Z.used.includes(c.w+c.k));
   if(!L.length)L=PZD.cards.filter(c=>(k==='say'?c.k==='say':c.k!=='say')&&!Z.used.includes(c.w+c.k));if(!L.length){Z.used=[];L=PZD.cards.filter(c=>k==='say'?c.k==='say':c.k!=='say')}
-  const f=L.filter(c=>!seen.has(c.w)),c=pick(f.length?f:L);Z.used.push(c.w+c.k);lsSet('tvgames-ppz-seen',[...seen,c.w].slice(-400));return c}
+  const c=pick(kFresh('ppz',L,c=>c.w));Z.used.push(c.w+c.k);kMark('ppz',c.w);return c}
 function pzChal(cat){const Z=S.ppz;let L=PZD.ch.filter(c=>(cat==='rnd'||c.c===cat)&&!Z.used.includes(c.t));if(!L.length)L=PZD.ch.filter(c=>!Z.used.includes(c.t));if(!L.length){Z.used=Z.used.filter(x=>!PZD.ch.some(c=>c.t===x));L=PZD.ch}
   const c=pick(L);Z.used.push(c.t);return c}
 const pzRole=t=>{const m=pzMem(t);return m[S.ppz.rr[t]%m.length]};
@@ -8589,9 +8609,9 @@ Object.assign(HOWTO,{lift:['🛗 Πώς παίζεται «Πάνω ή Κάτω:
 /* ---- βοηθητικά ---- */
 function lfVal(c){if(c.b){const b=new Date(c.b),n=new Date();let a=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))a--;return a}return c.v}
 const lfFmt=v=>{const s=String(v).split('.');return s[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(s[1]?','+s[1]:'')};
-function lfDraw(R,cur){const L=LFD[R.deck],seen=new Set(lsGet('tvgames-lift-seen',[]));let pool=L.c.filter(c=>!R.used.includes(c.t)&&(!cur||lfVal(c)!==lfVal(cur)||Math.random()<.08)&&(!L.same||!cur||c.u===cur.u));
+function lfDraw(R,cur){const L=LFD[R.deck],seen=0;let pool=L.c.filter(c=>!R.used.includes(c.t)&&(!cur||lfVal(c)!==lfVal(cur)||Math.random()<.08)&&(!L.same||!cur||c.u===cur.u));
   if(!pool.length){R.used=cur?[cur.t]:[];pool=L.c.filter(c=>c!==cur&&(!L.same||!cur||c.u===cur.u))}if(!pool.length)pool=L.c.filter(c=>c!==cur);
-  const f=pool.filter(c=>!seen.has(c.t)),c=pick(f.length?f:pool);R.used.push(c.t);lsSet('tvgames-lift-seen',[...seen,c.t].slice(-300));return c}
+  const c=pick(kFresh('lift',pool,c=>c.t));R.used.push(c.t);kMark('lift',c.t);return c}
 const lfDk=()=>Object.keys(LFD);
 function lfInit(){const o=S.lift||{},n=S.p.length;S.lift={st:'cfg',mode:n===1?'ind':(o.mode||'ind'),rounds:o.rounds||3,P:[],ph:''}}
 function lfStart(){const L=S.lift;S.p.forEach(p=>p.s=0);L.P=S.p.map(()=>({str:0,best:0,ex:0,fell:0,sw:0,aud:0,stuck:0}));L.pi=0;L.r=0;L.st='play';L.ev=[];
