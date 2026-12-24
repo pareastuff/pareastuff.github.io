@@ -93,6 +93,8 @@ const poolItem=id=>{if(typeof id==='string'&&/^tk\\d\\+/.test(id))return tikJ(id
 ('βοηθός, επιλογή στο μενού της καριέρας', '+gohCard()+hpMenu()+', "+gohCard()+(S.n5?card('<h2>Βοηθός</h2>'+asfC('h3')):'')+hpMenu()+"),
 ('η χρονιά φαίνεται πάντα πάνω', 'k===i?n:`<span class="vh">${n}</span>`', 'k===i?`<small class="tby">${S.year}</small>${n}`:`<span class="vh">${n}</span>`'),
 ('βοηθός, πάνω από τα κουμπιά και στις μικρές σελίδες', "if(cta)cta.style.marginTop=(e.offsetHeight+4)+'px';", "if(cta){cta.style.marginTop=(e.offsetHeight+4)+'px';const u=innerHeight-58-cta.getBoundingClientRect().top;if(u>cta.offsetHeight+20&&u<innerHeight*.6)e.style.setProperty('--up',u+'px')}"),
+('η χρονιά φαίνεται και στις φάσεις διοργάνωσης', "k===w?'Φάση '+k:`<span", 'k===w?`<small class="tby">${S.year}</small>Φάση ${k}`:`<span'),
+('συνεργάτης που τον ζητά άλλη χώρα, ενώ το συμβόλαιο έσπασε μόλις τώρα', 't=N.find(q=>q.id===p.id),c=CREW[p.id];S.gone=', 't=N.find(q=>q.id===p.id)||{},c=CREW[p.id];S.gone='),
 ]
 def fix(js):
     for name,a,b in L:
