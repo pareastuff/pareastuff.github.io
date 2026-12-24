@@ -100,6 +100,7 @@ dialog{margin:auto;max-width:760px;max-height:88vh;border-radius:30px}.in{paddin
 <link rel="stylesheet" href="assets/city.css">
 <link rel="stylesheet" href="assets/night.css">
 <link rel="stylesheet" href="assets/tour.css">
+<link rel="stylesheet" href="assets/dailies.css">
 </head>
 <body>
 <div id="cty" aria-hidden="true"></div>
@@ -118,8 +119,6 @@ dialog{margin:auto;max-width:760px;max-height:88vh;border-radius:30px}.in{paddin
     <div id="track"></div>
   </div>
   <button class="big" id="play" hidden></button>
-  <div class="card" id="day" hidden></div>
-  <section id="dev" hidden><h2>Παιχνίδια υπό ανάπτυξη</h2><p>Παίζουν κανονικά, αλλά αλλάζουν ακόμα.</p><div id="devs"></div></section>
   <button class="big" id="news">Τι νέο υπάρχει <i id="cnt" hidden></i></button>
 </main>
 <div id="slf"></div>
@@ -130,6 +129,7 @@ dialog{margin:auto;max-width:760px;max-height:88vh;border-radius:30px}.in{paddin
 <script src="assets/plus.js"></script>
 <script src="assets/pawn.js"></script>
 <script src="assets/menu.js"></script>
+<script src="assets/dailies.js"></script>
 <script src="assets/tour.js"></script>
 <script src="assets/cloud-config.js"></script>
 <script src="assets/cloud.js"></script>
@@ -163,7 +163,7 @@ function drawPC(){if(!D.games.length){$('track').innerHTML='';$('track').style.h
   const w=$('pawn');w.style.transition='none';put(at);void w.offsetWidth;w.style.transition='';if(at>=0)mark(at);
 }
 const about=g=>open_(g.name,`<div class="pcd">${g.shots?`<div class="shots">${g.shots.map(([f,t])=>`<button tabindex="-1"><img src="${f}" alt="">${t}</button>`).join('')}</div>`:''}<p>${g.desc}</p>${g.tags?`<div class="tg">${g.tags.map(t=>`<span>${t}</span>`).join('')}</div>`:''}${goRow(g)}</div>`);
-function drawDev(){const L=D.dev||[];$('dev').hidden=!L.length;$('devs').innerHTML=L.map((g,i)=>`<div class="t"><a class="tile" href="${dir(g)}"><span class="face"><img src="${dir(g)}icon-512.png?v=6" alt=""></span>${new_(g)}<b>${nm_(g)}</b>${sub(g)}</a><button class="say" data-d="${i}" aria-label="Τι είναι: ${g.name}"><svg viewBox="0 0 52 48" aria-hidden="true"><path d="M26 3C12 3 3 10 3 20c0 6 3 11 9 14l-2 10 11-7 5 .4c14 0 23-7 23-17S40 3 26 3Z" fill="#fff" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/><g fill="${INK}"><circle cx="16" cy="20" r="3.4"/><circle cx="26" cy="20" r="3.4"/><circle cx="36" cy="20" r="3.4"/></g></svg></button></div>`).join('');document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>about(L[+b.dataset.d]))}
+function drawDev(){const L=DV;if(!$('devs'))return;$('devs').innerHTML=L.map((g,i)=>`<div class="t"><a class="tile" href="${dir(g)}"><span class="face"><img src="${dir(g)}icon-512.png?v=6" alt=""></span>${new_(g)}<b>${nm_(g)}</b>${sub(g)}</a><button class="say" data-d="${i}" aria-label="Τι είναι: ${g.name}"><svg viewBox="0 0 52 48" aria-hidden="true"><path d="M26 3C12 3 3 10 3 20c0 6 3 11 9 14l-2 10 11-7 5 .4c14 0 23-7 23-17S40 3 26 3Z" fill="#fff" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/><g fill="${INK}"><circle cx="16" cy="20" r="3.4"/><circle cx="26" cy="20" r="3.4"/><circle cx="36" cy="20" r="3.4"/></g></svg></button></div>`).join('');document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>about(L[+b.dataset.d]))}
 /* στάμπα NEW: 10 μέρες από το since (ημερομηνία που βγήκε) του data.json */
 const new_=(g,rt)=>{const d=g.since?(Date.now()-new Date(g.since+'T00:00'))/864e5:-1;return(d>=0&&d<10?'<i class="nw'+(rt?' rt':'')+'" aria-label="Νέο παιχνίδι">NEW</i>':'')+(g.lang?'<i class="lng">'+g.lang+'</i>':'')};
 const nm_=g=>(favs().includes(g.id)?'<i class="fv" aria-label="αγαπημένο">♥</i> ':'')+(g.brk||g.name);

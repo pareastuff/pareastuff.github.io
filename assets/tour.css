@@ -29,3 +29,4 @@ body:has(#bub) #slf,body:has(#bub) #ora{visibility:hidden}
 #bar #mb{margin-left:4px;flex:none}
 @media(min-width:1000px){#bar #tq{margin-bottom:25px}}
 @media(max-width:385px){#bar{gap:6px}#bar #pn{margin:0 0 -4px 0;width:60px}#bar #me{padding-left:11px;padding-right:11px;gap:6px;font-size:16px}#bar #tq{width:34px;height:34px;font-size:19px;margin-bottom:21px}#bar #mb{margin-left:3px}}
+html.tour main{padding-bottom:62vh!important}

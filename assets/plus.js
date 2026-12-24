@@ -7,6 +7,7 @@ const opens=()=>J('seira-open',{});
 /* ---------- τι κρατάει το κάθε παιχνίδι: s σύντομα, l πιο αναλυτικά, m αριθμός που ανεβαίνει όσο παίζεις ---------- */
 const best=(L,k)=>L.filter(Boolean).sort((a,b)=>(b[k]||0)-(a[k]||0))[0];
 const PRG={
+ dailies(){const b=DAILIES.best(),o=DAILIES.read();if(!b.n)return;return{s:o.k+' από 8 σήμερα',l:few(b.n,'daily','dailies')+(o.s?', '+few(o.s,'μέρα','μέρες')+' σερί':''),m:b.n}},
  dragrace(){const M=J('drq2-meta'),G=J('drq2-save');if(!M||!(M.queens||[]).length)return;const S=G&&G.season,h=M.hof||[],w=h.filter(x=>x.place===1).length,T={allstars:'All Stars',qotw:'Queen of the World'};
   return{s:S?'Επεισόδιο '+S.ep:w?few(w,'κορώνα','κορώνες'):h.length?few(h.length,'σεζόν','σεζόν'):'Έτοιμη η queen',l:S?`${T[S.type]||'Season'} ${S.no}, επεισόδιο ${S.ep}`:w?`Έχεις ${few(w,'κορώνα','κορώνες')}`:'Η queen σου σε περιμένει',m:h.length*100+(S?S.ep:0)}},
  draglife(){const B=J('dragLife1');if(!B||!(B.lives||[]).length)return;const l=B.lives[B.cur]||B.lives[0];return{s:l.w?`Χρόνος ${l.y}, εβδ. ${l.w}`:'Μόλις ξεκίνησε',l:(l.dn?l.dn+', ':'')+(l.w?`χρόνος ${l.y}, εβδομάδα ${l.w}`:'μόλις ξεκινάει'),m:B.lives.reduce((a,x)=>a+x.y*30+x.w,0)}},
@@ -30,6 +31,8 @@ const TRO=[
  ['','zari','Τυχερός','Ρίξε το ζάρι 10 φορές',()=>st().rolls>=10],
  ['','exer','Εξερευνητής','Άνοιξε 8 διαφορετικά παιχνίδια',()=>Object.keys(opens()).length>=8],
  ['','prok','Επτά στις επτά','Κάνε 7 προκλήσεις της μέρας',()=>st().days>=7],
+ ['','dai3','Το καμάρι της γιαγιάς','Κάνε σερί 3 μέρες στα Dailies',()=>DAILIES.best().run>=3],
+ ['','daig','Χρυσή μέρα','Παίξε όλα τα Dailies της ίδιας μέρας',()=>DAILIES.best().gold>0],
  ['giatinparea','par3','Η παρέα μαζεύτηκε','Άνοιξε 3 φορές το «Για την Παρέα»',()=>(opens().giatinparea||0)>=3],
  ['dragrace','dr4','Στον τελικό','Φτάσε στις τέσσερις πρώτες',()=>hofP().some(p=>p<=4)],
  ['dragrace','dr1','Πρώτη κορώνα','Κέρδισε μια σεζόν',()=>hofP().includes(1)],
@@ -70,7 +73,7 @@ const DAY=[['dragrace','Παίξε ένα επεισόδιο στο Drag Race'],
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()},met=id=>id==='giatinparea'?(opens()[id]||0):(prog(id)||{m:0}).m||0;
 function dayNow(){const t=today();let c=J('seira-day');if(!c||c.d!==t||!DAY[c.i]||!byId(DAY[c.i][0])){const n=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);let i=n*7%DAY.length;c={d:t,i,b:met(DAY[i][0]),ok:0,sw:0};JS('seira-day',c)}
  const m=met(DAY[c.i][0]);if(!c.ok){if(m<c.b){c.b=m;JS('seira-day',c)}else if(m>c.b){c.ok=1;JS('seira-day',c);const s=st();s.days++;JS('seira-st',s)}}return c}
-function drawDay(){const c=dayNow(),[id,t]=DAY[c.i],g=byId(id),n=st().days;$('day').hidden=!g;if(!g)return;$('day').className='card'+(c.ok?' ok':'');
+function drawDay(){const c=dayNow();if(!$('day'))return;const [id,t]=DAY[c.i],g=byId(id),n=st().days;$('day').hidden=!g;if(!g)return;$('day').className='card'+(c.ok?' ok':'');
  $('day').innerHTML=`<img src="${dir(g)}icon-192.png?v=6" alt=""><div><small>Η πρόκληση της μέρας</small><b>${c.ok?'Τα κατάφερες!':t}</b><span>${c.ok?`Έχεις κάνει ${few(n,'πρόκληση','προκλήσεις')}. Αύριο έχει άλλη.`:n?`Ως τώρα: ${few(n,'πρόκληση','προκλήσεις')}`:'Κάθε μέρα και μία άλλη'}</span></div>${c.ok?`<i class="ck">✓</i>`:`<div class="ac"><a class="mini" href="${dir(g)}">Πάμε</a>${c.sw?'':'<button class="lnk" id="dsw">Άλλη</button>'}</div>`}`;
  const b=$('dsw');if(b)b.onclick=()=>{c.i=(c.i+1)%DAY.length;c.sw=1;c.b=met(DAY[c.i][0]);JS('seira-day',c);drawDay()}}
 /* ---------- «Συνέχισε» ---------- */
@@ -99,14 +102,14 @@ const FLT=[['w','Πόσοι είστε',[['solo','Μόνος μου'],['team','�
 const F0=()=>({k:'',w:[],t:[],m:[],d:[],h:[],e:[],n:[],x:[]});let F=F0();
 const fits=(g,f=F)=>{const q=g.q||{};if(f.k&&!(q.k||[]).includes(f.k))return false;if(!f.x.every(v=>(q.x||[]).includes(v)))return false;
  if(f.n.length&&!f.n.some(v=>v==='fav'?favs().includes(g.id):(v==='new')!==played(g.id)))return false;return['w','t','m','d','h','e'].every(k=>!f[k].length||f[k].some(v=>(q[k]||[]).includes(v)))};
-const nF=()=>['w','t','m','d','h','e','n','x'].reduce((a,k)=>a+F[k].length,0),cntF=f=>ALL.filter(g=>fits(g,f)).length;
+const nF=()=>['w','t','m','d','h','e','n','x'].reduce((a,k)=>a+F[k].length,0),cntF=f=>GM.filter(g=>fits(g,f)).length;
 let GM=[],DV=[];
-function useF(){const nf=nF(),on=nf||F.k;D.games=GM.filter(g=>fits(g));D.dev=DV.filter(g=>fits(g));at=-1;shut();$('play').hidden=true;draw();drawDev();const n=D.games.length+D.dev.length,k=KIN.find(x=>x[0]===F.k)[1];
+function useF(){const nf=nF(),on=nf||F.k;D.games=GM.filter(g=>fits(g));D.dev=DV.filter(g=>fits(g));at=-1;shut();$('play').hidden=true;draw();const n=D.games.length,k=KIN.find(x=>x[0]===F.k)[1];
  $('say').textContent=!on?'Ρίξε ζάρι ή διάλεξε παιχνίδι.':!n?'Δεν υπάρχει τέτοιο ακόμα. Βγάλε ένα φίλτρο.':(F.k?k+': ':'')+(n===1?(F.k?'ένα παιχνίδι.':'Ένα σου ταιριάζει.'):F.k?n+' παιχνίδια.':`Σου ταιριάζουν ${n}.`);
  $('fb').innerHTML='Φίλτρα'+(nf?` <i>${nf}</i>`:'');drawK();drawF()}
 function drawK(){const y=$('knd').scrollLeft;$('knd').innerHTML=KIN.map(([k,n,i],j)=>{const c=cntF({...F,k}),on=F.k===k;return`<button data-k="${k}" aria-pressed="${on}" ${c||on?'':'disabled'}>${i}<span>${n}</span><em>${c}</em></button>`}).join('');$('knd').scrollLeft=y;
  $('knd').querySelectorAll('button').forEach(b=>b.onclick=()=>{F.k=F.k===b.dataset.k?'':b.dataset.k;useF();const q=$('knd').querySelector(`[data-k="${b.dataset.k}"]`);if(q){q.focus({preventScroll:true});const K=$('knd');K.scrollTo({left:q.offsetLeft-K.clientWidth/2+q.offsetWidth/2,behavior:still?'auto':'smooth'})}})}
-function drawF(){const nf=nF(),n=D.games.length+D.dev.length;$('flt').innerHTML='<div class="fgs">'+FLT.map(([k,t,L])=>`<section><p>${t}</p><div>${L.map(([v,l])=>{const a=F[k].includes(v),c=cntF({...F,[k]:k==='x'?[...new Set([...F.x,v])]:[v]});return`<button data-k="${k}" data-v="${v}" aria-pressed="${a}" ${!a&&!c?'disabled':''}>${l} <em>${c}</em></button>`}).join('')}</div></section>`).join('')+`</div><div class="fe"><button class="see" id="fs">${!n?'Κανένα δεν ταιριάζει':n===1?'Δες το παιχνίδι':'Δες τα '+n+' παιχνίδια'}</button>${nf||F.k?'<button class="lnk" id="fx">Βγάλ’ τα όλα</button>':''}</div>`;
+function drawF(){const nf=nF(),n=D.games.length;$('flt').innerHTML='<div class="fgs">'+FLT.map(([k,t,L])=>`<section><p>${t}</p><div>${L.map(([v,l])=>{const a=F[k].includes(v),c=cntF({...F,[k]:k==='x'?[...new Set([...F.x,v])]:[v]});return`<button data-k="${k}" data-v="${v}" aria-pressed="${a}" ${!a&&!c?'disabled':''}>${l} <em>${c}</em></button>`}).join('')}</div></section>`).join('')+`</div><div class="fe"><button class="see" id="fs">${!n?'Κανένα δεν ταιριάζει':n===1?'Δες το παιχνίδι':'Δες τα '+n+' παιχνίδια'}</button>${nf||F.k?'<button class="lnk" id="fx">Βγάλ’ τα όλα</button>':''}</div>`;
  $('flt').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=b.dataset.v;F[k]=F[k].includes(v)?F[k].filter(x=>x!==v):[...F[k],v];useF();const q=$('flt').querySelector(`[data-k="${k}"][data-v="${v}"]`);if(q)q.focus({preventScroll:true})});
  $('fs').onclick=()=>{if(!n)return;$('fb').click();(D.games.length?$('knd'):$('dev')).scrollIntoView({block:'start',behavior:still?'auto':'smooth'})};if($('fx'))$('fx').onclick=()=>{F=F0();useF()}}
 /* ---------- βοηθός: «Δεν ξέρω τι να παίξω» ---------- */
@@ -127,7 +130,7 @@ function quiz(a={},i=0){const L=QZ.filter(q=>(!q.team||a.w==='team')&&(!q.solo||
 function found(a){let g,why='',rest=[],inn='',sal='';
  if(a.w==='team'){g=byId('giatinparea');const n=+a.pn,ok=PQ.filter(p=>p[1]<=n),b=ok.filter(p=>p[3]===a.pm),p=(b.length?b:ok)[Math.floor(Math.random()*(b.length||ok.length))];inn=p[0];sal=p[4]||'';why=b.length?'Αυτό ακριβώς ζητήσατε, και παίζεται με όσους είστε.':'Με τόσους παίκτες, αυτό σας ταιριάζει πιο πολύ.';rest=[]}
  else{const sc=g=>{const q=g.q||{},h=k=>(q[k]||[]).indexOf(a[k]);let s=0;for(const[k,w]of[['t',2.5],['m',3],['r',4]]){const x=h(k);if(x>=0)s+=w-x*.4;else if(k==='t')s-=1.500}if(a.n)s+=(a.n==='old')===!!prog(g.id)?3:-3;return s+Math.random()*.6};
-  const R=ALL.filter(g=>g.q&&g.q.w.includes('solo')&&g.id!=='giatinparea').map(g=>[g,sc(g)]).sort((x,y)=>y[1]-x[1]).map(x=>x[0]);g=R[0];rest=R.slice(1,3);const Y=['r','m','t'].filter(k=>((g.q||{})[k]||[]).includes(a[k])).map(k=>WHY[k][a[k]]).slice(0,2);why=Y.length?(Y.join(' και '))[0].toUpperCase()+Y.join(' και ').slice(1)+'.':'Είναι το πιο κοντινό σε αυτά που είπες.'}
+  const R=GM.filter(g=>g.q&&g.q.w.includes('solo')&&g.id!=='giatinparea').map(g=>[g,sc(g)]).sort((x,y)=>y[1]-x[1]).map(x=>x[0]);g=R[0];rest=R.slice(1,3);const Y=['r','m','t'].filter(k=>((g.q||{})[k]||[]).includes(a[k])).map(k=>WHY[k][a[k]]).slice(0,2);why=Y.length?(Y.join(' και '))[0].toUpperCase()+Y.join(' και ').slice(1)+'.':'Είναι το πιο κοντινό σε αυτά που είπες.'}
  const p=prog(g.id);
  open_('Βρήκα τι θα παίξεις',`<div class="fd">${sal?`<div class="slq">${SALONI_LOGO}</div><b>Σαλόνι LIVE</b>`:`<img src="${dir(g)}icon-512.png?v=6" alt=""><b>${g.name}</b>`}${inn?`<p class="inn">Μέσα διάλεξε: <strong>${inn}</strong></p>`:''}<p>${why}${p&&!sal?` Είχες μείνει εδώ: ${H(p.l)}.`:''}</p><a class="go" href="${sal?'saloni/?c='+sal:dir(g)}">Παίξε</a>${rest.length?`<p class="or">Αν δεν σου κάνει:</p><div class="alt">${rest.map(r=>`<a href="${dir(r)}"><img src="${dir(r)}icon-192.png?v=6" alt=""><span>${r.name}</span></a>`).join('')}</div>`:''}<button class="lnk dk" id="qa">Ρώτα με ξανά</button></div>`,1);$('qa').onclick=()=>quiz()}
 /* ---------- «Στείλ’ το» ---------- */

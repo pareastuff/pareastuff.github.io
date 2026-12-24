@@ -1,9 +1,9 @@
 /* Προφίλ με Google, προαιρετικό. Κρατάει τις παρτίδες όλων των παιχνιδιών και τις φέρνει στις άλλες συσκευές.
    Στη βάση: u/<χρήστης>/m περιγραφές, s παρτίδες, o η προηγούμενη παρτίδα, me όνομα, πιόνι και τρόπαια. */
 const Cloud=(()=>{
-const SV={giatinparea:['tvshow-','tvgames-','ptxo-'],drag:['drq2-','dragLife','dl-'],topmodel:['topmodel-save'],masterchef:['masterchef'],primetime:['primetime.'],ploio:['to-teleftaio-ploio'],velonia:['velonia-'],rififi:['to-rififi'],trapezi:['protoTrapezi.'],soldout:['soldout_save'],koumpi:['koumpi_save'],douze:['dodeka-'],eisitirio:['xoris-eisitirio'],rantevou:['ep7:']};
-const NO=['tvgames-face:']; /* φωτογραφίες προσώπων δεν φεύγουν ποτέ από τη συσκευή */
-const NAME=id=>id==='drag'?'Drag Race και Drag Life':(byId(id)||{name:id}).name,ICO=id=>dir(byId(id==='drag'?'dragrace':id)||{id})+'icon-192.png?v=6';
+const SV={giatinparea:['tvshow-','tvgames-','ptxo-'],drag:['drq2-','dragLife','dl-'],topmodel:['topmodel-save'],masterchef:['masterchef'],primetime:['primetime.'],ploio:['to-teleftaio-ploio'],velonia:['velonia-'],rififi:['to-rififi'],trapezi:['protoTrapezi.'],soldout:['soldout_save'],koumpi:['koumpi_save'],douze:['dodeka-'],eisitirio:['xoris-eisitirio'],rantevou:['ep7:'],dailies:['pareastuff_dailies_v1']};
+const NO=['tvgames-face:','pareastuff_dailies_v1_']; /* φωτογραφίες προσώπων δεν φεύγουν ποτέ από τη συσκευή */
+const NAME=id=>id==='drag'?'Drag Race και Drag Life':id==='dailies'?'Τα Dailies':(byId(id)||{name:id}).name,ICO=id=>dir(byId(id==='drag'?'dragrace':id)||{id})+'icon-192.png?v=6';
 const pr=id=>{const f=i=>{const p=prog(i);return p?p.l:''};return id==='drag'?[f('dragrace'),f('draglife')].filter(Boolean).join(' · '):f(id)};
 let au,db,me=null,ready=null,run=null,last=0,note='';
 const keys=id=>{const o=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(SV[id].some(p=>k.startsWith(p))&&!NO.some(p=>k.startsWith(p)))o.push(k)}return o.sort()};
@@ -34,7 +34,10 @@ async function mine(L){const v=safe(()=>null)||(await slow(at('me').get())).val(
 function sync(loud){if(!me)return Promise.resolve();if(run)return run;run=(async()=>{note='Ελέγχω…';show();let came=[],sent=0,ask=[];
   try{db.goOnline();const L=base(),M=(await slow(at('m').get())).val()||{};await mine(L);
    for(const id in SV){const s=raw(id),h=hash(s),b=L.g[id],r=M[id],lc=b?b.h!==h:!!s,rc=!!r&&(!b||b.t!==r.t);
-    if(!lc&&!rc)continue;if(rc&&r.h===h){L.g[id]={t:r.t,h};JS('seira-cloud',L);continue}
+    if(!lc&&!rc)continue;
+    /* τα Dailies δεν ρωτάνε ποτέ «ποια κρατάμε»: ενώνονται */
+    if(id==='dailies'&&s&&rc&&r.h&&r.h!==h){const v=(await slow(at('s/'+id).get())).val();if(v){DAILIES.join(await unpack(v));const j=raw(id);if(hash(j)===r.h){L.g[id]={t:r.t,h:r.h};JS('seira-cloud',L)}else{await push(id,j,L);sent++}if(j!==s)came.push(id);DAILIES.icon();continue}}
+    if(rc&&r.h===h){L.g[id]={t:r.t,h};JS('seira-cloud',L);continue}
     if(lc&&!rc){await push(id,s,L,!s||!!b&&!pr(id));sent++}
     else if(!lc||!s||(r.p&&!pr(id))){if(await pull(id,r,L))came.push(id)}
     else if(!r.h||(!r.p&&pr(id))){await push(id,s,L,1);sent++}
