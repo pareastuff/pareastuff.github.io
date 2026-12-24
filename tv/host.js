@@ -149,7 +149,7 @@ function blobPic(el){const u=el.src;if(blobs[u])return blobs[u];if(!el.complete|
 const VOID=/^(IMG|INPUT|BR|HR|SOURCE|WBR)$/,ACT='button,a[href],input,textarea,select,summary,label.bbcam,[data-a],[data-tv-hold],.trthold,#agPeek,canvas#pzCv';
 const at=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'),tx=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 function ser(n,o){if(n.nodeType===3)return tx(n.data);if(n.nodeType!==1)return'';const T=n.tagName;if(/^(SCRIPT|STYLE|NOSCRIPT|IFRAME|OBJECT|LINK)$/i.test(T))return'';
-  if(n.id==='tvCover'||n.id==='tvBar'||n.classList.contains('hide')||n.hidden&&T!=='INPUT')return'';if(o.hide&&n.matches(o.hide)||n.matches('.ntmus,.ntrul'))return'';
+  if(n.id==='tvCover'||n.id==='tvBar'||n.classList.contains('hide')||n.hidden&&T!=='INPUT')return'';if(o.hide&&n.matches(o.hide)||n.matches('.ntmus,.ntrul,.shO'))return'';if(n.classList.contains('shl'))return'<div class="ntlogo"></div>';
   if(o.only&&!o.only.some(e=>e===n||n.contains(e)||e.contains(n)))return'';
   let t=T.toLowerCase(),a='';const svg=n.namespaceURI!=='http://www.w3.org/1999/xhtml';if(svg)t=n.nodeName;
   if(T==='CANVAS'){let s='';try{s=n.id==='pzCv'?pzImg(n):n.width?n.toDataURL('image/webp',.8):''}catch(e){}if(n.id==='pzCv'&&o.act){a=` data-tvn="${o.els.push(n)-1}" data-cv="1"`;return`<canvas id="pzCv" class="${at(n.className)}"${a}></canvas>`}return`<img alt="" ${n.id?`id="${n.id}" `:''}class="${at(n.className)}" style="${at(n.style.cssText)}" src="${pic(s)}">`}
@@ -168,7 +168,7 @@ const cls=()=>document.body.className.replace(/\b(intro|mn)\b/g,'');
 /* ---------- τι βλέπει ο καθένας ---------- */
 const card=(ic,t,s)=>`<div class="tvmsg"><i>${ic}</i><b>${tx(t)}</b>${s?`<span>${tx(s)}</span>`:''}</div>`;
 function build(){const L=live(),me=myI(),out={},pv=par();let R={},tv,cover=null;
-  const base={fm:window.FMEM?FMEM.news().slice(-160).map(x=>x[0]+(x[1]?':'+x[1]:'')).join(' '):'',b:cls(),t:$('turn')?$('turn').textContent:'',fl:S.flow||'',g:S.phase==='setup'&&$('ov2').classList.contains('show')&&$('htGo')?'how':S.phase};
+  const base={fm:window.FMEM?FMEM.news().slice(-160).map(x=>x[0]+(x[1]?':'+x[1]:'')).join(' '):'',b:cls(),t:$('turn')?$('turn').textContent:'',fl:S.flow||'',sc:window.SHSC?SHSC():'',g:S.phase==='setup'&&$('ov2').classList.contains('show')&&$('htGo')?'how':S.phase};
   if(pv){const A=pv.who,dn=A.filter(pv.isDone);if(dn.length===A.length){setTimeout(()=>{pv.end();TVV=null;VT.key='';kick()},0);return null}
     tv={h:'',m:{k:'par',n:dn.length,of:A.length,who:A.map(nm_)}};
     const snap=i=>{const els=[];let h='';hold(()=>pv.view(i,()=>{try{uiPass()}catch(e){}h=page({act:1,els})}));return{h,els:els.map(sig)}};

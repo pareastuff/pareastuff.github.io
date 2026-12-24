@@ -9108,7 +9108,8 @@ if(SALON){document.title=FLOWN[SALON]+' · Σαλόνι LIVE';const card=$(SALG[
   up=1;window.scrollTo(0,0);document.documentElement.classList.add('ok');setTimeout(()=>$('salLd').remove(),400)},60)}
 
 /* παιχνίδια του σαλονιού με δική τους εμφάνιση: τρέχει μέσα στο παιχνίδι, αλλάζει μόνο ό,τι φαίνεται */
-if(!SALTV)Promise.all(['kit',SALON,'run'].map(f=>fetch('shows/'+f+'.js').then(r=>{if(!r.ok)throw f;return r.text()}))).then(t=>eval('{'+t.join('\n')+'\n}\n//# sourceURL=show-'+SALON+'.js')).catch(e=>console.error(e));
+/* όσα έχουν ήδη τη νέα εμφάνιση παντού (κινητό και τηλεόραση) */
+if(['ntm'].includes(SALON))Promise.all(['kit',SALON,'run'].map(f=>fetch('shows/'+f+'.js').then(r=>{if(!r.ok)throw f;return r.text()}))).then(t=>eval('{'+t.join('\n')+'\n}\n//# sourceURL=show-'+SALON+'.js')).catch(e=>console.error(e));
 /* στην τηλεόραση: φορτώνει μόνο όταν ο αρχηγός έρχεται από το /tv, και βλέπει ό,τι βλέπει και το παιχνίδι */
 if(/[?&]tv=/.test(location.search))(async()=>{await new Promise((ok,no)=>{const e=document.createElement('script');e.src='../tv/net.js';e.onload=ok;e.onerror=no;document.body.append(e)});const t=await(await fetch('../tv/host.js')).text();eval(t+'\n//# sourceURL=host.js')})().catch(e=>console.error(e));
 }

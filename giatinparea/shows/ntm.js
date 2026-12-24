@@ -12,6 +12,7 @@ css:{a:'#c2185b',ai:'#fff',cd:'#fff6fa',rg:'#ff7fb8',tt:'#c2185b',ct:'#22102e',c
 defs:gr_('nN','#ff4f9a','#c2185b','#6d0f52')+gr_('nD','#ffd3e6','#ff9cc8'),
 logo:()=>mkLogo_('Πασαρέλα στο Σαλόνι',spark_(92,44,1.5)+spark_(276,38,1.1)+heel_(170,92,1.12,'#5ff0ea'),[['Πασαρέλα',74,1,178,196],['στο Σαλόνι',38,0,226,238]],'#c2185b',252),
 wrap:f=>{renderNT=f(renderNT)},big:()=>S.nt&&/cfg|champ/.test(S.nt.st),
+st:()=>S.nt?S.nt.st:'cfg',
 scene(){const N=S.nt;if(!N)return'';return{cfg:'dre',ep:'dre',prep:'dre',perf:'run',ov:'jud',sv:'jud',res:'stu',photo:'stu',second:'run',champ:'cov'}[N.st]||'run'},
 sc:{
 ext:()=>bg0('url(#nN)')+`<g class="shB"><path d="M250 0L60 700H330Z" fill="#fff" opacity=".14"/><path d="M650 0L570 700H840Z" fill="#fff" opacity=".14"/></g>`+r_(330,250,240,240,20,'#3a0f38',10)+bulbs_(330,250,570,250,9)+bulbs_(330,280,330,480,7)+bulbs_(570,280,570,480,7)+cat_('#ff9cc8','#fff','#ffd23c')+[[232,640,1.1,1.2],[284,560,.8,3],[668,640,1.1,4.6],[616,560,.8,2.2],[206,770,1.4,5.4],[694,770,1.4,.4]].map(a=>cam2_(...a)).join(''),

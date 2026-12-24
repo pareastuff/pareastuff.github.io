@@ -37,7 +37,7 @@ function note(sel,x,y,w,h,o){var e=q(sel);if(!e)return false;e.querySelectorAll(
 function css(t){var s=document.createElement('style');s.textContent=t;H.appendChild(s)}
 function opts(list,x,y,w,h,cols,c,nw,g){g=g||12;var n=list.length,r=Math.ceil(n/cols),cw=(w-g*(cols-1))/cols,ch=(h-g*(r-1))/r;list.forEach(function(e,i){put(e,x+(i%cols)*(cw+g),y+Math.floor(i/cols)*(ch+g),cw,ch,{nw:nw,c:c,sx:1})})}
 /* ---------- τα παιχνίδια ---------- */
-var L=[
+var L1=[
 /* 1. Ποιος Τα Ξέρει Όλα: κάρτα και σκορ κάτω */
 ['#ov #flip',function(){var bk=q('#flip').classList.contains('r'),sc=PLS.length>1&&PLS[0].s!=null,h=sc?480:638;
   if(bk){bg(24,16,1232,h,'face back','border-radius:34px;transform:none;display:block');var a=q('#back');txt(a.querySelector('.tag'),80,36,1120,60,{max:44});txt(need(a.querySelector('.a')),80,100,1120,h-120,{max:104,st:'font-weight:900;color:#22102e'})}
@@ -233,19 +233,20 @@ function txt2(e,x,y,w,h){put(e,x,y,w,h,{max:3.2})}
 /* χρώμα γραμμάτων πάνω στο φόντο της σελίδας */
 function onbg(){return document.body.classList.contains('lt')?'#22102e':'#fff'}
 /* ---------- */
-var TM=/^(ft0|ft1|qt|qr|wlClk|wlArc|ovT|chT|brT|tvlT|tvlCT|lsbT|trtT|pzT|bcT|bbT|svT|agT|tvtST|tvwFT|bt)$/,FR={},lastK='',lastOn=false;
+var TM=/^(ft0|ft1|qt|qr|wlClk|wlArc|ovT|chT|brT|tvlT|tvlCT|lsbT|trtT|pzT|bcT|bbT|svT|agT|ntt|tvtST|tvwFT|bt)$/,FR={},lastK='',lastOn=false;
 function key(h){return h.replace(/<([a-z]+)([^>]*\bid="([A-Za-z0-9]+)"[^>]*)>([^<]*)/g,function(m,t,a,id){return TM.test(id)?'<'+t+'#'+id+'>':m}).replace(/tvcv:[a-z0-9]+/g,'tvcv')}
 /* μόνο το ρολόι άλλαξε: δεν ξαναστήνεται τίποτα */
 function ticks(lay,h){var d=document.createElement('template');d.innerHTML=h;d.content.querySelectorAll('[id]').forEach(function(s){if(!TM.test(s.id))return;var t=lay.querySelector('#'+s.id);if(!t)return;if(!s.children.length&&t.textContent!==s.textContent)t.textContent=s.textContent;var p=s.style&&s.style.getPropertyValue('--p');if(p)t.style.setProperty('--p',p);var o=s.getAttribute('stroke-dashoffset');if(o)t.setAttribute('stroke-dashoffset',o);
   ['low','hot','red'].forEach(function(c){t.classList.toggle(c,s.classList.contains(c))})})}
 function warm(root){root.querySelectorAll('img').forEach(function(e){var s=e.getAttribute('src');if(!s||dim[s])return;if(e.naturalWidth){dim[s]=[e.naturalWidth,e.naturalHeight];return}var i=new Image();i.onload=function(){dim[s]=[i.naturalWidth||3,i.naturalHeight||4];lastK='';if(onload)onload()};i.src=s})}
+var K9={E:E,q:q,qq:qq,kids:kids,need:need,put:put,txt:txt,T:T,bg:bg,faceP:faceP,pl:pl,H:function(){return H},PLS:function(){return PLS}};
 window.TVLAY=function(stg,f,pics,again){
   onload=again;var lay=document.getElementById('layh'),h=f.h||'',fail=function(){lastK='';lastOn=false;if(lay)lay.style.display='none';return false};if(!h||f.m&&!f.h)return fail();
   if(!lay){lay=document.createElement('div');lay.id='layh';lay.innerHTML='<div id="tvfit" class="tvly"></div>';stg.appendChild(lay);host=document.createElement('div');host.id='lbh';host.innerHTML='<div id="tvfit" class="tvly"></div>';stg.appendChild(host)}
   var show=function(){lay.style.display='';var k=Math.min(stg.clientWidth/W0,stg.clientHeight/H0);lay.style.transform='translate('+(stg.clientWidth-W0*k)/2+'px,'+(stg.clientHeight-H0*k)/2+'px) scale('+k+')';return true};
   var k=f.b+key(h)+JSON.stringify(f.p||0)+JSON.stringify(f.v||0);if(k===lastK){if(lastOn)ticks(lay.firstChild,h);return lastOn?show():false}
   lastK=k;lastOn=false;var box=host.firstChild;box.innerHTML='';var t=document.createElement('template');t.innerHTML=h;t.content.querySelectorAll('.quip').forEach(function(e){e.remove()});pics(t.content);LP=pics;PLS=f.p||[];FR=f;
-  var fn=null;for(var i=0;i<L.length&&!fn;i++)if(t.content.querySelector(L[i][0]))fn=L[i][1];if(!fn){lay.style.display='none';return false}
+  var X=f.sc&&window.TVSHX?TVSHX(f,K9):[],L=X.concat(L1);var fn=null;for(var i=0;i<L.length&&!fn;i++)if(t.content.querySelector(L[i][0]))fn=L[i][1];if(!fn){lay.style.display='none';return false}
   var tries=L.filter(function(l){return t.content.querySelector(l[0])}),src=t.innerHTML;
   for(i=0;i<tries.length;i++){try{box.innerHTML='';t=document.createElement('template');t.innerHTML=src;var r0=t.content.firstElementChild,all=[].slice.call(t.content.children);if(all.length>1)r0=all.filter(function(e){return e.matches(tries[i][0].split(' ')[0])||e.querySelector(tries[i][0].split(' ').pop())})[0]||r0;
     r0.classList.remove('show');r0.classList.add('tvlyr');r0.style.cssText='display:block!important;position:absolute!important;left:0;top:0;width:1280px!important;height:670px!important;padding:0!important;margin:0!important;transform:none!important;animation:none!important;max-width:none!important;max-height:none!important;overflow:visible!important';

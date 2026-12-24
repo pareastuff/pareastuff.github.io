@@ -77,3 +77,21 @@ html.shw body.shw #agents.shS:not(.shBig) .tvcard{padding:13px 7px 14px!importan
 .shSay{top:-62px;overflow-wrap:break-word;font-size:15.5px}@media(max-width:375px){.shSay{top:-44px;font-size:13.5px;padding:8px 10px}}
 html.shw body.shw #ntm.shS .ntdark{background:var(--zcd)!important;color:var(--zct)!important;border:5px solid #1d1033!important;border-radius:26px!important;box-shadow:0 7px 0 #1d1033,inset 0 0 0 4px var(--zrg)!important;padding:20px 17px 18px!important}
 .shSay{left:calc(50% + 22px);max-width:min(calc(50vw - 32px),230px);overflow-wrap:normal;font-size:14.5px}@media(max-width:375px){.shSay{font-size:13px}}@media(min-width:1000px){.shSay{font-size:20px;max-width:290px;top:-30px}}
+
+/* ---- Πασαρέλα: λεπτομέρειες ---- */
+html.shw body.sh-ntm.shw #ntm .ntname{font:400 38px/1.1 Zen,serif!important;color:var(--ztt)!important;-webkit-text-stroke:.7px var(--ztt)}html.shw body.sh-ntm.shw #ntm .ntname .fcw{font:900 44px/1 system-ui,sans-serif!important;-webkit-text-stroke:0;border:5px solid #1d1033;box-shadow:0 0 0 4px var(--zrg)}
+html.shw body.sh-ntm.shw #ntm .ntconcept:not(.sm) b,html.shw body.sh-ntm.shw #ntm .ntbig,html.shw body.sh-ntm.shw #ntm .ntgold{font:400 33px/1.12 Zen,serif!important;color:var(--ztt)!important;-webkit-text-stroke:.6px var(--ztt)}
+html.shw body.sh-ntm.shw #ntm .ntvar span{border:4px solid #1d1033;border-radius:16px;box-shadow:0 4px 0 #1d1033}
+html.shw body.sh-ntm.shw #ntm .nttimer{font:400 44px/1 Zen,serif!important;color:var(--ztt);background:#fff;border:7px solid #1d1033!important;box-shadow:0 6px 0 #1d1033,inset 0 0 0 6px #ff4f9a}
+html.shw body.sh-ntm.shw #ntm .ntcrit{background:#fff;border:5px solid #1d1033;border-radius:22px;box-shadow:0 6px 0 #1d1033}
+html.shw body.sh-ntm.shw #ntm .ntovavg{font:400 78px/1 Zen,serif!important;color:var(--ztt)}html.shw body.sh-ntm.shw #ntm .ntmini{background:#fff;border:4px solid #1d1033;border-radius:12px;box-shadow:0 4px 0 #1d1033}html.shw body.sh-ntm.shw #ntm .ntmini b{font:400 30px/1 Zen,serif!important;color:var(--ztt)}
+html.shw body.sh-ntm.shw #ntm .ntpol{border:4px solid #1d1033;border-radius:8px;box-shadow:0 6px 0 #1d1033}
+html.shw body.sh-ntm.shw #ntm .ntchips span:not(.fcw){background:#fff;color:#1d1033;border:3px solid #1d1033;opacity:1}
+html.shw body.sh-ntm.shw #ntm .nthost{font-style:normal}
+/* ο αρχηγός με τηλεόραση έχει ένα κουμπί παραπάνω πάνω πάνω */
+html.shw body.shw header:has(#tvBar.in){gap:5px}html.shw body.shw header:has(#tvBar.in) button{min-width:44px!important;min-height:46px;padding:0 6px}html.shw body.shw header:has(#tvBar.in) .turn{font-size:12.5px;padding:3px 6px!important;min-width:0}html.shw body.shw header #tvBar.in{background:#5ff0ea!important}
+html.shw body.sh-ntm.shw #ntm :is(.ntrate,.ntovb) button{background:#fff!important;color:var(--za)!important;border:4px solid #1d1033!important;border-radius:14px!important;box-shadow:0 4px 0 #1d1033;font:400 24px/1 Zen,serif!important;min-height:52px}html.shw body.sh-ntm.shw #ntm :is(.ntrate button.on,.ntovb button.sel){background:#ffd23c!important;color:#1d1033!important;transform:rotate(-3deg) scale(1.07)}html.shw body.sh-ntm.shw #ntm .ntrate{padding:4px 0 12px}
+html.shw body.sh-ntm.shw #ntm .ntgold .fcw{font:900 44px/1 system-ui,sans-serif!important;-webkit-text-stroke:0}
+html.shw body.shw header button#backBtn#backBtn{border:4px solid #1d1033!important;box-shadow:0 4px 0 #1d1033!important}
+html.shw body.shw #tvCover{background:var(--za)}
+html.shw body.sh-ntm.shw #ntm .ntvote button{background:#fff!important;color:#1d1033!important;border:4px solid #1d1033!important;border-radius:18px!important;box-shadow:0 5px 0 #1d1033;font-weight:900;min-height:58px}html.shw body.sh-ntm.shw #ntm .ntovr{border:0;background:var(--zc2);border-radius:18px;padding:10px}
