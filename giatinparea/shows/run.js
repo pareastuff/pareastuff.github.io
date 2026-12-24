@@ -1,7 +1,7 @@
 /* Κοινός μηχανισμός: είσοδος, σκηνικό ανά φάση, παρουσιαστής, αλλαγή σκηνής. Μόνο εμφάνιση.
    Τρέχει ΜΕΣΑ στο παιχνίδι (eval, όπως το tv/host.js). Δεν αλλάζει κανόνες, κείμενα ή αποθήκευση. */
 const css_=el_('link');css_.rel='stylesheet';css_.href='shows/show.css';document.head.append(css_);
-document.body.classList.add('sh-'+SHOW.id);window.SHSC=()=>!SHOW.st?'':S.phase===SHOW.sec?SHOW.id+':'+SHOW.st():S.phase==='setup'?SHOW.id+':cfg':'';if(SHOW.light)document.body.classList.add('shLt');for(const k in SHOW.css)document.body.style.setProperty('--z'+k,SHOW.css[k]);
+document.body.classList.add('sh-'+SHOW.id);window.SHSC=()=>!SHOW.st?'':S.phase===SHOW.sec?SHOW.id+':'+SHOW.st()+':'+SHOW.scene():S.phase==='setup'?SHOW.id+':cfg:'+SHOW.setup:'';if(SHOW.light)document.body.classList.add('shLt');for(const k in SHOW.css)document.body.style.setProperty('--z'+k,SHOW.css[k]);
 const calm_=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const LOGO_=SHOW.logo();
 const host_=(vb,cls='')=>window.ART?`<svg class="shO up ${SHOW.host[1]} ${cls}" viewBox="${vb}" aria-hidden="true">${ART.DEFS}${ART[SHOW.host[0]](true)}</svg>`:'';

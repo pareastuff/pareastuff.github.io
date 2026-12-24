@@ -1,11 +1,4 @@
-/* Πασαρέλα στη μεγάλη οθόνη: σκηνικά 1280x720 και το στήσιμο κάθε οθόνης (περιοχή 1280x670 κάτω από τη γραμμή τίτλου).
-   Παίρνει έτοιμο ό,τι δείχνει το παιχνίδι και το ξαναστήνει. Κανόνες, κείμενα και πόντοι δεν αλλάζουν. */
-const B_=f=>`<rect width="1280" height="720" fill="${f}"/>`;
-const FL_=(y,f)=>`<rect y="${y}" width="1280" height="${720-y}" fill="${f}"/><path d="M0 ${y}H1280" stroke="${K_}" stroke-width="9"/>`;
-const ST_=(f,o=1)=>n_(17,i=>`<rect x="${i*80}" width="40" height="720" fill="${f}" opacity="${o}"/>`);
-const BM_=(C,xs)=>`<g class="shB">${xs.map((x,i)=>`<path d="M${x} 40L${x-150+i%3*50} 700H${x+110+i%3*50}Z" fill="${C[i%C.length]}" opacity=".15"/>`).join('')}</g>`+xs.map((x,i)=>at_(x,62,1,r_(-22,-34,44,46,8,'#39405a',6)+c_(0,14,15,C[i%C.length],5))).join('');
-const CW_=(x,y0,w0,w1,a,b,l)=>`<path d="M${x-w0} ${y0}L${x-w1} 730H${x+w1}L${x+w0} ${y0}Z" fill="${a}" stroke="${K_}" stroke-width="10"/><path d="M${x-w0*.72} ${y0}L${x-w1*.72} 730H${x+w1*.72}L${x+w0*.72} ${y0}Z" fill="${b}"/>`+n_(6,i=>{const t=i/5,y=y0+18+t*(700-y0),w=w0*.86+t*(w1-w0)*.86;return c_(x-w,y,6+t*8,l,4,`class="shT${i%2+1}"`)+c_(x+w,y,6+t*8,l,4,`class="shT${(i+1)%2+1}"`)});
-const SB_=(x,y,z)=>at_(x,y,[z,1],l_('M0 0V260M0 260L-44 330M0 260L44 330',K_,13)+p_('M-70 0Q-60-96 40-92L20 20Z','#39405a',9)+p_('M-70 0L20 20L40-92Z','#fff6c9',8));
+/* Πασαρέλα στη μεγάλη οθόνη. Παίρνει έτοιμο ό,τι δείχνει το παιχνίδι και το ξαναστήνει. Κανόνες, κείμενα και πόντοι δεν αλλάζουν. */
 const TVW={
  ext:()=>B_('url(#nN)')+BM_(['#fff','#ffd23c','#5ff0ea'],[120,1160])+CW_(640,430,70,420,'#ff9cc8','#fff','#ffd23c')+[[210,650,1.5,1.2],[90,560,1.1,3],[1080,650,1.5,4.6],[1200,560,1.1,2.2]].map(a=>cam2_(...a)).join(''),
  dre:()=>B_('url(#nD)')+ST_('#fff',.25)+FL_(610,'#b0487e')+mir_(110,640,1.1,'#ff4f9a')+rack_(1160,690,1.05,['#5ff0ea','#ffd23c','#ff4f9a','#8d7bff','#ff8a3d']),
@@ -16,27 +9,8 @@ const TVW={
 const TVSC={cfg:'dre',ep:'dre',prep:'dre',perf:'run',ov:'jud',sv:'jud',res:'stu',photo:'stu',second:'run',champ:'cov'};
 /* πού στέκεται η πασαρέλα του σκηνικού */
 const TVX_=k=>k==='run'?320:0;
-const PK='#c2185b',IN='#22102e',MU='#6d4a5e';
-const TVLAYS=K=>{const{E,q,qq,kids,need,put,txt,T,bg,faceP,pl,H}=K,Z='font-family:Zen,system-ui,sans-serif;font-weight:400!important;',O=(c,s=5)=>Z+`color:${c};text-shadow:${[[1,0],[-1,0],[0,1],[0,-1],[.7,.7],[-.7,.7],[.7,-.7],[-.7,-.7]].map(([a,b])=>`${(a*s).toFixed(1)}px ${(b*s).toFixed(1)}px 0 ${K_}`).join(',')},0 ${s+6}px 0 ${K_}`;
- const tt=(t,x,y,w,h,o={})=>T(t,x,y,w,h,{st:Z+'-webkit-text-stroke:.6px;'+(o.s||''),col:PK,...o});
- const zt=(t,x,y,w,h,o={})=>T(t,x,y,w,h,{st:O(o.c||'#fff',o.w||6),...o});
- const card=(x,y,w,h,s)=>bg(x,y,w,h,'sxc',s||'');
- const rib=(t,x,y,w,h,o={})=>{bg(x,y,w,h,'sxr',(o.c?`background:${o.c}!important;`:'')+`transform:rotate(${o.r||0}deg)`);T(t,x+22,y+3,w-44,h-6,{max:o.max||44,col:o.i||'#fff',st:`transform:rotate(${o.r||0}deg)`})};
- const host=(x,y,w,h)=>{const d=E(`<div class="sxz">${TVHOST(SHOW.host[3])}</div>`);d.style.cssText=`position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;z-index:2`;H().appendChild(d)};
- /* φούσκα με ουρά: d = l αριστερά, b κάτω */
- const bub=(t,x,y,w,h,d,o={})=>{bg(x,y,w,h,'sxb '+(d||''),'');T(t,x+26,y+10,w-52,h-20,{max:o.max||44,col:IN,st:(o.z?Z:'font-weight:800!important;'),z:3})};
- const tx=e=>e?e.textContent.replace(/\s+/g,' ').trim():'';
- const nof=e=>{if(!e)return'';const c=e.cloneNode(true);c.querySelectorAll('.fcw').forEach(f=>f.remove());return tx(c)};
- const noe=t=>t.replace(/^[^\p{L}\p{N}«]+/u,'');
- const names=t=>t.split(/\s*&\s*|,\s*/).filter(Boolean);
- /* φωτογραφία σε polaroid· χωρίς φωτογραφία μπαίνει το πρόσωπο */
- const pol=(im,n,x,y,w,h,r,o={})=>{if(im&&!im.getAttribute('src'))im=null;const d=E(`<div class="sxp${o.c||''}" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r||0}deg)"><div class="sxi"></div>${o.t?`<b></b>`:''}</div>`),i=d.firstChild;H().appendChild(d);const ih=h-(o.t?Math.max(44,h*.17):h*.05)-w*.05;i.style.cssText=`left:${w*.05}px;top:${w*.05}px;width:${w*.9}px;height:${ih}px`;
-  if(im){const m=E('<img alt="">');m.setAttribute('src',im.getAttribute('src'));i.appendChild(m)}else{const N=names(n),s=Math.min(ih*.74,w*.74/(N.length>1?1.7:1));N.slice(0,3).forEach((nm,j)=>{const p=faceP(nm,x+w/2-s/2+(j-(Math.min(3,N.length)-1)/2)*s*.72,y+w*.05+(ih-s)/2,s);if(p){p.style.transform=`rotate(${r||0}deg)`;p.style.zIndex=3}})}
-  if(o.t){const b=d.querySelector('b');b.textContent=o.t;b.style.cssText=`height:${h-ih-w*.05}px;line-height:${h-ih-w*.05}px;font-size:${Math.min((h-ih)*.62,w*1.5/Math.max(4,o.t.length))}px`}return d};
- const fc=(n,x,y,s)=>{const p=faceP(n,x,y,s);if(p){p.style.zIndex=3}return p};
- const chips=(y=590)=>{const C=qq('.ntchips>span'),n=C.length;if(!n)return;const g=10,ro=n>5?2:1,co=Math.ceil(n/ro),w=Math.min(250,(870-g*(co-1))/co),h=ro>1?38:62;C.forEach((e,i)=>{const r=Math.floor(i/co),k=i%co,m=r===ro-1&&n%co?n%co:co,x=820-(m*w+(m-1)*g)/2+k*(w+g),Y=y+(ro>1?r*(h+5)-12:0),b=e.querySelector('b'),nm=need(nof(e).split('·')[0]).replace(/^[^\p{L}\p{N}]+/u,'').trim(),n9=n>10&&nm.length>8?nm.slice(0,7)+'.':nm,im=/🛡/.test(e.textContent),out=e.classList.contains('out');bg(x,Y,w,h,'sxk',out?'opacity:.65':'');const s=h-14;if(n<=10)fc(nm,x+8,Y+7,s);const q9=ro>1?44:62;T((im?'🛡️ ':'')+n9,x+(n>10?12:s+13),Y+4,w-(n>10?12:s+13)-q9-13,h-8,{max:30,l:1,col:IN});T(tx(b),x+w-q9-10,Y+4,q9,h-8,{max:30,col:PK})})};
- const med=(i,x,y)=>{bg(x,y,42,42,'',`background:${['#ffd23c','#d7dcf2','#ff9d5c'][i]||'#ffdcea'};border:4px solid #1d1033;border-radius:50%`);T(i+1,x+3,y+3,36,36,{max:26,col:IN})};
- const logo=(x,y,w)=>{const d=E(`<div class="sxl">${TVLOGO}</div>`);d.style.cssText=`position:absolute;left:${x}px;top:${y}px;width:${w}px;z-index:2`;H().appendChild(d)};
+const TVLAYS=K=>{const{E,q,qq,kids,need,put,txt,T,bg,faceP,pl,H,PK,MU,Z,O,tt,zt,card,rib,host,bub,tx,nof,noe,names,pol,fc,med,logo}=TVK(K);
+ const chips=(y=590)=>{const C=qq('.ntchips>span'),n=C.length;if(!n)return;const g=10,ro=n>4?2:1,co=Math.ceil(n/ro),w=Math.min(250,(870-g*(co-1))/co),h=ro>1?38:62;C.forEach((e,i)=>{const r=Math.floor(i/co),k=i%co,m=r===ro-1&&n%co?n%co:co,x=820-(m*w+(m-1)*g)/2+k*(w+g),Y=y+(ro>1?r*(h+5)-12:0),b=e.querySelector('b'),nm=need(nof(e).split('·')[0]).replace(/^[^\p{L}\p{N}]+/u,'').trim(),n9=n>10&&nm.length>8?nm.slice(0,7)+'.':nm,im=/🛡/.test(e.textContent),out=e.classList.contains('out');bg(x,Y,w,h,'sxk',out?'opacity:.65':'');const s=h-14;if(n<=10)fc(nm,x+8,Y+7,s);const q9=ro>1?44:62;T((im?'🛡️ ':'')+n9,x+(n>10?12:s+13),Y+4,w-(n>10?12:s+13)-q9-13,h-8,{max:30,l:1,col:IN});T(tx(b),x+w-q9-10,Y+4,q9,h-8,{max:30,col:PK})})};
  const timer=(x,y,s,sm)=>{const t=q('#ntt');if(!t)return;const v=tx(t);bg(x,y,s,s,'sxt'+(t.classList.contains('low')?' low':''),'');const e=E(`<div id="ntt" class="sxn${t.classList.contains('low')?' low':''}">${v}</div>`);txt(e,x+14,y+14,s-28,s-28,{max:s*(v.length>2?.42:.56),st:Z,z:3})};
  const concept=()=>{const c=q('.ntconcept');return c?tx(c.querySelector('b')||c):''};
  return[

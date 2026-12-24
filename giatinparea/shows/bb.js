@@ -17,6 +17,7 @@ logo:()=>`<svg class="shLg" viewBox="0 0 360 246" role="img" aria-label="Η Με
  <g transform="rotate(-4 180 170)" text-anchor="middle" font-family="Zen,serif" stroke-linejoin="round"><g font-size="38"><text x="138" y="146" fill="${K_}" stroke="${K_}" stroke-width="17">Η Μεγάλη</text><text x="138" y="146" fill="#ffd23c" stroke="#ffd23c" stroke-width="1.5">Η Μεγάλη</text></g><g font-size="92"><text x="180" y="221" fill="${K_}" stroke="${K_}" stroke-width="28">Αδελφή</text><text x="180" y="218" fill="#c01e96" stroke="#c01e96" stroke-width="12">Αδελφή</text><text x="180" y="211" fill="#fff" stroke="#fff" stroke-width="3">Αδελφή</text></g></g>
  <g transform="translate(282 126) rotate(6)">${r_(-38,-17,76,34,10,'#e0244f',5)}<circle class="shR" cx="-21" r="7" fill="#fff"/><text x="9" y="7" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="19" fill="#fff">REC</text></g></svg>`,
 wrap:f=>{bbRender=f(bbRender)},big:()=>S.bb&&/cfg|end/.test(S.bb.st),
+st:()=>S.bb?S.bb.st:'cfg',
 scene(){const B=S.bb;if(!B)return'';return{cfg:'dor0',enter:'dor0',day:'liv1',pq:B.pq&&/vote|jury/.test(B.pq.kind)?'liv2':'hal',hoh:'liv0',conf:'con',mchk:'liv0',nomres:'liv2',live:'liv2',votes:'liv2',evict:B.ev&&B.ev.shown?'dor1':'dor0',final:'liv2',reel:'con',win:'fin',end:'fin'}[B.st]||'liv0'},
 dress(E){const d=E.querySelector('.bbdrum');if(d&&!d.firstElementChild)d.innerHTML=`<svg viewBox="-110 -60 220 120">${eye_(1)}</svg>`},
 sc:{

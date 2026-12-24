@@ -10,6 +10,7 @@ css:{a:'#ff8a2b',ai:'#1d1033',cd:'#12356b',rg:'#36d6e0',tt:'#ffd23c',ct:'#fff',c
 defs:gr_('sD','#ff9a5c','#ffd98a','#8fe6ef')+gr_('sN','#0b1538','#2a2a6e','#7a3a7e')+gr_('sS','#ffd98a','#e9a95c'),
 logo:()=>mkLogo_('Άγιος Καναπές',at_(180,108,.56,sofa_(0,0,1)),[['Άγιος',38,0,96,146],['Καναπές',80,1,182,211]],'#c2410c'),
 wrap:f=>{svRender=f(svRender)},big:()=>S.sv&&/cfg|end/.test(S.sv.st),
+st:()=>S.sv?S.sv.st:'cfg',
 scene(){const V=S.sv;if(!V)return'';return{cfg:'bea',tribes:'bea',ep:'bea',allyres:'hut',mvp:'bea',ch:'gam',chres:'gam',tribal:'tri',votes:'tri',out:'out',merge:'bea',ftc:'tri',win:'fin',end:'fin',pq:V.pq&&/vote|jury|ftc/.test(V.pq.kind)?'tri':'hut'}[V.st]||'bea'},
 sc:{
 ext:()=>isl_(1)+`<path d="M150 844Q190 560 330 560H570Q710 560 750 844Z" fill="url(#sS)" stroke="${K_}" stroke-width="9"/>${palm_(262,640,1.02,-1)}${palm_(640,640,1.02)}${torch_(300,560,.86)}${torch_(600,560,.86)}<path d="M388 640L300 844H600L512 640Z" fill="#fff3c9" opacity=".5"/>${c_(320,790,13,'#ff7ab0',5)}${p_('M572 800l12-22 14 20 24-2-16 18 8 22-24-10-22 12 4-24-18-16Z','#ff6a4d',6)}`,
