@@ -10,7 +10,14 @@ js=re.findall(r'<script>(.*?)</script>',h,re.S);assert len(js)>=5
 sys.path.insert(0,str(T));from diorthoseis import fix
 game=fix(js[-1]);mark='window.__t=';assert game.count(mark)==1,'δεν βρέθηκε το σημείο που μπαίνει το site.js'
 # το save είναι const: το site.js το τυλίγει, άρα γίνεται let
-assert game.count('const save=')==1;game=game.replace('const save=','let save=').replace(mark,(T/'skini3d.js').read_text('utf8')+(T/'site.js').read_text('utf8')+mark)
+assert game.count('const save=')==1;game=game.replace('const save=','let save=').replace(mark,(T/'skini3d.js').read_text('utf8')+(T/'eikones.js').read_text('utf8')+(T/'organosi.js').read_text('utf8')+(T/'site.js').read_text('utf8')+mark)
+# τα χρώματα της βραδιάς γίνονται μεταβλητές (--h0 ως --h8): τις γεμίζει η th3() του organosi.js με τον συνδυασμό της χρονιάς
+def paint(m):
+    sel,b=m.group(1),m.group(2);M={'16080b':0,'341019':1,'4b1826':2,'45182a':2,'251016':2,'5b2432':3,'ffb14d':4,'ff5a2c':5,'a3162a':6,'0c0406':7,'f0c9b5':8,'3a0a16':0}
+    if 'hostm' in sel or 'hp3' in sel or sel.strip().startswith(('.hm','@','dialog')):return m.group(0)
+    if re.search(r'\.(vj|voter|tw|smp|vk|vl|spk|gr\b|duel)',sel):M={**M,'ffd23d':4,'ff4f9a':5,'1b3be0':6,'10153a':0}
+    return sel+'{'+re.sub(r'#([0-9a-f]{6})(?![0-9a-f])',lambda c:f"var(--h{M[c.group(1)]},#{c.group(1)})" if c.group(1) in M else c.group(0),b)+'}'
+css=re.sub(r'([^{}]*)\{([^{}]*)\}',paint,css)
 body=re.search(r'<main id="app">.*?</dialog>',h,re.S).group(0)
 (D/'js').mkdir(exist_ok=True)
 (D/'style.css').write_text(css.replace('<\\/','</'),'utf8');(D/'js/data.js').write_text('\n;'.join(js[:-1]),'utf8');(D/'js/game.js').write_text(game,'utf8')
