@@ -14,7 +14,8 @@ window.SALONI_LEAD={pick(c,q){if(gone)return;cur=c;say=q==null?null:q;send()},
  await room.child('h').set({u:uid,on:1,t:firebase.database.ServerValue.TIMESTAMP});
  const me=room.child('p/'+uid),hi=()=>{if(gone)return;me.update({n:NAME.slice(0,18),on:1});me.child('on').onDisconnect().set(0);room.child('h').update({u:uid,on:1});room.child('h/on').onDisconnect().set(0);out.reset();send()};
  out=new TVNet.Out(room.child('s'));TVNet.ref('.info/connected').on('value',s=>{if(s.val())hi();else st('Χάθηκε η σύνδεση, ξαναπροσπαθώ…');if(s.val())paint()});
- room.child('c').remove().catch(()=>{});
+ room.child('c').remove().catch(()=>{});try{sessionStorage.removeItem('sal-c')}catch(e){}
+ {const u=document.querySelector('.nm.on');if(u){cur=SALONI.CH[+u.dataset.n].id;say=0;send()}}
  room.child('p').on('value',s=>{ppl=s.val()||{};paint()});
  /* έγινε άλλος αρχηγός */
  room.child('h').on('value',s=>{const h=s.val();if(h&&h.u!==uid&&h.on&&!gone){gone=1;location.replace('../tv/#'+C)}});

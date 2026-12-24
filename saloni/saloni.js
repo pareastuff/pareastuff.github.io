@@ -57,14 +57,14 @@ function pick(i,q){const hl=window.SALONI_LEAD;window.SALONI_LEAD=null;shut();wi
  s.style.top=Math.max(s.offsetHeight+(B?84:8),OY+(p[1]-(c.h+(c.seat?45:22))*p[2])*S)+'px';
  if(SCN)return;
  const d=document.createElement('div');d.id='card';d.setAttribute('role','dialog');d.setAttribute('aria-label',c.game);d.innerHTML=`<button class="cl" aria-label="Κλείσιμο">✕</button><h2>${c.game}</h2><p class="wh">${c.who}</p><p>${c.txt}</p><div class="r"><span class="pl">${c.pl}</span><button class="go">Πάμε!</button></div>`;
- if(B&&p[0]>W*.6)d.className='lf';document.body.append(d);d.querySelector('.cl').onclick=()=>shut(1);d.querySelector('.go').onclick=()=>go(c);d.querySelector('.go').focus({preventScroll:true});
+ if(B&&p[0]>W*.6)d.className='lf';document.body.append(d);d.querySelector('.cl').onclick=()=>shut(1);d.querySelector('.go').onclick=()=>window.SALONI_ASK?SALONI_ASK.play(c,()=>go(c)):go(c);d.querySelector('.go').focus({preventScroll:true});
  if(!B){R.style.marginBottom=d.offsetHeight+'px';const t=R.offsetTop+s.offsetTop-s.offsetHeight-$('top').offsetHeight-6;scrollTo({top:t,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}
 function go(c){const o=$('off');o.className='on';o.innerHTML='<b>'+c.game+'</b>';const bye=window.SALONI_LEAD?SALONI_LEAD.go(c.id):null;setTimeout(()=>{if(!DEMO&&c.g!=null){const f=()=>{location.href=url(c.g)};bye?bye.then(f,f):f();return}o.innerHTML='<b>Εδώ θα ανοίγει το παιχνίδι.</b>';setTimeout(()=>{o.className='';o.innerHTML='';shut()},1700)},1300)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')shut(1)});
 document.addEventListener('click',e=>{if(sel!=null&&!e.target.closest('#card,.ch,#top,dialog'))shut()});
 const tvgo=r=>()=>{if(DEMO)return alert_('Αυτό το κουμπί κάνει ό,τι κάνει και σήμερα. Στο δείγμα δεν συνδέεται.');try{localStorage.setItem('tv-role',r)}catch(e){}location.href='/tv/'};
 function alert_(t){const o=$('off');o.className='on';o.innerHTML='<b>'+t+'</b>';setTimeout(()=>{o.className='';o.innerHTML=''},3200)}
-if(DEMO)$('home').onclick=e=>{e.preventDefault();shut();SALONI_DEMO.home()};$('join').onclick=tvgo('p');$('big').onclick=tvgo('tv');$('how').onclick=()=>$('dl').showModal();$('dl').querySelector('.cl').onclick=()=>$('dl').close();$('dl').onclick=e=>{if(e.target===$('dl'))$('dl').close()};
+if(DEMO)$('home').onclick=e=>{e.preventDefault();shut();SALONI_DEMO.home()};$('join').onclick=()=>window.SALONI_ASK?SALONI_ASK.code():tvgo('p')();$('big').onclick=tvgo('tv');$('how').onclick=()=>$('dl').showModal();$('dl').querySelector('.cl').onclick=()=>$('dl').close();$('dl').onclick=e=>{if(e.target===$('dl'))$('dl').close()};
 let B0=big();addEventListener('resize',()=>{if(big()!==B0){B0=big();draw()}else place()});draw();addEventListener('load',place);window.SALONI={pick,shut,draw,CH,TV,NM,
  /* η μεγάλη οθόνη: κωδικός μέσα στη ζωγραφισμένη τηλεόραση, ποιος διαλέγει και τι κοιτάει */
  scene(o){const k=o.code+o.qr.length;if(k!==this._k){this._k=k;screen=o.qr.replace('<svg ','<svg x="-130" y="-122" width="184" height="184" ')+`<text x="-37" y="108" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="50" letter-spacing="5" fill="#1d1033">${o.code}</text>`;sel=null;draw()}
@@ -75,5 +75,6 @@ let B0=big();addEventListener('resize',()=>{if(big()!==B0){B0=big();draw()}else 
 addEventListener('pageshow',e=>{if(!e.persisted)return;if(TV)return location.reload();$('off').className='';$('off').innerHTML='';shut()});
 {const c=Q.get('c'),i=CH.findIndex(x=>x.id===c&&live(x));if(i>=0&&!SCN)setTimeout(()=>pick(i),600)}
 if(SCN){document.body.classList.add('scn');if(Q.get('scene')==='old')document.body.classList.add('still');parent.postMessage('saloni','*')}
+if(!TV&&!SCN&&!DEMO){const e=document.createElement('script');e.src='ask.js';document.body.append(e)}
 if(TV&&!SCN){const e=document.createElement('script');e.src='../tv/net.js';e.onload=()=>{const x=document.createElement('script');x.src='lead.js';document.body.append(x)};document.body.append(e)}
 })();

@@ -92,7 +92,7 @@ async function enter(c,n){code=c;body('tvp phn nvy');A.innerHTML=mbg()+`<div cla
   room.child('h').on('value',s=>{const h0=h;h=s.val();if(h&&h.u===u&&h.on)return void(location.href=game(n));if(h&&h.on&&(!h0||!h0.on||h0.t!==h.t))setTimeout(()=>{const x=memGet();if(x)room.child('a').push({u,k:'mem',x}).catch(()=>{})},600);draw()});room.child('t').on('value',s=>{if(!s.val()){join('Η τηλεόραση έκλεισε το δωμάτιο.')}});
   TVNet.watch(room.child('c/'+u),x=>{f=x;if(x&&x.fm)memAdd(x.fm);frame=x;document.body.classList.remove('busy');draw()});watchCv();wire(u);
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}}
-const game=n=>new URL('../saloni/',location.href).href+'?tv='+code+'&n='+encodeURIComponent(n);
+const game=n=>new URL('../saloni/',location.href).href+'?tv='+code+'&n='+encodeURIComponent(n)+(()=>{try{const c=sessionStorage.getItem('sal-c');return c?'&c='+encodeURIComponent(c):''}catch(e){return''}})();
 /* μπήκες με λάθος όνομα: ξαναγράφεις και συνεχίζεις στο ίδιο δωμάτιο */
 const nmB=n=>`<button type="button" class="lk nmb" data-nm="1">✏️ Άλλαξε όνομα</button>`;
 document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('[data-nm]'))return;ls.s('tv-in','');ls.s('tv-ed','1');location.reload()});

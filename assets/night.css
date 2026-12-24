@@ -1,0 +1,30 @@
+/* Όλα τα παράθυρα της αρχικής στο στιλ της νυχτερινής πόλης. Το θέμα «Ταμπλό» κρατάει τα παλιά μπεζ. */
+body[data-th=city]{--np:#2b1d66;--nl:#8d7bff;--nr:#4a3a9a;--nk:#43329a;--ns:#d3c9ff;--ny:#ffd23c}
+body[data-th=city] dialog{background:var(--np);color:#fff;border:5px solid var(--ink);border-bottom:0;box-shadow:inset 0 5px 0 var(--nl)}
+@media(min-width:1000px){body[data-th=city] dialog{border-bottom:5px solid var(--ink);box-shadow:inset 0 0 0 5px var(--nl)}}
+body[data-th=city] dialog::backdrop{background:rgba(12,8,38,.76)}
+body[data-th=city] dialog :is(h2,.qz h3,.pwb h3,.fd>b,.ntop b){color:var(--ny);-webkit-text-stroke-color:var(--ny)}
+body[data-th=city] dialog .x{background:#fff;color:var(--ink)}body[data-th=city] dialog .bk{background:var(--nk);color:#fff}
+body[data-th=city] dialog :is(.d,.hwl summary small,.tr span,.stg p,.swt span,.msg small,.pcl .op small,.ntop small){color:var(--ns)}
+body[data-th=city] dialog .d{color:var(--ny)}body[data-th=city] dialog .err{color:#ffb3c8}body[data-th=city] dialog .tr.off b{color:#b8abf0}body[data-th=city] dialog .swt b{color:#fff}
+body[data-th=city] dialog :is(.e,.os,.fvl>div,.hwl details,.stg,.msg){border-color:var(--nr)}body[data-th=city] dialog .hwl summary::after{border-color:#fff}
+/* κουμπιά και πεδία */
+body[data-th=city] dialog :is(.qz .op,.pcl .op,.mpr,.chs button,.pts button,.snd,.hrt,.vo){background:var(--nk);color:#fff}
+body[data-th=city] dialog .ggl{color:var(--ink)}body[data-th=city] dialog :is(textarea,input:not([type=checkbox])){background:#fff;color:var(--ink)}
+body[data-th=city] dialog :is(.go,.mini,.pwr),body[data-th=city] dialog .qz .op:active,body[data-th=city] #bub .go{background:var(--ny);color:var(--ink)}
+body[data-th=city] dialog :is(.chs button[aria-pressed=true],.pts button[aria-selected=true]){background:var(--ny);color:var(--ink)}
+body[data-th=city] dialog .dots i{background:var(--nr)}body[data-th=city] dialog .dots i.on{background:var(--ny)}
+body[data-th=city] dialog .vo[aria-pressed=true]{border-color:var(--ny)}body[data-th=city] dialog .vo u{background:#5d49c4}body[data-th=city] dialog .vo[aria-pressed=true] u{background:#7a5cff}
+body[data-th=city] dialog .ngr{color:var(--ink)}body[data-th=city] dialog .note{background:#1d1248;color:#fff}
+body[data-th=city] dialog .tg span,body[data-th=city] #bub .tg span{background:var(--nk);color:#fff}
+/* πιόνι: ανοιχτά κουτάκια, για να φαίνονται όλα τα χρώματα */
+body[data-th=city] dialog :is(.pwg,.pwh) button{background:#ece6ff;color:var(--ink);border-color:var(--ink)}body[data-th=city] dialog :is(.pwg,.pwh) .lk{background:#a99be0}
+body[data-th=city] dialog .pwg button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 4px var(--ny)}body[data-th=city] dialog .pwt .pwv{background:radial-gradient(closest-side,#8d7bff88,transparent)}
+/* περιγραφή παιχνιδιού */
+body[data-th=city] #bub{background:var(--np);color:#fff;box-shadow:0 7px 0 var(--ink),inset 0 0 0 4px var(--nl)}body[data-th=city] #bub::before{background:var(--nl)}body[data-th=city] #bub b{color:var(--ny);-webkit-text-stroke-color:var(--ny)}body[data-th=city] #bub .shots button{color:#fff}body[data-th=city] #bub :is(.snd,.hrt){background:var(--nk);color:#fff}
+/* φίλτρα */
+body[data-th=city] #flt{background:var(--np);color:#fff;box-shadow:inset 0 0 0 3px var(--nl)}body[data-th=city] #flt .fgs button{background:var(--nk);color:#fff}body[data-th=city] #flt .fgs button em{color:var(--ny)}
+body[data-th=city] #flt .fgs button[aria-pressed=true]{background:var(--ny);color:var(--ink)}body[data-th=city] #flt .fgs button[aria-pressed=true] em{color:var(--ink)}body[data-th=city] #flt .fe{background:var(--np);margin-left:-11px;margin-right:-11px;margin-bottom:-11px}body[data-th=city] #flt .fe .see{color:var(--ink)}
+/* κάρτες «Συνέχισε» και πρόκληση, μήνυμα της ώρας */
+body[data-th=city] .card{background:var(--np);color:#fff}body[data-th=city] .card small{color:var(--ny)}body[data-th=city] .card :is(.mini,.arr){color:var(--ink)}
+body[data-th=city] #orp{background:var(--np);color:#fff}
