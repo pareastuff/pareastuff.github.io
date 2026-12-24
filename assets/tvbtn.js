@@ -30,7 +30,7 @@ function put(){if(document.hidden)return;var L=document.querySelectorAll('a.allg
   if(!b||!b.isConnected){b=a._tvb=el('button',ICO);b.type='button';b.className='tvb';b.setAttribute('aria-label','Σαλόνι LIVE: παίξτε σε τηλεόραση ή laptop');b.title='Σαλόνι LIVE';b.onclick=function(e){e.preventDefault();e.stopPropagation();window.TVB.open()};a.insertAdjacentElement('afterend',b)}
   var c=getComputedStyle(a),w=a.offsetWidth,abs=c.position==='absolute'||c.position==='fixed',s=b.style;s.width=w+'px';s.height=a.offsetHeight+'px';s.borderColor=c.borderTopColor;
   if(abs){var r=a.getBoundingClientRect(),dn=innerWidth<700||r.left>innerWidth/2;s.position=c.position;s.margin='0';s.right='auto';s.top=a.offsetTop+(dn?a.offsetHeight+12:0)+'px';s.left=a.offsetLeft+(dn?0:w+10)+'px'}else{s.position='relative';s.margin=c.margin;s.marginLeft='8px';s.flex='none'}}}
-function start(){if(document.getElementById('board')&&document.getElementById('track')){var f=el('button',ICO+'<span>Σαλόνι LIVE</span>');f.id='tvfl';f.type='button';f.onclick=function(){window.TVB.open()};document.body.appendChild(f)}
+function start(){
   put();setInterval(put,600);if(isTV&&!ss('tv-no')&&ls('tv-role')!=='p')ask()}
 if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
 })();

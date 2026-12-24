@@ -31,6 +31,7 @@ h1{font:400 42px/1.05 Zen,serif;-webkit-text-stroke:1.2px var(--ink);text-align:
 a.tile:active .face{transform:translateY(5px)}
 .tile u{display:inline-block;text-decoration:none;background:var(--paper);border-radius:8px;padding:2px 9px;margin:11px -12px 0;white-space:nowrap}
 .tile.hit .face{outline:6px solid #ff4f6d;outline-offset:2px}
+.slv{position:absolute;z-index:2;display:block;-webkit-tap-highlight-color:transparent}.slv svg{display:block;width:100%;overflow:visible;transition:transform .14s;filter:drop-shadow(0 7px 0 rgba(12,8,34,.55))}.slv:active svg{transform:translateY(4px)}@media(hover:hover){.slv:hover svg{transform:scale(1.03) rotate(-1deg)}}.slv .led{animation:sl 1.6s steps(2) infinite}@keyframes sl{50%{opacity:.25}}
 .soon .face{border-style:dashed;box-shadow:none;display:grid;place-content:center;font:400 22px/1.15 Zen,serif;-webkit-text-stroke:.5px var(--ink)}
 /* συννεφάκι: περιγραφή κάθε παιχνιδιού */
 .say{position:absolute;z-index:4;width:52px;height:48px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}
@@ -120,6 +121,8 @@ dialog{margin:auto;max-width:760px;max-height:88vh;border-radius:30px}.in{paddin
 </main>
 <button id="ora" onclick="rollOra()"><svg class="o-dawn" viewBox="0 0 64 64" aria-hidden="true"><path d="M0 0h64v64H0Z" fill="#ffd9b8"/><circle cx="32" cy="38" r="15" fill="#ff9f3c"/><path d="M0 46h12V36h10v-8h12v12h10V32h12v14h8v18H0Z" fill="#9a86c4"/></svg><svg class="o-noon" viewBox="0 0 64 64" aria-hidden="true"><path d="M0 0h64v64H0Z" fill="#5dbdf3"/><g transform="translate(6.4 6.4) scale(.8)"><path d="M32 9v-6" transform="rotate(0 32 32)" stroke="#ffd23c" stroke-width="5" stroke-linecap="round"/><path d="M32 9v-6" transform="rotate(45 32 32)" stroke="#ffd23c" stroke-width="5" stroke-linecap="round"/><path d="M32 9v-6" transform="rotate(90 32 32)" stroke="#ffd23c" stroke-width="5" stroke-linecap="round"/><path d="M32 9v-6" transform="rotate(135 32 32)" stroke="#ffd23c" stroke-width="5" stroke-linecap="round"/><path d="M32 9v-6" transform="rotate(180 32 32)" stroke="#ffd23c" stroke-width="5" stroke-linecap="round"/><path d="M32 9v-6" transform="rotate(225 32 32)" stroke="#ffd23c" stroke-width="5" stroke-linecap="round"/><path d="M32 9v-6" transform="rotate(270 32 32)" stroke="#ffd23c" stroke-width="5" stroke-linecap="round"/><path d="M32 9v-6" transform="rotate(315 32 32)" stroke="#ffd23c" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="32" r="16" fill="#ffd23c"/></g></svg><svg class="o-sunset" viewBox="0 0 64 64" aria-hidden="true"><path d="M0 0h64v64H0Z" fill="#a93f93"/><path d="M0 26h64v38H0Z" fill="#f0667a"/><circle cx="32" cy="42" r="17" fill="#ffdf7c"/><path d="M0 46h12V36h10v-8h12v12h10V32h12v14h8v18H0Z" fill="#54296e"/></svg><svg class="o-night" viewBox="0 0 64 64" aria-hidden="true"><path d="M0 0h64v64H0Z" fill="#1b1d55"/><path d="M40 13a20 20 0 1 0 11 27a16 16 0 0 1-11-27Z" fill="#fff3b8"/><g fill="#fff"><circle cx="48" cy="18" r="2.500"/><circle cx="14" cy="14" r="1.800"/><circle cx="54" cy="31" r="1.800"/><circle cx="12" cy="50" r="2"/></g></svg></button><div id="orp" role="status"></div>
 <dialog id="dlg"><div class="in" id="dlgIn"></div></dialog>
+<script src="saloni/art.js"></script>
+<script src="saloni/logo.js"></script>
 <script src="assets/plus.js"></script>
 <script src="assets/pawn.js"></script>
 <script src="assets/menu.js"></script>
@@ -130,6 +133,9 @@ dialog{margin:auto;max-width:760px;max-height:88vh;border-radius:30px}.in{paddin
 const $=i=>document.getElementById(i),INK='#1d1033';
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const stillOS=matchMedia('(prefers-reduced-motion:reduce)').matches;let still=stillOS,D0;const wait=ms=>new Promise(r=>setTimeout(r,still?0:ms));
+/* το Σαλόνι LIVE μπαίνει δίπλα στο «Για την Παρέα», όσο αυτό είναι πρώτο στον δρόμο */
+const SLV=()=>self.SALONI_LOGO&&D.games[0]&&D.games[0].id==='giatinparea';
+const slv=(x,y,w)=>`<a class="slv" href="/saloni/" aria-label="Σαλόνι LIVE: παίξτε σε μεγάλη οθόνη, ο καθένας από το κινητό του" style="left:${x}px;top:${y}px;width:${w}px">${SALONI_LOGO}</a>`;
 let D,TH=0,pos=[],at=-1,pip=5,busy=false,inst=null;
 const PIP={1:[[1,1]],2:[[0,0],[2,2]],3:[[0,0],[1,1],[2,2]],4:[[0,0],[2,0],[0,2],[2,2]],5:[[0,0],[2,0],[1,1],[0,2],[2,2]],6:[[0,0],[2,0],[0,1],[2,1],[0,2],[2,2]]};
 const dir=g=>g.path||g.id+'/'; /* φάκελος παιχνιδιού */
@@ -137,8 +143,8 @@ const die=n=>`<svg viewBox="0 0 78 78" aria-hidden="true"><rect x="4" y="4" widt
 const PC=()=>innerWidth>=1000;
 /* σε υπολογιστή ο δρόμος απλώνεται σε σειρές των πέντε */
 function drawPC(){if(!D.games.length){$('track').innerHTML='';$('track').style.height='10px';TH=10;return}
-  const T=$('track'),W=T.clientWidth,n=D.games.length,C=5,cw=W/C,s=Math.min(cw*.7,168),rh=s+(D.games.some(g=>prog(g.id))?114:92),at_=i=>{const r=Math.floor(i/C),k=i%C,c=r%2?C-1-k:k;return{x:cw*(c+.5)-s/2,y:18+r*rh+(k%2?16:0),r}};
-  pos=D.games.map((g,i)=>at_(i));const e=at_(n),H=(Math.floor(n/C)+1)*rh+44;T.style.height=H+'px';TH=H;
+  const T=$('track'),W=T.clientWidth,n=D.games.length,C=5,cw=W/C,s=Math.min(cw*.7,168),rh=s+(D.games.some(g=>prog(g.id))?114:92),sv=SLV()?2:0,at_=j=>{const i=j&&sv?j+sv:j,r=Math.floor(i/C),k=i%C,c=r%2?C-1-k:k;return{x:cw*(c+.5)-s/2,y:18+r*rh+(k%2?16:0),r}};
+  pos=D.games.map((g,i)=>at_(i));const e=at_(n),H=(Math.floor((n+sv)/C)+1)*rh+44;T.style.height=H+'px';TH=H;
   const c=[...pos,e].map(p=>[p.x+s/2,p.y+s/2,p.r]);let d=`M${c[0][0]} ${c[0][1]}`;
   for(let i=1;i<c.length;i++){const[a,b,r]=c[i-1],[x,y,q]=c[i];if(r===q){const m=(a+x)/2;d+=`C${m} ${b} ${m} ${y} ${x} ${y}`}else{const o=r%2?-1:1;d+=`C${a+o*cw*.52} ${b} ${x+o*cw*.52} ${y} ${x} ${y}`}}
   const l=(w,k,z='')=>`<path d="${d}" fill="none" stroke="${k}" stroke-width="${w}" ${z}/>`;
@@ -146,6 +152,7 @@ function drawPC(){if(!D.games.length){$('track').innerHTML='';$('track').style.h
    +`<button id="die" aria-label="Ρίξε το ζάρι" style="left:${e.x+s/2-70}px;width:140px;top:${e.y+8}px">${die(pip)}<span>${at<0?'Ρίξε ζάρι':'Ξαναρίξε'}</span></button>`
    +D.games.map((g,i)=>g.desc?`<button class="say" data-s="${i}" aria-label="Τι είναι: ${g.name}" style="left:${pos[i].x+s-30}px;top:${pos[i].y-20}px"><svg viewBox="0 0 52 48" aria-hidden="true"><path d="M26 3C12 3 3 10 3 20c0 6 3 11 9 14l-2 10 11-7 5 .4c14 0 23-7 23-17S40 3 26 3Z" fill="#fff" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/><g fill="${INK}"><circle cx="16" cy="20" r="3.4"/><circle cx="26" cy="20" r="3.4"/><circle cx="36" cy="20" r="3.4"/></g></svg></button>`:'').join('')
    +D.games.map((g,i)=>g.with&&i&&D.games[i-1].id==='dragrace'?`<span class="plus" aria-hidden="true" style="left:${(c[i-1][0]+c[i][0])/2-21}px;top:${(c[i-1][1]+c[i][1])/2-21}px"></span>`:'').join('')
+   +(sv?slv(cw*2-Math.min(cw*1.62,390)/2,-8,Math.min(cw*1.62,390)):'')
    +`<div id="pawn">${pawnSvg()}</div>`;
   $('die').onclick=roll;document.querySelectorAll('.say').forEach(b=>b.onclick=()=>{const g=D.games[+b.dataset.s];about(g)});
   const w=$('pawn');w.style.transition='none';put(at);void w.offsetWidth;w.style.transition='';if(at>=0)mark(at);
@@ -157,7 +164,7 @@ const new_=(g,rt)=>{const d=g.since?(Date.now()-new Date(g.since+'T00:00'))/864e
 const nm_=g=>(favs().includes(g.id)?'<i class="fv" aria-label="αγαπημένο">♥</i> ':'')+(g.brk||g.name);
 function draw(){
   if(PC())return drawPC();
-  const T=$('track'),W=T.clientWidth,s=Math.min(W*.385,150),m=W*.06,n=D.games.length,ys=[];if(!n){T.innerHTML='';T.style.height='10px';TH=10;return}D.games.forEach((g,i)=>ys.push(i?Math.max(ys[i-1]+s*(g.with&&D.games[i-1].id==='dragrace'?.42:.8),i>1?ys[i-2]+s+(prog(D.games[i-2].id)?80:62):0):14));const H=ys[n-1]+Math.max(s+(prog(D.games[n-1].id)?78:58),s*.2+182+(n>1&&prog(D.games[n-2].id)?20:0));
+  const T=$('track'),W=T.clientWidth,s=Math.min(W*.385,150),m=W*.06,n=D.games.length,ys=[],sv=SLV()?W*.55:0;if(!n){T.innerHTML='';T.style.height='10px';TH=10;return}D.games.forEach((g,i)=>ys.push(i?Math.max(ys[i-1]+s*(g.with&&D.games[i-1].id==='dragrace'?.42:.8),i>1?ys[i-2]+s+(prog(D.games[i-2].id)?80:62):0,sv&&i===1?14+sv*.92+26:0):sv?26:14));const H=ys[n-1]+Math.max(s+(prog(D.games[n-1].id)?78:58),s*.2+182+(n>1&&prog(D.games[n-2].id)?20:0));
   T.style.height=H+'px';TH=H;pos=D.games.map((g,i)=>({x:i%2?W-m-s:m,y:ys[i]}));
   const c=pos.map(p=>[p.x+s/2,p.y+s/2]);let d=`M${c[0]}`;
   for(let i=1;i<n;i++){const[a,b]=c[i-1],[x,y]=c[i],o=i%2?1:-1;d+=`C${a+o*s*1.25} ${b-s*.1} ${x+o*s*.12} ${y-s*1.05} ${x} ${y}`}
@@ -168,6 +175,7 @@ function draw(){
     +`<button id="die" aria-label="Ρίξε το ζάρι" style="${(n-1)%2?'left':'right'}:${m+s/2-55}px;width:110px;top:${pos[n-1].y+s*.2+52+(n>1&&prog(D.games[n-2].id)?20:0)}px">${die(pip)}<span>${at<0?'Ρίξε ζάρι':'Ξαναρίξε'}</span></button>`
     +D.games.map((g,i)=>g.desc?`<button class="say" data-s="${i}" aria-expanded="false" aria-label="Τι είναι: ${g.name}" style="left:${g.with&&i&&D.games[i-1].id==='dragrace'?(i%2?pos[i].x+s-38:pos[i].x-14):i%2?pos[i].x-20:pos[i].x+s-32}px;top:${pos[i].y-14}px"><svg viewBox="0 0 52 48" aria-hidden="true"><path d="M26 3C12 3 3 10 3 20c0 6 3 11 9 14l-2 10 11-7 5 .4c14 0 23-7 23-17S40 3 26 3Z" fill="#fff" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/><g fill="${INK}"><circle cx="16" cy="20" r="3.4"/><circle cx="26" cy="20" r="3.4"/><circle cx="36" cy="20" r="3.4"/></g></svg></button>`:'').join('')
     +D.games.map((g,i)=>g.with&&i&&D.games[i-1].id==='dragrace'?`<span class="plus" aria-hidden="true" style="left:${W/2-21}px;top:${pos[i-1].y+s*.84-21}px"></span>`:'').join('')
+    +(sv?slv(W-sv-2,8,sv):'')
     +`<div id="pawn">${pawnSvg()}</div>`;
   $('die').onclick=roll;document.querySelectorAll('.say').forEach(b=>b.onclick=e=>{e.stopPropagation();b.getAttribute('aria-expanded')==='true'?shut():tell(+b.dataset.s,b)});const w=$('pawn');w.style.transition='none';put(at,s);void w.offsetWidth;w.style.transition='';if(at>=0)mark(at);
 }
@@ -190,7 +198,7 @@ function tell(i,b){shut();const g=D.games[i],T=$('track'),e=document.createEleme
   e.style.setProperty('--tx',Math.max(24,b.offsetLeft)+'px');b.setAttribute('aria-expanded','true');hush(450);e.querySelector('.cl').onclick=()=>{shut();b.focus()};e.querySelectorAll('[data-z]').forEach(z=>z.onclick=()=>{const [f,c]=g.shots[z.dataset.z];open_(c,`<img class="zoom" src="${f}" alt="">`)});e.scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'})}
 document.addEventListener('click',e=>{if(!e.target.closest('#bub,dialog'))shut()});document.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
 function put(i,s){if(PC()){const p=i<0?{x:pos[0].x-26,y:pos[0].y-30}:{x:pos[i].x-20,y:pos[i].y-14};$('pawn').style.transform=`translate(${p.x}px,${p.y}px)`;return}const W=$('track').clientWidth;s=s||Math.min(W*.385,150);
-  const p=i<0?{x:W*.06+s+18,y:14}:{x:i%2?pos[i].x+s-24:pos[i].x-16,y:pos[i].y-6};$('pawn').style.transform=`translate(${p.x}px,${p.y}px)`}
+  const p=i<0?SLV()?{x:W*.06-14,y:0}:{x:W*.06+s+18,y:14}:{x:i%2?pos[i].x+s-24:pos[i].x-16,y:pos[i].y-6};$('pawn').style.transform=`translate(${p.x}px,${p.y}px)`}
 function mark(i){document.querySelectorAll('.tile').forEach(t=>t.classList.toggle('hit',t.dataset.i==i))}
 async function roll(){
   if(busy||!D.games.length)return;busy=true;{const s=st();s.rolls++;JS('seira-st',s)}shut();mark(-1);$('play').hidden=true;
