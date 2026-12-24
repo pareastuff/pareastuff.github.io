@@ -14,7 +14,7 @@ const S=[
  {el:()=>E('die'),r:26,t:'Δεν αποφασίζεις;',p:'Άσ’ το στην τύχη. Εγώ θα τρέξω ως εκεί που θα πει το ζάρι.',go:{sel:()=>E('die'),ask:'Ρίξε το ζάρι',ok:()=>busy||!E('play').hidden,then(){hide(1);const w=setInterval(()=>{if(busy||E('play').hidden)return;clearInterval(w);setTimeout(()=>{E('play').hidden=true;step(i+1)},1500)},150)}}},
  {el:()=>document.body.dataset.th==='city'?E('ora'):null,r:99,t:'Η πόλη αλλάζει ώρα',p:'Ξημερώνει και νυχτώνει μαζί με τον ήλιο έξω.',go:{sel:()=>E('ora'),ask:'Πάτα τη μπάλα να κυλήσει',ok:()=>E('ora').classList.contains('go')||E('ora').dataset.tw==='1',then(){setTimeout(()=>step(i+1),calm()?700:1700)}}},
  {el:()=>E('mb'),t:'Όλα τα άλλα είναι εδώ',p:'Οδηγίες για κάθε παιχνίδι, τρόπαια, αγαπημένα, και ρούχα για μένα.'},
- {t:'Αυτό ήταν!',p:'Η πρόοδός σου μένει σε αυτή τη συσκευή. Τι παίζουμε πρώτα;',big:1,end:1}];
+ {t:'Αυτό ήταν!',p:'Αν ξεχάσεις κάτι, πάτα το «?» πάνω πάνω. Τι παίζουμε πρώτα;',big:1,end:1}];
 const steps=()=>S.filter(s=>!s.el||s.el());
 let L=[];
 function build(){if(T)return;T=document.createElement('div');T.id='tour';T.innerHTML='<div id="tH"></div><div id="tB" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="tT" aria-describedby="tP"><i id="tW" aria-hidden="true"></i><div id="tD" aria-hidden="true"></div><h2 id="tT"></h2><p id="tP"></p><b id="tA"></b><div id="tN"></div></div>';document.body.append(T);

@@ -23,3 +23,9 @@ html.tour{overscroll-behavior:none}html.tour body{user-select:none;-webkit-user-
 body:has(#bub) #slf,body:has(#bub) #ora{visibility:hidden}
 #tour:not(.tbig) #tD{margin-right:60px}#tour.lf:not(.tbig) #tD{margin-right:0;margin-left:60px}
 #play{scroll-margin-bottom:calc(112px + env(safe-area-inset-bottom))}
+/* μικρό ? δίπλα στο μενού: ξαναδείχνει την ξενάγηση */
+#bar #me{min-width:0;flex:0 1 auto}
+#bar #tq{position:relative;flex:none;margin-left:auto;width:38px;height:38px;padding:0;border-radius:50%;background:#8d7bff;color:#fff;font:900 21px/1 system-ui,sans-serif;align-self:flex-end;margin-bottom:19px}#bar #tq::after{content:'';position:absolute;inset:-9px -7px}
+#bar #mb{margin-left:4px;flex:none}
+@media(min-width:1000px){#bar #tq{margin-bottom:25px}}
+@media(max-width:385px){#bar{gap:6px}#bar #pn{margin:0 0 -4px 0;width:60px}#bar #me{padding-left:11px;padding-right:11px;gap:6px;font-size:16px}#bar #tq{width:34px;height:34px;font-size:19px;margin-bottom:21px}#bar #mb{margin-left:3px}}
