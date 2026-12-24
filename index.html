@@ -2,7 +2,7 @@
 <html lang="el">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>*{touch-action:manipulation}</style><script>var OLDV=false;try{OLDV=localStorage.length>0}catch(e){}/* διπλό πάτημα: όχι ζουμ */document.addEventListener("dblclick",function(e){e.preventDefault()},{passive:false})</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>*{touch-action:manipulation}</style><script>var OLDV=false,FIRST=false;try{OLDV=localStorage.length>0;FIRST=!Object.keys(localStorage).some(function(k){return/^seira-/.test(k)})}catch(e){}/* διπλό πάτημα: όχι ζουμ */document.addEventListener("dblclick",function(e){e.preventDefault()},{passive:false})</script>
 <meta name="robots" content="noindex">
 <title>Σειρά σου!</title><!--og--><meta property="og:title" content="Σειρά σου!"><meta property="og:description" content="Ρίξε ζάρι ή διάλεξε παιχνίδι."><meta property="og:type" content="website"><meta property="og:url" content="https://pareastuff.gr/"><meta property="og:image" content="https://pareastuff.gr/icon-512.png"><meta name="twitter:card" content="summary"><!--/og-->
 <meta name="theme-color" content="#0f7b6c">
@@ -99,6 +99,7 @@ dialog{margin:auto;max-width:760px;max-height:88vh;border-radius:30px}.in{paddin
 <link rel="stylesheet" href="assets/plus.css">
 <link rel="stylesheet" href="assets/city.css">
 <link rel="stylesheet" href="assets/night.css">
+<link rel="stylesheet" href="assets/tour.css">
 </head>
 <body>
 <div id="cty" aria-hidden="true"></div>
@@ -121,6 +122,7 @@ dialog{margin:auto;max-width:760px;max-height:88vh;border-radius:30px}.in{paddin
   <section id="dev" hidden><h2>Παιχνίδια υπό ανάπτυξη</h2><p>Παίζουν κανονικά, αλλά αλλάζουν ακόμα.</p><div id="devs"></div></section>
   <button class="big" id="news">Τι νέο υπάρχει <i id="cnt" hidden></i></button>
 </main>
+<div id="slf"></div>
 <button id="ora" onclick="rollOra()"><svg class="o-dawn" viewBox="0 0 64 64" aria-hidden="true"><path d="M0 0h64v64H0Z" fill="#ffd9b8"/><circle cx="32" cy="38" r="15" fill="#ff9f3c"/><path d="M0 46h12V36h10v-8h12v12h10V32h12v14h8v18H0Z" fill="#9a86c4"/></svg><svg class="o-noon" viewBox="0 0 64 64" aria-hidden="true"><path d="M0 0h64v64H0Z" fill="#5dbdf3"/><g transform="translate(6.4 6.4) scale(.8)"><path d="M32 9v-6" transform="rotate(0 32 32)" stroke="#ffd23c" stroke-width="5" stroke-linecap="round"/><path d="M32 9v-6" transform="rotate(45 32 32)" stroke="#ffd23c" stroke-width="5" stroke-linecap="round"/><path d="M32 9v-6" transform="rotate(90 32 32)" stroke="#ffd23c" stroke-width="5" stroke-linecap="round"/><path d="M32 9v-6" transform="rotate(135 32 32)" stroke="#ffd23c" stroke-width="5" stroke-linecap="round"/><path d="M32 9v-6" transform="rotate(180 32 32)" stroke="#ffd23c" stroke-width="5" stroke-linecap="round"/><path d="M32 9v-6" transform="rotate(225 32 32)" stroke="#ffd23c" stroke-width="5" stroke-linecap="round"/><path d="M32 9v-6" transform="rotate(270 32 32)" stroke="#ffd23c" stroke-width="5" stroke-linecap="round"/><path d="M32 9v-6" transform="rotate(315 32 32)" stroke="#ffd23c" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="32" r="16" fill="#ffd23c"/></g></svg><svg class="o-sunset" viewBox="0 0 64 64" aria-hidden="true"><path d="M0 0h64v64H0Z" fill="#a93f93"/><path d="M0 26h64v38H0Z" fill="#f0667a"/><circle cx="32" cy="42" r="17" fill="#ffdf7c"/><path d="M0 46h12V36h10v-8h12v12h10V32h12v14h8v18H0Z" fill="#54296e"/></svg><svg class="o-night" viewBox="0 0 64 64" aria-hidden="true"><path d="M0 0h64v64H0Z" fill="#1b1d55"/><path d="M40 13a20 20 0 1 0 11 27a16 16 0 0 1-11-27Z" fill="#fff3b8"/><g fill="#fff"><circle cx="48" cy="18" r="2.500"/><circle cx="14" cy="14" r="1.800"/><circle cx="54" cy="31" r="1.800"/><circle cx="12" cy="50" r="2"/></g></svg></button><div id="orp" role="status"></div>
 <dialog id="dlg"><div class="in" id="dlgIn"></div></dialog>
 <script src="saloni/art.js"></script>
@@ -128,6 +130,7 @@ dialog{margin:auto;max-width:760px;max-height:88vh;border-radius:30px}.in{paddin
 <script src="assets/plus.js"></script>
 <script src="assets/pawn.js"></script>
 <script src="assets/menu.js"></script>
+<script src="assets/tour.js"></script>
 <script src="assets/cloud-config.js"></script>
 <script src="assets/cloud.js"></script>
 <script>
@@ -232,7 +235,7 @@ function instBox(){
   const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   open_('Βάλε το στο κινητό',(inst?'<button class="big" id="now">Εγκατάσταση τώρα</button>':'')+(ios?HOW.ios+HOW.and:HOW.and+HOW.ios)+'<p class="tip"><b>Άνοιξες το link από Messenger, Instagram ή Viber;</b> Άνοιξέ το πρώτα στον browser του κινητού.</p><p class="tip">Με τα ίδια βήματα βάζεις και κάθε παιχνίδι ξεχωριστά, με το δικό του εικονίδιο.</p>');
   const n=$('now');if(n)n.onclick=()=>{inst.prompt();inst.userChoice.finally(()=>{inst=null;$('dlg').close()})}}
-fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;D0={games:j.games,dev:j.dev||[]};applySet();setCity();plus();draw();drawDev();count();$('fb').onclick=()=>{const o=$('flt').hidden;$('flt').hidden=!o;$('fb').setAttribute('aria-expanded',o)};$('qz').onclick=()=>quiz();$('mb').onclick=menu;$('pn').onclick=()=>{pawnDo($('pn'),'pj');setTimeout(pawnBox,still?0:420)};Cloud.start();drawBar();let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w&&!busy){w=innerWidth;setCity();drawSeason();draw()}})}).catch(()=>{$('say').textContent='Δεν φόρτωσαν τα παιχνίδια. Κάνε ανανέωση.'});
+fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;D0={games:j.games,dev:j.dev||[]};applySet();setCity();plus();draw();drawDev();count();$('fb').onclick=()=>{const o=$('flt').hidden;$('flt').hidden=!o;$('fb').setAttribute('aria-expanded',o)};$('qz').onclick=()=>quiz();$('mb').onclick=menu;$('pn').onclick=()=>{pawnDo($('pn'),'pj');setTimeout(pawnBox,still?0:420)};Cloud.start();drawBar();if(self.SALONI_LOGO)$('slf').innerHTML=`<a class="slv" href="/saloni/" aria-label="Σαλόνι LIVE">${SALONI_LOGO}</a>`;TOUR.auto();let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w&&!busy){w=innerWidth;setCity();drawSeason();draw()}})}).catch(()=>{$('say').textContent='Δεν φόρτωσαν τα παιχνίδια. Κάνε ανανέωση.'});
 if('serviceWorker'in navigator&&isSecureContext){navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.getRegistrations().then(R=>R.forEach(r=>r.update().catch(()=>{}))).catch(()=>{})}
 </script>
 <script defer src="/assets/tvbtn.js"></script>
