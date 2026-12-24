@@ -1,6 +1,6 @@
 importScripts('/assets/mv-sw.js');
 /* Αρχική «Σειρά σου!»: πρώτα το δίκτυο, αλλιώς το αντίγραφο. Δεν αγγίζει τα παιχνίδια, που έχουν δικό τους sw.js. */
-const C='seira-202612240515';
+const C='seira-202612240532';
 const CORE=['./','data.json','manifest.webmanifest','icon-192.png','icon-512.png','assets/plus.js','assets/plus.css','assets/city.js','assets/city.css','assets/night.css','assets/tour.css','assets/tour.js','assets/dailies.css','assets/dailies.js','dailies/index.html','dailies/icon-192.png','assets/cloud-config.js','assets/cloud.js','assets/pawn.js','assets/menu.js','assets/tvbtn.js','assets/how.json','assets/qr.svg','assets/zen-greek.woff2','assets/zen-latin.woff2','saloni/','saloni/art.js','saloni/art2.js','saloni/retire.js','saloni/saloni.js','saloni/ask.js','saloni/logo.js','favicon-32.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('seira-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
