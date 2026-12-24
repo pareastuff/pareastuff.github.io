@@ -90,3 +90,4 @@ body.nonav #sup.sna{bottom:calc(92px + env(safe-area-inset-bottom,0px))}dialog #
 .s3sc figcaption{grid-column:1/-1;font-size:15px;margin:-4px 2px 8px}.s3sc figcaption b{margin-right:7px;color:var(--qc)}.s3sc figure.gr{grid-column:1/-1;height:128px}
 /* πολλές επιλογές στη διοργάνωση */
 .hmul [aria-checked]{position:relative}.hmul [aria-checked]::after{content:'';position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:9px;border:3px solid #fff;background:#0b0b22aa;box-shadow:0 0 0 2px #0b0b22}.hmul [aria-checked=true]::after{content:'✓';display:grid;place-items:center;background:#ffd23f;color:#14102b;font:900 24px/1 system-ui;border-color:#ffd23f}
+.snh{font:900 24px/1.1 var(--big);margin:18px 0 4px}
