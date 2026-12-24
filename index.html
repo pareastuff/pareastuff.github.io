@@ -2,7 +2,7 @@
 <html lang="el">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>*{touch-action:manipulation}</style><script>/* διπλό πάτημα: όχι ζουμ */document.addEventListener("dblclick",function(e){e.preventDefault()},{passive:false})</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>*{touch-action:manipulation}</style><script>var OLDV=false;try{OLDV=localStorage.length>0}catch(e){}/* διπλό πάτημα: όχι ζουμ */document.addEventListener("dblclick",function(e){e.preventDefault()},{passive:false})</script>
 <meta name="robots" content="noindex">
 <title>Σειρά σου!</title><!--og--><meta property="og:title" content="Σειρά σου!"><meta property="og:description" content="Ρίξε ζάρι ή διάλεξε παιχνίδι."><meta property="og:type" content="website"><meta property="og:url" content="https://pareastuff.gr/"><meta property="og:image" content="https://pareastuff.gr/icon-512.png"><meta name="twitter:card" content="summary"><!--/og-->
 <meta name="theme-color" content="#0f7b6c">
@@ -212,7 +212,10 @@ async function roll(){
 function open_(t,h){$('dlgIn').innerHTML=`<div class="hd"><h2>${t}</h2><button class="x">Κλείσιμο</button></div>`+h;$('dlgIn').querySelector('.x').onclick=()=>$('dlg').close();if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
 $('dlg').addEventListener('close',()=>hush(450));
 $('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
-function count(){const s=+get('seira-seen')||0,n=D.updates.filter(u=>u.n>s).length;$('cnt').hidden=!n;$('cnt').textContent=n;if(self.drawBar&&$('mb').innerHTML)drawBar()}
+/* ειδοποιήσεις: νέος επισκέπτης καμία, όποιος γυρίζει βλέπει μόνο όσα μπήκαν από την τελευταία του επίσκεψη. Μία επίσκεψη = έως 6 ώρες */
+let BASE=null;function seen_(){const top=Math.max(0,...D.updates.map(u=>u.n));if(BASE==null){let v=null,old=OLDV;try{v=JSON.parse(get('seira-vis'))}catch(e){}const now=Date.now();
+  BASE=v?now-v.t<216e5?v.b:v.n:old?54:top;set('seira-vis',JSON.stringify({n:top,b:BASE,t:now}))}return Math.max(BASE,+get('seira-seen')||0)}
+function count(){const s=seen_(),n=D.updates.filter(u=>u.n>s).length;$('cnt').hidden=!n;$('cnt').textContent=n;if(self.drawBar&&$('mb').innerHTML)drawBar()}
 function newsBox(){if(!D)return;let day='',h='';
   for(const u of [...D.updates].sort((a,b)=>b.n-a.n)){if(u.date!==day)h+=`<p class="d">${day=u.date}</p>`;
     h+=`<div class="e"><img src="${u.game?dir(byId(u.game)||{id:u.game}):''}icon-192.png?v=6" alt=""><div><b>${u.title}</b><ul>${u.items.map(i=>`<li>${i}</li>`).join('')}</ul></div></div>`}

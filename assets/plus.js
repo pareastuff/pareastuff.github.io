@@ -82,9 +82,9 @@ const sub=g=>{const p=prog(g.id);return p?`<small>${H(p.s)}</small>`:''};
 const ki=p=>`<svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#1d1033" stroke-width="3.600" stroke-linejoin="round" stroke-linecap="round">${p}</svg>`;
 const KIN=[['','Όλα',ki('<rect x="5" y="5" width="12" height="12" rx="3" fill="#ff4f6d"/><rect x="23" y="5" width="12" height="12" rx="3" fill="#ffcd38"/><rect x="5" y="23" width="12" height="12" rx="3" fill="#2f9be8"/><rect x="23" y="23" width="12" height="12" rx="3" fill="#2eb872"/>')],
  ['parea','Παρέα',ki('<circle cx="14" cy="13" r="6" fill="#ff9a2e"/><circle cx="28" cy="15" r="5" fill="#2eb872"/><path d="M4 34q1-11 10-11t10 11ZM26 24q9-1 10 10h-7" fill="#fff"/>')],
- ['show','Σόου',ki('<path d="M20 4l4.700 10 11 1.200-8.200 7.400 2.300 10.900L20 28l-9.800 5.500 2.300-10.900L4.300 15.200l11-1.200Z" fill="#ffcd38"/>')],
  ['myst','Μυστήριο',ki('<circle cx="17" cy="17" r="11" fill="#bfe8ff"/><path d="M25.500 25.500L35 35" stroke-width="6"/><path d="M14 14q0-3.500 3.200-3.500t3.300 3q0 2-3 3.200v1.300M17.500 22.200v.1" stroke-width="2.800"/>')],
  ['biz','Επιχειρήσεις',ki('<rect x="4" y="13" width="32" height="21" rx="3" fill="#e9ac5c"/><path d="M14 13V8q0-2 2-2h8q2 0 2 2v5M4 22h32"/><rect x="17" y="19" width="6" height="6" fill="#ffcd38"/>')],
+ ['show','Σόου',ki('<path d="M20 4l4.700 10 11 1.200-8.200 7.400 2.300 10.900L20 28l-9.800 5.500 2.300-10.900L4.300 15.200l11-1.200Z" fill="#ffcd38"/>')],
  ['life','Ιστορίες',ki('<path d="M20 10Q13 5 5 7V32Q13 30 20 35Q27 30 35 32V7Q27 5 20 10Z" fill="#fff"/><path d="M20 10V34"/><path d="M27.500 21q-4-2.700-2.700-5 1.500-1.500 2.700.500 1.200-2 2.700-.5 1.300 2.300-2.700 5Z" fill="#ff4f6d" stroke-width="2"/>')],
  ['music','Μουσική',ki('<path d="M14 29V9L33 5V25"/><ellipse cx="9.500" cy="29.500" rx="5" ry="4.200" fill="#6b9bff"/><ellipse cx="28.500" cy="25.500" rx="5" ry="4.200" fill="#6b9bff"/>')],
  ['fash','Μόδα',ki('<path d="M15 5q5 5 10 0l3 9-4 5 8 16H8l8-16-4-5Z" fill="#ff9ed0"/>')],
