@@ -66,6 +66,8 @@ const poolItem=id=>{if(typeof id==='string'&&/^tk\\d\\+/.test(id))return tikJ(id
 ("πίνακας, προεπιλογή","const pickPref=d=>{const L=hopts(d);","const pickPref=d=>{const L=hopts(d);if(d==='lkb')return'bd'+bd3();"),
 ("γρήγορη χρονιά, νέα βήματα","||q('[data-a=hbal]');if(!b)break;","||q('[data-a=hbal]')||['dg3','inok','inre','infx','tr3','vr3','lg3','hok'].map(k=>q('[data-a='+k+']')).find(Boolean);if(!b)break;"),
 ("η γνώμη του βοηθού κλείνει με πάτημα οπουδήποτε πάνω της",'aria-label="Κλείσε τη γνώμη">✕</button>','aria-label="Κλείσε τη γνώμη"></button>'),
+("εθνικός τελικός, πόσες αιτήσεις έρχονται","S.songs=makeSongs(nfFormat().n*2-(trend()<0?Math.round(nfFormat().n*.2):0),'nf')","S.songs=makeSongs(nfCome(),'nf')"),
+("εθνικός τελικός, από 1,5 έως 3 φορές τις θέσεις",'function makeSongs(n,salt){',"/* πόσες αιτήσεις έρχονται στον εθνικό τελικό: από 1,5 έως 3 φορές τις θέσεις, άλλες κάθε χρονιά, λίγο πάνω ή κάτω ανάλογα με τις δύο τελευταίες χρονιές */\nconst nfCome=()=>{const n=nfFormat().n,k=1.5+RND('nfcome',n).next()*1.5+trend()*.3;return Math.max(Math.ceil(n*1.5),Math.min(n*3,Math.round(n*k)))};\nfunction makeSongs(n,salt){"),
 ]
 def fix(js):
     for name,a,b in L:
