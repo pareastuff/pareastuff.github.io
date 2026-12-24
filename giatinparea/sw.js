@@ -1,7 +1,7 @@
 importScripts('/assets/mv-sw.js');
 /* Για την Παρέα: παίζει χωρίς internet. Με internet δείχνει πάντα τη νεότερη έκδοση: πρώτα το site, και το αντίγραφο μόνο αν αργεί ή δεν υπάρχει σύνδεση. */
 const C='ptxo-v'+'202612241558';
-const CORE=['/assets/share.js','/assets/ixos.js','./','index.html','questions.json','floor.json','floorflags.json','drag.json','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png','icon-180.png','all-games.png','fonts/zen-greek.woff2','fonts/zen-latin.woff2','shows/kit.js','shows/ntm.js','shows/bb.js','shows/sv.js','shows/drag.js','shows/bach.js','shows/run.js','shows/show.css','../saloni/art.js','../saloni/art2.js','../saloni/retire.js'];
+const CORE=['/assets/share.js','/assets/ixos.js','./','index.html','questions.json','floor.json','floorflags.json','drag.json','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png','icon-180.png','all-games.png','fonts/zen-greek.woff2','fonts/zen-latin.woff2','shows/kit.js','shows/ntm.js','shows/bb.js','shows/sv.js','shows/drag.js','shows/bach.js','shows/trt.js','shows/run.js','shows/show.css','../saloni/art.js','../saloni/art2.js','../saloni/retire.js'];
 /* no-cache: ρωτάει το site αν άλλαξε το αρχείο, δεν εμπιστεύεται το παλιό αντίγραφο του browser */
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'no-cache'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{

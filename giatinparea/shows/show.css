@@ -95,3 +95,8 @@ html.shw body:is(.sh-ntm,.sh-drag).shw #ntm .ntgold .fcw{font:900 44px/1 system-
 html.shw body.shw header button#backBtn#backBtn{border:4px solid #1d1033!important;box-shadow:0 4px 0 #1d1033!important}
 html.shw body.shw #tvCover{background:var(--zpage)}
 html.shw body:is(.sh-ntm,.sh-drag).shw #ntm .ntvote button{background:#fff!important;color:#1d1033!important;border:4px solid #1d1033!important;border-radius:18px!important;box-shadow:0 5px 0 #1d1033;font-weight:900;min-height:58px}html.shw body:is(.sh-ntm,.sh-drag).shw #ntm .ntovr{border:0;background:var(--zc2);border-radius:18px;padding:10px}
+
+/* Κάποιος Λέει Ψέματα: ρόλοι με το χρώμα τους */
+html.shw body.shw #trt.shS .trtrole{border:5px solid #1d1033;border-radius:22px;box-shadow:0 6px 0 #1d1033,inset 0 0 0 4px #e0ac45;background:#c62345}html.shw body.shw #trt.shS .trtrole.L{background:#2f8f5b}html.shw body.shw #trt.shS .trtrole b{font:400 34px/1.1 Zen,serif;-webkit-text-stroke:.7px #fff;letter-spacing:0}
+html.shw body.shw #trt.shS .trtum{border:4px solid #1d1033;border-radius:16px;box-shadow:0 4px 0 #1d1033;background:#c62345;color:#fff}html.shw body.shw #trt.shS .trtum.L{background:#2f8f5b}
+html.shw body.shw #trt.shS .trttag{border:4px solid #1d1033;background:#c62345;color:#fff}html.shw body.shw #trt.shS .trttag.L{background:#2f8f5b}
