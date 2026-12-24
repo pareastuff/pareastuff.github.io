@@ -91,3 +91,10 @@ body.nonav #sup.sna{bottom:calc(92px + env(safe-area-inset-bottom,0px))}dialog #
 /* πολλές επιλογές στη διοργάνωση */
 .hmul [aria-checked]{position:relative}.hmul [aria-checked]::after{content:'';position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:9px;border:3px solid #fff;background:#0b0b22aa;box-shadow:0 0 0 2px #0b0b22}.hmul [aria-checked=true]::after{content:'✓';display:grid;place-items:center;background:#ffd23f;color:#14102b;font:900 24px/1 system-ui;border-color:#ffd23f}
 .snh{font:900 24px/1.1 var(--big);margin:18px 0 4px}
+/* πρόσωπα: μία γραμμή το καθένα, μικρή φωτογραφία */
+.pts{grid-template-columns:1fr;gap:8px}.pts>.pt{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:8px}.pts .pti{display:grid;grid-template-columns:76px minmax(0,1fr);column-gap:12px;row-gap:2px;align-content:center;padding:0;min-height:76px;align-self:stretch}.pts .pti .face{width:76px;height:100%;min-height:76px;aspect-ratio:auto;object-fit:cover;grid-row:1/5;margin:0}.pts .pti>strong,.pts .pti>small,.pts .pti>b{grid-column:2;padding:0}.pts .pti>strong{align-self:end;padding-top:8px}.pts .pti>small{flex:none}.pts .pti>b{align-self:start;margin:0;padding-bottom:8px}.pts .ptb{margin:0 8px 0 0;min-width:96px;max-width:118px}.pts>.pt>.pti{grid-column:1;grid-row:1}.pts>.pt>.ptb{grid-column:2;grid-row:1}.pts>.pt>.pn3{grid-column:1/-1;grid-row:2;min-height:40px;border-top:1px solid #8884}
+@media(min-width:860px){.pts{grid-template-columns:1fr 1fr}}
+.dg3 button{grid-template-columns:68px 1fr}.dg3 .face{width:68px;min-height:76px}
+/* διοργάνωση: μικρή εικόνα αριστερά, εκεί που η εικόνα δεν είναι η ίδια η επιλογή */
+.hsm button[data-a=hsel],.dg3~.opts button{position:relative;min-height:104px;padding:10px 12px 10px 106px!important}.hsm button[data-a=hsel]>.p3,.hsm button[data-a=hsel]>svg:first-child,.dg3~.opts button>.p3{position:absolute;left:10px;top:10px;width:84px;height:84px;aspect-ratio:auto;margin:0;border-radius:10px}.hmul.hsm [aria-checked]::after{right:auto;left:14px;top:14px;width:30px;height:30px}
+#sum{max-height:190px}
