@@ -65,6 +65,7 @@ const poolItem=id=>{if(typeof id==='string'&&/^tk\\d\\+/.test(id))return tikJ(id
 ("πίνακας, πρώτη επιλογή","return d==='grm'?grPool(S2):hwPool(d,S2)}","return d==='grm'?grPool(S2):d==='lkb'?[...S2.filter(o=>o.pal),...S2.filter(o=>!o.pal)]:hwPool(d,S2)}"),
 ("πίνακας, προεπιλογή","const pickPref=d=>{const L=hopts(d);","const pickPref=d=>{const L=hopts(d);if(d==='lkb')return'bd'+bd3();"),
 ("γρήγορη χρονιά, νέα βήματα","||q('[data-a=hbal]');if(!b)break;","||q('[data-a=hbal]')||['dg3','inok','inre','infx','tr3','vr3','lg3','hok'].map(k=>q('[data-a='+k+']')).find(Boolean);if(!b)break;"),
+("η γνώμη του βοηθού κλείνει με πάτημα οπουδήποτε πάνω της",'aria-label="Κλείσε τη γνώμη">✕</button>','aria-label="Κλείσε τη γνώμη"></button>'),
 ]
 def fix(js):
     for name,a,b in L:
