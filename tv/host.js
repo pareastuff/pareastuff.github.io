@@ -95,7 +95,7 @@ function route(z){const ph=S.phase,o2=!z&&$('ov2').classList.contains('show'),o1
   case'bb':if(G.st==='enter')return{p:[G.ent]};if(G.st==='nomres'&&G.hoh!=null&&$('bb').querySelector('[data-a=hsave]'))return{p:[G.hoh]};return G.st==='conf'&&G.ci!=null?{p:[G.ci],sec:1,tv:nm_(G.ci)+' στο Δωμάτιο των Εξομολογήσεων'}:{};
   case'ovs':return G.R?{p:[G.R.p]}:{};
   case'brn':if(!G.R)return{};if(G.mode==='ind')return{p:[G.R.ps[0]]};return{mine:i=>[`[data-a=gate][data-i="${i}"]`,`[data-a=bet][data-i="${i}"]`]};
-  case'agents':{const g=G.G,duo=G.mode==='duo';if(!g)return{};const c=duo?g.giver:G.cap[g.team];if(g.st==='hand')return{p:[c],sec:1};if(g.st==='clue')return{p:[c],sec:1,full:1,hide:'#agPeek,.agclue,.tvsub'};
+  case'agents':{const g=G.G,duo=G.mode==='duo';if(!g)return{};const c=duo?g.giver:G.cap[g.team];if(g.st==='hand')return{p:[c]};if(g.st==='clue')return{p:[c],sec:1,full:1,hide:'#agPeek,.agclue,.tvsub'};
     if(g.st==='guess')return{p:duo?[0,1].filter(i=>i!==c):teamMem(g.team).filter(i=>i!==c)};return{}}
   case'chase':{const C=G,P_=C.P&&C.P[C.pi],i=P_?P_.i:-1,f=C.ph;if(f==='hand'||f==='money')return{judge:1,play:[i],hide:'.chans,.chmk',big:1};
     if(['chhand','chq','chlock'].includes(f))return{p:[C.cid],sec:1,tv:'Ο Κυνηγός απαντάει κρυφά…'};if(f==='offers'||f==='duel')return{p:[i]};
@@ -290,7 +290,7 @@ const PHN={classic:'Στη σειρά σου διαλέγεις κάρτα απ�
  lsb:'Όσοι δεν είναι στη σκηνή ψηφίζουν τον νικητή από το κινητό τους. Το τραγούδι το ανοίγει ο αρχηγός.',
  us:'Γράφεις κρυφά τις απαντήσεις σου στο κινητό. Μετά μαντεύεις τι είπαν οι άλλοι.',ovs:'Όταν παίζεις εσύ, απαντάς και διαλέγεις βοήθειες από το κινητό σου.',
  brn:'Ο γρίφος βγαίνει στην τηλεόραση. Απαντάς από το κινητό σου πριν τελειώσει ο χρόνος.',
- agents:'Ο αρχηγός κάθε ομάδας βλέπει κρυφά τον χάρτη στο κινητό του και δίνει στοιχείο. Οι υπόλοιποι πατάνε τις λέξεις.',
+ agents:'Αν είσαι αρχηγός, βλέπεις κρυφά ποιες λέξεις είναι δικές σας. Αν δεν είσαι, εκεί πατάς τις λέξεις που διάλεξε η ομάδα σου.',
  chase:'Με το ρολόι απαντάς δυνατά και ένας άλλος κρίνει. Στο κυνηγητό διαλέγεις απάντηση από το κινητό σου.',
  ppz:'Τη λέξη τη βλέπεις μόνο εσύ. Ζωγραφίζεις με το δάχτυλο στο κινητό σου και το σχέδιο βγαίνει στην τηλεόραση.',
  lift:'Στη σειρά σου πατάς «Πάνω» ή «Κάτω» από το κινητό σου.',bach:'Οι κρυφές αποφάσεις και τα τριαντάφυλλα βγαίνουν μόνο στο κινητό όποιου διαλέγει.'};

@@ -1,7 +1,7 @@
 /* Τα παιχνίδια του σαλονιού με τη δική τους εμφάνιση στην τηλεόραση και στα κινητά των παικτών.
    Τα σχέδια είναι ένα και μόνο: έρχονται από το giatinparea/shows. Αν κάτι δεν φορτώσει, μένει η απλή εμφάνιση. */
 (function(){
-var D={ntm:1,bb:1,sv:1,drag:1,bach:1,trt:1},M={},O='../giatinparea/shows/',A9=0,cur='',lid=null,bgE=null,calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+var D={ntm:1,bb:1,sv:1,drag:1,bach:1,trt:1,agents:1},M={},O='../giatinparea/shows/',A9=0,cur='',lid=null,bgE=null,calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
 function js(u){return new Promise(function(ok,no){var e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=no;document.head.appendChild(e)})}
 function css(u){if(document.querySelector('link[href="'+u+'"]'))return;var e=document.createElement('link');e.rel='stylesheet';e.href=u;document.head.appendChild(e)}
 function art(){return A9=A9||js('../saloni/art.js').then(function(){return js('../saloni/art2.js')}).then(function(){return js('../saloni/retire.js')})}

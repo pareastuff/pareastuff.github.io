@@ -50,3 +50,4 @@
 .phn .bbface img.bbim{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
 .phn.shx .tvmine .ntgo{background:var(--za)!important;color:#fff!important}.phn.shx .tvmine .ntsoft{background:var(--zc2)!important;color:var(--zct)!important}.phn.shx .tvmine #ntTgo{background:#ffd23c!important;color:#1d1033!important}
 .phn.shx .nmb{background:#1d1033;border-radius:14px}
+.phn.sh-agents .trthand>p,.phn.sh-agents .trtwarn{display:none!important}
