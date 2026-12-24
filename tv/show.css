@@ -46,7 +46,7 @@
 .shx .sxe{position:absolute;animation:sxd .5s infinite}.shx .sxe svg{width:100%;height:100%;overflow:visible}@keyframes sxd{25%{transform:rotate(-2deg)}75%{transform:rotate(2deg) scale(1.03)}}.ptv .shP{animation:shp 6s infinite}@keyframes shp{0%,38%{transform:none}46%,60%{transform:translateX(-23px)}68%,86%{transform:translateX(23px)}}.ptv .shC{animation:shc 7s ease-in-out infinite;transform-origin:-20px 0}@keyframes shc{0%,100%{transform:rotate(18deg)}50%{transform:rotate(-8deg)}}.ptv .shR{animation:shtw 1.2s step-end infinite}.ptv .shFl{transform-origin:0 0;animation:shfl .7s ease-in-out infinite alternate}@keyframes shfl{from{transform:scale(1,.94) rotate(-3deg)}to{transform:scale(.95,1.09) rotate(4deg)}}
 .shx .sxv{background:#fffaf0!important;border:7px solid #1d1033!important;border-radius:12px;box-shadow:12px 14px 0 #1d1033!important;transform:rotate(-1.6deg)}.shx .sxf{border:7px solid #1d1033!important;border-radius:26px;box-shadow:0 10px 0 #1d1033!important}
 .shx .sxb.r::after{display:block;right:-22px;top:110px;transform:rotate(-135deg)}
-.ptv .shO.bab .bod{transform:translateY(-30px)}
+.ptv .shO.bab .bod{transform:translateY(-30px)}.ptv .shO.vas .bod{transform:translateY(-34px)}.ptv .shO.vas .hed{transform-origin:0 -380px}
 .phn .bbface img.bbim{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
 .phn.shx .tvmine .ntgo{background:var(--za)!important;color:#fff!important}.phn.shx .tvmine .ntsoft{background:var(--zc2)!important;color:var(--zct)!important}.phn.shx .tvmine #ntTgo{background:#ffd23c!important;color:#1d1033!important}
 .phn.shx .nmb{background:#1d1033;border-radius:14px}

@@ -19,14 +19,16 @@ const TVK=K=>{const{E,q,qq,kids,need,put,txt,T,bg,faceP,pl,H}=K,CS=SHOW.css,PK=C
  /* φούσκα με ουρά: d = l αριστερά, b κάτω */
  const bub=(t,x,y,w,h,d,o={})=>{bg(x,y,w,h,'sxb '+(d||''),'');T(t,x+26,y+10,w-52,h-20,{max:o.max||44,col:IN,st:(o.z?Z:'font-weight:800!important;'),z:3})};
  /* κείμενο χωρίς το αρχικό γράμμα που μπαίνει στο κυκλάκι κάθε ονόματος */
- const tx=e=>{if(!e)return'';const c=e.cloneNode(true);c.querySelectorAll('.fcw,button').forEach(f=>f!==c&&f.remove());return c.textContent.replace(/\s+/g,' ').trim()},nof=tx;
+ const tx=e=>{if(!e)return'';const c=e.cloneNode(true);c.querySelectorAll('.fcw,button,.drreal').forEach(f=>f!==c&&f.remove());return c.textContent.replace(/\s+/g,' ').replace(/ !/g,'!').trim()},nof=tx;
  const noe=t=>t.replace(/^[^\p{L}\p{N}«]+/u,'');
+ /* από το drag όνομα στον παίκτη, για το πρόσωπό του */
+ const real=n=>{const p=K.PLS().find(p=>p.n===n||p.d&&p.d===n);return p?p.n:n};
  const names=t=>t.split(/\s*&\s*|,\s*/).filter(Boolean);
  /* φωτογραφία σε polaroid· χωρίς φωτογραφία μπαίνει το πρόσωπο */
  const pol=(im,n,x,y,w,h,r,o={})=>{if(im&&!im.getAttribute('src')&&!im.dataset.w)im=null;const d=E(`<div class="sxp${o.c||''}" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r||0}deg)"><div class="sxi"></div>${o.t?`<b></b>`:''}</div>`),i=d.firstChild;H().appendChild(d);const ih=h-(o.t?Math.max(44,h*.17):h*.05)-w*.05;i.style.cssText=`left:${w*.05}px;top:${w*.05}px;width:${w*.9}px;height:${ih}px`;
-  if(im){const m=E('<img alt="">');if(im.getAttribute('src'))m.setAttribute('src',im.getAttribute('src'));else m.dataset.w=im.dataset.w;i.appendChild(m);K.pics(i)}else{const N=names(n),s=Math.min(ih*.74,w*.74/(N.length>1?1.7:1));N.slice(0,3).forEach((nm,j)=>{const p=faceP(nm,x+w/2-s/2+(j-(Math.min(3,N.length)-1)/2)*s*.72,y+w*.05+(ih-s)/2,s);if(p){p.style.transform=`rotate(${r||0}deg)`;p.style.zIndex=3}})}
+  if(im){const m=E('<img alt="">');if(im.getAttribute('src'))m.setAttribute('src',im.getAttribute('src'));else m.dataset.w=im.dataset.w;i.appendChild(m);K.pics(i)}else{const N=names(n),s=Math.min(ih*.74,w*.74/(N.length>1?1.7:1));N.slice(0,3).forEach((nm,j)=>{const p=faceP(real(nm),x+w/2-s/2+(j-(Math.min(3,N.length)-1)/2)*s*.72,y+w*.05+(ih-s)/2,s);if(p){p.style.transform=`rotate(${r||0}deg)`;p.style.zIndex=3}})}
   if(o.t){const b=d.querySelector('b');b.textContent=o.t;b.style.cssText=`height:${h-ih-w*.05}px;line-height:${h-ih-w*.05}px;font-size:${Math.min((h-ih)*.62,w*1.5/Math.max(4,o.t.length))}px`}return d};
- const fc=(n,x,y,s)=>{const p=faceP(n,x,y,s);if(p){p.style.zIndex=3}return p};
+ const fc=(n,x,y,s)=>{const p=faceP(real(n),x,y,s);if(p){p.style.zIndex=3}return p};
  const med=(i,x,y)=>{bg(x,y,42,42,'',`background:${['#ffd23c','#d7dcf2','#ff9d5c'][i]||'#ffdcea'};border:4px solid #1d1033;border-radius:50%`);T(i+1,x+3,y+3,36,36,{max:26,col:IN})};
  const logo=(x,y,w)=>{const d=E(`<div class="sxl">${TVLOGO}</div>`);d.style.cssText=`position:absolute;left:${x}px;top:${y}px;width:${w}px;z-index:2`;H().appendChild(d)};
 

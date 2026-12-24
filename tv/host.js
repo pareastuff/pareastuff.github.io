@@ -214,7 +214,7 @@ function build(){const L=live(),me=myI(),out={},pv=par();let R={},tv,cover=null;
   return fin(base,tv,out,cover)}
 const PGRND_=()=>{try{if(S.phase==='wl')renderWL();else if(S.phase==='ntm')renderNT();else if(S.phase==='us'){if(S.us.st==='pass'||S.us.st==='fill'||S.us.st==='play')usRender()}else if(PGRND[S.phase])PGRND[S.phase]()}catch(e){}};
 /* όνομα, σκορ και πρόσωπο του καθενός, για τις διατάξεις της μεγάλης οθόνης */
-const pinf=(p,i)=>{const o={n:p.n,on:has(i)?1:0};try{const g=S.phase==='game',d=document.createElement('div');d.innerHTML=faceAny(p.n,i,60);const e=d.firstChild,m=e.querySelector('img');o.k=e.style.getPropertyValue('--k');if(m)o.f=pic(m.getAttribute('src'));else o.l=e.textContent;if(g||['cplay','hub'].includes(S.phase))o.s=p.s||0;if(g){o.pc=FLCOL[i%FLCOL.length];if(i===S.turn)o.t=1}}catch(e){}return o};
+const pinf=(p,i)=>{const o={n:p.n,on:has(i)?1:0};try{const d=S.phase==='ntm'&&drDN(i);if(d)o.d=d}catch(e){}try{const g=S.phase==='game',d=document.createElement('div');d.innerHTML=faceAny(p.n,i,60);const e=d.firstChild,m=e.querySelector('img');o.k=e.style.getPropertyValue('--k');if(m)o.f=pic(m.getAttribute('src'));else o.l=e.textContent;if(g||['cplay','hub'].includes(S.phase))o.s=p.s||0;if(g){o.pc=FLCOL[i%FLCOL.length];if(i===S.turn)o.t=1}}catch(e){}return o};
 function fin(base,tv,out,cover){for(const x of live()){if(x.i>=0)continue;const f=whoFree(x.u);if(!f)continue;if(x.u===uidMe)cover={who_:1,h:whoH(f,1),els:[]};else out[x.u]={h:whoH(f),m:{k:'pick',key:'who'}}}
   const ps=S.p&&S.phase!=='menu'&&S.phase!=='setup'?S.p.map((p,i)=>pinf(p,i)):live().map(x=>({n:x.n,on:1}));
   stage.send({...base,...tv,p:ps});

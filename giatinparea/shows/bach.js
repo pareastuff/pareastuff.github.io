@@ -11,6 +11,7 @@ defs:gr_('hN','#2b0f4a','#8a2466','#ff8fa3')+gr_('hC','#c62345','#7a0f33'),
 wipe:'<i></i><i></i>',
 logo:()=>mkLogo_('Ένα Τριαντάφυλλο για Σένα',rose_(180,78,1.5,0)+l_('M180 122V140',K_,18)+l_('M180 122V140','#1fa86a',9)+p_('M176 128Q132 106 116 134Q142 152 176 138Z','#1fa86a',7)+p_('M184 128Q228 106 244 134Q218 152 184 138Z','#1fa86a',7),[['Ένα',36,0,58,164],['Τριαντάφυλλο',55,1,180,206],['για Σένα',36,0,256,243]],'#c62345',256),
 wrap:f=>{bcRender=f(bcRender)},big:()=>S.bach&&/cfg|end/.test(S.bach.st),
+st:()=>S.bach?S.bach.st:'cfg',
 scene(){const C=S.bach;if(!C)return'';if(C.st==='cfg')return'gar';if(C.st==='end')return'wed';const p=C.ph||'';return/^cer|^rj/.test(p)?'cer':/^chem|^grpR/.test(p)?'din':p==='cock'||p==='tw'?'bar':/^dec|^fin|^vote/.test(p)?'bal':/^grp/.test(p)?'pic':'gar'},
 dress(E){E.querySelectorAll('.bcbig,.bcem').forEach(x=>{if(/^\s*🌹\s*$/.test(x.textContent)&&!x.firstElementChild)x.innerHTML=`<svg viewBox="-60 -60 120 160" style="width:96px;display:block;margin:0 auto">${rose_(0,0,1,1)}</svg>`})},
 sc:{

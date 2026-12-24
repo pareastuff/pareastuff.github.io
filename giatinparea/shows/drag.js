@@ -14,6 +14,7 @@ css:{a:'#d61f78',ai:'#fff',cd:'#fff3fa',rg:'#ffc52e',tt:'#a8105f',ct:'#4a0530',c
 defs:gr_('dN','#3a0a4a','#a8105f','#ff5ca8')+gr_('dW','#ff9bd0','#ff5ca8'),
 logo:()=>mkLogo_('Οι Βασίλισσες της Παρέας',spark_(70,60,1.4)+spark_(296,44,1.2)+crown_(180,88,.92),[['Οι',38,0,54,158],['Βασίλισσες',66,1,180,204],['της Παρέας',38,0,234,244]],'#d61f78',258),
 wrap:f=>{renderNT=f(renderNT)},big:()=>S.nt&&/cfg|champ/.test(S.nt.st),
+st:()=>S.nt?S.nt.st:'cfg',
 scene(){const N=S.nt;if(!N)return'';return{cfg:'wer',ep:'wer',prep:'wer',perf:'run',ov:'jud',sv:'jud',res:'thr',champ:'cro',mini:'wer',photo:'thr'}[N.st]||'lip'},
 sc:{
 ext:()=>bg0('url(#dN)')+stars_(36,300)+`<g class="shB"><path d="M240 420L60-40H190Z" fill="#fff" opacity=".14"/><path d="M660 420L840-40H700Z" fill="#fff" opacity=".14"/></g>`+r_(214,340,472,320,14,'#ff9bd0',10)+n_(6,i=>r_(236+i*76,352,30,300,8,'#ff5ca8',6))+p_('M184 366H716L690 276H210Z','#ffc52e',10)+bulbs_(204,356,696,356,17)+bulbs_(224,288,676,288,15)+lips_(450,322,.52)+curt2_()+`<path d="M392 660L210 844H690L508 660Z" fill="#d61f78" stroke="${K_}" stroke-width="9"/>`+[[330,700],[290,762],[570,700],[610,762]].map(([x,y])=>at_(x,y,1,l_('M0 0V-54',K_,14)+l_('M0 0V-54','#ffc52e',6)+c_(0,-60,11,'#ffc52e',6))).join('')+l_('M330 648Q312 700 290 706M570 648Q588 700 610 706',K_,14)+l_('M330 648Q312 700 290 706M570 648Q588 700 610 706','#ff2f6d',7),

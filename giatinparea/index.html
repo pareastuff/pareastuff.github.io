@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="el">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script src="/assets/ixos.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>*{touch-action:manipulation}</style><script>/* διπλό πάτημα: όχι ζουμ */document.addEventListener("dblclick",function(e){e.preventDefault()},{passive:false});/* το δεύτερο γρήγορο πάτημα από την προηγούμενη σελίδα δεν μετράει, και η επιστροφή στο μενού δεν αφήνει το παιχνίδι πίσω της */(function(){var t=performance.now()+500;addEventListener("pageshow",function(){t=performance.now()+500});document.addEventListener("click",function(e){if(e.isTrusted&&performance.now()<t){e.preventDefault();e.stopPropagation()}},true);document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a&&!e.defaultPrevented&&a.origin===location.origin&&a.pathname==="/"){e.preventDefault();location.replace(a.href)}})})()</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#8e1a14">
@@ -46,7 +46,7 @@ h1{margin:0;font-size:clamp(30px,6vw,48px);line-height:1.05;font-weight:900}
 h1 small{display:block;font-size:17px;font-weight:700;color:var(--acc)}
 .turn{font-size:14px;line-height:1.25;background:var(--dark);padding:0 12px;border:0 solid transparent;border-width:7px 0;border-radius:18px;font-weight:700;flex:0 1 auto;text-align:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
 </style>
-<header><button id="backBtn" class="hide" aria-label="Πίσω">← Πίσω</button><div class="turn" id="turn"></div><h1><small>✨ Ultimate Show ✨</small>Για την Παρέα</h1><div class="hdr"><button id="sndBtn" aria-label="Ήχος on/off" title="Ήχος">🔊</button><button id="hdBtn" aria-label="Περισσότερα" aria-haspopup="true" aria-expanded="false" aria-controls="hdMenu">☰</button><div id="hdMenu" class="hide"><button id="allBtn">🎲 Άλλα παιχνίδια</button><button id="menuBtn">🎮 Όλα τα παιχνίδια</button><button id="homeBtn">🏠 Αρχική σελίδα</button><button id="helpBtn">📖 Οδηγίες</button><button id="fsBtn" aria-label="Πλήρης οθόνη"><span id="fsIc">⛶</span> Πλήρης οθόνη</button></div></div></header><button id="flagBtn" class="hide" aria-label="Λάθος ερώτηση" title="Λάθος ερώτηση">⚠️</button>
+<header><button id="backBtn" class="hide" aria-label="Πίσω">← Πίσω</button><div class="turn" id="turn"></div><h1><small>✨ Ultimate Show ✨</small>Για την Παρέα</h1><div class="hdr"><button id="sndBtn" aria-label="Ήχος on/off" title="Ήχος">🔊</button><button id="hdBtn" aria-label="Περισσότερα" aria-haspopup="true" aria-expanded="false" aria-controls="hdMenu">☰</button><div id="hdMenu" class="hide"><button id="allBtn">🎲 Άλλα παιχνίδια</button><button id="menuBtn">🎮 Όλα τα παιχνίδια</button><button id="homeBtn">🏠 Αρχική σελίδα</button><button id="helpBtn">📖 Οδηγίες</button><button id="mixBtn" aria-pressed="false">🎧 Κράτα τη μουσική μου: όχι</button><button id="fsBtn" aria-label="Πλήρης οθόνη"><span id="fsIc">⛶</span> Πλήρης οθόνη</button></div></div></header><button id="flagBtn" class="hide" aria-label="Λάθος ερώτηση" title="Λάθος ερώτηση">⚠️</button>
 
 <style>
 .setup{max-width:900px;margin:0 auto;padding:8px 16px 40px;display:grid;gap:18px}
@@ -4103,15 +4103,11 @@ const SFX={ok:[[784,.07,'sine'],[1046,.14,'sine']],no:[[262,.22,'sine']],tick:[[
   ouch:[[392,.14,'sine'],[294,.3,'sine']],yay:[[784,.08,'sine'],[1047,.18,'sine']],bonus:[[1047,.06,'sine'],[1319,.06,'sine'],[1568,.18,'sine']],
   pop:[[740,.05,'sine'],[988,.08,'sine']],open:[[523,.06,'sine'],[784,.12,'sine']],reveal:[[659,.05,'sine'],[988,.12,'sine']],drum:[[140,.08,'sine'],[0,.04],[140,.08,'sine'],[0,.04],[180,.2,'sine']]};
 const SFXV=k=>k==='tak'||k==='click'?.035:k==='tick'?.18:.28;
-/* Τα εφέ ανακατεύονται με τη μουσική του κινητού (Spotify, Apple Music) και δεν τη σταματάνε: 'ambient' και ΜΟΝΟ Web Audio.
-   Όχι <audio> και όχι 'playback' για τα εφέ: το iPhone τα περνάει για μουσική και κλείνει τη δική σου. */
-let MICS=null;
-const micOn=()=>!!(MICS&&MICS.getAudioTracks().some(t=>t.readyState==='live'));
-const sesType=t=>{try{if(navigator.audioSession&&navigator.audioSession.type!==t)navigator.audioSession.type=t}catch(e){}};
-try{const md=navigator.mediaDevices,g=md&&md.getUserMedia&&md.getUserMedia.bind(md);if(g)md.getUserMedia=c=>{if(!(c&&c.audio))return g(c);sesType('play-and-record');return g(c).then(st=>{MICS=st;return st})}}catch(e){}
-/* εκεί που παίζει τραγούδι ο Spotify μέσα στο παιχνίδι θέλει 'playback', αλλιώς δεν ακούγεται στο αθόρυβο */
+/* Αθόρυβο, μουσική του κινητού και μικρόφωνο τα κρατάει το /assets/ixos.js. Εδώ λέμε μόνο τις εξαιρέσεις:
+   τραγούδι μέσα στο παιχνίδι = πάντα 'playback'. Τραγούδι ανοιχτό στην εφαρμογή του Spotify (lip sync) = 'ambient', για να μην το κόψει ένα εφέ. */
 const songOn=()=>{try{return (S.phase==='ntt'&&S.ntt&&S.ntt.st==='play')||[...document.querySelectorAll('iframe')].some(f=>/spotify/.test(f.src)&&!f.closest('#ntt')&&f.getClientRects().length>0)}catch(e){return false}};
-function sndUnlock(){if(!micOn())sesType(songOn()?'playback':'ambient');
+if(window.IXOS)IXOS.ask=()=>songOn()?'playback':document.querySelector('.drspot')&&document.querySelector('.drspot').getClientRects().length?'ambient':null;
+function sndUnlock(){if(window.IXOS)IXOS.mode();
   try{ACX=ACX||new (window.AudioContext||window.webkitAudioContext)();if(ACX.state!=='running')ACX.resume();const b=ACX.createBuffer(1,1,22050),q=ACX.createBufferSource();q.buffer=b;q.connect(ACX.destination);q.start(0)}catch(e){}}
 ['pointerdown','touchstart','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,sndUnlock,{capture:true,passive:true}));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ACX&&ACX.state!=='running'){try{ACX.resume()}catch(e){}}});
@@ -5486,6 +5482,8 @@ $('introGo').addEventListener('click',()=>setTimeout(()=>quip('hello'),400));$('
 $('introHelp').onclick=guide;
 $('introMenu').onclick=()=>{$('intro').classList.add('hide');document.body.classList.remove('intro');$('menuBtn').click()};
 function hdMenu(on){$('hdMenu').classList.toggle('hide',!on);$('hdBtn').setAttribute('aria-expanded',on?'true':'false')}
+/* ανοιχτό: δεν κόβεται το Spotify του κινητού, αλλά στο αθόρυβο το iPhone κόβει τους ήχους */
+const mixB=()=>{const m=!!window.IXOS&&IXOS.mix(),b=$('mixBtn');b.textContent='🎧 Κράτα τη μουσική μου: '+(m?'ναι':'όχι');b.setAttribute('aria-pressed',m)};mixB();$('mixBtn').onclick=e=>{e.stopPropagation();if(window.IXOS)IXOS.mix(!IXOS.mix());mixB()};
 $('hdBtn').onclick=()=>hdMenu($('hdMenu').classList.contains('hide'));
 document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#hdBtn'))hdMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hdMenu(false)});
@@ -8756,7 +8754,7 @@ function bcPlay(){const C=S.bach,ph=C.ph,B=C.B,k=C.k;const tag=`<p class="tvsub 
   if(ph==='chemB'||ph==='chemS'){const q=C.cq[C.qi];return `<div class="tvcard"><div class="ovqtop"><span class="tvchip">💞 ${C.qi+1}/5</span><span class="tvchip">${ph==='chemB'?'Απαντάει '+bcTitle():'Μαντεύει '+tvName(C.ct)}</span></div><p class="chq">${esc(bcTx(q.q))}</p><div class="pzcats">${q.o.map((o,j)=>`<button data-a="ca" data-v="${j}">${esc(bcTx(o))}</button>`).join('')}</div></div>`}
   if(ph==='chemH2')return `<div class="tvcard tvcen">${pgHand(C.ct,'Μάντεψε τι απάντησε '+bcTitle()+'!','hgo')}</div>`;
   if(ph==='chemR'){const n=C.cok;return `<div class="tvcard tvcen"><p class="tvhost">💞 ${n} από 5 σωστά!</p><div class="bcchem">${C.cq.map((q,j)=>`<p>${C.ba[j]===C.sa[j]?'✅':'❌'} ${esc(bcTx(q.q))} <b>${esc(bcTx(q.o[C.ba[j]]))}</b></p>`).join('')}</div>${n>=4?`<p class="tvhost">🛡️ Υπέροχη χημεία! ${tvG('{Ο|Η} {n}',C.ct)} κερδίζει ασυλία!</p>`:''}<div class="row"><button class="go big" data-a="cock">🍸 Στο κοκτέιλ ▶</button></div></div>`}
-  if(ph==='cock'){const i=C.al[k];return `<div class="tvcard tvcen">${tag}<p class="tvhost">🍸 Κοκτέιλ! ${tvG('{Ο|Η} <b>{n}</b>',i)} έχει 30″ να πείσει ${bcTitle()}.</p><div class="timer" id="bcT"></div><div class="row"><button class="go big" data-a="next">${k<C.al.length-1?'Επόμενος ▶':'🌹 Στην τελετή ▶'}</button></div></div>`}
+  if(ph==='cock'){const i=C.al[k];return `<div class="tvcard tvcen">${tag}<p class="tvhost">🍸 Κοκτέιλ! ${tvG('{Ο|Η} <b>{n}</b>',i)} έχει 30″ να πείσει ${tvG('{τον Εργένη|την Εργένισσα}',B)}.</p><div class="timer" id="bcT"></div><div class="row"><button class="go big" data-a="next">${k<C.al.length-1?'Επόμενος ▶':'🌹 Στην τελετή ▶'}</button></div></div>`}
   if(ph==='tw')return `<div class="tvcard tvcen"><div class="bcbig">🔀</div><p class="tvhost">ΑΝΑΤΡΟΠΗ!</p><div class="bcbox">${C.twMsg}</div>
     ${C.twT==='fam'?`<p class="tvsub">Όσοι έφυγαν ρωτάνε τους μνηστήρες (2′). Μετά δίνουν τη σύστασή τους: ποιος αξίζει +3 καρδιές;</p><div class="timer" id="bcT"></div><div class="trtnames">${C.al.map(i=>`<button data-a="fam" data-i="${i}">${bcNm(i)}</button>`).join('')}</div>`:`<div class="row"><button class="go big" data-a="twok">Συνέχεια ▶</button></div>`}</div>`;
   if(ph==='cerS'){const need=C.al.length-C.el;return `<div class="tvcard"><p class="tvhost">🌹 Διάλεξε κρυφά ποιοι παίρνουν τριαντάφυλλο (${need}).</p>${C.el?'':'<p class="tvsub">Απόψε δεν φεύγει κανείς!</p>'}${bcHeart()}${bcHearts()}<div class="bcpick">${C.al.map(i=>{const imm=C.imm.includes(i)||C.hid===i;return `<button data-a="rose" data-i="${i}" class="${C.sel.includes(i)?'on':''}" ${imm?'disabled':''}>${bcNm(i)}${imm?' (ασυλία)':''}</button>`}).join('')}</div><div class="row"><button class="go big" data-a="cerok" ${C.sel.length===need?'':'disabled'}>🔒 ${C.sel.length}/${need}</button></div></div>`}
@@ -9109,7 +9107,7 @@ if(SALON){document.title=FLOWN[SALON]+' · Σαλόνι LIVE';const card=$(SALG[
 
 /* παιχνίδια του σαλονιού με δική τους εμφάνιση: τρέχει μέσα στο παιχνίδι, αλλάζει μόνο ό,τι φαίνεται */
 /* όσα έχουν ήδη τη νέα εμφάνιση παντού (κινητό και τηλεόραση) */
-if(['ntm','bb','sv'].includes(SALON))Promise.all(['kit',SALON,'run'].map(f=>fetch('shows/'+f+'.js').then(r=>{if(!r.ok)throw f;return r.text()}))).then(t=>eval('{'+t.join('\n')+'\n}\n//# sourceURL=show-'+SALON+'.js')).catch(e=>console.error(e));
+if(['ntm','bb','sv','drag','bach'].includes(SALON))Promise.all(['kit',SALON,'run'].map(f=>fetch('shows/'+f+'.js').then(r=>{if(!r.ok)throw f;return r.text()}))).then(t=>eval('{'+t.join('\n')+'\n}\n//# sourceURL=show-'+SALON+'.js')).catch(e=>console.error(e));
 /* στην τηλεόραση: φορτώνει μόνο όταν ο αρχηγός έρχεται από το /tv, και βλέπει ό,τι βλέπει και το παιχνίδι */
 if(/[?&]tv=/.test(location.search))(async()=>{await new Promise((ok,no)=>{const e=document.createElement('script');e.src='../tv/net.js';e.onload=ok;e.onerror=no;document.body.append(e)});const t=await(await fetch('../tv/host.js')).text();eval(t+'\n//# sourceURL=host.js')})().catch(e=>console.error(e));
 }

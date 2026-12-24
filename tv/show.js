@@ -1,14 +1,14 @@
 /* Τα παιχνίδια του σαλονιού με τη δική τους εμφάνιση στην τηλεόραση και στα κινητά των παικτών.
    Τα σχέδια είναι ένα και μόνο: έρχονται από το giatinparea/shows. Αν κάτι δεν φορτώσει, μένει η απλή εμφάνιση. */
 (function(){
-var D={ntm:1,bb:1,sv:1},M={},O='../giatinparea/shows/',A9=0,cur='',lid=null,bgE=null,calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+var D={ntm:1,bb:1,sv:1,drag:1,bach:1},M={},O='../giatinparea/shows/',A9=0,cur='',lid=null,bgE=null,calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
 function js(u){return new Promise(function(ok,no){var e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=no;document.head.appendChild(e)})}
 function css(u){if(document.querySelector('link[href="'+u+'"]'))return;var e=document.createElement('link');e.rel='stylesheet';e.href=u;document.head.appendChild(e)}
 function art(){return A9=A9||js('../saloni/art.js').then(function(){return js('../saloni/art2.js')}).then(function(){return js('../saloni/retire.js')})}
 /* φορτώνει μία φορά το παιχνίδι g και μετά ξαναζωγραφίζει */
 function load(g,phone,again){if(!D[g])return null;var m=M[g];if(m&&m.ok)return m;if(m){if(again)m.w=again;return null}m=M[g]={w:again};
   if(phone)css(O+'show.css');css('show.css');
-  Promise.all(['kit',g].concat(phone?[]:['tvkit',g+'.tv']).map(function(f){return fetch(O+f+'.js').then(function(r){if(!r.ok)throw f;return r.text()})}).concat(phone?[]:[art()])).then(function(t){
+  Promise.all(['kit',g].concat(phone?[]:['tvkit'].concat(g==='drag'?['ntm.tv']:[],g+'.tv')).map(function(f){return fetch(O+f+'.js').then(function(r){if(!r.ok)throw f;return r.text()})}).concat(phone?[]:[art()])).then(function(t){
     var src=t.filter(function(x){return typeof x==='string'}).join('\n');
     m.v=new Function('TVHOST',src+'\n;return{SHOW:SHOW,frame:frame_,defs:GL_+(SHOW.defs||""),W:typeof TVW==="undefined"?0:TVW,SC:typeof TVSC==="undefined"?0:TVSC,X:typeof TVX_==="undefined"?0:TVX_,LAYS:typeof TVLAYS==="undefined"?0:function(K,l){TVLOGO=l;return TVLAYS(K)}};var TVLOGO')(function(vb){return'<svg class="shO up '+m.v.SHOW.host[1]+'" viewBox="'+vb+'" aria-hidden="true">'+ART.DEFS+ART[m.v.SHOW.host[0]](true)+'</svg>'});
     m.logo=m.v.SHOW.logo();m.host=function(){return'<svg class="shO up '+m.v.SHOW.host[1]+'" viewBox="'+m.v.SHOW.host[3]+'" aria-hidden="true">'+ART.DEFS+ART[m.v.SHOW.host[0]](true)+'</svg>'};

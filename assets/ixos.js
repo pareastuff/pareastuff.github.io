@@ -1,0 +1,23 @@
+/* Ήχος και με το iPhone στο αθόρυβο, σε όλα τα παιχνίδια.
+   Το iPhone θεωρεί τους ήχους μιας σελίδας «φόντο» και τους κόβει ο διακόπτης. Με 'playback' τους θεωρεί μουσική και ακούγονται.
+   Το αντίτιμο: σταματάει το Spotify του ίδιου κινητού. Όποιος θέλει τη μουσική του, ανοίγει «Κράτα τη μουσική μου» (κλειδί seira-mix) και τότε ισχύει ο διακόπτης. */
+(function(){
+if(window.IXOS)return;
+var N=navigator,L=[],el=null,mic=null,ios=/iP(hone|ad|od)/.test(N.userAgent)||N.platform==='MacIntel'&&N.maxTouchPoints>1;
+function mix(v){try{if(v===undefined)return localStorage.getItem('seira-mix')==='1';localStorage.setItem('seira-mix',v?'1':'0')}catch(e){}mode();return!!v}
+/* ask(): ένα παιχνίδι μπορεί να πει 'ambient' όσο παίζει τραγούδι από την εφαρμογή του Spotify */
+function want(){if(mic&&mic.getAudioTracks().some(function(t){return t.readyState==='live'}))return'play-and-record';var a=null;try{a=X.ask&&X.ask()}catch(e){}return a||(mix()?'ambient':'playback')}
+function mode(){try{if(N.audioSession){var t=want();if(N.audioSession.type!==t)N.audioSession.type=t;return}}catch(e){}if(ios)quiet()}
+/* παλιότερα iPhone, χωρίς audioSession: ένας σιωπηλός ήχος κάνει το ίδιο, μόνο όσο υπάρχει ήχος στη σελίδα */
+function quiet(){try{if(want()!=='playback'||!L.length){if(el)el.pause();return}
+ if(!el){var n=800,b=new Uint8Array(44+n),w=function(i,s){for(var k=0;k<s.length;k++)b[i+k]=s.charCodeAt(k)},u=function(i,v,l){for(var k=0;k<l;k++)b[i+k]=v>>(8*k)&255};w(0,'RIFF');u(4,36+n,4);w(8,'WAVEfmt ');u(16,16,4);u(20,1,2);u(22,1,2);u(24,8000,4);u(28,8000,4);u(32,1,2);u(34,8,2);w(36,'data');u(40,n,4);b.fill(128,44);el=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));el.loop=true}
+ if(el.paused)el.play().catch(function(){})}catch(e){}}
+var X=window.IXOS={mix:mix,mode:mode,ask:null};
+/* κρατάμε τι ήχο άνοιξε η σελίδα, για να σωπαίνει όταν φεύγεις από αυτήν ή κλειδώνεις το κινητό */
+['AudioContext','webkitAudioContext'].forEach(function(k){var A=window[k];if(!A||A.ix)return;var B=function(o){mode();var c=o===undefined?new A():new A(o);L.push(c);return c};B.prototype=A.prototype;B.ix=1;try{window[k]=B}catch(e){}});
+try{var md=N.mediaDevices,g=md&&md.getUserMedia&&md.getUserMedia.bind(md);if(g)md.getUserMedia=function(c){if(!(c&&c.audio))return g(c);try{if(N.audioSession)N.audioSession.type='play-and-record'}catch(e){}return g(c).then(function(s){mic=s;return s},function(e){mode();throw e})}}catch(e){}
+function wake(){mode();L.forEach(function(c){if(c.ixS||c.state==='interrupted'){c.ixS=0;try{c.resume().catch(function(){})}catch(e){}}})}
+['pointerdown','touchend','keydown'].forEach(function(e){document.addEventListener(e,wake,{capture:true,passive:true})});
+document.addEventListener('visibilitychange',function(){if(document.hidden){if(el)el.pause();L.forEach(function(c){if(c.state==='running'){c.ixS=1;try{c.suspend().catch(function(){})}catch(e){}}})}else wake()});
+mode();
+})();
