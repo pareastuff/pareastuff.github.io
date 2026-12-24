@@ -29,9 +29,9 @@ async function screen(){body('tvp ptv nvy');emLoad();A.innerHTML=msg('📺','Μ�
   if(old&&/^\d{5}$/.test(old)){const r=TVNet.ref('r/'+old),t=(await r.child('t').once('value').catch(()=>({val:()=>null}))).val();if(t&&t.u===TVNet.uid()&&TVNet.now()-t.t<6*36e5){code=old;room=r}else if(t&&t.u===TVNet.uid())r.remove().catch(()=>{})}
   if(!code)for(let k=0;k<6&&!code;k++){const c=TVNet.code(),r=TVNet.ref('r/'+c),t=(await r.child('t').once('value')).val();if(t&&TVNet.now()-t.t<12*36e5)continue;try{await r.remove().catch(()=>{});await r.child('t').set({u:TVNet.uid(),t:firebase.database.ServerValue.TIMESTAMP});code=c;room=r}catch(e){}}
   if(!code)return void(A.innerHTML=msg('😕','Δεν άνοιξε δωμάτιο','Δες αν έχει ίντερνετ η τηλεόραση και ξαναφόρτωσε τη σελίδα.'));
-  ls.s('tv-room',code);let ppl={},h=null;const redraw=()=>frame&&h&&h.on!==0||frame&&h?stage():welcome(ppl,h);
+  ls.s('tv-room',code);let ppl={},h=null;room.child('t').on('value',s=>{if(!s.val())room.child('t').set({u:TVNet.uid(),t:firebase.database.ServerValue.TIMESTAMP}).catch(()=>{})});let sal=null;const redraw=()=>frame&&h&&h.on!==0||frame&&h?stage():welcome(ppl,h,sal);
   room.child('p').on('value',s=>{ppl=s.val()||{};redraw()});room.child('h').on('value',s=>{h=s.val();if(!h)frame=null;redraw()});watchCv();
-  TVNet.watch(room.child('s'),f=>{frame=f&&!['menu','setup'].includes(f.g)?f:f?{...f,menu:1}:null;if(frame&&frame.menu)frame=null;redraw()});
+  TVNet.watch(room.child('s'),f=>{const w=!f||['menu','setup','saloni'].includes(f.g);sal=w?f:null;frame=w?null:f;redraw()});
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}
   addEventListener('resize',fit);setInterval(fit,1500)}
 /* αρχική οθόνη: νυχτερινή πόλη, η μεγάλη τηλεόραση στην ταράτσα και τα πιόνια όσων μπήκαν */
@@ -44,7 +44,13 @@ const pSrc=(w,i)=>'data:image/svg+xml,'+encodeURIComponent(typeof w==='string'&&
 const SEA=(()=>{const d=new Date,m=d.getMonth()+1;return m===12||m===1&&d.getDate()<=7?'xmas':m<=2?'winter':m<=5?'spring':m<=8?'summer':'autumn'})();
 const pawns=(L,lead,sz,lab)=>`<div class="pws">${L.map((x,i)=>`<div class="pw1" data-u="${H(x.u||i)}"><div class="pwi" style="width:${sz}px">${x.n===lead?CRN:''}<img alt="" src="${H(pSrc(x.w,i))}"></div><b style="font-size:${lab}px">${H(x.n)}</b></div>`).join('')}</div>`;
 let seenP={};
-function welcome(p,h){body('tvp ptv wlc nvy');A._s=0;const L=Object.entries(p).filter(([k,x])=>x&&x.on).map(([k,x])=>({...x,u:k})),u=location.origin+location.pathname.replace(/index\.html$/,'')+'#'+code,lead=h&&h.on&&p[h.u]?p[h.u].n:'',now=lead?3:L.length?3:1;
+/* όσο ο αρχηγός διαλέγει, η μεγάλη οθόνη δείχνει το σαλόνι (η ίδια σελίδα, σε πλαίσιο) */
+let salSt=null;const CHG={ntm:'zizel',agents:'twins',bb:'olga',bach:'romaios',sv:'babis',trt:'alfa',drag:'vasilo'};
+const salPush=()=>{const e=document.getElementById('salF');if(e&&salSt)try{e.contentWindow.SALONI.scene(salSt)}catch(x){}};addEventListener('message',e=>{if(e.data==='saloni')salPush()});
+function saloni(L,lead,sal){body('tvp ptv wlc nvy slo');A._s=0;A._w='';const g=sal&&sal.g,c=g==='saloni'?sal.c:g==='menu'?'paris':g==='setup'?CHG[sal.fl]||'paris':'';
+  salSt={code,qr:tvQR(location.origin+location.pathname.replace(/index\.html$/,'')+'#'+code),sel:c||'',say:g==='saloni'&&sal.q!=null?sal.q:c?0:null,go:g==='saloni'?sal.go:'',txt:g==='setup'?lead+' ετοιμάζει το παιχνίδι':g==='menu'?lead+' διαλέγει από το «Για την Παρέα»':lead+' διαλέγει παιχνίδι',L:L.map((x,i)=>({n:x.n,src:pSrc(x.w,i)}))};
+  if(!document.getElementById('salF')){A.innerHTML='<iframe id="salF" title="Το σαλόνι" src="../saloni/?scene='+(window.TVOLD||/old=1/.test(location.search)?'old':'1')+'" style="position:absolute;left:0;top:0;width:100%;height:100%;border:0;background:#0f2670"></iframe>'}else salPush()}
+function welcome(p,h,sal){body('tvp ptv wlc nvy');A._s=0;const L=Object.entries(p).filter(([k,x])=>x&&x.on).map(([k,x])=>({...x,u:k})),u=location.origin+location.pathname.replace(/index\.html$/,'')+'#'+code,lead=h&&h.on&&p[h.u]?p[h.u].n:'',now=lead?3:L.length?3:1;if(lead)return saloni(L,lead,sal);
   const n=L.length,sz=n<=5?74:n<=7?64:n<=10?50:42,lab=n<=5?21:n<=7?18:14;
   const st=(i,t,d)=>`<div class="ws${now===i?' on':''}"><i>${i}</i><b>${t}</b><span>${d}</span></div>`;
   const ht=`<div class="wbg" style="background-image:url(bg/t-${SEA}.webp)"></div><div class="wst"><div class="wtv">${TELE(540,`<div class="qr">${tvQR(u)}</div>`)}</div><div class="wnm">${Z('Σαλόνι LIVE',46,'start','#ffd23c',400)}</div><div class="wti">${Z('Μπείτε όλοι!',80,'start','#fff',660)}</div><div class="wcd"><div class="cd" aria-label="Κωδικός ${code}">${[...code].map(x=>`<b>${x}</b>`).join('')}</div><div class="alt">Χωρίς κάμερα;<br><b>${H(SITE)}</b></div></div><div class="wss">${st(1,'Σκάναρε','με την κάμερα του κινητού')}${st(2,'Γράψε','το όνομά σου')}${lead?st(3,'Έτοιμοι!',`${H(lead)} διαλέγει παιχνίδι`):st(3,'Αρχηγός',n?'ένας πατάει «Εγώ!» στο κινητό του':'ένας διαλέγει παιχνίδι για όλους')}</div><div class="wpw">${n?pawns(L,lead,sz,lab):'<div class="nob">Τα πιόνια σας θα ανέβουν εδώ</div>'}</div></div>`;
@@ -86,7 +92,7 @@ async function enter(c,n){code=c;body('tvp phn nvy');A.innerHTML=mbg()+`<div cla
   room.child('h').on('value',s=>{const h0=h;h=s.val();if(h&&h.u===u&&h.on)return void(location.href=game(n));if(h&&h.on&&(!h0||!h0.on||h0.t!==h.t))setTimeout(()=>{const x=memGet();if(x)room.child('a').push({u,k:'mem',x}).catch(()=>{})},600);draw()});room.child('t').on('value',s=>{if(!s.val()){join('Η τηλεόραση έκλεισε το δωμάτιο.')}});
   TVNet.watch(room.child('c/'+u),x=>{f=x;if(x&&x.fm)memAdd(x.fm);frame=x;document.body.classList.remove('busy');draw()});watchCv();wire(u);
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}}
-const game=n=>new URL('../giatinparea/',location.href).href+'?tv='+code+'&n='+encodeURIComponent(n);
+const game=n=>new URL('../saloni/',location.href).href+'?tv='+code+'&n='+encodeURIComponent(n);
 /* μπήκες με λάθος όνομα: ξαναγράφεις και συνεχίζεις στο ίδιο δωμάτιο */
 const nmB=n=>`<button type="button" class="lk nmb" data-nm="1">✏️ Άλλαξε όνομα</button>`;
 document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('[data-nm]'))return;ls.s('tv-in','');ls.s('tv-ed','1');location.reload()});

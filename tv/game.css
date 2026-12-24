@@ -140,7 +140,7 @@ body.wl .lbd{border-color:#2c3d73}body.wl .lbh{color:#f3d27a}
 .wlbtns button:disabled{opacity:.35}
 
 
-/* ===== Next Top Model της Παρέας: glam ροζ / μαύρο / ασημί ===== */
+/* ===== Πασαρέλα στο Σαλόνι: glam ροζ / μαύρο / ασημί ===== */
 .mbtn.ntb{background:linear-gradient(135deg,#1a0612,#000 70%);color:#fff;border:2px solid #ff4fa3;box-shadow:0 8px 0 #2b0718,0 0 22px rgba(255,79,163,.4)}
 .mbtn.ntb small{color:#e9c6d8}
 body.nt{--bg:#09030a;--card:#150811;--ink:#fff;--dark:#000;--acc:#ff4fa3;background-color:#050106;color:#fff;
@@ -937,7 +937,7 @@ body.tvT .qring::before{background:#fff8ea}
 @media(max-width:700px){.tvlwrap{grid-template-columns:1fr}.tvlad{order:-1;flex-direction:row-reverse!important;overflow-x:auto;gap:4px;padding:6px!important}.tvlad li{flex:0 0 auto;min-width:58px;flex-direction:column;padding:4px 6px!important}.tvlad li span{display:none}.tvlad li b{font-size:12px}}
 
 .mbtn.tvlb b{color:#9fd6ff}.mbtn.tvwb b{color:#ffcf3f}.mbtn.tvtb b{color:#fff1d6}.mbtn.tvlb,.mbtn.tvwb,.mbtn.tvtb{box-shadow:0 8px 0 rgba(0,0,0,.35),0 0 18px rgba(255,255,255,.15)}
-/* ===== Georgie's Drag Race: θέμα ροζ · σκούρο ροζ · μαύρο · χρυσό ===== */
+/* ===== Οι Βασίλισσες της Παρέας: θέμα ροζ · σκούρο ροζ · μαύρο · χρυσό ===== */
 .mbtn.drgb{background:radial-gradient(circle at 85% 10%,rgba(255,211,77,.45),transparent 45%),linear-gradient(135deg,#ff1f8f,#8a0045 55%,#120008);color:#fff;border:2px solid #ffd34d;box-shadow:0 8px 0 #3d0020,0 0 24px rgba(255,31,143,.55)}
 .mbtn.drgb small{color:#ffd6ea}.mbtn.drgb b{color:#ffd34d}
 body.dr{--acc:#ffd34d;background-color:#0a0006}
@@ -1892,7 +1892,7 @@ body.lsT{--bg:#2a0b45;--card:#1b0530;--ink:#fff;--acc:#ffd23f;color:#fff;backgro
 .lseq{display:flex;align-items:flex-end;justify-content:center;gap:5px;height:84px;margin:8px 0 0;border-bottom:8px solid #ffd23f;border-radius:0 0 50% 50%/0 0 12px 12px}.lseq i{flex:0 1 10px;height:var(--h);border-radius:4px;background:#ff4fa3;transform-origin:50% 100%;animation:lseq .5s var(--d) ease-in-out infinite alternate}.lseq i:nth-child(n+12){background:#33c5ff}@keyframes lseq{to{transform:scaleY(.35)}}.lsbsong{background:#fff;border:0;color:#22102e}.lsbsong span{color:#7a2fc0;font-weight:800}.lsbsong b{color:#22102e}.lsbph .fcw{border-radius:0}.lsblogo b{letter-spacing:.04em}
 /* ---- Next Top Model, Drag Race ---- */
 body.nt{--bg:#f3cbd9;--card:#fff;--cd:#fff6fa;--ct:#fff;--ln:#e6abc2;--ink:#22102e;--acc:#c2185b;--acb:#c2185b;--ai:#fff;--ac2:#c2185b;--hd:#22102e;background:radial-gradient(circle at 50% 46%,#e79bb9 0 230px,transparent 231px) fixed,#f3cbd9;color:#22102e}body.nt::before{display:none}
-.ntlogo b{font-family:inherit;letter-spacing:-.01em;font-size:clamp(36px,12vw,60px)}body.nt .ntlogo b{color:#c2185b!important}.ntlogo small{font-family:inherit;font-style:normal}.ntlogo button{background:#22102e!important;color:#fff!important;border:0!important}.ntvar span{background:#22102e;border:0;color:#fff}.nttimer{color:#22102e;border-color:#c2185b;box-shadow:none;background:#fff}.ntconcept b{font-family:inherit;font-style:normal;font-weight:900}.ntcrit{font-family:inherit;font-style:normal;font-weight:800}.ntgold{color:#22102e;border-color:#c2185b;background:#fff;box-shadow:none}.ntpol .ph{background:#e79bb9;font-family:inherit;font-style:normal}.ntpol .ph .ntfc{width:100%;height:100%;object-fit:cover}body.nt .ntstep b{color:#22102e}.ntkick{letter-spacing:.04em;text-transform:none;font-size:16px}.ntst,.nthost,.nttwist{font-size:16.5px}.ntsm{font-size:15px}.ntcard .fcw.up{box-shadow:0 0 0 5px #fff,0 0 0 9px #c2185b}body.nt .ntstep button.on{background:#c2185b}
+.ntlogo b{font-family:inherit;letter-spacing:-.01em;font-size:clamp(30px,10.4vw,60px)}.drlogo .drg{margin:2px 0 0}body.nt .ntlogo b{color:#c2185b!important}.ntlogo small{font-family:inherit;font-style:normal}.ntlogo button{background:#22102e!important;color:#fff!important;border:0!important}.ntvar span{background:#22102e;border:0;color:#fff}.nttimer{color:#22102e;border-color:#c2185b;box-shadow:none;background:#fff}.ntconcept b{font-family:inherit;font-style:normal;font-weight:900}.ntcrit{font-family:inherit;font-style:normal;font-weight:800}.ntgold{color:#22102e;border-color:#c2185b;background:#fff;box-shadow:none}.ntpol .ph{background:#e79bb9;font-family:inherit;font-style:normal}.ntpol .ph .ntfc{width:100%;height:100%;object-fit:cover}body.nt .ntstep b{color:#22102e}.ntkick{letter-spacing:.04em;text-transform:none;font-size:16px}.ntst,.nthost,.nttwist{font-size:16.5px}.ntsm{font-size:15px}.ntcard .fcw.up{box-shadow:0 0 0 5px #fff,0 0 0 9px #c2185b}body.nt .ntstep button.on{background:#c2185b}
 body.dr{--bg:#ff8cc6;--cd:#fff4fa;--ln:#f0a6cd;--ink:#5a0636;--acc:#8a0f57;--acb:#8a0f57;--ac2:#b01570;--hd:#8a0f57;background:repeating-linear-gradient(90deg,#ff9bce 0 22px,#ff83c0 22px 44px) fixed;color:#5a0636}body.dr .ntlogo b{color:#8a0f57!important;font-family:inherit!important}.drlogo .drg{color:#8a0f57;text-shadow:none;font-family:inherit}body.dr .ntlogo button{background:#8a0f57!important}.drdark{background:var(--cd)!important;border:0!important}body.dr .ntvar span{background:#8a0f57}.drtrack b,.drmini>b,.drrw b{color:#5a0636;font-family:inherit}.drtrack span{color:#b01570}.drdn{background:#ffe0f0;border-color:#f0a6cd}.drpick.big button:not(.no){background:#8a0f57!important;color:#fff!important}
 body.dr .ntcard .ntname .fcw.up{width:150px!important;height:150px!important;border-radius:22px;border:11px dotted #fff3b0;background-clip:padding-box;box-shadow:inset 0 0 0 40px var(--k),0 0 0 6px #8a0f57,0 0 0 1px #8a0f57;background-color:#8a0f57}body.dr .ntcard .ntname .fcw.up .pfc{width:100%!important;height:100%!important;border-radius:12px}
 /* ---- Game Night ---- */
@@ -1964,7 +1964,7 @@ body.mn .mbtn.resume small,body.mn .mlast small{color:#463a5e!important}
 .menu .mcat .cnt{top:10px;right:10px;background:var(--fzk);color:#fff;font-size:15px;min-width:30px;height:28px;padding:0 8px;border-radius:99px}
 .menu .mcat:active{transform:none;box-shadow:inset 0 9px 0 rgba(29,16,51,.32)!important}
 .menu .mcat:active i,.menu .mcat:active b{transform:translateY(6px)}
-@media (min-width:760px){.menu .mcats{grid-template-columns:repeat(3,1fr);margin:8px 0 0;border-radius:28px;overflow:hidden}.menu .mcats:has([data-mc=fav]) .mcat[data-mc=rnd]{grid-column:auto!important}.menu .mcats:has([data-mc=fav]) .mcat[data-mc=fav]{grid-column:1/-1}}
+@media (min-width:760px){.menu .mcats{grid-template-columns:repeat(4,1fr);margin:8px 0 0;border-radius:28px;overflow:hidden}.menu .mcats:has([data-mc=fav]){grid-template-columns:repeat(5,1fr)}.menu .mcats:has([data-mc=fav]) .mcat[data-mc=rnd]{grid-column:auto!important}}
 /* --- λίστες μέσα στις κατηγορίες --- */
 body.mn.fzl{background:var(--fzc)!important}
 body.mn.fzl::before,body.mn.fzl::after{display:none!important}

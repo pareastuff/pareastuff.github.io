@@ -98,3 +98,5 @@ body.calm *{animation:none!important;transition:none!important}body.calm #sky{di
 @media(min-width:1000px){#bar{margin-bottom:-18px}#bar #pn{width:84px;margin:0 10px -3px 16px}#bar button{margin-bottom:18px}#pawn{width:84px;margin:-62px 0 0 -14px}.pwt .pwv{width:150px}#flt .fgs p,#flt .fgs section:first-child p{width:auto;text-align:left;flex:none}}
 #board{overflow:hidden;overflow:clip}
 @media(max-width:999px){#track{margin-top:42px}}
+
+.slq{width:190px;margin:0 auto 6px}.slq svg{display:block;width:100%;height:auto}.slq.s{width:52px;flex:none;margin:0}
