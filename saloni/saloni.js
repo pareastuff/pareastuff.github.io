@@ -51,12 +51,14 @@ function place(){const R=$('room'),B=big(),w=R.clientWidth,h=B?R.clientHeight:w*
 const last={};
 function mark(){document.querySelectorAll('.up').forEach(x=>x.classList.remove('up'));document.querySelectorAll('.nm').forEach(n=>{const i=+n.dataset.n;n.classList.toggle('on',i===sel);n.classList.toggle('no',sel!=null&&i!==sel)});if(sel!=null)$('c-'+CH[sel].id).classList.add('up')}
 function shut(f){if(window.SALONI_LEAD)SALONI_LEAD.pick('');$('room').style.marginBottom='';const c=$('card');if(c)c.remove();document.querySelectorAll('.say').forEach(x=>x.remove());const o=sel;sel=null;mark();if(f&&o!=null)$('room').querySelector(`[data-i="${o}"]`).focus({preventScroll:true})}
+/* λογότυπο κάθε παιχνιδιού, αυτοκόλλητο πάνω στην κάρτα */
+const LGS=c=>c.g?'logo/'+c.g+'.svg':'../giatinparea/icon-512.png';addEventListener('load',()=>setTimeout(()=>CH.forEach(c=>{if(c.on!==false)new Image().src=LGS(c)}),1500));
 function pick(i,q){const hl=window.SALONI_LEAD;window.SALONI_LEAD=null;shut();window.SALONI_LEAD=hl;sel=i;mark();const c=CH[i],B=big(),p=B?c.d:c.m,R=$('room');let n=q;if(n==null)do n=Math.floor(Math.random()*c.say.length);while(n===last[i]);last[i]=n;if(window.SALONI_LEAD)SALONI_LEAD.pick(c.id,n);
  const s=document.createElement('div');s.className='say';s.setAttribute('role','status');s.textContent=c.say[n];R.append(s);
  const x=OX+p[0]*S,l=Math.max(s.offsetWidth/2+8,Math.min(R.clientWidth-s.offsetWidth/2-8,x));s.style.left=l+'px';s.style.setProperty('--tx',Math.max(26,Math.min(s.offsetWidth-34,x-l+s.offsetWidth/2))+'px');
  s.style.top=Math.max(s.offsetHeight+(B?84:8),OY+(p[1]-(c.h+(c.seat?45:22))*p[2])*S)+'px';
  if(SCN)return;
- const d=document.createElement('div');d.id='card';d.setAttribute('role','dialog');d.setAttribute('aria-label',c.game);d.innerHTML=`<button class="cl" aria-label="Κλείσιμο">✕</button><h2>${c.game}</h2><p class="wh">${c.who}</p><p>${c.txt}</p><div class="r"><span class="pl">${c.pl}</span><button class="go">Πάμε!</button></div>`;
+ const d=document.createElement('div');d.id='card';d.setAttribute('role','dialog');d.setAttribute('aria-label',c.game);d.innerHTML=`<button class="cl" aria-label="Κλείσιμο">✕</button><img class="lg" src="${LGS(c)}" alt=""><h2>${c.game}</h2><p class="wh">${c.who}</p><p>${c.txt}</p><div class="r"><span class="pl">${c.pl}</span><button class="go">Πάμε!</button></div>`;
  if(B&&p[0]>W*.6)d.className='lf';document.body.append(d);d.querySelector('.cl').onclick=()=>shut(1);d.querySelector('.go').onclick=()=>window.SALONI_ASK?SALONI_ASK.play(c,()=>go(c)):go(c);d.querySelector('.go').focus({preventScroll:true});
  if(!B){R.style.marginBottom=d.offsetHeight+'px';const t=R.offsetTop+s.offsetTop-s.offsetHeight-$('top').offsetHeight-6;scrollTo({top:t,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}
 function go(c){const o=$('off');o.className='on';o.innerHTML='<b>'+c.game+'</b>';const bye=window.SALONI_LEAD?SALONI_LEAD.go(c.id):null;setTimeout(()=>{if(!DEMO&&c.g!=null){const f=()=>{location.href=url(c.g)};bye?bye.then(f,f):f();return}o.innerHTML='<b>Εδώ θα ανοίγει το παιχνίδι.</b>';setTimeout(()=>{o.className='';o.innerHTML='';shut()},1700)},1300)}

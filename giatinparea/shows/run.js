@@ -3,9 +3,7 @@
 const css_=el_('link');css_.rel='stylesheet';css_.href='shows/show.css';document.head.append(css_);
 document.body.classList.add('sh-'+SHOW.id);if(SHOW.light)document.body.classList.add('shLt');for(const k in SHOW.css)document.body.style.setProperty('--z'+k,SHOW.css[k]);
 const calm_=matchMedia('(prefers-reduced-motion:reduce)').matches;
-/* λογότυπα: 1 = τα σχέδια με γράμματα και σήμα, 2 = του Τζώρτζη (shows/logo/<id>.svg) */
-const LG_=(new URLSearchParams(location.search).get('logo')||'1')==='2'?2:1;
-const LOGO_=LG_===2?`<img class="shLg im" src="shows/logo/${SHOW.id}.svg" alt="${SHOW.name}">`:SHOW.logo();
+const LOGO_=SHOW.logo();
 const host_=(vb,cls='')=>window.ART?`<svg class="shO up ${SHOW.host[1]} ${cls}" viewBox="${vb}" aria-hidden="true">${ART.DEFS}${ART[SHOW.host[0]](true)}</svg>`:'';
 const bg_=el_('div');bg_.id='shBg';document.body.prepend(bg_);const lid_=el_('div','',SHOW.wipe||'<i></i><i></i>');lid_.id='shLid';document.body.append(lid_);
 let cur_='',lst_=null;const on_=()=>S.phase===SHOW.sec||S.phase==='setup';

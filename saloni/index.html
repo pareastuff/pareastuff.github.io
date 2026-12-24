@@ -80,6 +80,11 @@ body.scn{overflow:hidden;height:100vh}.scn #top{display:none}.scn #room{max-widt
 .scn #scP{position:fixed;right:1.2vw;top:1.6vh;max-width:36vw;text-align:right;line-height:1}.scn #scP div{display:inline-block;width:5.6vw;margin:0 .3vw .6vw;text-align:center;vertical-align:top}.scn #scP img{width:3.6vw;height:auto}.scn #scP b{display:block;background:#1d1033;color:#fff;border-radius:.6vw;padding:.25vw .2vw .35vw;font-size:1.25vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.scn #scP.m div{width:4.4vw;margin:0 .2vw .4vw}.scn #scP.m img{width:2.6vw}.scn #scP.m b{font-size:1.05vw}
 .scn .say{z-index:30;font-size:2vw;max-width:30vw;border-width:.4vw}
 .still *,.still *::after{animation:none!important;transition:none!important}.still .fc{opacity:0}.still .fc.f0{opacity:1}.still .lid,.still .wk1{opacity:0}.still #off b{opacity:1}.still #off.on{background:#070b22}
+/* λογότυπο: διαγώνια, μισό μέσα μισό έξω */
+#card{padding-top:26px}#card .lg{position:absolute;left:16px;top:-74px;width:140px;height:140px;box-sizing:border-box;border:5px solid #1d1033;border-radius:32px;background:#1d1033;box-shadow:0 6px 0 #1d1033;transform:rotate(-9deg);animation:lgin .45s .12s cubic-bezier(.3,1.6,.5,1) backwards}@keyframes lgin{from{transform:translateY(70px) rotate(14deg) scale(.4);opacity:0}}
+#card .wh{position:absolute;left:176px;right:58px;top:20px;margin:0;min-height:40px;display:flex;align-items:center;line-height:1.15;font-size:18px}#card h2{margin:56px 0 0}
+@media(max-width:375px){#card .lg{width:122px;height:122px;top:-66px;left:12px}#card .wh{left:152px}#card h2{margin-top:44px}}
+@media(prefers-reduced-motion:reduce){#card .lg{animation:none}}
 </style></head><body>
 <div id="top"><a class="tb" id="home" href="/">‹ Σειρά σου!</a><span></span><button class="tb m" id="how">Πώς παίζεται</button><div class="w"><button class="tb o" id="join">Έχω κωδικό, μπαίνω</button><button class="tb" id="big">Αυτή είναι η μεγάλη οθόνη</button></div></div>
 <div id="room" aria-label="Το σαλόνι"></div><div id="scB"><div id="scT"></div><div id="scP"></div></div><div id="off"></div>
