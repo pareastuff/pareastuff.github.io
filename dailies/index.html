@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="el">
 <head>
-<meta charset="utf-8"><script src="/assets/ixos.js"></script>
+<meta charset="utf-8"><script src="/assets/share.js"></script><script src="/assets/ixos.js"></script>
 <title>Τα Dailies</title>
 <meta name="claude:search" content="Τα Dailies: ελληνική σελίδα με μικρά καθημερινά παιχνίδια. Κάθε μέρα νέο παζλ: μαντεύεις τη λέξη της γιαγιάς, εξυπηρετείς πελάτες στο περίπτερο, ξεμπλέκεις το πάρκινγκ, βολεύεις καλεσμένους γάμου, παζαρεύεις στη λαϊκή, παίζεις τον κακό σε σαπουνόπερα, βάζεις γεγονότα στη σειρά και γεμίζεις ένα τάπερ. Σφραγίδες, σερί, αρχείο. Daily puzzle games in Greek, colourful cartoon style.">
 <meta name="description" content="Μικρά καθημερινά παιχνίδια, 1 με 3 λεπτά το καθένα.">
@@ -1457,6 +1457,7 @@ function hub(n){const w=wdOf(n),m=MOODS[w],old=n!==today,d=day(n),G=gl(n),k=G.fi
  <div class="card tod"><p class="c b" id="dl">#${n+1} · ${dstr(n)}</p>${stamps(n)}
  <p class="c b">${d&&d.gold?'Χρυσή σφραγίδα! Η γιαγιά συγκινήθηκε.':k===G.length?'Τα έκανες όλα!':k?`${k}/${G.length}. ${k===G.length-1?'Άλλο ένα':'Άλλα '+(G.length-k)}${old?'.':' για τη χρυσή.'}`:old?'Διάλεξε παιχνίδι.':'Παίξε ένα για το σερί, όλα για τη χρυσή.'}</p>
  ${k?`<button class="wide" id="sh" style="margin-top:12px">Στείλ’ το στην παρέα</button>`:''}</div>
+ ${old?'':`<div class="c" style="margin-bottom:10px"><button class="w" data-shr>Στείλ’ το σε φίλο</button></div>`}
  ${today>0?`<div class="c"><button class="w" id="arc">${UI.cal}${old?'Όλες οι μέρες':missedAll()?`Μέρες που έχασα: ${missedAll()}`:'Παλιές μέρες'}</button></div>`:''}
  <div class="road" style="height:${H}px"><svg viewBox="0 0 400 ${H}" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke-linecap="round"><path d="${road}" stroke="${INK}" stroke-width="64"/><path d="${road}" stroke="#40449c" stroke-width="50"/><path d="${road}" stroke="#ffcf4d" stroke-width="5" stroke-dasharray="16 20"/></svg>
  ${G.map((g,i)=>{const r=rec(n,g.id),dn=r&&r.done,tv=g.id==='serial',go2=!dn&&(r||(tv&&S.serial&&S.serial.cur&&S.serial.cur.day===n&&S.serial.cur.p.length)),y=why(g,r);return`<button class="tl ${dn?'done':''} ${tv?'tvc':''}" data-g="${g.id}" style="left:${X(i)}%;top:${i*ST}px" aria-label="${g.name}. ${dn?'Έγινε: ':go2?'Στη μέση. ':''}${y||g.sub}"><span class="ta">${tileArt(g.id,w)}</span>${sn?SNOWTOP:''}${tv?`<span class="rb">${serialNo(n).replace('Επεισόδιο','Επ.')}</span>`:''}${dn?'<span class="ck">✓</span>':''}<span class="nm2">${g.name}</span>${y||go2?`<span class="wy">${go2?'Συνέχισε':y}</span>`:''}</button>`}).join('')}

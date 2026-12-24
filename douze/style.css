@@ -306,3 +306,8 @@ span.p3{display:grid!important;place-items:center;background-size:68px;padding:0
 .s3pg .s3g button{background:var(--qk);border-radius:10px}.s3pg .s3g [aria-pressed=true]{border-color:var(--qc)}
 /* γνώμη του βοηθού: όλο το παραθυράκι είναι το κουμπί που την κλείνει */
 .opw{padding-right:12px;cursor:pointer}.opw .opc{left:0;width:100%;height:100%;cursor:pointer;-webkit-tap-highlight-color:transparent}.opw:active{transform:scale(.97)}
+
+/* κυκλάκι «Άκου το τραγούδι σου» */
+.sur.sna{width:112px;height:112px;padding:8px;line-height:1;text-align:center}.sur.sna strong{font-size:18px}.sur.sna.on{background:#ffd23d}.suw>div{flex:1}.suw>div p{margin:0 0 8px}
+#sup.sna{position:fixed;left:auto;right:max(6px,calc(50vw - 302px));top:auto;bottom:calc(238px + env(safe-area-inset-bottom,0px));transform:none;z-index:4;width:78px;height:78px;min-height:0;padding:4px;border:3px solid #10153a;white-space:normal;color:#10153a}#sup.sna{background:#ff4f9a}#sup.sna.on{background:#ffd23d}#sup.sna strong{font-size:14px;line-height:.95;max-width:56px}#sup.sna svg{width:18px;height:18px}body:not(:has(#asb)) #sup.sna{bottom:calc(142px + env(safe-area-inset-bottom,0px))}
+body.nonav #sup.sna{bottom:calc(92px + env(safe-area-inset-bottom,0px))}dialog #sup.sna{position:sticky;top:0;bottom:auto;right:auto;order:-1;justify-self:start}

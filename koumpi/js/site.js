@@ -12,11 +12,11 @@ U.home=function(){
 };
 /* κουμπί μενού σε κάθε οθόνη, πάνω δεξιά */
 const leave=()=>{if(U.S)U.save();closeDlg();front=0;U.home();},games=()=>{if(U.S)U.save();location.replace('../');};
-const menu=()=>dlg(`<h3>Μενού</h3><p class="dim sm mt">Το παιχνίδι σώζεται μόνο του. Θα συνεχίσεις από εδώ.</p><div class="stk mt">${btn('Συνέχισε',closeDlg,'p w')}${btn('Αρχική οθόνη',leave,'w')}${btn('Όλα τα παιχνίδια',games,'w')}${btn('Ρυθμίσεις',()=>K.optsDlg(),'w')}</div>`);
+const menu=()=>dlg(`<h3>Μενού</h3><p class="dim sm mt">Το παιχνίδι σώζεται μόνο του. Θα συνεχίσεις από εδώ.</p><div class="stk mt">${btn('Συνέχισε',closeDlg,'p w')}${btn('Αρχική οθόνη',leave,'w')}${btn('Στείλ’ το σε φίλο',()=>SHR(),'w')}${btn('Όλα τα παιχνίδια',games,'w')}${btn('Ρυθμίσεις',()=>K.optsDlg(),'w')}</div>`);
 K.site=()=>{const t=document.querySelector('#app .top');if(document.querySelector('#app .home'))return;const h=`<button class="ib mnb" aria-label="Μενού" ${on(menu)}>${B3}</button>`;
   if(!t){const e=document.createElement('div');e.className='top only';e.innerHTML='<span></span>'+h;document.getElementById('app').prepend(e);}else{const r=t.querySelector('.row.nw:last-child');if(r)r.insertAdjacentHTML('beforeend',h);else t.insertAdjacentHTML('beforeend',h);}};
 /* ρυθμίσεις: τα κοινά κουμπιά στο τέλος */
-const od=K.optsDlg;K.optsDlg=function(){od();const d=document.querySelector('.dlg>div');d.insertAdjacentHTML('beforeend',`<div class="stk mt2">${btn('Όλα τα παιχνίδια',games,'w')}${btn('Καθαρισμός δεδομένων',wipeQ,'g w')}${btn('Κλείσιμο',closeDlg,'p w')}</div>`);};
+const od=K.optsDlg;K.optsDlg=function(){od();const d=document.querySelector('.dlg>div');d.insertAdjacentHTML('beforeend',`<div class="stk mt2">${btn('Στείλ’ το σε φίλο',()=>SHR(),'w')}${btn('Όλα τα παιχνίδια',games,'w')}${btn('Καθαρισμός δεδομένων',wipeQ,'g w')}${btn('Κλείσιμο',closeDlg,'p w')}</div>`);};
 const wipeQ=()=>dlg(`<h3>Να ξεκινήσεις από την αρχή;</h3><p class="mt">Θα σβηστούν και οι τρεις θέσεις, το άλμπουμ και όσα πρόσωπα και τραγούδια έφτιαξες. Δεν γυρνάνε πίσω.</p><div class="stk mt">${btn('Σβήσ’ τα όλα',()=>{try{['koumpi_save_v1','koumpi_save_v1_xalasmeno'].forEach(k=>localStorage.removeItem(k));}catch(e){}location.reload();},'k w')}${btn('Άσ’ το',closeDlg,'w')}</div>`);
 const md=K.menuDlg;K.menuDlg=()=>{md();const b=document.querySelector('.dlg .stk');b.insertAdjacentHTML('beforeend',btn('Όλα τα παιχνίδια',games,'g w'));};
 })();
