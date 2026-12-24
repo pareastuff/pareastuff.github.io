@@ -10,7 +10,7 @@ js=re.findall(r'<script>(.*?)</script>',h,re.S);assert len(js)>=5
 sys.path.insert(0,str(T));from diorthoseis import fix
 game=fix(js[-1]);mark='window.__t=';assert game.count(mark)==1,'δεν βρέθηκε το σημείο που μπαίνει το site.js'
 # το save είναι const: το site.js το τυλίγει, άρα γίνεται let
-assert game.count('const save=')==1;game=game.replace('const save=','let save=').replace(mark,(T/'skini3d.js').read_text('utf8')+(T/'eikones.js').read_text('utf8')+(T/'organosi.js').read_text('utf8')+(T/'suno.js').read_text('utf8')+(T/'site.js').read_text('utf8')+mark)
+assert game.count('const save=')==1;game=game.replace('const save=','let save=').replace(mark,(T/'skini3d.js').read_text('utf8')+(T/'eikones.js').read_text('utf8')+(T/'organosi.js').read_text('utf8')+(T/'pinakes.js').read_text('utf8')+(T/'suno.js').read_text('utf8')+(T/'voithos.js').read_text('utf8')+(T/'site.js').read_text('utf8')+mark)
 # τα χρώματα της βραδιάς γίνονται μεταβλητές (--h0 ως --h8): τις γεμίζει η th3() του organosi.js με τον συνδυασμό της χρονιάς
 def paint(m):
     sel,b=m.group(1),m.group(2);M={'16080b':0,'341019':1,'4b1826':2,'45182a':2,'251016':2,'5b2432':3,'ffb14d':4,'ff5a2c':5,'a3162a':6,'0c0406':7,'f0c9b5':8,'3a0a16':0}
