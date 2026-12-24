@@ -1,0 +1,34 @@
+/* Κοινά σχέδια και εργαλεία για τα παιχνίδια του σαλονιού. Κάθε σκηνή είναι 900x844: στο κινητό φαίνεται το κέντρο (255 έως 645), στον υπολογιστή όλη. */
+const K_='#1d1033',el_=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const js_=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=no;document.head.append(e)});
+const p_=(d,f,w=6,x='')=>`<path d="${d}" fill="${f}" stroke="${K_}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${x}/>`;
+const l_=(d,c='#fff',w=6,o='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${o}/>`;
+const r_=(x,y,w,h,r,f,s=6,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"${s?` stroke="${K_}" stroke-width="${s}"`:''} ${o}/>`;
+const c_=(x,y,r,f,s=5,o='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"${s?` stroke="${K_}" stroke-width="${s}"`:''} ${o}/>`;
+const n_=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const at_=(x,y,s,h,o='')=>`<g transform="translate(${x} ${y}) scale(${Array.isArray(s)?s.join(' '):s})" ${o}>${h}</g>`;
+const bg0=f=>`<rect width="900" height="844" fill="${f}"/>`;
+const gr_=(id,...c)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${c.map((x,i)=>`<stop offset="${i/(c.length-1)}" stop-color="${x}"/>`).join('')}</linearGradient>`;
+const glow_=(x,y,rx,ry,o=.25)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#gL)" opacity="${o}"/>`;
+const GL_=`<radialGradient id="gL"><stop offset="0" stop-color="#fff2b0"/><stop offset="1" stop-color="#fff2b0" stop-opacity="0"/></radialGradient>`;
+const stars_=(n=34,h=330)=>n_(n,i=>`<circle cx="${(i*137)%900}" cy="${(i*61)%h}" r="${1.4+i%3*.7}" fill="#fff" opacity="${.45+i%4*.15}"/>`);
+const moon_=(x,y,r=40)=>c_(x,y,r,'#fff4c4',0)+c_(x-r*.3,y-r*.2,r*.17,'#ecd98a',0)+c_(x+r*.35,y+r*.25,r*.23,'#ecd98a',0);
+const spark_=(x,y,s=1,f='#fff')=>`<path class="shE" style="animation-delay:-${(x*7+y)%50/10}s" d="M0-16Q2-2 16 0Q2 2 0 16Q-2 2-16 0Q-2-2 0-16Z" transform="translate(${x} ${y}) scale(${s})" fill="${f}"/>`;
+const flame_=(x,y,s=1)=>at_(x,y,s,`<g class="shFl">${p_('M0 0Q-34-14-22-50Q-14-40-10-48Q-14-78 8-100Q6-74 24-58Q40-18 0 0Z','#ff7a1f',7)}<path d="M0-6Q-16-14-9-34Q-2-28 2-46Q18-22 0-6Z" fill="#ffd23c"/></g>`);
+const torch_=(x,y,s=1)=>at_(x,y,s,glow_(0,-70,110,110,.4)+p_('M-9 0L-13 190H13L9 0Z','#6b3a1c',7)+p_('M-20-14H20L14 18H-14Z','#a5622d',7))+flame_(x,y-10*s,s);
+const palm_=(x,y,s=1,z=1)=>at_(x,y,[s*z,s],p_('M-14 0Q-6-150 26-290L48-284Q24-150 22 0Z','#b36b34',8)+n_(5,i=>l_(`M${-8+i*7} ${-44-i*48}L${20+i*7} ${-50-i*48}`,K_,5))+[[-150,-300],[-120,-390],[0,-430],[130,-400],[170,-300]].map(([a,b])=>p_(`M36-288Q${a*.5} ${b-34} ${a} ${b+30}Q${a*.55+20} ${b+38} 36-288Z`,'#1fa86a',7)).join('')+c_(24,-276,13,'#7a4420',5)+c_(50,-272,13,'#7a4420',5));
+const candle_=(x,y,h=60,s=1)=>at_(x,y,s,glow_(0,-h-20,70,70,.4)+r_(-12,-h,24,h,5,'#fff4dc',6)+l_(`M-12 ${-h+8}Q-6 ${-h+22} 0 ${-h+10}`,'#d9c7a0',4))+flame_(x,y-h*s-2,.34*s);
+const rose_=(x,y,s=1,st=1)=>at_(x,y,s,(st?l_('M0 10V92',K_,15)+l_('M0 10V92','#1fa86a',7)+p_('M2 60Q34 36 48 58Q30 76 2 66Z','#1fa86a',6):'')+p_('M-34 0Q-44-40 0-46Q44-40 34 0Q26 30 0 30Q-26 30-34 0Z','#ff2f4f',7)+l_('M-16-4Q-18-26 2-26Q18-22 14-6Q6 6-4-2Q-6-12 4-14','#8f0f2a',5));
+const heart_=(x,y,s,f)=>at_(x,y,s,p_('M0 34Q-54-4-36-32Q-16-52 0-24Q16-52 36-32Q54-4 0 34Z',f,6));
+const beams_=(c,h=720)=>`<g class="shB">${c.map((f,i)=>{const x=450+(i-(c.length-1)/2)*104;return`<path d="M${x} 0L${x-150+i*20} ${h}H${x+90+i*20}Z" fill="${f}" opacity=".16"/>`}).join('')}</g>${c.map((f,i)=>at_(450+(i-(c.length-1)/2)*104,26,1,r_(-22,-34,44,46,8,'#39405a',6)+c_(0,14,15,f,5))).join('')}`;
+const crowd_=(f='#0e0824',y=800)=>n_(16,i=>at_(i*60+(i%2)*8,y+(i%3)*10,1,`<circle r="25" cy="-6" fill="${f}"/><path d="M-40 70Q-40 16 0 16T40 70Z" fill="${f}"/>${i%4===1?`<path d="M22 20L40-30" stroke="${f}" stroke-width="15" stroke-linecap="round"/>`:''}`));
+const stage_=(a,b)=>`<ellipse cx="450" cy="742" rx="330" ry="58" fill="${a}" stroke="${K_}" stroke-width="10"/><ellipse cx="450" cy="730" rx="300" ry="44" fill="${b}"/>`;
+const curt_=(a,b,c)=>[0,1].map(k=>at_(k?900:0,0,[k?-1:1,1],p_('M0-10H330Q316 330 262 520Q300 680 292 844H0Z',a,9)+[60,120,180,240].map(x=>l_(`M${x} 0Q${x+8} 330 ${x-16} 844`,b,9,'opacity=".7"')).join('')+p_('M150 505Q220 545 290 505L286 538Q220 574 152 538Z',c,6))).join('')+p_('M0 0H900V56'+n_(9,i=>`Q${850-i*100} 120 ${800-i*100} 56`)+'Z',a,9)+l_('M0 60'+n_(9,i=>`Q${50+i*100} 124 ${100+i*100} 60`),c,8);
+const conf_=(c,n=26)=>n_(n,i=>`<rect class="shF" style="animation-delay:-${(i*.37)%5}s" x="${240+(i*83)%430}" y="-30" width="13" height="20" rx="3" fill="${c[i%c.length]}"/>`);
+const strip_=(a,b,w=50)=>bg0(a)+n_(Math.ceil(900/w),i=>`<rect x="${i*w}" width="${w/2}" height="844" fill="${b}"/>`);
+const floor_=(y,f,l)=>`<rect y="${y}" width="900" height="${844-y}" fill="${f}"/>${l?n_(9,i=>l_(`M${i*112} ${y}L${450+(i*112-450)*1.7} 844`,l,5)):''}<path d="M0 ${y}H900" stroke="${K_}" stroke-width="9"/>`;
+const bunt_=(y,c,n=12)=>l_(`M0 ${y}Q450 ${y+90} 900 ${y}`,K_,7)+n_(n,i=>{const t=(i+.5)/n,x=t*900,Y=y+90*2*t*(1-t);return p_(`M${x-22} ${Y-3}H${x+22}L${x} ${Y+42}Z`,c[i%c.length],5)});
+const bulbs_=(x0,y0,x1,y1,n,c='#ffd23c')=>n_(n,i=>c_(x0+(x1-x0)*i/(n-1),y0+(y1-y0)*i/(n-1),9,i%2?'#fff6c9':c,4,`class="${i%2?'shT1':'shT2'}"`));
+const frame_=(k,s)=>`<svg viewBox="0 0 900 844" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs>${GL_}${SHOW.defs||''}</defs>${s}</svg>`;
+/* λογότυπο: σήμα πάνω, 1 έως 3 σειρές γράμματα. t: [κείμενο, μέγεθος, 0 κίτρινο μικρό | 1 μεγάλο άσπρο, x, y] */
+const mkLogo_=(name,em,T,sh,H=246)=>`<svg class="shLg" viewBox="0 0 360 ${H}" role="img" aria-label="${name}">${em}<g transform="rotate(-4 180 170)" text-anchor="middle" font-family="Zen,serif" stroke-linejoin="round">${T.map(([t,z,,x,y])=>`<text x="${x}" y="${y+z*.08}" font-size="${z}" fill="${K_}" stroke="${K_}" stroke-width="${Math.max(16,z*.3)}">${t}</text>`).join('')}${T.map(([t,z,b,x,y])=>b?`<text x="${x}" y="${y+z*.07}" font-size="${z}" fill="${sh}" stroke="${sh}" stroke-width="${z*.13}">${t}</text><text x="${x}" y="${y}" font-size="${z}" fill="#fff" stroke="#fff" stroke-width="${z*.03}">${t}</text>`:`<text x="${x}" y="${y}" font-size="${z}" fill="#ffd23c" stroke="#ffd23c" stroke-width="1.5">${t}</text>`).join('')}</g></svg>`;
