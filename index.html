@@ -94,6 +94,7 @@ dialog{margin:auto;max-width:760px;max-height:88vh;border-radius:30px}.in{paddin
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .tile .nw{position:absolute;left:-10px;top:-9px;z-index:3;transform:rotate(-13deg);background:#ff2e4d;color:#fff;border:3px solid #fff;outline:3px solid #1d1033;border-radius:9px;padding:3px 8px 2px;font:900 16px/1.1 system-ui,sans-serif;letter-spacing:.06em;box-shadow:0 5px 0 2px #1d1033;pointer-events:none}@media(min-width:860px){.tile .nw{font-size:20px;left:-14px}}.tile .nw.rt{left:auto;right:-10px;transform:rotate(11deg)}
+.tile .lng{position:absolute;left:50%;top:0;margin-top:calc(100% - 13px);transform:translateX(-50%);z-index:3;white-space:nowrap;background:#fff;color:#1d1033;border:3px solid #1d1033;border-radius:9px;padding:2px 8px 3px;font:800 13px/1.15 system-ui,sans-serif;pointer-events:none}.tile .lng~u{margin-top:19px}
 </style>
 <link rel="stylesheet" href="assets/plus.css">
 <link rel="stylesheet" href="assets/city.css">
@@ -160,7 +161,7 @@ function drawPC(){if(!D.games.length){$('track').innerHTML='';$('track').style.h
 const about=g=>open_(g.name,`<div class="pcd">${g.shots?`<div class="shots">${g.shots.map(([f,t])=>`<button tabindex="-1"><img src="${f}" alt="">${t}</button>`).join('')}</div>`:''}<p>${g.desc}</p>${g.tags?`<div class="tg">${g.tags.map(t=>`<span>${t}</span>`).join('')}</div>`:''}${goRow(g)}</div>`);
 function drawDev(){const L=D.dev||[];$('dev').hidden=!L.length;$('devs').innerHTML=L.map((g,i)=>`<div class="t"><a class="tile" href="${dir(g)}"><span class="face"><img src="${dir(g)}icon-512.png?v=6" alt=""></span>${new_(g)}<b>${nm_(g)}</b>${sub(g)}</a><button class="say" data-d="${i}" aria-label="Τι είναι: ${g.name}"><svg viewBox="0 0 52 48" aria-hidden="true"><path d="M26 3C12 3 3 10 3 20c0 6 3 11 9 14l-2 10 11-7 5 .4c14 0 23-7 23-17S40 3 26 3Z" fill="#fff" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/><g fill="${INK}"><circle cx="16" cy="20" r="3.4"/><circle cx="26" cy="20" r="3.4"/><circle cx="36" cy="20" r="3.4"/></g></svg></button></div>`).join('');document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>about(L[+b.dataset.d]))}
 /* στάμπα NEW: 10 μέρες από το since (ημερομηνία που βγήκε) του data.json */
-const new_=(g,rt)=>{const d=g.since?(Date.now()-new Date(g.since+'T00:00'))/864e5:-1;return d>=0&&d<10?'<i class="nw'+(rt?' rt':'')+'" aria-label="Νέο παιχνίδι">NEW</i>':''};
+const new_=(g,rt)=>{const d=g.since?(Date.now()-new Date(g.since+'T00:00'))/864e5:-1;return(d>=0&&d<10?'<i class="nw'+(rt?' rt':'')+'" aria-label="Νέο παιχνίδι">NEW</i>':'')+(g.lang?'<i class="lng">'+g.lang+'</i>':'')};
 const nm_=g=>(favs().includes(g.id)?'<i class="fv" aria-label="αγαπημένο">♥</i> ':'')+(g.brk||g.name);
 function draw(){
   if(PC())return drawPC();

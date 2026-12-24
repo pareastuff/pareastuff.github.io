@@ -28,20 +28,20 @@ const CH=[
   say:['Δεν καίγεται. Καπνίζεται.','Ποιος πήρε το ψάρι; Όχι εσύ. Εσύ, με τα μουστάκια!','Το μυστικό είναι η αγάπη. Και το βούτυρο. Κυρίως το βούτυρο.','Δύο λεπτά και βγαίνει! Το λέω από το μεσημέρι.','Αν χτυπήσει ο συναγερμός, σημαίνει ότι ψήθηκε.']}];
 const live=c=>c.on!==false||(DEMO&&SALONI_DEMO.all);
 const big=()=>SCN||innerWidth>=900&&innerHeight>=480;
-const plank=(y,h,W,n)=>{let s='';for(let i=1;i<n;i++)s+=`<path d="M0 ${y+h*i*i/n/n}H${W}" stroke="#0b1a55" stroke-width="5" opacity=".6"/>`;for(let i=0;i<14;i++)s+=`<path d="M${W*(i+.5)/14} ${y}L${W/2+(W*(i+.5)/14-W/2)*1.5} ${y+h}" stroke="#0b1a55" stroke-width="4" opacity=".4"/>`;return s};
-let screen=`<g class="led"><circle cx="-142" cy="-70" r="12" fill="#ff3b3b"/></g><text x="-37" y="4" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="38" fill="#ffb347">Ποιος παίζει</text><text x="-37" y="50" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="38" fill="#fff">απόψε;</text>`;
+let screen=A.EYES;
 const who=(c,p,f)=>`<g id="c-${c.id}" class="${c.c}" transform="translate(${p[0]} ${p[1]}) scale(${p[2]})">${A[c.id](f)}</g>`;
 let W,H,OX=0,OY=0,S=1,sel=null;
 const figs=(k,L)=>L.map(n=>CH.find(c=>c.id===n)).filter(live).map(c=>who(c,c[k],k==='d')).join('');
-function draw(){const B=big(),k=B?'d':'m',so=A.sofa(B?1010:860),X=CH.some(c=>c.on===false&&live(c));W=B?X?2160:1600:780;H=B?900:X?3160:2550;let g=A.DEFS;
- if(B){g+=`<rect x="-1200" y="-900" width="4000" height="902" fill="#0f2670"/><rect x="-1200" width="4000" height="640" fill="url(#gWa)"/><rect x="-1200" y="-900" width="4000" height="1540" fill="url(#pWa)"/><rect x="-1200" y="604" width="4000" height="40" fill="url(#gCh)" stroke="${K}" stroke-width="8"/><rect x="-1200" y="640" width="4000" height="500" fill="#1b2f86"/>${plank(644,256,1600,6)}`
-  +A.rug(760,850,640,80)+A.at(-24,96,1,A.curtain(520,100))+A.at(SCN?330:362,SCN?262:250,SCN?1.06:.84,A.tv(screen))+A.at(1010,190,.8,A.uncle())+A.at(1524,646,1.02,A.door())+A.at(760,0,.94,A.lamp())
-  +figs(k,['alfa'])+A.at(748,806,.8,so.back+so.front)+A.at(1500,810,.76,A.armchair())+figs(k,['olga','romaios','paris','vasilo','babis','zizel','twins','voula','thomas'])}
- else{g+=`<rect width="780" height="880" fill="url(#gWa)"/><rect width="780" height="880" fill="url(#pWa)"/><rect x="-10" y="842" width="800" height="38" fill="url(#gCh)" stroke="${K}" stroke-width="8"/><rect y="878" width="780" height="150" fill="#1b2f86"/>${plank(882,146,780,4)}`
-  +A.at(252,0,.8,A.lamp())+A.at(546,292,.92,A.tv(screen))+A.at(74,214,.74,A.uncle())+A.at(692,884,.94,A.door())+`<ellipse cx="216" cy="962" rx="230" ry="28" fill="#e2590f" stroke="${K}" stroke-width="8"/><ellipse cx="216" cy="962" rx="178" ry="18" fill="#ffe7c4"/>`
-  +A.at(276,968,.7,A.armchair())+figs(k,['alfa','vasilo'])
-  +`<rect x="-10" y="1044" width="800" height="22" fill="url(#gCh)" stroke="${K}" stroke-width="8"/><rect x="-10" y="1064" width="800" height="330" fill="#16307f" stroke="${K}" stroke-width="8"/><g fill="#ff8226" stroke="${K}" stroke-width="6">${Array.from({length:7},(_,i)=>`<circle cx="${60+i*110}" cy="1094" r="11"/>`).join('')}</g><rect y="1390" width="780" height="${H-1390}" fill="#1b2f86"/>${plank(1540,H-1540,780,X?14:9)}`
-  +A.rug(390,2274,430,X?250:240)+A.at(390,1700,1,so.back+so.front)+figs(k,['olga','romaios','paris'])+A.at(660,1952,.6,A.table())+figs(k,['twins','babis','zizel'])+(X?A.rug(390,3056,360,60)+figs(k,['voula','thomas']):'')}
+function draw(){const B=big(),k=B?'d':'m',X=CH.some(c=>c.on===false&&live(c));W=B?X?2160:1600:780;H=B?900:X?3160:2550;let g=A.DEFS;
+ if(B){g+=`<rect x="-1200" y="-900" width="4000" height="1550" fill="#2b1d66"/>${A.at(0,64,1,A.win(1290,580))}<g fill="#35206f"><circle cx="640" cy="180" r="60" fill="#ffe9a8"/></g>${[0,560,960,1290].map(x=>A.frame(x,60,590)).join('')}`
+  +`${A.R(-1200,50,4000,28,6,'#8d7bff',8)}${A.R(-1200,610,4000,38,6,'#8d7bff',8)}<g transform="translate(-1200 0)">${A.R(0,78,1187,532,0,'#3a2782',8)}</g>${A.R(1303,78,1500,532,0,'#3a2782',8)}`+A.floor(646,256,1600)+A.garl(1600,92,4)
+  +A.rug(760,848,680,74)+A.at(SCN?330:352,SCN?262:262,SCN?1.06:.84,A.tv(screen,SCN?0:450))+A.at(960,250,.86,A.uncle())+A.at(1524,646,1.02,A.door())
+  +A.at(748,776,.8,A.sofa(1230))+A.at(1486,812,1,A.chair())+figs(k,['alfa','olga','romaios','paris','vasilo','babis','zizel','twins','voula','thomas'])}
+ else{g+=`<rect width="780" height="880" fill="#2b1d66"/>${A.at(0,60,1,A.win(780,790))}${[0,390,780].map(x=>A.frame(x,60,790)).join('')}${A.R(-10,46,800,26,6,'#8d7bff',8)}${A.R(-10,842,800,38,6,'#8d7bff',8)}${A.garl(780,84,2)}`+A.floor(878,150,780,3)
+  +A.at(546,300,.92,A.tv(screen,0))+A.at(100,300,.74,A.uncle())+A.at(692,884,.94,A.door())+`<ellipse cx="216" cy="962" rx="230" ry="28" fill="#ff7fb8" stroke="${K}" stroke-width="8"/><ellipse cx="216" cy="962" rx="178" ry="18" fill="#ffe3f0"/>`
+  +A.at(276,968,.84,A.chair())+figs(k,['alfa','vasilo'])
+  +`${A.R(-10,1044,800,22,0,'#8d7bff',8)}${A.R(-10,1064,800,330,0,'#3a2782',8)}${A.garl(780,1080,2)}${A.floor(1390,H-1390,780,X?14:9)}`
+  +A.rug(390,2274,430,X?250:240)+A.at(390,1700,1,A.sofa(860))+figs(k,['olga','romaios','paris'])+A.at(660,1952,.6,A.table())+figs(k,['twins','babis','zizel'])+(X?A.rug(390,3056,360,60)+figs(k,['voula','thomas']):'')}
  $('room').innerHTML=`<svg viewBox="0 0 ${W} ${H}" ${B?'preserveAspectRatio="xMidYMax meet"':''} aria-hidden="true">${g}</svg>`+CH.map((c,i)=>live(c)?`<button class="ch" data-i="${i}" aria-label="${c.who}: ${c.game}, ${c.pl}"></button><span class="nm" data-n="${i}" aria-hidden="true">${c.game}</span>`:'').join('');
  $('room').querySelectorAll('.ch').forEach(b=>b.onclick=()=>pick(+b.dataset.i));place();if(sel!=null)mark()}
 function place(){const R=$('room'),B=big(),w=R.clientWidth,h=B?R.clientHeight:w*H/W;S=B?Math.min(w/W,h/H):w/W;OX=(w-W*S)/2;OY=B?h-H*S:0;
@@ -67,7 +67,7 @@ function alert_(t){const o=$('off');o.className='on';o.innerHTML='<b>'+t+'</b>';
 if(DEMO)$('home').onclick=e=>{e.preventDefault();shut();SALONI_DEMO.home()};$('join').onclick=tvgo('p');$('big').onclick=tvgo('tv');$('how').onclick=()=>$('dl').showModal();$('dl').querySelector('.cl').onclick=()=>$('dl').close();$('dl').onclick=e=>{if(e.target===$('dl'))$('dl').close()};
 let B0=big();addEventListener('resize',()=>{if(big()!==B0){B0=big();draw()}else place()});draw();addEventListener('load',place);window.SALONI={pick,shut,draw,CH,TV,NM,
  /* η μεγάλη οθόνη: κωδικός μέσα στη ζωγραφισμένη τηλεόραση, ποιος διαλέγει και τι κοιτάει */
- scene(o){const k=o.code+o.qr.length;if(k!==this._k){this._k=k;screen=o.qr.replace('<svg ','<svg x="-128" y="-116" width="182" height="182" ')+`<text x="-37" y="110" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="50" letter-spacing="5" fill="#ffd257">${o.code}</text>`;sel=null;draw()}
+ scene(o){const k=o.code+o.qr.length;if(k!==this._k){this._k=k;screen=o.qr.replace('<svg ','<svg x="-130" y="-122" width="184" height="184" ')+`<text x="-37" y="108" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="50" letter-spacing="5" fill="#1d1033">${o.code}</text>`;sel=null;draw()}
   const i=CH.findIndex(c=>c.id===o.sel);if(i<0){if(sel!=null)shut()}else if(sel!==i||last[i]!==o.say)pick(i,o.say==null?0:o.say);
   $('scT').textContent=o.txt;const L=$('scP');const h=o.L.map(p=>'<div><img alt="" src="'+p.src+'"><b></b></div>').join('');if(L._h!==h+o.L.map(p=>p.n).join()){L._h=h+o.L.map(p=>p.n).join();L.innerHTML=h;o.L.forEach((p,j)=>L.children[j].lastChild.textContent=p.n);L.className=o.L.length>8?'m':''}
   const f=$('off');if(!!o.go!==(f.className==='on')){f.className=o.go?'on':'';f.innerHTML=o.go?'<b></b>':'';if(o.go)f.firstChild.textContent=o.go}}};
