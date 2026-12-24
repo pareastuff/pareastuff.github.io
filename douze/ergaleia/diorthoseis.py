@@ -139,6 +139,8 @@ const poolItem=id=>{if(typeof id==='string'&&/^tk\\d\\+/.test(id))return tikJ(id
 ('μικρές εικόνες στις επιλογές διοργάνωσης', "opts hop${isM(d)?' hmul':''}", "opts hop${isM(d)?' hmul':''}${['idn','slog','mas','vid','lkb','lkr'].includes(d)?'':' hsm'}"),
 ('πίνακας που τον είχες και στην προηγούμενη διοργάνωση, ή δεύτερη σελίδα πινάκων', "if(d==='lkb')return'bd'+bd3();", "if(d==='lkb')return(L.find(x=>x.id==='bd'+bd3())||L[0]).id;"),
 ('γνώμη χωρίς πρόταση στη σελίδα', 'o=L.find(x=>x.id===p);return hwho(', "o=L.find(x=>x.id===p)||L[0];if(!o)return'';return hwho("),
+('εθνικός τελικός: όποιος κέρδισε ξαναέρχεται σχεδόν ποτέ για πέντε χρόνια, μετά όλο και πιο εύκολα', 'a=>(6-a.tier*.6)*(a.esc?3:1)*elW(a)*', "a=>(6-a.tier*.6)*(salt==='nf'?nfBack(a):a.esc?3:1)*elW(a)*"),
+('εθνικός τελικός: πιθανότητα επιστροφής ανά χρόνο', 'function makeSongs(n,salt){', '/* χρόνια από τη νίκη: 1 ως 5 σχεδόν απίθανο, 6 ως 9 ανεβαίνει, από 10 και μετά σαν όλους */\n  const nfBack=a=>{const e=a.esc&&a.esc.length?S.year-Math.max(...a.esc.map(x=>x[0])):99;return[0,.002,.004,.006,.009,.012,.15,.3,.5,.75][e]??1};\n  function makeSongs(n,salt){'),
 ]
 def fix(js):
     for name,a,b in L:

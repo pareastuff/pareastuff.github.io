@@ -123,8 +123,10 @@ const maxLvl=()=>Math.min(scR().lv??4,S.boss<25?0:S.boss<45?1:S.boss<65?2:S.boss
 // ---------- τραγούδια ----------
 /* πόσες αιτήσεις έρχονται στον εθνικό τελικό: από 1,5 έως 3 φορές τις θέσεις, άλλες κάθε χρονιά, λίγο πάνω ή κάτω ανάλογα με τις δύο τελευταίες χρονιές */
 const nfCome=()=>{const n=nfFormat().n,k=1.5+RND('nfcome',n).next()*1.5+trend()*.3;return Math.max(Math.ceil(n*1.5),Math.min(n*3,Math.round(n*k)))};
-function makeSongs(n,salt){const r=RND('songs',salt),ot=afOut(),bg=salt==='nf'&&!bigNF()?0:salt==='nf'?1:2,bgs=new Set(bg===1?RND('bigs').shuffle(live4().filter(isBig)).slice(0,2).map(a=>a.id):[]),free=live4().filter(a=>!ot.has(a.id)&&!(isBig(a)&&(bg===0||bg===1&&!bgs.has(a.id)))&&!(S.nf&&(S.nf.h||[]).includes('hm'+a.id))&&!(S.world[a.id]&&S.world[a.id].esc.some(e=>e[0]===S.year-1))).map(a=>art(a.id)),who=[];
-  afYes().forEach(id=>{const a=free.find(z=>z.id===id);if(a)who.push(a)});while(who.length<n&&free.some(a=>!who.includes(a)))who.push(r.weighted(free.filter(a=>!who.includes(a)),a=>(6-a.tier*.6)*(a.esc?3:1)*elW(a)*(salt==='nf'?kStarW(a.tier):1)));
+/* χρόνια από τη νίκη: 1 ως 5 σχεδόν απίθανο, 6 ως 9 ανεβαίνει, από 10 και μετά σαν όλους */
+  const nfBack=a=>{const e=a.esc&&a.esc.length?S.year-Math.max(...a.esc.map(x=>x[0])):99;return[0,.002,.004,.006,.009,.012,.15,.3,.5,.75][e]??1};
+  function makeSongs(n,salt){const r=RND('songs',salt),ot=afOut(),bg=salt==='nf'&&!bigNF()?0:salt==='nf'?1:2,bgs=new Set(bg===1?RND('bigs').shuffle(live4().filter(isBig)).slice(0,2).map(a=>a.id):[]),free=live4().filter(a=>!ot.has(a.id)&&!(isBig(a)&&(bg===0||bg===1&&!bgs.has(a.id)))&&!(S.nf&&(S.nf.h||[]).includes('hm'+a.id))&&!(S.world[a.id]&&S.world[a.id].esc.some(e=>e[0]===S.year-1))).map(a=>art(a.id)),who=[];
+  afYes().forEach(id=>{const a=free.find(z=>z.id===id);if(a)who.push(a)});while(who.length<n&&free.some(a=>!who.includes(a)))who.push(r.weighted(free.filter(a=>!who.includes(a)),a=>(6-a.tier*.6)*(salt==='nf'?nfBack(a):a.esc?3:1)*elW(a)*(salt==='nf'?kStarW(a.tier):1)));
   return cmSongs(SONGS.make(who.map(artist=>({artist})),r,undefined,songShare()).map((s,i)=>{delete s.artist;return{id:'s'+salt+i,artist:who[i].id,...s,...(afYes().includes(who[i].id)?{inv:1}:{})}}),salt)}
 const heard=s=>(S.aud||[]).includes(s.id)||S.pick===s.id;
 const est=(s,k)=>{if(heard(s)||!s.artist)return{lo:s.scores[k],hi:s.scores[k]};const e=E.estimate(s.scores[k],Math.min(.95,DIFF[S.diff].know*(1+pfx('know')/100)),E.hash(s.id+k)+S.seed+S.year);return{lo:Math.round(e.lo),hi:Math.round(e.hi)}};
