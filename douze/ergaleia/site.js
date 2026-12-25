@@ -11,7 +11,7 @@ V.home=function(){
   if(cut<0||!h.includes('class="slots"'))return h;
   const top=h.slice(0,cut).replace(/<h1[\s\S]*?<\/h1>/,SBAR).replace(/<p class="sub">[\s\S]*?<\/p>/,'')+'</section>';
   if(front)return `<div class="hm fr">${top}<section class="ent"><p class="intr">Είσαι ο επικεφαλής αποστολής μιας χώρας στη Eurovision. Παίρνεις ένα ποσό και έναν στόχο από το κανάλι σου. Ακούς τραγούδια και διαλέγεις μόνος σου ή κάνεις εθνικό τελικό. Μετά βρίσκεις ομάδα, στήνεις τη σκηνή, κλείνεις ρούχα, κάνεις πρόβες και λύνεις ό,τι στραβώσει. Στο τέλος κάθεσαι στο green room και περιμένεις τους βαθμούς, χώρα προς χώρα. Αν κερδίσεις, του χρόνου διοργανώνεις εσύ. Αν όχι, ξαναπροσπαθείς, με ό,τι έμαθες και όσα λεφτά σου έμειναν.</p>${btn('senter','Πάμε!','','go wide')}${btn('ssets','Ρυθμίσεις','','wide')}</section></div>`;
-  return `<div class="hm">${top}${s?btn('load',`Συνέχεια: ${s.sc?'σενάριο, ':''}${fl(s.c||'gr')} ${cn(s.c||'gr')} ${s.year}`,i,'go wide cont'):''}${h.slice(cut+10)}</div>`};
+  return `<div class="hm">${top}${s?btn('load',`Συνέχεια: ${s.sc?'ιστορία, ':''}${fl(s.c||'gr')} ${cn(s.c||'gr')} ${s.year}`,i,'go wide cont'):''}${h.slice(cut+10)}</div>`};
 /* κουμπί μενού σε κάθε οθόνη, στην πάνω μπάρα */
 const drawS=render;
 render=function(keep){drawS(keep);const hm=app.querySelector('.home');if(hm)return;let t=app.querySelector('.tb');if(!t){t=document.createElement('div');t.className='tb only';app.prepend(t)}
@@ -19,8 +19,8 @@ render=function(keep){drawS(keep);const hm=app.querySelector('.home');if(hm)retu
 const outS=()=>{if(dlg.open)dlg.close();save()};
 Object.assign(A,{
  smenu(){sheet(`<h2>Μενού</h2><p>${S?'Η καριέρα σου σώζεται μόνη της. Θα συνεχίσεις από εδώ.':'Μπορείς να γυρίσεις στην αρχική όποτε θέλεις.'}</p>${btn('close','Συνέχισε','','go wide')}${btn('shome','Αρχική οθόνη','','wide')}<button class="b wide" data-shr>Στείλ’ το σε φίλο</button>${btn('sgames','Όλα τα παιχνίδια','','wide')}${btn('ssets','Ρυθμίσεις','','wide')}`);return 1},
- ssets(){sheet(`<h2>Ρυθμίσεις</h2><label class="chk"><input type="checkbox" id="osn2" ${SND.mute?'':'checked'}> Ήχος</label>${S?btn('scar','Ρυθμίσεις της καριέρας','','wide'):''}<details class="asfd"><summary>Βοηθός</summary>${asfC('h3')}</details>${bkN()?btn('bkp','Κράτα αντίγραφο','','wide'):''}${btn('bkin','Άνοιξε αντίγραφο','','wide')}<button class="b wide" data-shr>Στείλ’ το σε φίλο</button>${btn('sgames','Όλα τα παιχνίδια','','wide')}${btn('swipe','Καθαρισμός δεδομένων','','wide')}${btn('close','Κλείσιμο','','go wide')}`);return 1},
- swipe(){sheet(`<h2>Να ξεκινήσεις από την αρχή;</h2><p>Θα σβηστούν όλες οι καριέρες, τα σενάρια, τα ρεκόρ και τα τραγούδια που έβαλες. Δεν γυρνάνε πίσω.</p>${btn('swipe2','Σβήσ’ τα όλα','','wide')}${btn('close','Άσ’ το','','go wide')}`);return 1},
+ ssets(){sheet(`<h2>Ρυθμίσεις</h2><label class="chk"><input type="checkbox" id="osn2" ${SND.mute?'':'checked'}> Ήχος</label>${snd7()}${S?btn('scar','Ρυθμίσεις της καριέρας','','wide'):''}<details class="asfd"><summary>Βοηθός</summary>${asfC('h3')}</details>${bkN()?btn('bkp','Κράτα αντίγραφο','','wide'):''}${btn('bkin','Άνοιξε αντίγραφο','','wide')}<button class="b wide" data-shr>Στείλ’ το σε φίλο</button>${btn('sgames','Όλα τα παιχνίδια','','wide')}${btn('swipe','Καθαρισμός δεδομένων','','wide')}${btn('close','Κλείσιμο','','go wide')}`);return 1},
+ swipe(){sheet(`<h2>Να ξεκινήσεις από την αρχή;</h2><p>Θα σβηστούν όλες οι καριέρες, οι ιστορίες, τα ρεκόρ και τα τραγούδια που έβαλες. Δεν γυρνάνε πίσω.</p>${btn('swipe2','Σβήσ’ τα όλα','','wide')}${btn('close','Άσ’ το','','go wide')}`);return 1},
  swipe2(){stopT();SND.stop();try{Object.keys(localStorage).filter(k=>k.startsWith('dodeka-')).forEach(k=>localStorage.removeItem(k))}catch(e){}try{indexedDB.deleteDatabase('dodeka-music')}catch(e){}location.reload();return 1},
  senter(){front=0},
  scar(){dlg.close();A.tab('menu')},

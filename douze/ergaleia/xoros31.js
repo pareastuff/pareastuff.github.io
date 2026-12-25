@@ -1,0 +1,21 @@
+/* ---------- Ο ΧΩΡΟΣ ΤΟΥ ΕΘΝΙΚΟΥ: ΔΙΚΟΣ ΜΟΥ Ή ΔΙΚΟΣ ΤΟΥΣ (25/12). Πρώτος πάντα αυτός που ζήτησε ο παίκτης.
+   N.vp8[εταιρεία] = 1 διάλεξε τον δικό τους, N.tn8[εταιρεία] = 1 με στέγαστρο. Μετά την υπογραφή: N.nv8 = 1 νέοι κανόνες, N.tt8 = στέγαστρο, N.wr8 = βραδιές με βροχή. ---------- */
+/* σκηνή, φώτα, ήχος, σκηνοθεσία */
+const AM8=Object.fromEntries('s1:3,0,2,0 s2:5,-3,3,0 s3:7,4,-6,-2 t1:6,5,-5,0 t2:6,3,-4,-1 t3:4,-1,3,1 f1:9,4,-7,0 f2:9,6,-4,0 f3:7,0,-4,2 f4:5,-2,-5,1 f5:4,-2,-2,1 g1:6,2,-6,1 g2:10,5,-7,-1 g3:0,-1,1,2 g4:8,4,-8,-1 g5:5,0,-3,3 a1:5,5,-7,0 a2:6,4,-8,-1 a3:11,6,-8,-2 a4:3,-2,-3,1 nw:5,5,4,3 nx:6,6,4,3 nv:5,4,3,2'.split(' ').map(x=>{const[a,b]=x.split(':');return[a,b.split(',').map(Number)]})),
+ TN8={studio:8,theatre:18,factory:30,gym:55,arena:90},tnC8=a=>{const c=TN8[a.k]||30;return S.nf.ct?Math.round(c*.8*nx('v')/5)*5||5:c},
+ rnP8=()=>({10:.25,11:.35,12:.4,1:.4,2:.38,3:.3})[S.dt]||.35,
+ /* τι αλλάζει στις τέσσερις μπάρες. Το στέγαστρο κρύβει τον ουρανό αλλά σώζει λίγο ήχο */
+ vm8=(id,A)=>{const m=AM8[A.id]||[0,0,0,0],t=tn31(id);return A.out&&t?[m[0]-3,m[1]-2,m[2]+3,m[3]]:m},
+ new31=id=>{const N=S.nf;return!!N&&(N.pro===id?!!N.nv8:!N.pro)},
+ tn31=id=>{const N=S.nf;return N.pro===id?!!N.tt8:!!(N.tn8||{})[id]},
+ /* πώς βγαίνει η ίδια πρόταση με άλλον χώρο */
+ of31=(id,a,t)=>{const N=S.nf,p=N.vp8,q=N.tn8;N.vp8={...p,[id]:a};N.tn8={...q,[id]:t};try{const o=offer(id),v=ven(N.ven),w=vn8(v,o.A),k=cityK();return{...o,w,tn:o.A&&o.A.out&&t?tnC8(o.A):0,tot:Math.max(200,Math.round((nfVen(w)+(N.ct?nfFormat().n*2:0)+o.price+(o.A&&o.A.out&&t?tnC8(o.A):0))*k))}}finally{N.vp8=p;N.tn8=q}},
+ dl31=(n,g=1)=>n?`<u class="${n*g>0?'up':'dn'}">${n>0?'+':'−'}${Math.abs(n)}</u>`:'',
+ vbox31=o=>{const id=o.c.id,N=S.nf,alt=av8L()[id];if(!alt)return'';const V=AV8[alt],on=!!(N.vp8||{})[id],t=!!(N.tn8||{})[id],m=of31(id,0,0),x=of31(id,1,t?1:0),v=ven(N.ven),B=(k,s,im,n,c,l)=>`<button role="radio" aria-checked="${s}" data-a="vpk" data-v="${id}:${k}">${im}<strong>${n}</strong><small>${l}<br>${c.toLocaleString('de-DE')} θέσεις</small></button>`,D=[['Σκηνή',x.st[0]-m.st[0]],['Φώτα',x.st[1]-m.st[1]],['Ήχος',x.st[2]-m.st[2]],['Σκηνοθεσία',x.st[3]-m.st[3]],['Εντύπωση',V.at-v.at]].filter(z=>z[1]),dc=x.tot-m.tot,dr=x.rk-m.rk;
+  return`<div class="vs31" role="radiogroup" aria-label="Χώρος">${B(0,!on,venSvg(N.ven),v.n,v.cap,'Αυτό που ζήτησες')}${B(1,on,pic3(V.im)||'',V.n,V.cap,V.id[0]==='n'?'Νέος χώρος':'Η δική τους πρόταση')}</div><p class="fine">${V.p}</p><p class="vd31"><strong>Αν πας εκεί:</strong> ${D.map(([n,d])=>`${n} ${dl31(d)}`).join(', ')}${dc?`, κόστος <u class="${dc<0?'up':'dn'}">${dc>0?'+':'−'}${eur(Math.abs(dc))}</u>`:''}${dr?`, ρίσκο <u class="${dr<0?'up':'dn'}">${dr>0?'+':'−'}${Math.abs(dr)}%</u>`:''}.</p>${on&&V.out?`<div class="vs31 tn31" role="radiogroup" aria-label="Στέγαστρο"><button role="radio" aria-checked="${!t}" data-a="tnk" data-v="${id}:0"><strong>Χωρίς στέγαστρο</strong><small>Βροχή ${Math.round(rnP8()*100)}% κάθε βραδιά</small></button><button role="radio" aria-checked="${t}" data-a="tnk" data-v="${id}:1"><strong>Με στέγαστρο</strong><small>${eur(Math.round(tnC8(V)*cityK()))}, χωρίς ρίσκο βροχής</small></button></div><p class="fine">Αν βρέξει χωρίς στέγαστρο, πέφτουν ο ήχος και η τηλεθέαση εκείνης της βραδιάς. Στον τελικό φεύγει και κόσμος.</p>`:''}`};
+A.vpk=v=>{const[id,k]=v.split(':'),N=S.nf;N.vp8={...N.vp8,[id]:+k};if(!+k)N.tn8={...N.tn8,[id]:0};memo.clear();return 2};
+A.tnk=v=>{const[id,k]=v.split(':'),N=S.nf;N.tn8={...N.tn8,[id]:+k};memo.clear();return 2};
+/* η βροχή κρίνεται μία φορά για κάθε βραδιά, πριν από την τηλεθέαση */
+const isR31=r=>{const N=S.nf;return!!(N&&(N.wr8||[]).includes(r))},rnGo31=()=>{const N=S.nf;if(!N||!N.nv8||!N.av8||N.tt8||(N.wd8||[]).includes(N.r))return;const A=AV8[N.av8];if(!A||!A.out)return;N.wd8=[...(N.wd8||[]),N.r];if(RND('rain8',N.r).chance(rnP8()))N.wr8=[...(N.wr8||[]),N.r]},
+ lastR31=()=>{const N=S.nf;return isR31(nfRounds(nfFormat()).length-1)};
+{const v0=V.nf;V.nf=()=>{const h=v0(),N=S.nf;if(!N.nv8||!isR31(N.r)||N.ph!==2)return h;const x=card(`<h2>Έβρεξε</h2><p>Ο ήχος χάθηκε στα μισά τραγούδια και αρκετοί άλλαξαν κανάλι.${lastR31()?' Μέρος του κόσμου έφυγε πριν από το αποτέλεσμα.':''}</p>`),i=h.lastIndexOf('<div class="cta">');return i<0?h+x:h.slice(0,i)+x+h.slice(i)}}

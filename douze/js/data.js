@@ -1,3 +1,18 @@
+/* ---------- ΔΕΚΑ ΝΕΑ ΕΙΔΗ (25/12). PG7: τα δύο συγγενικά παλιά είδη. Όπου μια ιδέα, σκηνή, στολή, κριτής ή τραγούδι ζητάει παλιό είδος, το νέο ταιριάζει μέσω αυτών.
+   Μπαίνουν με S.ng7: νέα καριέρα, ή η επόμενη σεζόν των παλιών. G7A: ποιος Έλληνας τραγουδά τι. ---------- */
+const PG7={synthpop:['electronic','pop'],disco:['dance','pop'],afrobeats:['latin','rnb'],soul:['rnb','ballad'],country:['folk','pop'],hyperpop:['electronic','novelty'],techno:['electronic','dance'],balkan:['ethno','laikopop'],rebetiko:['laiko','entechno'],nisiotiko:['folk','laikopop']},NG7=Object.keys(PG7),GRO7=['rebetiko','nisiotiko'];
+{const v=function(g){return this.includes(g)||!!PG7[g]&&PG7[g].some(p=>this.includes(p))};for(const P of[Array.prototype,String.prototype])Object.defineProperty(P,'hsG',{value:v})}
+const G7A=Object.fromEntries(Object.entries({
+ synthpop:'Φοίβη Αλεβράντη|Χλόη Αγραφιώτη|Ήρα Τσιρώνη|Βύρων Σταθούλιας|Ίωνας Μαρκέλλος|Κάστορας|Κίμωνας Δαμασκηνός|Μέλι & Στάχτη|Klara|Leon of Patras|Nalyssa Blue|Danika|Marcia|Playmakers|Marina',
+ disco:'Ισμήνη Βαρθαλίτη|Σάντη Βλαχάκη|Τζένη Μπελέρη|Φίλιππος Ασλάνης|Πέτρος Μουζάλας|Λευκή Ορχιδέα Α.Ε.|Τα Κορίτσια του Πέμπτου|Αλέξης Βιτάλης-Φωκάς|Δωροθέα Μπαλή|Ελένη Φοντάνα|Σάκης Ρούπας|Ήβη Αδαμίδου|Άννα Λίσσα|Δέσποινα Βανδώρου|Josefina|Levanto|Κυρία και Κύριος Φλουρή',
+ afrobeats:'Λουκία Αμπατζή|Μάριος Εξαρχόπουλος|Μπίλι Καραντώνη|Ελεάνα Τζαννή|Άγγελος Ντρίτσας|Ντάμα Κούπα|Οι Καλοκαιρινοί|Toquero|Rako|Kiddo|LIRA|Antigoni|FYRE|Kiara',
+ soul:'Ιόλη Θεοτοκά|Κλειώ Βενετσάνου|Ορφέας Καντούνης|Στάθης Ηλιάκης|Παύλος Κουβελάκος|Πηνελόπη Ζαφείρη-Ράλλη|Μαρκέλλα Ψαρρού|Αλκμήνη Δρόσου|Ιώ & Μάνος|Δανάη Λυμπέρη|Ελεωνόρα Ζουμπουλάκη',
+ country:'Λουκάς & Ντόρα Πετρίτση|Μάξιμος Ρηγόπουλος|Νάγια Μελισσουργού|Μηνάς Χαλκίτης|Φαίδρα Λιβανού|Τζώνυ Μελάς|Αλάτι|Nice One Nicky|Χρήστος Μαστοράκης|ZED|Μαρίνα Σπανίδη',
+ hyperpop:'Ταμάρα|Νεφέλη Στρατή|Αμαλία Ντόβα|ΝΙΞ|Δίδυμες Ρουσσέα|Χαρά Κοντομίχαλου|ΜΕΤΕΩΡΟ|Μαντάμ Σουρεάλ|Achillas|Bright|Sasuke',
+ techno:'Σεμέλη Καλλιγά|Άρης Κομνηνάκης|ΑΡΓΟΝ|Αζάριος|Νικηφόρος Λασκαρέλης|ΚΥΜΑ 7|Υακίνθη Σκλάβου|Ιάσονας Φλωράκης|Clayton D|Argo|Xenia Vali',
+ balkan:'Θάλεια Ροδίτη|Λάζαρος Πόντιος|Χάλκινη Εποχή|Ζαΐρα|Αχιλλέας Μπούρας|Ζήσης Καραμπάς|Banda Topica|Koza Nera|Mondoloco|Evanthia|Πρίγκιπας του Μοριά|Γιώργος Σαμπατάκης',
+ rebetiko:'Βερονίκη Πετροπούλια|Στέλιος Κατραμάδος|Τάσος Ανεμογιάννης|Ρεμπέτ Μασίν|Οι Γείτονες της Ρούλας|Νυχτερινό Δρομολόγιο|Μανώλης Καψαλός|Οδυσσέας Κρανιώτης|Μελπομένη Κασιμάτη|Αντώνης Ρέλλος|Ιουλία Καλλέργη|Γιάννης Φωκίδης|Γιάννης Χαριτάκης|Tyrannos|Νατάσσα Μποτσάρη',
+ nisiotiko:'Σταυριάννα Κρητικάκη|Ανδριανή Λουλουδάκη|Νεκτάριος Αηδονίδης-Βλάχος|Ροζαλία Φραγκιαδάκη|Μυρτώ Σαρρή|Σπύρος Γαλανομάτης|Ραλλού Δεσύπρη|Κωνσταντής Αυγερινός|Πολυφωνικό Σύνολο Αύρα|Αρετή Κεσίμη|Ταξίμ|Ματθαίος Τσακιρίδης|Κατερίνα Λιάκου|Αναστάζια|Νίκος Απέρης|Ρία Ελευθέρη|Aron'}).flatMap(([g,l])=>l.split('|').map(n=>[n,g])));
 const KIT={"artists":["Ισμήνη Βαρθαλίτη|f|27|pop,dance,rnb|5|HSDw|Το πρόσωπο κάθε καλοκαιριού. Δεν έχει χάσει ποτέ απονομή.",
 "Φοίβη Αλεβράντη|f|24|pop,electronic|3|YP|Ανέβασε ένα τραγούδι από την κουζίνα της και έγινε ύμνος.",
 "Δανάη Κορφιάτη-Λέκκα|f|31|ballad,entechno,classical|3|VEd|Σπούδασε κλασικό τραγούδι και το κρύβει κακά.",
@@ -4912,7 +4927,8 @@ const KIT={"artists":["Ισμήνη Βαρθαλίτη|f|27|pop,dance,rnb|5|HSDw
 "jo|Αμμάν|στο Αμμάν|7|2|3|8 4|2 9|hpu",
 "lb|Βηρυτός|στη Βηρυτό|8|2|3|3 5|9 4|bshu",
 "tn|Τύνιδα|στην Τύνιδα|13|2|3|5 4|4 8|bshp",
-"va|Ρώμη, δίπλα στο Βατικανό|στη Ρώμη, δίπλα|7|2|3|4 2|4 10|hrp"],"nikites":["1956|ch|Refrain|Lys Assia",
+"va|Ρώμη, δίπλα στο Βατικανό|στη Ρώμη, δίπλα|7|2|3|4 2|4 10|hrp",
+"gr|Πειραιάς|στον Πειραιά|12|2|4|1 5|4 10|bshu"],"nikites":["1956|ch|Refrain|Lys Assia",
 "1957|nl|Net als toen|Corry Brokken",
 "1958|fr|Dors, mon amour|André Claveau",
 "1959|nl|Een beetje|Teddy Scholten",
@@ -4984,7 +5000,7 @@ const KIT={"artists":["Ισμήνη Βαρθαλίτη|f|27|pop,dance,rnb|5|HSDw
 "2023|se|Tattoo|Loreen|2",
 "2024|ch|The Code|Nemo|2",
 "2025|at|Wasted Love|JJ|2",
-"2026|bg|Bangaranga|Dara|2"],"ellines":["Άννα Λίσσα|f|68|pop,laikopop,ballad|5|Σταρ με δεκαετίες στα στάδια.|σκηνική κυριαρχία|τεράστιες προσδοκίες|71|71|79|79|84|56|54|65|73|63",
+"2026|bg|Bangaranga|Dara|2"],"ellines":["Άννα Λίσσα|f|66|pop,laikopop,ballad|5|Σταρ με δεκαετίες στα στάδια.|σκηνική κυριαρχία|τεράστιες προσδοκίες|71|71|79|79|84|56|54|65|73|63",
 "Ελένη Φοντάνα|f|38|pop,dance,latin|5|Χορεύει ζωντανά χωρίς να χάνει ανάσα.|δυνατή ζωντανή χορογραφία|αδύναμη στις μπαλάντες|54|60|94|68|84|49|90|84|78|55",
 "Σάκης Ρούπας|m|52|pop,dance,rock|5|Ποπ είδωλο που ξέρει κάθε κάμερα.|άνεση στην τηλεόραση|ήχος άλλης δεκαετίας|48|67|86|88|84|32|74|88|60|43",
 "Marina|f|39|pop,ethno,alternative|5|Μπλέκει φωνητικά σύνολα, παράδοση και δρόμο.|μοναδικός προσωπικός ήχος|διχάζει το ευρύ κοινό|80|58|68|71|92|75|62|62|78|74",
@@ -6125,17 +6141,18 @@ const T=[
  gr:['Μαγνήτης','Διπλός παλμός','Μη με κοιτάς έτσι','Βαρύτητα','Πυρετός','Ένα βλέμμα','Πιο κοντά','Χημεία','Ανάσα'],gx:[['Χόρεψέ με','Κράτα με'],['σαν φωτιά','μέχρι να ξημερώσει','μια φορά ακόμα']],
  mix:['Έλα Closer','Φωτιά on the Floor'],o:{es:['Tócame el Alma','Imán'],it:['Doppio Battito','Febbre'],fr:['Ça Monte','Aimant']}}];
 const LN={English:'Αγγλικά',Greek:'Ελληνικά',mix:'Ελληνικά και αγγλικά',es:'Ισπανικά',it:'Ιταλικά',fr:'Γαλλικά'},EN={es:'Spanish',it:'Italian',fr:'French'};
-const LEAN={laiko:9,entechno:7,folk:7,laikopop:6,ethno:4,novelty:3,ballad:2,rap:2.5,trap:2,chanson:1.5};
-const PAIR={pop:'dance rnb electronic latin',ballad:'classical rnb rock entechno',dance:'electronic latin ethno pop',electronic:'alternative ethno dance classical',rock:'alternative metal entechno',metal:'classical folk rock',ethno:'dance folk electronic',folk:'ethno entechno rock',laiko:'entechno laikopop',laikopop:'laiko dance latin',entechno:'folk ballad jazz',rap:'trap jazz rnb',trap:'rap laikopop electronic',rnb:'jazz pop rap',latin:'dance pop jazz',chanson:'jazz novelty ballad',alternative:'electronic rock folk',jazz:'rnb chanson latin',classical:'metal electronic ballad',novelty:'dance laikopop chanson'};
+const LEAN={rebetiko:16,nisiotiko:14,country:.4,balkan:3,laiko:9,entechno:7,folk:7,laikopop:6,ethno:4,novelty:3,ballad:2,rap:2.5,trap:2,chanson:1.5};
+const PAIR={synthpop:'pop dance alternative',disco:'pop dance latin soul',afrobeats:'pop dance rap',soul:'ballad jazz pop',country:'folk rock ballad',hyperpop:'pop electronic trap',techno:'dance electronic ethno',balkan:'ethno dance rap',rebetiko:'entechno jazz folk',nisiotiko:'folk pop laikopop',pop:'dance rnb electronic latin',ballad:'classical rnb rock entechno',dance:'electronic latin ethno pop',electronic:'alternative ethno dance classical',rock:'alternative metal entechno',metal:'classical folk rock',ethno:'dance folk electronic',folk:'ethno entechno rock',laiko:'entechno laikopop',laikopop:'laiko dance latin',entechno:'folk ballad jazz',rap:'trap jazz rnb',trap:'rap laikopop electronic',rnb:'jazz pop rap',latin:'dance pop jazz',chanson:'jazz novelty ballad',alternative:'electronic rock folk',jazz:'rnb chanson latin',classical:'metal electronic ballad',novelty:'dance laikopop chanson'};
+let NGO=0;const PK7=()=>Object.keys(PAIR).filter(k=>NGO?!GRO7.includes(k):!PG7[k]);
 // γλώσσες σε αναλογία 60/30/10. Τα ελληνικά πάνε πρώτα στα είδη που τους ταιριάζουν.
 function languages(items,r,share=[.6,.3,.1]){const n=items.length,rd=x=>Math.floor(x)+(r.next()<x%1?1:0),el=rd(n*share[1]),ot=Math.min(n-el,rd(n*share[2]));
   const order=items.map((s,i)=>[i,(LEAN[s.genre]||.6)*(.25+r.next())]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
   order.forEach((i,k)=>{items[i].lang=k<el?'Greek':k<el+ot?'*':'English'})}
 /* αληθινοί τίτλοι ανά είδος και γλώσσα (data/titloi.txt), χωρίς όσους έχουν πάει Eurovision: μόνο ο τίτλος */
-let RT=null;const real=(lang,g,g2,r,used)=>{if(!RT){RT={};(KIT.titloi||[]).forEach(l=>{const[a,th,gs,n]=l.split('|');(RT[a]=RT[a]||[]).push({n,th:T.find(x=>x.id===th),g:gs.split(',')})})}const L=(RT[{English:'en',Greek:'gr'}[lang]||lang]||[]).filter(x=>!used.has(x.n)&&(x.g.includes(g)||g2&&x.g[0]===g2));if(!L.length)return null;const x=r.weighted(L,z=>z.g[0]===g?3:1);used.add(x.n);return[x.n,x.th]};
+let RT=null;const real=(lang,g,g2,r,used)=>{if(!RT){RT={};(KIT.titloi||[]).forEach(l=>{const[a,th,gs,n]=l.split('|');(RT[a]=RT[a]||[]).push({n,th:T.find(x=>x.id===th),g:gs.split(',')})})}const L=(RT[{English:'en',Greek:'gr'}[lang]||lang]||[]).filter(x=>!used.has(x.n)&&(x.g.hsG(g)||g2&&x.g[0]===g2));if(!L.length)return null;const x=r.weighted(L,z=>z.g[0]===g?3:1);used.add(x.n);return[x.n,x.th]};
 function title(t,lang,r,used,g,g2){if(!(NAT&&lang!=='English')&&r.chance(.42)){const x=real(lang,g,g2,r,used);if(x)return x}for(let n=0;n<60;n++){const th=n<25?t:r.pick(T);let L,x;if(NAT&&(lang==='Greek'||lang==='mix')){const s=r.pick(NAT.t);if(used.has(s))continue;used.add(s);return[s,th]}
     if(lang==='mix')L=th.mix;else if(lang==='English'){L=th.en;x=th.ex}else if(lang==='Greek'){L=th.gr;x=th.gx}else L=th.o[lang];
-    if(!L||!L.length)continue;const s=x&&r.chance(.45)?r.pick(x[0])+' '+r.pick(x[1]):r.pick(L);if(NAT&&LOCAL.test(s))continue;if(!used.has(s)){used.add(s);return[s,th]}}
+    if(!L||!L.length)continue;const s=r.pick(L);/* όχι πια κολλημένοι τίτλοι από κομμάτια */if(NAT&&LOCAL.test(s))continue;if(!used.has(s)){used.add(s);return[s,th]}}
   return[r.pick(t.en),t]}
 // τα γένη στον τίτλο ακολουθούν αυτόν που τραγουδάει
 let NAT=null,PREF=null;const LOCAL=/Athens|Naxos|Cyclades|Epirus|Piraeus/;
@@ -6143,17 +6160,18 @@ const FEM=[['Όρθια','Όρθιος'],['Πιο δυνατή','Πιο δυνα
 const gender=(t,a)=>{const m=a?a.kind==='m':null;if(m===null)return t;FEM.forEach(([f,x])=>{t=m?t.replace(f,x):a.kind==='f'?t.replace(x,f):t});return t};
 /* want: {genre, genre2, lang} προαιρετικά, artist προαιρετικά, lift: μέση ποιότητα */
 function make(list,r,used=new Set(),share){
-  const items=list.map(w=>{const a=w.artist;let g=w.genre||(a?(r.chance(.06)?r.pick(Object.keys(PAIR)):r.weighted(a.genres,x=>[52,26,14,8][a.genres.indexOf(x)]*(Array.isArray(PREF)?PREF.includes(x)?1.3:1:x===PREF?1.8:1))):r.pick(Object.keys(PAIR)));
+  const items=list.map(w=>{const a=w.artist;let g=w.genre||(a?(r.chance(.06)?r.pick(PK7()):r.weighted(a.genres,x=>[52,26,14,8][a.genres.indexOf(x)]*(Array.isArray(PREF)?PREF.includes(x)?1.3:1:x===PREF?1.8:1))):r.pick(PK7()));
+    if(NGO&&!w.genre&&a&&a.g7&&!(NAT&&GRO7.includes(a.g7))&&r.chance((Array.isArray(PREF)?PREF.includes(a.g7):PREF===a.g7)?.7:.3))g=a.g7;
     let g2=w.genre2||null;if(!g2&&r.chance(.45)){const c=PAIR[g].split(' '),own=a?a.genres.filter(x=>c.includes(x)):[];g2=own.length&&r.chance(.75)?r.pick(own):r.pick(c)}
-    return{artist:a,genre:g,genre2:g2===g?null:g2,want:w.lang}});
+    return{artist:a,genre:g,genre2:g2===g?null:g2,want:w.lang||(GRO7.includes(g)&&!NAT?'Greek':undefined)}});
   languages(items,r,share);
   return items.map(o=>{const{genre:g,genre2:g2,artist:a}=o;let lang=o.want||o.lang;
     if(lang==='*'||lang==='other'){lang=r.chance(.55)?'mix':r.pick(g==='latin'?['es','es','it']:g==='chanson'?['fr','fr','it']:g==='folk'||g==='ethno'?['it','fr','it']:['es','it','fr']);if(NAT&&(EN[lang]===NAT.lang||lang==='mix'&&NAT.lang==='English'))lang=EN[lang]==='French'||lang==='mix'?'es':'fr'}
-    const c=T.filter(t=>t.g.split(' ').includes(g)&&(t[{English:'en',Greek:'gr',mix:'mix'}[lang]]||t.o[lang])),t=r.weighted(c.length?c:T,x=>g2&&x.g.split(' ').includes(g2)?1.6:1),[name,th]=title(t,lang,r,used,g,g2);
-    const soft=['ballad','entechno','chanson','classical'].includes(g),hard=['dance','latin','metal','electronic'].includes(g);
+    const c=T.filter(t=>t.g.split(' ').hsG(g)&&(t[{English:'en',Greek:'gr',mix:'mix'}[lang]]||t.o[lang])),t=r.weighted(c.length?c:T,x=>g2&&x.g.split(' ').includes(g2)?1.6:1),[name,th]=title(t,lang,r,used,g,g2);
+    const soft=['ballad','entechno','chanson','classical'].includes(g),hard=['dance','latin','metal','electronic','disco','hyperpop','techno','balkan'].includes(g);
     const tempo=soft?r.pick(['slow','slow','mid']):hard?r.pick(['up','fast','fast']):r.pick(['mid','up','up','slow']);
     const st=a?a.stats:{star:50,songwriting:50,style:50},fit=a?((a.genreFit[g]||30)-60)*.12:0,q=r.normal(0,9),C=(x,sd=9)=>Math.round(Math.max(8,Math.min(98,48+q+fit+x+r.normal(0,sd))));
-    const is=(...x)=>x.includes(g)||x.includes(g2);
+    const is=(...x)=>x.hsG(g)||x.includes(g2);
     const s={hook:C((st.star-50)*.05+(is('pop','dance','laikopop','latin','novelty')?4:-2)),composition:C((st.songwriting-50)*.22+(is('classical','jazz','entechno','ballad')?4:-1)),lyrics:C((st.songwriting-50)*.2+(is('entechno','rap','chanson')?5:is('dance')?-5:0)),production:C((a?a.tier*1.5-3:0)+(is('electronic','trap','pop')?3:0)),originality:C((st.style-50)*.15+(is('alternative','novelty')?6:is('laiko','pop')?-4:1)+(g2?2:0)),
       energy:C({slow:-20,mid:-4,up:10,fast:20}[tempo]-q*.6,7),emotion:C((soft?16:is('dance','novelty','trap')?-12:0)+(['heart','sea','hope','roots'].includes(th.id)?7:0)-q*.4,8),staging:C(is('electronic','metal','novelty','ethno')?6:-2)};
     return{title:gender(name,a),sv:1,theme:th.d,tid:th.id,genre:g,genre2:g2,lang:lang==='Greek'&&NAT?NAT.lang:lang,tempo,keyChange:r.chance(soft||g==='pop'?.2:.07),scores:s}})}
@@ -6161,7 +6179,7 @@ const STAT=[['hook','Hook','Πόσο κολλάει στο μυαλό'],['compos
 // βαθμολογία: τα ίδια βάρη περίπου με την ψηφοφορία. Ενέργεια και συναίσθημα: μετράει το δυνατότερο.
 const rate=s=>{const peak=Math.max(s.energy,s.emotion);const jury=.4*s.composition+.22*s.production+.18*s.lyrics+.1*s.originality+.1*s.emotion,pub=.42*s.hook+.2*s.originality+.18*s.staging+.2*peak;return{jury:Math.round(jury),pub:Math.round(pub),all:Math.round((jury+pub)/2)}};
 const word=n=>n>=74?'Υποψήφιο για νίκη':n>=65?'Πολύ δυνατό':n>=56?'Καλό':n>=47?'Μέτριο':n>=38?'Αδύναμο':'Για πέταμα';
-return{pref(g){PREF=g},T,LN,EN,nat(x){NAT=x},make,STAT,rate,word}})();
+return{ng(x){NGO=x},pref(g){PREF=g},T,LN,EN,nat(x){NAT=x},make,STAT,rate,word}})();
 
 ;/* Δισκογραφικές, χορηγοί, venues και εταιρείες παραγωγής. Κοινά για όλες τις χώρες. Ποσά σε χιλιάδες ευρώ. */
 const MARKET=(()=>{
@@ -7262,3 +7280,22 @@ Object.assign(ALT,{
 // καλλιτέχνης
 'Δεν το σκέφτηκα ποτέ στα αγγλικά. Φοβάμαι ότι χάνει.':['Στα αγγλικά δεν νιώθω ότι το λέω εγώ.'],'Στη γλώσσα μου ίσως δεν το καταλάβουν έξω.':['Θα προτιμούσα να το καταλαβαίνουν όλοι.'],'Δύο γλώσσες μαζί δεν με πείθουν.':['Φοβάμαι ότι θα μοιάζει μοιρασμένο στα δύο.'],'Στα αγγλικά θα το καταλάβουν όλοι. Συμφωνώ.':['Μου βγαίνει εύκολα στα αγγλικά. Πάμε.'],'Στη γλώσσα μου το λέω καλύτερα.':['Έτσι το ένιωσα από την αρχή.'],'Μου αρέσει. Έτσι μιλάω κι εγώ.':['Κρατάμε την ταυτότητα και ανοίγουμε την πόρτα.']});
 })();
+/* 25/12: Κόσοβο, Καζακστάν, Λιχτενστάιν, Ιαπωνία. Πάντα στο τέλος κάθε λίστας, για να μην αλλάζει τίποτα στις παλιές καριέρες */
+(()=>{const C=(id,name,flag,region,language,budget,genres,ownLanguageShare,strength)=>KIT.countries.push({id,name,flag,region,language,budget,genres,ownLanguageShare,status2027:'never',eligible:true,bigFive:false,strength});
+C('xk','Kosovo','🇽🇰','Balkans','Albanian',2,['pop','rnb','ballad'],.6,52);
+C('kz','Kazakhstan','🇰🇿','East','Kazakh',3,['ballad','ethno','pop'],.55,56);
+C('li','Liechtenstein','🇱🇮','Central','German',1,['pop','rock','ballad'],.35,34);
+C('jp','Japan','🇯🇵','Asia','Japanese',5,['electronic','rock','pop'],.7,58);
+const F=KIT.friendship,P=(a,b,x,y=x)=>{for(const[t,k]of[['public',1],['jury',.55]]){(F[t][a]=F[t][a]||{})[b]=+(x*k).toFixed(2);(F[t][b]=F[t][b]||{})[a]=+(y*k).toFixed(2)}};
+P('al','xk',7.6,7.8);P('ch','xk',4.2,2);P('de','xk',3.2,1.6);P('at','xk',3,1.6);P('mk','xk',4,3);P('me','xk',2.4,2);P('hr','xk',1.8,2);P('si','xk',1.8,1.2);P('se','xk',1.6,1.6);
+P('az','kz',4.6,4);P('tr','kz',5,4.6);P('ge','kz',2.8,2.6);P('ua','kz',2.6,3);P('md','kz',2.2,1.6);P('am','kz',1.4,1.6);P('lv','kz',1.4,1);P('ee','kz',1.3,1);
+P('ch','li',4.6,4.8);P('at','li',4.4,4.6);P('de','li',2.4,3);P('lu','li',1.6,1.4);
+P('au','jp',3,2.6);P('gb','jp',2,1.6);P('fr','jp',2.2,2);P('fi','jp',1.8,1.8);P('se','jp',1.4,2.2);P('it','jp',1.4,2);
+KIT.names.Kazakh={f:['Aigerim','Aruzhan','Dana','Madina','Zarina'],m:['Alikhan','Daniyar','Nurlan','Sanzhar','Temirlan'],s:['Akhmetov','Bekov','Omarov','Suleimen','Zhaksylyk'],stage:['Aisulu','Dala','Kun']};
+KIT.names.Japanese={f:['Aoi','Hina','Mei','Sakura','Yui'],m:['Haruto','Kaito','Ren','Riku','Sota'],s:['Fujimoto','Hayashi','Kobayashi','Nakamura','Shimizu'],stage:['Hoshi','Kaze','Yoru']};
+KIT.onomata.push('Kazakh|Aida Aigerim Ainur Aliya Aruzhan Asel Ayaulym Botagoz Dana Dinara Kamila Madina Togzhan Zarina|Adil Alikhan Arman Askar Bauyrzhan Daniyar Dias Erlan Miras Nurlan Olzhas Sanzhar Temirlan Timur|Abenov Aitbayev Akhmetov Bekov Dosanov Iskakov Kassenov Mukanov Nurpeis Omarov Rakhimov Saparbek Seitov Suleimen Tolegen Zhaksylyk Zhumabay',
+'Japanese|Akari Aoi Asuka Chihiro Emi Hana Hina Kaori Mei Mio Nanami Rin Sakura Yui|Akira Daiki Haruto Hiroto Kaito Kenta Makoto Ren Riku Shota Sora Sota Takumi Yuto|Endo Fujimoto Hayashi Ishikawa Kato Kimura Kobayashi Maeda Matsuda Mori Nakamura Nishida Ogawa Saito Shimizu Takeda Ueno Yamashita');
+KIT.titles.Kazakh=['Dala','Qar','Jarıq','Juldız','Mahabbat','Aspan','Teñiz','Jürek','Tün','Arman','Jel','Ot','Ai astında','Birge','Qayda sen','Kel','Äke','Ana tili','Erkindik','Soñğı ret','Kökjiek','Qus joli','Bizdiñ än','Uaqıt','Qanat','Tau üni','Küz','Altın kün','Umıtpa','Joldar'];
+KIT.titles.Japanese=['Hoshi','Yoru','Kaze','Hikari','Kokoro','Namida','Sora','Yume','Hanabi','Ame','Umi','Tsuki','Kimi to','Mirai','Kagami','Hana','Itsuka','Sayonara','Kaze no uta','Neon no yoru','Tokei','Yuki','Asa made','Hitori','Hoshizora','Kaeri michi','Natsu no owari','Arigatou','Kage','Mou ichido'];
+KIT.cities.push('xk|Πρίστινα|στην Πρίστινα|6|1|3|8 0|4 9|hpu','xk|Πρίζρεν|στην Πρίζρεν|4|1|2|4 2|0 10|hr','kz|Αλμάτι|στο Αλμάτι|12|3|4|4 9|8 5|hpmu','kz|Αστάνα|στην Αστάνα|14|3|4|9 0|4 8|mpi','li|Βαντούζ|στο Βαντούζ|4|1|2|4 2|0 7|hr','li|Σάαν|στο Σάαν|4|1|1|0 4|8 10|ru','jp|Τόκιο|στο Τόκιο|20|3|5|9 2|4 8|mpiu','jp|Οσάκα|στην Οσάκα|17|3|5|2 9|4 0|smpi','jp|Γιοκοχάμα|στη Γιοκοχάμα|16|3|4|5 9|4 8|sbmp');
+for(const c of['xk','kz','li','jp'])KIT.wins[c]=[]})();
