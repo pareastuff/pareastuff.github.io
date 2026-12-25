@@ -1,7 +1,7 @@
 /* Προφίλ με Google, προαιρετικό. Κρατάει τις παρτίδες όλων των παιχνιδιών και τις φέρνει στις άλλες συσκευές.
    Στη βάση: u/<χρήστης>/m περιγραφές, s παρτίδες, o η προηγούμενη παρτίδα, me όνομα, πιόνι και τρόπαια. */
 const Cloud=(()=>{
-const SV={giatinparea:['tvshow-','tvgames-','ptxo-'],drag:['drq2-','dragLife','dl-'],topmodel:['topmodel-save'],masterchef:['masterchef'],primetime:['primetime.'],ploio:['to-teleftaio-ploio'],velonia:['velonia-'],rififi:['to-rififi'],trapezi:['protoTrapezi.'],soldout:['soldout_save'],koumpi:['koumpi_save'],douze:['dodeka-'],eisitirio:['xoris-eisitirio'],rantevou:['ep7:'],dailies:['pareastuff_dailies_v1']};
+const SV={giatinparea:['tvshow-','tvgames-','ptxo-'],drag:['drq2-','dragLife','dl-'],topmodel:['topmodel-save'],masterchef:['masterchef'],primetime:['primetime.'],ploio:['to-teleftaio-ploio'],velonia:['velonia-'],rififi:['to-rififi'],trapezi:['protoTrapezi.'],soldout:['soldout_save'],koumpi:['koumpi_save'],douze:['dodeka-'],eisitirio:['xoris-eisitirio'],rantevou:['ep7:'],blackout:['blackout-'],dailies:['pareastuff_dailies_v1']};
 const NO=['tvgames-face:','pareastuff_dailies_v1_']; /* φωτογραφίες προσώπων δεν φεύγουν ποτέ από τη συσκευή */
 const NAME=id=>id==='drag'?'Drag Race και Drag Life':id==='dailies'?'Τα Dailies':(byId(id)||{name:id}).name,ICO=id=>dir(byId(id==='drag'?'dragrace':id)||{id})+'icon-192.png?v=6';
 const pr=id=>{const f=i=>{const p=prog(i);return p?p.l:''};return id==='drag'?[f('dragrace'),f('draglife')].filter(Boolean).join(' · '):f(id)};
