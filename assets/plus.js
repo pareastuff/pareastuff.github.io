@@ -116,7 +116,7 @@ function drawF(){const nf=nF(),n=D.games.length;$('flt').innerHTML='<div class="
  $('flt').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=b.dataset.v;F[k]=F[k].includes(v)?F[k].filter(x=>x!==v):[...F[k],v];useF();const q=$('flt').querySelector(`[data-k="${k}"][data-v="${v}"]`);if(q)q.focus({preventScroll:true})});
  $('fs').onclick=()=>{if(!n)return;$('fb').click();(D.games.length?$('knd'):$('dev')).scrollIntoView({block:'start',behavior:still?'auto':'smooth'})};if($('fx'))$('fx').onclick=()=>{F=F0();useF()}}
 /* ---------- βοηθός: «Δεν ξέρω τι να παίξω» ---------- */
-const PQ=[['Ποιος Τα Ξέρει Όλα;',1,12,'know'],['Πασαρέλα στο Σαλόνι',3,20,'show','zizel'],['Οι Βασίλισσες της Παρέας',3,20,'show','vasilo'],['Ένα Τριαντάφυλλο για Σένα',4,12,'laugh','romaios'],['Η Μεγάλη Αδελφή',4,14,'trick','olga'],['Οι Πράκτορες',2,12,'trick','twins'],['The Floor',1,12,'know'],['Ο πιο αδύναμος κρίκος',4,12,'trick'],['Τα 24 Κουτιά',1,12,'trick'],['Game night',1,12,'laugh']];
+const PQ=[['Ποιος Τα Ξέρει Όλα;',1,12,'know'],['Πασαρέλα στο Σαλόνι',3,20,'show','zizel'],['Οι Βασίλισσες της Παρέας',3,20,'show','vasilo'],['Ένα Τριαντάφυλλο για Σένα',4,12,'laugh','romaios'],['Η Μεγάλη Αδελφή',4,14,'trick','olga'],['Οι Πράκτορες',2,12,'trick','twins'],['Η Κηδεία του Θείου',4,8,'trick','voula'],['The Floor',1,12,'know'],['Ο πιο αδύναμος κρίκος',4,12,'trick'],['Τα 24 Κουτιά',1,12,'trick'],['Game night',1,12,'laugh']];
 const QZ=[
  {k:'w',q:'Ποιος θα παίξει;',o:[['solo','Μόνο εγώ'],['team','Είμαστε παρέα']]},
  {k:'pn',team:1,q:'Πόσοι είστε;',o:[['2','Δύο'],['3','Τρεις'],['6','Από τέσσερις και πάνω']]},
