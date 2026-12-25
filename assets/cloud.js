@@ -5,7 +5,9 @@ const SV={giatinparea:['tvshow-','tvgames-','ptxo-'],drag:['drq2-','dragLife','d
 const NO=['tvgames-face:','pareastuff_dailies_v1_']; /* φωτογραφίες προσώπων δεν φεύγουν ποτέ από τη συσκευή */
 const NAME=id=>id==='drag'?'Drag Race και Drag Life':id==='dailies'?'Τα Dailies':(byId(id)||{name:id}).name,ICO=id=>dir(byId(id==='drag'?'dragrace':id)||{id})+'icon-192.png?v=6';
 const pr=id=>{const f=i=>{const p=prog(i);return p?p.l:''};return id==='drag'?[f('dragrace'),f('draglife')].filter(Boolean).join(' · '):f(id)};
-let au,db,me=null,ready=null,run=null,last=0,note='';
+let au,db,me=null,ready=null,run=null,last=0,note='',use=0;const rest=()=>{if(!run&&!use)db.goOffline()};
+/* κάτι δικό μου στη βάση, μόνο με προφίλ */
+async function own(f){await load();if(!me)throw new Error('login');use++;db.goOnline();try{return await slow(f(db,me.uid),30000)}finally{use--;rest()}}
 const keys=id=>{const o=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(SV[id].some(p=>k.startsWith(p))&&!NO.some(p=>k.startsWith(p)))o.push(k)}return o.sort()};
 const raw=id=>{const K=keys(id);return K.length?JSON.stringify(K.map(k=>[k,localStorage.getItem(k)])):''};
 const hash=s=>{if(!s)return'';let a=5381,b=52711;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=a*33^c;b=b*31^c;a|=0;b|=0}return(a>>>0).toString(36)+(b>>>0).toString(36)+s.length.toString(36)};
@@ -46,7 +48,7 @@ function sync(loud){if(!me)return Promise.resolve();if(run)return run;run=(async
    last=Date.now();note='Όλα σώθηκαν στις '+new Date(last).toLocaleTimeString('el-GR',{hour:'2-digit',minute:'2-digit',hour12:false})+'.';
    again();if(came.length)flash(came.length===1?`Ήρθε η παρτίδα σου: <b>${NAME(came[0])}</b>`:`Ήρθαν οι παρτίδες σου από ${came.length} παιχνίδια`);else if(loud)flash('Όλα σώθηκαν.')}
   catch(e){note=e.message==='full'?'Δεν χωράει άλλο σε αυτή τη συσκευή.':/permission/i.test(e.message+e.code)?'Η βάση δεν δέχτηκε την αποθήκευση.':'Δεν υπάρχει σύνδεση τώρα. Οι παρτίδες σου μένουν εδώ και θα σωθούν μετά.';if(loud)flash(note)}
-  finally{db.goOffline();run=null;btn_();show()}})();return run}
+  finally{run=null;rest();btn_();show()}if(self.FIL&&FIL.on()&&me)own(FIL.pull).catch(()=>{})})();return run}
 /* ---- δύο διαφορετικές παρτίδες: διαλέγει ο παίκτης ---- */
 const when=t=>new Date(t).toLocaleString('el-GR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',hour12:false});
 const choose=(id,r)=>new Promise(ok=>{open_('Ποια κρατάμε;',`<div class="pcl"><p class="lead">Έχεις δύο διαφορετικές παρτίδες στο <b>${NAME(id)}</b>.</p><button class="op" data-k="here"><b>Αυτή τη συσκευή</b><span>${H(pr(id)||'Χωρίς περιγραφή')}</span></button><button class="op" data-k="there"><b>Το προφίλ σου</b><span>${H(r.p||'Χωρίς περιγραφή')}</span><small>Σώθηκε ${when(r.t)}</small></button><p class="tip">Η άλλη φεύγει. Αν δεν είσαι σίγουρος, κλείσε το παράθυρο και θα σε ξαναρωτήσω.</p></div>`);
@@ -56,17 +58,17 @@ const G='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45
 let up=0;const btn_=()=>{if(D)drawBar()};
 const name=()=>{const L=J('seira-cloud',{});return CLOUD&&J('seira-cloud-on',0)?L.n||'Το προφίλ σου':''};
 /* επισκέπτης χωρίς προφίλ: μόνο για γνώμη και ψήφο */
-async function guest(f){await load();if(!au.currentUser)await slow(au.signInAnonymously());db.goOnline();try{return await slow(f(db,au.currentUser.uid))}finally{if(!run)db.goOffline()}}
+async function guest(f){await load();if(!au.currentUser)await slow(au.signInAnonymously());db.goOnline();try{return await slow(f(db,au.currentUser.uid))}finally{rest()}}
 function show(){if(up&&$('dlg').open&&$('pfb'))body()}
 function body(){const b=$('pfb');if(!b)return;
   if(!me){b.innerHTML=`<p class="lead">Συνδέσου και οι παρτίδες σου θα σε βρίσκουν σε κάθε κινητό και υπολογιστή.</p><button class="ggl" id="gg" ${au?'':'disabled'}>${G}Συνέχεια με Google</button><p class="note" id="pn" role="status">${H(note)}</p><p class="tip">Δεν είναι υποχρεωτικό. Χωρίς προφίλ παίζεις όπως πάντα.</p><p class="tip">Κρατάω μόνο το όνομα που θα διαλέξεις, το πιόνι, τα τρόπαια και τις παρτίδες σου. Τα σβήνεις όποτε θέλεις.</p>`;$('gg').onclick=enter;return}
   const L=base(),n=Object.keys(L.g).filter(k=>L.g[k].h&&SV[k]);const a=document.activeElement;if(a&&a.id==='pfn')return void($('pst').textContent=note);
   b.innerHTML=`<div class="pfh"><i>${pawnSvg()}</i><label>Το όνομά σου<input id="pfn" maxlength="18" autocomplete="off" value="${H(L.n||'')}"></label></div><p class="note" id="pst" role="status">${H(note)}</p>${n.length?`<p class="tip"><b>Κρατάω τις παρτίδες σου από:</b></p><div class="pfg">${n.map(k=>`<img src="${ICO(k)}" alt="${H(NAME(k))}">`).join('')}</div>`:''}<button class="ggl y" id="ps" ${run?'disabled':''}>Σώσε τώρα</button><p class="tip">Σώζονται μόνες τους κάθε φορά που γυρίζεις σε αυτή τη σελίδα.</p><div class="pfe"><button class="lnk" id="po">Αποσύνδεση</button><button class="lnk" id="px">Σβήσε το προφίλ μου</button></div>`;
   $('pfn').onchange=e=>{const v=e.target.value.trim();if(!v)return;const L=base();L.n=L.nn=v;JS('seira-cloud',L);e.target.blur();btn_();sync()};$('ps').onclick=()=>sync(1);
-  $('po').onclick=async()=>{await sync();await au.signOut();JS('seira-cloud-on',0);note='Αποσυνδέθηκες. Οι παρτίδες μένουν και σε αυτή τη συσκευή.';body();btn_()};
-  $('px').onclick=()=>{b.innerHTML=`<p class="lead">Να σβήσω το προφίλ σου; Φεύγουν από το διαδίκτυο το όνομα και όλες οι παρτίδες που κράτησα, και δεν γυρνάνε. Όσα έχεις σε αυτή τη συσκευή μένουν.</p><button class="ggl y" id="p1">Όχι, άσ’ το</button><button class="lnk dk" id="p2">Ναι, σβήσ’ το</button>`;$('p1').onclick=body;$('p2').onclick=async()=>{try{db.goOnline();await slow(at().remove());db.goOffline();try{await me.delete()}catch(e){await au.signOut()}localStorage.removeItem('seira-cloud');JS('seira-cloud-on',0);note='Το προφίλ σβήστηκε.'}catch(e){db.goOffline();note='Δεν έγινε. Δες αν έχεις ίντερνετ και ξαναπροσπάθησε.'}body();btn_()}}}
-async function enter(){note='';try{const P=new firebase.auth.GoogleAuthProvider();P.setCustomParameters({prompt:'select_account'});const r=await au.signInWithPopup(P);me=r.user;JS('seira-cloud-on',1);body();btn_();sync()}
+  $('po').onclick=async()=>{await sync();await au.signOut();if(self.FIL)FIL.out();JS('seira-cloud-on',0);note='Αποσυνδέθηκες. Οι παρτίδες μένουν και σε αυτή τη συσκευή.';body();btn_()};
+  $('px').onclick=()=>{b.innerHTML=`<p class="lead">Να σβήσω το προφίλ σου; Φεύγουν από το διαδίκτυο το όνομα και όλες οι παρτίδες που κράτησα, και δεν γυρνάνε. Όσα έχεις σε αυτή τη συσκευή μένουν.</p><button class="ggl y" id="p1">Όχι, άσ’ το</button><button class="lnk dk" id="p2">Ναι, σβήσ’ το</button>`;$('p1').onclick=body;$('p2').onclick=async()=>{try{db.goOnline();if(self.FIL)await slow(FIL.wipe(db,me.uid));await slow(at().remove());db.goOffline();try{await me.delete()}catch(e){await au.signOut()}localStorage.removeItem('seira-cloud');JS('seira-cloud-on',0);note='Το προφίλ σβήστηκε.'}catch(e){db.goOffline();note='Δεν έγινε. Δες αν έχεις ίντερνετ και ξαναπροσπάθησε.'}body();btn_()}}}
+async function enter(){note='';try{const P=new firebase.auth.GoogleAuthProvider();P.setCustomParameters({prompt:'select_account'});const r=await au.signInWithPopup(P);me=r.user;JS('seira-cloud-on',1);body();btn_();const y=sync();if(self.FIL&&FIL.on()&&J('seira-fin'))y.then(()=>FIL.ask())}
   catch(e){const c=e.code||'';note=/closed|cancelled/.test(c)?'Το παράθυρο έκλεισε πριν τελειώσεις.':/blocked/.test(c)?'Ο browser έκλεισε το παράθυρο της Google. Επίτρεψέ το και ξαναπάτα.':/unauthorized-domain/.test(c)?'Λείπει μια ρύθμιση στο Firebase: η διεύθυνση της σελίδας.':/network/.test(c)?'Δεν υπάρχει ίντερνετ.':'Δεν έγινε η σύνδεση. Αν άνοιξες τη σελίδα από Messenger, Instagram ή Viber, άνοιξέ τη στο Safari ή στο Chrome.';body()}}
 function open(){up=1;open_('Το προφίλ σου','<div id="pfb" class="pfb"></div>');body();load().then(body).catch(()=>{note='Δεν υπάρχει ίντερνετ τώρα.';body()})}
 function start(){btn_();if(!CLOUD)return;$('me').onclick=()=>name()?menu():open();const go=()=>{if(J('seira-cloud-on',0)&&!document.hidden&&Date.now()-last>15000)load().then(()=>sync()).catch(()=>{})};go();document.addEventListener('visibilitychange',go);addEventListener('pageshow',e=>{if(e.persisted){last=0;go()}})}
-return{start,sync,SV,name,guest,G,on:!!CLOUD,open:()=>{open();back_()}}})();
+return{start,sync,own,SV,name,guest,G,on:!!CLOUD,open:()=>{open();back_()}}})();

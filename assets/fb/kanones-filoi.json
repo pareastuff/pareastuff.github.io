@@ -1,0 +1,20 @@
+{
+ "fc": {"$c": {
+  ".read": "auth!=null",
+  ".write": "auth!=null&&((!data.exists()&&newData.val()===auth.uid)||(data.val()===auth.uid&&!newData.exists()))",
+  ".validate": "$c.length===8"}},
+ "fr": {"$a": {
+  ".read": "auth!=null&&auth.uid===$a",
+  "$b": {".write": "auth!=null&&(auth.uid===$a||auth.uid===$b)&&$a!==$b&&(!newData.exists()||(newData.isString()&&root.child('fc/'+newData.val()).val()===(auth.uid===$a?$b:$a)))"}}},
+ "fp": {"$a": {
+  ".read": "auth!=null&&(auth.uid===$a||root.child('fr/'+$a+'/'+auth.uid).exists())",
+  ".write": "auth!=null&&auth.uid===$a",
+  ".validate": "newData.child('j').isString()&&newData.child('j').val().length<4000&&newData.child('t').isNumber()"}},
+ "fq": {"$a": {
+  ".read": "auth!=null&&auth.uid===$a",
+  ".write": "auth!=null&&auth.uid===$a&&!newData.exists()",
+  "$q": {
+   ".read": "auth!=null&&data.child('f').val()===auth.uid",
+   ".write": "auth!=null&&((!data.exists()&&newData.child('f').val()===auth.uid&&root.child('fr/'+$a+'/'+auth.uid).exists())||(auth.uid===$a&&data.exists()&&newData.child('f').val()===data.child('f').val()&&newData.child('k').val()===data.child('k').val()&&newData.child('t').val()===data.child('t').val())||(data.child('f').val()===auth.uid&&!newData.exists()))",
+   ".validate": "newData.child('k').isString()&&newData.child('k').val().length<16&&newData.child('t').isNumber()"}}}
+}
