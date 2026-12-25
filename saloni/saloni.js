@@ -56,7 +56,7 @@ const LGS=c=>c.g?'logo/'+c.g+'.svg':'../giatinparea/icon-512.png';addEventListen
 function pick(i,q){const hl=window.SALONI_LEAD;window.SALONI_LEAD=null;shut();window.SALONI_LEAD=hl;sel=i;mark();const c=CH[i],B=big(),p=B?c.d:c.m,R=$('room');let n=q;if(n==null)do n=Math.floor(Math.random()*c.say.length);while(n===last[i]);last[i]=n;if(window.SALONI_LEAD)SALONI_LEAD.pick(c.id,n);
  const s=document.createElement('div');s.className='say';s.setAttribute('role','status');s.textContent=c.say[n];R.append(s);
  const x=OX+p[0]*S,l=Math.max(s.offsetWidth/2+8,Math.min(R.clientWidth-s.offsetWidth/2-8,x));s.style.left=l+'px';s.style.setProperty('--tx',Math.max(26,Math.min(s.offsetWidth-34,x-l+s.offsetWidth/2))+'px');
- s.style.top=Math.max(s.offsetHeight+(B?84:8),OY+(p[1]-(c.h+(c.seat?45:22))*p[2])*S)+'px';
+ s.style.top=Math.max(s.offsetHeight+(SCN&&l-s.offsetWidth/2<innerHeight*.55?innerHeight*.32:B?84:8),OY+(p[1]-(c.h+(c.seat?45:22))*p[2])*S)+'px';
  if(SCN)return;
  const d=document.createElement('div');d.id='card';d.setAttribute('role','dialog');d.setAttribute('aria-label',c.game);d.innerHTML=`<button class="cl" aria-label="Κλείσιμο">✕</button><img class="lg" src="${LGS(c)}" alt=""><h2>${c.game}</h2><p class="wh">${c.who}</p><p>${c.txt}</p><div class="r"><span class="pl">${c.pl}</span><button class="go">Πάμε!</button></div>`;
  if(B&&p[0]>W*.6)d.className='lf';document.body.append(d);d.querySelector('.cl').onclick=()=>shut(1);d.querySelector('.go').onclick=()=>window.SALONI_ASK?SALONI_ASK.play(c,()=>go(c)):go(c);d.querySelector('.go').focus({preventScroll:true});
@@ -69,7 +69,7 @@ function alert_(t){const o=$('off');o.className='on';o.innerHTML='<b>'+t+'</b>';
 if(DEMO)$('home').onclick=e=>{e.preventDefault();shut();SALONI_DEMO.home()};$('join').onclick=()=>window.SALONI_ASK?SALONI_ASK.code():tvgo('p')();$('big').onclick=tvgo('tv');$('how').onclick=()=>$('dl').showModal();$('dl').querySelector('.cl').onclick=()=>$('dl').close();$('dl').onclick=e=>{if(e.target===$('dl'))$('dl').close()};
 let B0=big();addEventListener('resize',()=>{if(big()!==B0){B0=big();draw()}else place()});draw();addEventListener('load',place);window.SALONI={pick,shut,draw,CH,TV,NM,
  /* η μεγάλη οθόνη: κωδικός μέσα στη ζωγραφισμένη τηλεόραση, ποιος διαλέγει και τι κοιτάει */
- scene(o){const k=o.code+o.qr.length;if(k!==this._k){this._k=k;screen=o.qr.replace('<svg ','<svg x="-130" y="-122" width="184" height="184" ')+`<text x="-37" y="108" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="50" letter-spacing="5" fill="#1d1033">${o.code}</text>`;sel=null;draw()}
+ scene(o){const k=o.code+o.qr.length;if(o.qr&&k!==this._k){this._k=k;screen=o.qr.replace('<svg ','<svg x="-130" y="-122" width="184" height="184" ')+`<text x="-37" y="108" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="50" letter-spacing="5" fill="#1d1033">${o.code}</text>`;sel=null;draw()}
   const i=CH.findIndex(c=>c.id===o.sel);if(i<0){if(sel!=null)shut()}else if(sel!==i||last[i]!==o.say)pick(i,o.say==null?0:o.say);
   $('scT').textContent=o.txt;const L=$('scP');const h=o.L.map(p=>'<div><img alt="" src="'+p.src+'"><b></b></div>').join('');if(L._h!==h+o.L.map(p=>p.n).join()){L._h=h+o.L.map(p=>p.n).join();L.innerHTML=h;o.L.forEach((p,j)=>L.children[j].lastChild.textContent=p.n);L.className=o.L.length>8?'m':''}
   const f=$('off');if(!!o.go!==(f.className==='on')){f.className=o.go?'on':'';f.innerHTML=o.go?'<b></b>':'';if(o.go)f.firstChild.textContent=o.go}}};

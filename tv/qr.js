@@ -2295,4 +2295,4 @@ var qrcode = function() {
 }(function () {
     return qrcode;
 }));
-;function tvQR(t){const q=qrcode(0,"M");q.addData(t);q.make();const n=q.getModuleCount();let d="";for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+="M"+(x+2)+" "+(y+2)+"h1v1h-1z";return `<svg viewBox="0 0 ${n+4} ${n+4}" shape-rendering="crispEdges" role="img" aria-label="Κωδικός QR"><path d="M0 0h${n+4}v${n+4}h-${n+4}z" fill="#fff"/><path d="${d}" fill="#1d1033"/></svg>`}
+;function tvQR(t){let q=qrcode(0,"L");q.addData(t);q.make();const n=q.getModuleCount();let d="";for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+="M"+(x+2)+" "+(y+2)+"h1v1h-1z";return `<svg viewBox="0 0 ${n+4} ${n+4}" shape-rendering="crispEdges" role="img" aria-label="Κωδικός QR"><path d="M0 0h${n+4}v${n+4}h-${n+4}z" fill="#fff"/><path d="${d}" fill="#1d1033"/></svg>`}

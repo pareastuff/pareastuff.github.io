@@ -9,7 +9,7 @@ async function start(){if(db)return uid;
   if(!firebase.apps||!firebase.apps.length)firebase.initializeApp(CLOUD);
   const au=firebase.auth();await new Promise(r=>{const f=au.onAuthStateChanged(u=>{f&&f();r(u)})});
   if(!au.currentUser)await au.signInAnonymously();
-  uid=au.currentUser.uid;db=firebase.database();db.goOnline();db.ref('.info/serverTimeOffset').on('value',s=>off=s.val()||0);return uid}
+  uid=au.currentUser.uid;db=firebase.database();db.goOnline();conn();db.ref('.info/serverTimeOffset').on('value',s=>off=s.val()||0);return uid}
 const AB='ΑΒΓΔΕΖΗΘΚΛΜΝΞΠΡΣΤΦΧΨΩ',LA='ABGDEZHQKLMNJPRSTFXYW';
 /* ο κωδικός: 5 αριθμοί */
 const code=()=>String(10000+crypto.getRandomValues(new Uint32Array(1))[0]%90000);
@@ -27,7 +27,18 @@ class Out{ /* βάση + διαφορά */
     this.b=s;this.bv=this.v;this.r.set({b:s,bv:this.bv,d:null}).catch(()=>{});return true}
   reset(){this.b=null;this.last=null}}
 const watch=(ref,f)=>{let last='';const h=s=>{const x=s.val();if(!x||x.b==null)return f(null);let t=x.b;if(x.d&&x.d.b===x.bv)t=join(x.b,x.d);if(t===last)return;last=t;try{f(JSON.parse(t))}catch(e){}};ref.on('value',h);return()=>ref.off('value',h)};
-return{start,code,show,read,norm,Out,watch,ref:p=>db.ref(p),uid:()=>uid,now:()=>Date.now()+off,get db(){return db}}})();
+/* όποιος έλειψε για λίγο (μήνυμα, κλειδωμένη οθόνη, άλλη σελίδα) κρατάει τη θέση του. on: 1 = εδώ, ώρα = πότε χάθηκε */
+const KEEP=20*6e4,here=p=>!!p&&(p.on===1||p.on>1&&Date.now()+off-p.on<KEEP),ago=p=>p&&p.on>1?Math.max(1,Date.now()+off-p.on):0;
+const bye=r=>r.onDisconnect().set(firebase.database.ServerValue.TIMESTAMP);
+const mark=(c,u)=>{try{if(c){localStorage.setItem('tv-in',c);localStorage.setItem('tv-in-t',Date.now())}else{localStorage.removeItem('tv-in');localStorage.removeItem('tv-in-t')}if(u!==undefined)u?localStorage.setItem('tv-lead',JSON.stringify({c,u})):localStorage.removeItem('tv-lead')}catch(e){}};
+/* γύρισε στη σελίδα: ξανασυνδέεται αμέσως, χωρίς να περιμένει */
+let hid=0,up=1;const conn=()=>db.ref('.info/connected').on('value',s=>up=s.val());
+document.addEventListener('visibilitychange',()=>{if(document.hidden){hid=Date.now();return}if(!db||Date.now()-hid<8000)return;setTimeout(()=>{if(!up||Date.now()-hid>45000){db.goOffline();db.goOnline()}},500)});
+/* «Όλα από ένα κινητό»: το κινητό του αρχηγού έχει όλα τα κουμπιά, οι άλλοι απλώς βλέπουν */
+const one=(c,v)=>{try{if(v===undefined)return localStorage.getItem('tv-one')===c;v?localStorage.setItem('tv-one',c):localStorage.removeItem('tv-one')}catch(e){}return !!v};
+const oneH=`<h3 class="onH">Πώς παίζετε;</h3><div class="onB"><button data-one="0">📱📱 Ο καθένας με το δικό του κινητό</button><button data-one="1">📱 Όλα από αυτό το κινητό</button></div>`,oneW=(root,c,f)=>{const p=()=>root.querySelectorAll('[data-one]').forEach(b=>{const on=(b.dataset.one==='1')===one(c);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});p();root.querySelectorAll('[data-one]').forEach(b=>b.onclick=()=>{one(c,b.dataset.one==='1');p();f&&f()})};
+{const s=document.createElement('style');s.textContent='.onH{margin:14px 0 8px;font-size:19px}.onB{display:grid;gap:9px;margin:0 0 14px}.onB button{display:block;width:100%;min-height:54px;border:4px solid #1d1033!important;border-radius:16px!important;background:#fff!important;color:#1d1033!important;font:800 17px/1.2 system-ui,sans-serif!important;padding:10px 12px!important;text-align:left;box-shadow:none!important;cursor:pointer}.onB button.on{background:#ffd23c!important}.onB button.on::after{content:" ✓"}';document.head.append(s)}
+return{one,oneH,oneW,here,ago,bye,mark,start,code,show,read,norm,Out,watch,ref:p=>db.ref(p),uid:()=>uid,now:()=>Date.now()+off,get db(){return db}}})();
 /* ενημέρωση οθόνης χωρίς τρεμόπαιγμα: αλλάζουν μόνο όσα κομμάτια άλλαξαν */
 function tvMorph(a,b){
   const A=[...a.childNodes],B=[...b.childNodes];let i=0;
