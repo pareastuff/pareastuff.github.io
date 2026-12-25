@@ -11,6 +11,7 @@ const G=(id,a,b)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop 
 /* ---- ρούχα ---- */
 const rep=(s,o)=>{for(const k in o)s=s.split(k).join(o[k]);return s};
 const CLO={
+ voula:{'#ff8226':'#e0b54a','#24203f':'#2d0b1b','#4a4575':'#8e2c48','#5a5385':'#7d3b50','font-size="12.500"':'font-size="9.600"'},
  zizel:{'#e2590f':'#c2185b','#ff8226':'#ff6fa8','#8f2f04':'#7a0d3c','#ffc58c':'#ffc2da','#b23c06':'#9c1149','#ffd2a3':'#ffd9e8','#ff9a2e':'#ff4fa3','#2f7bff':'#ffffff'},
  olga:{'#24203f':'#262b38','#4a4575':'#4d556b','#5a5385':'#4d556b','#7a4be0':'#ff4fd0','#4b2aa8':'#8a1a72','#a37bff':'#ff9be6','#c9b1ff':'#ffd9f6','#ff8226':'#ff4fd0','#d44d0a':'#a81c86','#8d2a63':'#ff4fd0'},
  romaios:{'#24203f':'#c8234a','#4a4575':'#8c0f30','#8b86c4':'#ffb3c4','#ff8226':'#ffc1cf','#2a2150':'#3a1420','#7f78c8':'#8f4a5c','#4a4185':'#6b2c3c'},

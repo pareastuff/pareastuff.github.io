@@ -102,6 +102,7 @@ var L1=[
   R.querySelectorAll('.fcw').forEach(function(e){e.style.width=e.style.height=s+'px';e.style.fontSize=s*.46+'px'});R.querySelectorAll('img').forEach(function(e){e.style.width=e.style.height=s+'px'});R.querySelectorAll('small').forEach(function(e){e.style.fontSize='19px'});R.querySelectorAll('.tb i').forEach(function(e){e.remove()});var b=R.querySelector('.tb b');if(b)b.style.fontSize='44px';put(R,60,88,1160,574,{nw:860,sx:1});
   if(v){if(b)b.style.visibility='hidden';put(v,470,290,340,190,{z:6})}else{var x=q('.trtleft,.tvsub');if(x&&!t&&x.textContent.trim())txt(x,860,14,400,64,{max:30})}}],
 /* 14. Πράκτορες: οι λέξεις παντού */
+['.kdscr .kdbig',function(){H.appendChild(need(q('.kdbig'),'.kdbig'))}],
 ['#agents .aggrid',function(){var B=kids('.agbar'),g=qq('.agc'),co=5,ro=Math.ceil(g.length/co),SB={nw:130,c:'agbar',sx:1,st:'display:grid;place-items:center;font-size:22px;line-height:1;padding:0;transform:none'},c=q('.agcl'),r=q('.ovres'),sm=[];var a=q('.agbar .r'),b=q('.agbar .b');if(a)put(a,20,10,260,86,SB);if(b)put(b,1000,10,260,86,SB);
   if(r)txt(r,300,8,680,90,{max:40,st:'padding:6px 20px;border-radius:14px'});else if(c)txt(c,300,6,680,92,{max:46});else if(q('.ovqtop'))put('.ovqtop',300,18,680,70,{nw:260});
   var ch=(556-8*(ro-1))/ro;g.forEach(function(e,i){var n=e.textContent.trim().length;e.style.fontSize=(n>9?13.5:n>8?14.5:n>7?16:18)+'px';put(e,20+(i%co)*250,106+Math.floor(i/co)*(ch+8),240,ch,{nw:150,c:'aggrid',sx:1})})}],
@@ -233,7 +234,7 @@ function txt2(e,x,y,w,h){put(e,x,y,w,h,{max:3.2})}
 /* χρώμα γραμμάτων πάνω στο φόντο της σελίδας */
 function onbg(){return document.body.classList.contains('lt')?'#22102e':'#fff'}
 /* ---------- */
-var TM=/^(ft0|ft1|qt|qr|wlClk|wlArc|ovT|chT|brT|tvlT|tvlCT|lsbT|trtT|pzT|bcT|bbT|svT|agT|ntt|tvtST|tvwFT|bt)$/,FR={},lastK='',lastOn=false;
+var TM=/^(ft0|ft1|qt|qr|wlClk|wlArc|ovT|chT|brT|tvlT|tvlCT|lsbT|trtT|pzT|bcT|bbT|svT|agT|ntt|tvtST|tvwFT|bt|kdT)$/,FR={},lastK='',lastOn=false;
 function key(h){return h.replace(/<([a-z]+)([^>]*\bid="([A-Za-z0-9]+)"[^>]*)>([^<]*)/g,function(m,t,a,id){return TM.test(id)?'<'+t+'#'+id+'>':m}).replace(/tvcv:[a-z0-9]+/g,'tvcv')}
 /* μόνο το ρολόι άλλαξε: δεν ξαναστήνεται τίποτα */
 function ticks(lay,h){var d=document.createElement('template');d.innerHTML=h;d.content.querySelectorAll('[id]').forEach(function(s){if(!TM.test(s.id))return;var t=lay.querySelector('#'+s.id);if(!t)return;if(!s.children.length&&t.textContent!==s.textContent)t.textContent=s.textContent;var p=s.style&&s.style.getPropertyValue('--p');if(p)t.style.setProperty('--p',p);var o=s.getAttribute('stroke-dashoffset');if(o)t.setAttribute('stroke-dashoffset',o);

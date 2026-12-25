@@ -169,6 +169,15 @@ const page=o=>roots().map(r=>ser(r,o)).join('');
 const cls=()=>document.body.className.replace(/\b(intro|mn)\b/g,'');
 /* ---------- τι βλέπει ο καθένας ---------- */
 const card=(ic,t,s)=>`<div class="tvmsg"><i>${ic}</i><b>${tx(t)}</b>${s?`<span>${tx(s)}</span>`:''}</div>`;
+/* «Η Κηδεία του Θείου»: ο καθένας έχει δική του οθόνη όλη την ώρα. Το παιχνίδι δίνει έτοιμες: kdTV, kdPh(i), kdHost */
+window.KDHAS=i=>has(i);
+const kidEl=(h,i)=>{const d=document.createElement('div'),els=[];d.innerHTML=h;const t=[...d.childNodes].map(n=>ser(n,{act:1,els})).join('');els.forEach(e=>e._kid=1);return{h:t,els,kid:i,m:{k:kdNeed(i)?'pick':'sec'}}};
+function kidBuild(L,me,out,base){const tv={h:'<section class="kdscr"><div class="kdbig">'+kdTV()+'</div></section>'};
+  if(S.kid.st==='cfg'||!S.kid.P){for(const x of L)if(x.u!==uidMe)out[x.u]={m:{k:'wait'}};return fin(base,tv,out,null)}
+  for(const x of L)if(x.u!==uidMe)out[x.u]=x.i<0?{m:{k:'wait'}}:kidEl(kdPh(x.i),x.i);
+  return fin(base,tv,out,{...kidEl(kdHost(me),me),own:1})}
+/* i: από ποιο κινητό ήρθε το πάτημα. Κανείς δεν πατάει για άλλον. Χωρίς i: το κινητό του αρχηγού */
+function kidTap(b,i){if(!b||!b.dataset||b.disabled||!b.dataset.a)return;if(i!=null&&(b.dataset.p==null||+b.dataset.p!==i))return;if(i==null&&tvCommonAct(b.dataset.a))return;kdAct(b.dataset.a,b);kick(1)}
 function build(){const L=live(),me=myI(),out={},pv=par();let R={},tv,cover=null;
   const base={fm:window.FMEM?FMEM.news().slice(-160).map(x=>x[0]+(x[1]?':'+x[1]:'')).join(' '):'',b:cls(),t:$('turn')?$('turn').textContent:'',fl:S.flow||'',sc:window.SHSC?SHSC():'',g:S.phase==='setup'&&$('ov2').classList.contains('show')&&$('htGo')?'how':S.phase};
   if(pv){const A=pv.who,dn=A.filter(pv.isDone);if(dn.length===A.length){setTimeout(()=>{pv.end();TVV=null;VT.key='';kick()},0);return null}
@@ -181,6 +190,7 @@ function build(){const L=live(),me=myI(),out={},pv=par();let R={},tv,cover=null;
     cover=ci>=0?{...snap(ci),par:ci,for:ci!==me?ci:-1}:{m:{k:'done',n:dn.length,of:A.length}};
     if(ci>=0&&ci!==me&&VT.ask!==ci)cover={ask:ci};
     hold(()=>{PGRND_()});return fin(base,tv,out,cover)}
+  if(S.phase==='kid'&&S.kid&&!$('ov2').classList.contains('show'))return kidBuild(L,me,out,base);
   R=route();const p=(R.p||[]).filter(i=>i>=0),ok=p.filter(has),sg=S.phase+'|'+p.join()+'|'+(R.sec?1:0)+'|'+(R.judge?1:0);
   const nat=take===sg; if(take&&!/^\d+$/.test(take)&&!nat)take='';
   if(R.sec&&!ok.length)tv=R.full?{h:page({hide:R.hide})}:{h:'',m:{k:'hand',t:R.tv,who:p.map(nm_),here:1}};
@@ -218,7 +228,7 @@ const pinf=(p,i)=>{const o={n:p.n,on:has(i)?1:0};try{const d=S.phase==='ntm'&&dr
 function fin(base,tv,out,cover){for(const x of live()){if(x.i>=0)continue;const f=whoFree(x.u);if(!f)continue;if(x.u===uidMe)cover={who_:1,h:whoH(f,1),els:[]};else out[x.u]={h:whoH(f),m:{k:'pick',key:'who'}}}
   const ps=S.p&&S.phase!=='menu'&&S.phase!=='setup'?S.p.map((p,i)=>pinf(p,i)):live().map(x=>({n:x.n,on:1}));
   stage.send({...base,...tv,p:ps});
-  for(const u in out){const v=out[u];views[u]=views[u]||[];const w={els:v.els||[],par:v.par};let O=outs[u]=outs[u]||new TVNet.Out(room.child('c/'+u));
+  for(const u in out){const v=out[u];views[u]=views[u]||[];const w={els:v.els||[],par:v.par,kid:v.kid};let O=outs[u]=outs[u]||new TVNet.Out(room.child('c/'+u));
     const o={...base,h:v.h||'',m:v.m||null};const prev=views[u][views[u].length-1];const same=O.last&&prev&&O.last===JSON.stringify({...o,v:prev.v});w.v=same?prev.v:(prev?prev.v+1:1);if(same)prev.els=w.els;else{views[u].push(w);if(views[u].length>4)views[u].shift();O.send({...o,v:w.v})}}
   for(const u in outs)if(!out[u]){outs[u].reset();delete outs[u];delete views[u]}
   paintCover(cover)}
@@ -237,6 +247,7 @@ function doOn(e,a){if(!e)return;if(a.k==='dn'||a.k==='up'){e.dispatchEvent(new P
 const seen={};
 function run(u,a){if(a.k==='mem'){if(window.FMEM)FMEM.merge(a.x);return}if(a.k==='poll'&&a.key==='who'){whoIn(u,a.x);return}if(a.k==='poll'){const x=live().find(x=>x.u===u);if(x&&x.i>=0)pollIn(x.i,a.x,a.key);return}const L=views[u];if(!L)return;const w=L.find(x=>x.v===a.v)||null;if(!w)return;if(a.id&&seen[u]===a.id)return;seen[u]=a.id;
   const fl=a.f||{};
+  if(w.kid!=null){kidTap(w.els[a.n],w.kid);return}
   if(w.par!=null){runPar(w.par,w.els[a.n],a,Object.entries(fl).map(([n,v])=>[w.els[n],v]));return}
   const cur_=L[L.length-1],ok=e=>e&&cur_.els.some(x=>x===e||e.contains&&x&&JSON.stringify(sig(x))===JSON.stringify(sig(e)));
   let e=w.els[a.n];if(e&&!e.isConnected){const s=sig(e);e=cur_.els.find(x=>x.isConnected&&JSON.stringify(sig(x))===JSON.stringify(s))}
@@ -265,7 +276,7 @@ const cHold=k=>e=>{const h=e.target.closest('.trthold,[data-id=agPeek]');if(!h)r
 CV.addEventListener('pointerdown',cHold('dn'));['pointerup','pointercancel','pointerleave'].forEach(t=>CV.addEventListener(t,cHold('up'),true));CV.addEventListener('contextmenu',e=>e.preventDefault());
 CV.addEventListener('click',e=>{const wq=e.target.closest('[data-poll]');if(wq){whoIn(uidMe,wq.dataset.poll);return}const t=e.target.closest('[data-t]');if(t){if(t.dataset.t==='ask')VT.ask=+t.dataset.i;else take=cSg;kick(1);return}const b=e.target.closest('[data-tvn]');if(!b||/^(INPUT|TEXTAREA)$/.test(b.tagName)&&b.type!=='checkbox')return;e.preventDefault();e.stopPropagation();
   const fl=[...CV.querySelectorAll('input[data-tvn],textarea[data-tvn]')].filter(x=>x.dataset.me).map(x=>[cEls[+x.dataset.tvn],x.type==='checkbox'?x.checked:x.value]);CV.querySelectorAll('[data-me]').forEach(x=>delete x.dataset.me);
-  const el=cEls[+b.dataset.tvn];if(cPar!=null){const i=cPar;runPar(i,el,{k:'ck'},fl);if(par()&&par().isDone(i))VT.ask=null;return}
+  const el=cEls[+b.dataset.tvn];if(el&&el._kid){kidTap(el);return}if(cPar!=null){const i=cPar;runPar(i,el,{k:'ck'},fl);if(par()&&par().isDone(i))VT.ask=null;return}
   if(el){fl.forEach(([x,v])=>x&&x.isConnected&&put(x,v));doOn(el.isConnected?el:null,{k:'ck'});kick(1)}});
 let barN=0;const bar=()=>{const h=$('sndBtn'),up=vis(h)&&getComputedStyle(h).visibility!=='hidden';const t=up?'📺':'📺 '+TVNet.show(CODE)+' · '+barN;if(up!==(BAR.parentNode===h.parentNode)){if(up)h.before(BAR);else document.body.append(BAR);BAR.classList.toggle('in',up)}if(BAR.textContent!==t)BAR.textContent=t};
 /* ---------- ρυθμός ---------- */
@@ -290,6 +301,7 @@ const PHN={classic:'Στη σειρά σου διαλέγεις κάρτα απ�
  lsb:'Όσοι δεν είναι στη σκηνή ψηφίζουν τον νικητή από το κινητό τους. Το τραγούδι το ανοίγει ο αρχηγός.',
  us:'Γράφεις κρυφά τις απαντήσεις σου στο κινητό. Μετά μαντεύεις τι είπαν οι άλλοι.',ovs:'Όταν παίζεις εσύ, απαντάς και διαλέγεις βοήθειες από το κινητό σου.',
  brn:'Ο γρίφος βγαίνει στην τηλεόραση. Απαντάς από το κινητό σου πριν τελειώσει ο χρόνος.',
+ kid:'Στο κινητό σου έχεις ρόλο, μυστικό, στόχο και στοιχεία. Από εκεί ανταλλάσσεις και ψηφίζεις. Μη δείξεις σε κανέναν την οθόνη σου.',
  agents:'Αν είσαι αρχηγός, βλέπεις κρυφά ποιες λέξεις είναι δικές σας. Αν δεν είσαι, εκεί πατάς τις λέξεις που διάλεξε η ομάδα σου.',
  chase:'Με το ρολόι απαντάς δυνατά και ένας άλλος κρίνει. Στο κυνηγητό διαλέγεις απάντηση από το κινητό σου.',
  ppz:'Τη λέξη τη βλέπεις μόνο εσύ. Ζωγραφίζεις με το δάχτυλο στο κινητό σου και το σχέδιο βγαίνει στην τηλεόραση.',

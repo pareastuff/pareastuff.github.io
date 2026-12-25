@@ -45,7 +45,7 @@ const SEA=(()=>{const d=new Date,m=d.getMonth()+1;return m===12||m===1&&d.getDat
 const pawns=(L,lead,sz,lab)=>`<div class="pws">${L.map((x,i)=>`<div class="pw1" data-u="${H(x.u||i)}"><div class="pwi" style="width:${sz}px">${x.n===lead?CRN:''}<img alt="" src="${H(pSrc(x.w,i))}"></div><b style="font-size:${lab}px">${H(x.n)}</b></div>`).join('')}</div>`;
 let seenP={};
 /* όσο ο αρχηγός διαλέγει, η μεγάλη οθόνη δείχνει το σαλόνι (η ίδια σελίδα, σε πλαίσιο) */
-let salSt=null;const CHG={ntm:'zizel',agents:'twins',bb:'olga',bach:'romaios',sv:'babis',trt:'alfa',drag:'vasilo'};
+let salSt=null;const CHG={ntm:'zizel',agents:'twins',bb:'olga',bach:'romaios',sv:'babis',trt:'alfa',drag:'vasilo',kid:'voula'};
 const salPush=()=>{const e=document.getElementById('salF');if(e&&salSt)try{e.contentWindow.SALONI.scene(salSt)}catch(x){}};addEventListener('message',e=>{if(e.data==='saloni')salPush()});
 function saloni(L,lead,sal){if(sal&&sal.g==='setup'&&TVSH.has(sal.fl)&&poster(L,lead,sal))return;TVSH.off();body('tvp ptv wlc nvy slo');A._s=0;A._w='';const g=sal&&sal.g,c=g==='saloni'?sal.c:g==='menu'?'paris':g==='setup'?CHG[sal.fl]||'paris':'';
   salSt={code,qr:tvQR(location.origin+location.pathname.replace(/index\.html$/,'')+'#'+code),sel:c||'',say:g==='saloni'&&sal.q!=null?sal.q:c?0:null,go:g==='saloni'?sal.go:'',txt:g==='setup'?lead+' ετοιμάζει το παιχνίδι':g==='menu'?lead+' διαλέγει από το «Για την Παρέα»':lead+' διαλέγει παιχνίδι',L:L.map((x,i)=>({n:x.n,src:pSrc(x.w,i)}))};
