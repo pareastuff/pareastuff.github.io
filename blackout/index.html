@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8"><script src="/assets/share.js"></script><script src="/assets/ixos.js"></script><style>*{touch-action:manipulation}</style><script>/* διπλό πάτημα: όχι ζουμ */document.addEventListener("dblclick",function(e){e.preventDefault()},{passive:false});/* το δεύτερο γρήγορο πάτημα από την προηγούμενη σελίδα δεν μετράει, και η επιστροφή στο μενού δεν αφήνει το παιχνίδι πίσω της */(function(){var t=performance.now()+500;addEventListener("pageshow",function(){t=performance.now()+500});document.addEventListener("click",function(e){if(e.isTrusted&&performance.now()<t){e.preventDefault();e.stopPropagation()}},true);document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a&&!e.defaultPrevented&&a.origin===location.origin&&a.pathname==="/"){e.preventDefault();location.replace(a.href)}})})()</script>
+<title>Μπλακάουτ</title>
+<meta name="claude:search" content="Μπλακάουτ, ελληνικό παιχνίδι έντασης για έναν. Σβήνει η Αθήνα και γυρίζεις σπίτι με τα πόδια ενώ σε ψάχνει ένα βαν. Φωτίζεις με το δάχτυλο, κρύβεσαι και κρατάς την αναπνοή σου. Σκούρο μπλε, κίτρινο φως. Stealth game, δοκιμή μίας στάσης.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#060913">
+<meta name="description" content="Σβήνει όλη η Αθήνα. Είδες κάτι που δεν έπρεπε, και τώρα σε ψάχνουν. Γύρνα σπίτι πριν ξημερώσει.">
+<meta property="og:type" content="website"><meta name="twitter:card" content="summary"><meta property="og:title" content="Μπλακάουτ">
+<meta property="og:description" content="Σβήνει όλη η Αθήνα. Είδες κάτι που δεν έπρεπε, και τώρα σε ψάχνουν.">
+<meta property="og:image" content="https://pareastuff.gr/blackout/icon-512.png">
+<meta property="og:url" content="https://pareastuff.gr/blackout/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Μπλακάουτ">
+<style>
+@font-face{font-family:Sofia;font-weight:400;src:url(fonts/sofia-greek-400.woff2);unicode-range:U+370-3FF}
+@font-face{font-family:Sofia;font-weight:400;src:url(fonts/sofia-latin-400.woff2);unicode-range:U+0-2FF,U+2000-22FF}
+@font-face{font-family:Sofia;font-weight:600;src:url(fonts/sofia-greek-600.woff2);unicode-range:U+370-3FF}
+@font-face{font-family:Sofia;font-weight:600;src:url(fonts/sofia-latin-600.woff2);unicode-range:U+0-2FF,U+2000-22FF}
+@font-face{font-family:Sofia;font-weight:800;src:url(fonts/sofia-greek-800.woff2);unicode-range:U+370-3FF}
+@font-face{font-family:Sofia;font-weight:800;src:url(fonts/sofia-latin-800.woff2);unicode-range:U+0-2FF,U+2000-22FF}
+@font-face{font-family:SofiaX;font-weight:900;src:url(fonts/sofiax-greek-900.woff2);unicode-range:U+370-3FF}
+@font-face{font-family:SofiaX;font-weight:900;src:url(fonts/sofiax-latin-900.woff2);unicode-range:U+0-2FF,U+2000-22FF}
+/* κίτρινο: μόνο το φως σου. κόκκινο: μόνο το βαν. */
+:root{--bg:#060913;--ink:#eef1fb;--soft:#b9c3e4;--line:#6572a6;--panel:#0f1530;--light:#ffd76a;--van:#ff5a50}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:400 18px/1.35 Sofia,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
+button{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+.no{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.main{height:58px;border:0;border-radius:4px;background:var(--light);color:#0b0e1a;font-weight:800;font-size:21px;width:100%}
+.sec{min-height:48px;border:2px solid var(--line);border-radius:4px;background:transparent;font-weight:600;font-size:17px;width:100%;padding:8px 12px}
+.txt{min-height:44px;border:0;background:transparent;color:#dfe5fb;font-weight:600;font-size:17px;width:100%}
+.two.eq{display:grid;grid-template-columns:1fr 1fr}a.txt{display:grid;place-items:center;text-decoration:none;text-align:center}
+
+/* αρχική */
+#home{position:fixed;inset:0;max-width:540px;margin:auto;overflow:hidden;touch-action:none}
+#home>svg{position:absolute;inset:0;width:100%;height:100%}
+#home header{position:relative;display:flex;align-items:flex-start;padding:14px;z-index:2}
+#home .allg{display:block;width:50px;height:50px;border:3px solid #1d1033;border-radius:15px;overflow:hidden;background:#2c2a78}
+#home .allg img{width:100%;height:100%;display:block}
+#home h1{position:absolute;left:20px;top:72px;margin:0;font:900 min(146px,37vw,20vh)/.82 SofiaX,Impact,sans-serif;letter-spacing:-1px;pointer-events:none}
+#home h1 span{display:block;color:#ffd76a}
+#home h1 span+span{color:#0b1022;-webkit-text-stroke:4px #6572a6;paint-order:stroke fill}
+#home .dn{position:absolute;left:0;right:0;bottom:0;padding:44px 20px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:9px;background:linear-gradient(transparent,#04060d 44px)}
+#home p{margin:0 0 4px;font-size:18px;line-height:24px;color:#dfe5fb}
+
+/* παιχνίδι */
+#game{position:fixed;inset:0}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#hud{position:absolute;left:0;right:0;top:0;padding:calc(10px + env(safe-area-inset-top)) 12px 0;display:flex;gap:12px;align-items:center;pointer-events:none;max-width:760px;margin:auto}
+#clk{font:900 38px/1 SofiaX,sans-serif;min-width:62px}
+#mt{flex:1;font-size:15px;font-weight:600;line-height:1.2}
+#mt div{display:flex;justify-content:space-between;gap:8px;margin-bottom:5px}
+#vs.r{color:var(--van)}
+#nb{display:flex;gap:3px}#nb i{flex:1;height:9px;background:#1d2647;border-radius:1px}#nb i.on{background:#cdd6f5}
+#mn{pointer-events:auto;width:48px;height:48px;border:2px solid var(--line);border-radius:4px;background:#0b1022;display:grid;place-items:center;padding:0}
+#cap{position:absolute;top:calc(76px + env(safe-area-inset-top));left:12px;right:12px;text-align:center;pointer-events:none;font-weight:800;font-size:19px;min-height:30px;opacity:0;transition:opacity .2s}
+#cap.on{opacity:1}#cap span{display:inline-block;background:#04060dd9;border:2px solid var(--line);border-radius:4px;padding:5px 12px}
+#cap.l{text-align:left}#cap.rt{text-align:right}#cap.v span{border-color:var(--van);color:#ffb3ad}
+#tip{position:absolute;left:12px;right:12px;top:calc(122px + env(safe-area-inset-top));display:flex;justify-content:center;pointer-events:none}
+#tip span{background:#04060dee;border-radius:4px;padding:9px 14px;max-width:460px;font-size:18px;line-height:1.3;text-align:left}
+#ctl{position:absolute;left:0;right:0;bottom:0;padding:0 12px calc(12px + env(safe-area-inset-bottom));display:grid;grid-template-columns:78px 78px minmax(0,1fr);gap:8px;max-width:760px;margin:auto;pointer-events:none}
+#ctl button{pointer-events:auto;touch-action:none}
+#lamp,#run{height:76px;border:2px solid var(--line);border-radius:4px;background:#0f1530;font-weight:600;font-size:16px;line-height:1.1;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+#run[aria-pressed=true]{background:#33406e;border-color:#cdd6f5}
+#lamp[aria-pressed=true]{background:var(--light);border-color:var(--light);color:#0b0e1a}#lamp[aria-pressed=false] .ry{opacity:0}
+.pulse{animation:pu 1s infinite alternate}@keyframes pu{to{box-shadow:0 0 0 5px #cdd6f5aa}}
+#act{grid-column:1/-1;height:52px;border:2px solid;border-radius:4px;font-size:19px;padding:0 8px}
+#act{background:#eef1fb;color:#0b0e1a;border-color:#eef1fb;font-weight:800}
+#hid{position:relative;height:76px;border:2px solid #2b3354;border-radius:4px;background:#0b1022;color:#98a4cd;font-weight:800;font-size:18px;line-height:1.1;overflow:hidden;padding:0 6px}
+#hid.can{border-color:#cdd6f5;color:#fff;background:#1c2750}#hid.on{background:#33406e}
+#hid u{position:absolute;inset:0;background:#7f8fcb;transform-origin:left;transform:scaleX(0);text-decoration:none}#hid b{position:relative;font-weight:800}
+#red{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(60% 45% at var(--rx,100%) 75%,#ff2b2b66,transparent)}
+
+/* κάρτες */
+#ov{position:fixed;inset:0;background:#04060dfd;display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto;z-index:9}
+#ov>div{width:100%;max-width:440px;margin:auto}
+#ov h2{font:900 min(64px,16vw)/.9 SofiaX,sans-serif;margin:0 0 14px}
+#ov p{margin:0 0 14px;font-size:19px;line-height:1.4}
+#ov .main{background:#eef1fb}
+#ov .st{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+#ov .stk{position:sticky;bottom:-18px;padding:22px 0 18px;margin:0;background:linear-gradient(#04060d00,#04060d 20px)}
+#ov .ch{text-align:left;padding:12px 16px}#ov .ch b{display:block;font-size:20px;font-weight:800}#ov .ch small{font-size:16px;color:var(--soft)}
+#ov label{display:flex;gap:12px;align-items:center;min-height:52px;border-top:1px solid #2b3354;font-weight:600}
+#ov label input{width:24px;height:24px;accent-color:#cdd6f5;margin:0 0 0 auto;flex:none;order:2}
+#ov label small{display:block;font-weight:400;color:var(--soft);font-size:16px}
+#ov ol{list-style:none;margin:0;padding:0}#ov li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center;padding:10px 0;border-top:1px solid #2b3354;font-size:17px;line-height:1.32}#ov li svg{width:84px;height:68px;background:#0b1022;border-radius:4px;display:block}#ov li b{display:block;font-size:19px}
+.two{display:flex;gap:8px}.two button{flex:1}
+#ov .pic{display:block;width:100%;border-radius:4px;margin:0 0 14px}#ov h2.sm{font-size:min(44px,11.500vw)}#ov h3{font-size:19px;margin:20px 0 8px;color:var(--soft)}#ov .q{font-size:21px;font-weight:800;line-height:1.3}#ov .tm{color:var(--soft);font-size:17px;margin:0 0 8px}#ov .st+.tm{margin-top:14px}#nmi{display:block;width:100%;height:54px;border:2px solid var(--line);border-radius:4px;background:#0b1022;color:#fff;font:600 20px Sofia,sans-serif;padding:0 14px}
+#ov dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:8px 14px}#ov dd{margin:0;font-weight:800}
+#intro{position:fixed;inset:0;background:#04060d;display:flex;flex-direction:column;justify-content:flex-end;padding:20px 20px calc(20px + env(safe-area-inset-bottom));z-index:8}
+#intro svg{position:absolute;inset:0;width:100%;height:100%}
+#intro p{position:relative;max-width:520px;width:100%;margin:0 auto 18px;font-size:22px;line-height:1.35;font-weight:600;min-height:120px}
+#intro button{position:relative;max-width:520px;margin:0 auto}
+@media(max-height:600px){#ctl button{height:58px}#act{height:46px}#cap{top:66px}#tip{top:106px}#home p{font-size:16px;line-height:20px}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none;outline:3px solid #cdd6f5}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="home" class="no">
+<svg aria-hidden="true" viewBox="0 0 390 844" preserveAspectRatio="xMidYMax slice" id="hs">
+<defs>
+<radialGradient id="beam"><stop offset="0" stop-color="#fff"/><stop offset=".62" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#ffd76a" stop-opacity=".42"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient>
+<radialGradient id="redg"><stop offset="0" stop-color="#ff2b2b" stop-opacity=".75"/><stop offset="1" stop-color="#ff2b2b" stop-opacity="0"/></radialGradient>
+<mask id="torch" maskUnits="userSpaceOnUse" x="0" y="0" width="390" height="844"><rect width="390" height="844"/><circle class="lt" cx="92" cy="520" r="98" fill="url(#beam)"/></mask>
+<pattern id="wd" width="46" height="52" patternUnits="userSpaceOnUse" y="352"><rect x="11" y="10" width="24" height="27" fill="#0b1021"/><rect x="5" y="39" width="36" height="3" fill="#1b2340"/></pattern>
+<pattern id="wl" width="46" height="52" patternUnits="userSpaceOnUse" y="352"><rect x="11" y="10" width="24" height="27" fill="#4a2f1b"/><path d="M11 14h11M11 18h11M11 22h11M11 26h11M11 30h11M11 34h11" stroke="#8c6236" stroke-width="2"/><rect x="5" y="25" width="36" height="17" fill="none" stroke="#5b3b20" stroke-width="2"/><path d="M11 25v17M17 25v17M23 25v17M29 25v17M35 25v17" stroke="#5b3b20" stroke-width="1.5"/><rect x="3" y="42" width="40" height="4" fill="#fff0c4"/></pattern>
+</defs>
+<rect width="390" height="844" fill="#060913"/>
+<g fill="#dfe6ff"><circle cx="34" cy="48" r="1.2"/><circle cx="92" cy="30" r="1.7"/><circle cx="148" cy="62" r="1"/><circle cx="205" cy="24" r="1.3"/><circle cx="262" cy="52" r="1.8"/><circle cx="318" cy="28" r="1.1"/><circle cx="361" cy="70" r="1.5"/><circle cx="352" cy="196" r="1.4"/><circle cx="370" cy="268" r="1.1"/><circle cx="334" cy="232" r="1.8"/><circle cx="14" cy="176" r="1.3"/><circle cx="312" cy="296" r="1.2"/><circle cx="376" cy="142" r="1"/></g>
+<path d="M100 420 L150 352 L176 338 H232 L262 366 L320 430Z" fill="#0d1428"/>
+<path d="M180 338v-3h48v3zM183 335v-14M190 335v-14M197 335v-14M204 335v-14M211 335v-14M218 335v-14M225 335v-14M179 321h50l-25-9z" fill="#141d38" stroke="#141d38" stroke-width="3"/>
+<g fill="#151c35"><path d="M0 352H142V622H0zM142 404H250V622H142zM250 340H390V622H250z"/><path d="M30 352v-34M20 324h20M23 331h14M330 340v-38M318 308h24M322 316h16M196 404v-22M188 387h16" stroke="#151c35" stroke-width="3"/><rect x="82" y="330" width="34" height="22"/><rect x="270" y="322" width="30" height="18" rx="8"/></g>
+<path d="M0 352H138V570H0zM250 352H390V570H250z" fill="url(#wd)"/><path d="M142 404H246V570H142z" fill="url(#wd)"/>
+<rect y="620" width="390" height="224" fill="#04060d"/>
+<g mask="url(#torch)">
+<path d="M0 352H142V622H0z" fill="#e0a95a"/><path d="M142 404H250V622H142z" fill="#c98a4b"/><path d="M250 340H390V622H250z" fill="#d79c55"/>
+<path d="M30 352v-34M20 324h20M23 331h14M330 340v-38M318 308h24M322 316h16M196 404v-22M188 387h16" stroke="#8c6236" stroke-width="3"/><rect x="82" y="330" width="34" height="22" fill="#b5783b"/><rect x="270" y="322" width="30" height="18" rx="8" fill="#f2d391"/>
+<path d="M0 352H138V570H0zM250 352H390V570H250z" fill="url(#wl)"/><path d="M142 404H246V570H142z" fill="url(#wl)"/>
+<path d="M0 460 Q70 476 142 458" fill="none" stroke="#3b2413" stroke-width="2"/><path d="M16 463l20 3-2 30-20-3zM46 467h26l4 10-6 2v20H48v-20l-6-2zM88 466l12-1 10 33-9 2-6-18-3 19-9-1z" fill="#fff4d2" stroke="#3b2413" stroke-width="2"/>
+<path d="M142 520h108l8 22H134z" fill="#b63f2a"/><path d="M160 520l-4 22M182 520l-2 22M204 520v22M226 520l4 22" stroke="#fff0c4" stroke-width="8"/>
+<rect y="620" width="390" height="224" fill="#6e4a28"/><path d="M0 622H390" stroke="#fff0c4" stroke-width="5"/>
+<g fill="#23150b"><path d="M68 622v-32q0-14 13-14t13 14v32z"/><circle cx="81" cy="566" r="10"/><path d="M70 562q11-14 23 0z" fill="#b63f2a"/></g>
+<rect x="52" y="562" width="13" height="60" fill="#8c6236"/><rect x="99" y="562" width="13" height="60" fill="#8c6236"/><rect x="48" y="556" width="68" height="8" fill="#fff0c4"/>
+<path d="M166 402q-3-14 6-15l2-7 5 5h5l4-5 1 9q8 2 8 13zM197 400q13-3 8-15" fill="#23150b" stroke="#23150b" stroke-width="2"/>
+</g>
+<circle class="lt" cx="92" cy="520" r="150" fill="url(#glow)"/>
+<ellipse cx="318" cy="606" rx="82" ry="52" fill="url(#redg)"/>
+<path d="M272 562q0-9 9-9h73q9 0 9 9v49h-91z" fill="#090c17" stroke="#2b3354" stroke-width="2"/><path d="M282 562h32v20h-32zM321 562h32v20h-32z" fill="#1a2140"/><path d="M317.500 556v54" stroke="#2b3354" stroke-width="2"/><rect x="276" y="588" width="9" height="13" rx="2" fill="#ff3b30"/><rect x="350" y="588" width="9" height="13" rx="2" fill="#ff3b30"/><rect x="280" y="610" width="16" height="12" fill="#05070d"/><rect x="339" y="610" width="16" height="12" fill="#05070d"/>
+</svg>
+<header><a class="allg" href="../" aria-label="Άλλα παιχνίδια: Σειρά σου!" title="Άλλα παιχνίδια" hidden><img data-s="/ploio/all-games.png" src="all-games.png" alt=""></a></header>
+<h1 aria-label="Μπλακάουτ"><span>ΜΠΛΑΚ</span><span>ΑΟΥΤ</span></h1>
+<div class="dn">
+<p id="hp">Σβήνει όλη η Αθήνα. Είδες κάτι που δεν έπρεπε, και τώρα σε ψάχνουν. Γύρνα σπίτι πριν ξημερώσει. Περπατάς στα σκοτεινά από τον Πειραιά ως τους Αμπελόκηπους, με έναν φακό που σε βοηθάει να βλέπεις, αλλά και να σε βλέπουν. Όταν ακούσεις το βαν, κρύψου και κράτα την αναπνοή σου. Στον δρόμο θα συναντήσεις ανθρώπους που θέλουν να βοηθήσουν. Ένας από αυτούς λέει στο βαν πού είσαι. Βρες ποιος.</p>
+<button class="main" id="go">Πάμε!</button>
+<button class="sec" id="new" hidden>Από την αρχή</button>
+<div class="two"><button class="txt" id="hhow">Πώς παίζεται</button><button class="txt" id="hset">Ρυθμίσεις</button></div>
+</div>
+</div>
+
+<div id="game" class="no" hidden>
+<canvas id="cv" role="img" aria-label="Σκοτεινός δρόμος στον Πειραιά. Κράτα το δάχτυλο δεξιά ή αριστερά για να περπατήσεις."></canvas>
+<div id="red"></div>
+<div id="hud"><div id="clk">02:14</div><div id="mt"><div><span>Θόρυβος</span><span id="vs">Το βαν: μακριά</span></div><div id="nb" style="margin:0"></div></div><button id="mn" aria-label="Μενού"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></div>
+<div id="cap" role="status"><span></span></div>
+<div id="tip" aria-live="polite" hidden><span></span></div>
+<div id="ctl">
+<button id="act" hidden></button>
+<button id="lamp" aria-pressed="false"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><g transform="rotate(-38 15 15)" stroke="currentColor" stroke-width="2.400" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M-1 12.500h14v5H-1zM13 12.500l5-3v11l-5-3M5 15h3"/><path class="ry" d="M23 15h6M22 9l4-3M22 21l4 3"/></g></svg><span>Φακός</span></button>
+<button id="run" aria-pressed="false"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.500"/><path d="M8 13l5-4 5 1 2 5 4 1M15 10l-3 8 6 3-1 6M12 19l-3 4H4"/></svg><span>Τρέξε</span></button>
+<button id="hid"><u></u><b>Καμία κρυψώνα</b></button>
+</div>
+</div>
+<div id="intro" class="no" hidden><svg id="is" aria-hidden="true" viewBox="0 0 390 844" preserveAspectRatio="xMidYMax slice"></svg><p aria-live="polite"></p><button class="sec" style="background:#0b1022">Συνέχεια</button></div>
+<div id="ov" role="dialog" aria-modal="true" hidden><div></div></div>
+
+<script>
+'use strict';
+{
+const $=i=>document.getElementById(i),SITE=/(^|\.)pareastuff\.(gr|github\.io)$/.test(location.hostname);
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del=k=>{try{localStorage.removeItem(k)}catch(e){}};
+const SAVE='blackout-save',SETK='blackout-set';
+let O=Object.assign({snd:1,vib:1,easy:0,lite:0},get(SETK,{}));
+const clamp=(v,a,b)=>v<a?a:v>b?b:v,rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ========== ο δρόμος ========== */
+const H=844,G=620;let W=2640,GATE=2500,DOG=-9999,LV=null,BL=[],HD=[],KY=[],PR=[],SH=[],PUD=[],CUR=[],LAU=0,TH=0;
+/* αντικείμενα του δρόμου: πλάτος αριστερά και δεξιά, και αν κρύβουν */
+const PT={stop:[70,70],kiosk:[62,62,'περίπτερο'],freezer:[30,30],pots:[56,54],car:[72,84,'αυτοκίνητο'],bowl:[18,18],dump:[54,56,'κάδοι'],cat:[14,16],dog:[42,46],door:[0,0,'εσοχή'],scooter:[40,40],tree:[52,52],bench:[40,40],tables:[52,52],column:[60,60],mail:[16,16],crates:[56,56,'κιβώτια'],box:[96,96,'κοντέινερ'],trolley:[142,142,'τρόλεϊ'],metro:[70,70,'σκάλα του μετρό'],gate:[44,44]};
+const KS={bowl:[0,612,'εκεί που πίνει νερό η γάτα','Κάτω από το μπολ της γάτας'],freezer:[0,592,'πίσω από τα παγωτά','Πίσω από το ψυγείο με τα παγωτά'],pots:[0,596,'στον βασιλικό','Μέσα στη γλάστρα με τον βασιλικό'],scooter:[0,588,'κάτω από τη σέλα','Κάτω από τη σέλα του μηχανακιού'],mail:[0,570,'εκεί που έρχονται οι λογαριασμοί','Μέσα στο γραμματοκιβώτιο'],bench:[0,604,'εκεί που καθόμαστε τα απογεύματα','Κάτω από το παγκάκι']};
+/* οι εννιά δρόμοι. ο πρώτος δεν έχει επιλογή */
+const ST=[{th:0,goal:'key',n:['Λιμάνι'],to:'ΠΡΟΣ ΠΕΤΡΑΛΩΝΑ'},
+{th:0,goal:'crank',n:['Ακτή Κονδύλη','Παλιές αποθήκες'],to:'ΠΕΤΡΑΛΩΝΑ',t:'Στο τέλος του δρόμου ένα βαρύ ρολό κλείνει το πέρασμα.'},
+{th:1,goal:'code',n:['Πειραιώς','Γραμμές του τρένου'],to:'ΑΝΩ ΠΕΤΡΑΛΩΝΑ',t:'Η πόρτα στο τέλος έχει λουκέτο με τρεις αριθμούς. Κάποιος τους έγραψε στους τοίχους με κιμωλία.'},
+{th:1,goal:'key',n:['Τριών Ιεραρχών','Αυλές των Πετραλώνων'],to:'ΠΡΟΣ ΘΗΣΕΙΟ',t:'Ακόμα μία κλειδωμένη πόρτα στο τέλος, με ένα χαρτί δίπλα της.'},
+{th:2,goal:'go',pat:1,n:['Ερμού','Στενά του Ψυρρή'],to:'ΟΜΟΝΟΙΑ',t:'Ένας από τους δύο κατέβηκε από το βαν και περπατάει. Πέρασε όταν σου γυρίσει την πλάτη, ή κρύψου μέχρι να περάσει.'},
+{th:2,goal:'crank',pat:1,n:['Σταδίου','Στοές'],to:'ΠΡΟΣ ΑΜΠΕΛΟΚΗΠΟΥΣ',t:'Κι εδώ κάποιος περπατάει και ψάχνει. Στο τέλος θα σηκώσεις ένα ρολό.'},
+{th:3,goal:'code',n:['Λεωφόρος Αλεξάνδρας','Πίσω από τα γήπεδα'],to:'ΑΜΠΕΛΟΚΗΠΟΙ',t:'Λουκέτο με τρεις αριθμούς στο τέλος. Ψάξε τους στους τοίχους.'},
+{th:3,goal:'go',pat:1,n:['Πανόρμου','Πίσω αυλές'],to:'ΣΠΙΤΙ',t:'Είσαι κοντά. Κάποιος φυλάει τον δρόμο με τα πόδια.'},
+{th:3,goal:'home',pat:1,n:['Ο δρόμος σου','Το γκαράζ'],to:'',t:'Αυτός είναι ο δρόμος σου. Η πόρτα του σπιτιού είναι στο τέλος.'}];
+const LORE=['Ένα παπούτσι και μια κάρτα: «Ηρακλής Μ., ηλεκτρολόγος, Κέντρο Ελέγχου Δικτύου». Αυτόν φόρτωσαν στο βαν.','Ένα κράνος με το όνομα «Ηρακλής Μ.». Μέσα έχει κολλημένο χαρτί: «Αν χαθώ, το ημερολόγιο της βάρδιας είναι στο κέντρο».','Το ημερολόγιο του Ηρακλή. Τελευταία σελίδα: «02:14. Κάποιος έκοψε το ρεύμα από μέσα, με εντολή. Κράτησα την απόδειξη».','Ένα εισιτήριο από γκαράζ στους Αμπελόκηπους, με την αποψινή ώρα. Εκεί μπήκε το βαν.'];
+const LSH=['Ηρακλής Μ., ηλεκτρολόγος στο Κέντρο Ελέγχου Δικτύου. Αυτόν πήραν.','Ο Ηρακλής έκρυψε ένα ημερολόγιο στο κέντρο της πόλης.','Έχεις το ημερολόγιο: το ρεύμα κόπηκε από μέσα, με εντολή.','Το βαν μπήκε σε ένα γκαράζ στους Αμπελόκηπους.'];
+const LKS=[0,0,1,1,2,2,3,3,-1];
+const SG=[['ΨΙΛΙΚΑ','ΝΑΥΤΙΛΙΑΚΑ','ΣΧΟΙΝΙΑ','ΜΗΧΑΝΟΥΡΓΕΙΟ','ΑΛΙΕΙΑ','ΑΠΟΘΗΚΗ'],['ΤΑΒΕΡΝΑ','ΦΟΥΡΝΟΣ','ΜΑΝΑΒΙΚΟ','ΚΟΥΡΕΙΟ','ΚΡΕΟΠΩΛΕΙΟ','ΚΑΦΕΝΕΙΟ'],['ΥΦΑΣΜΑΤΑ','ΚΟΥΜΠΙΑ','ΒΙΒΛΙΑ','ΚΑΠΕΛΑ','ΦΩΤΙΣΤΙΚΑ','ΘΕΑΤΡΟ','ΡΟΛΟΓΙΑ'],['ΦΑΡΜΑΚΕΙΟ','ΚΑΘΑΡΙΣΤΗΡΙΟ','ΛΑΪΚΗ ΤΕΧΝΗ','ΦΡΟΝΤΙΣΤΗΡΙΟ','ΜΙΝΙ ΜΑΡΚΕΤ','ΑΝΘΗ']];
+const HT=[['door','box','crates','car','dump'],['door','car','crates','dump','kiosk'],['door','trolley','kiosk','metro','dump'],['door','car','dump','kiosk','car']];
+const DC=[['crates0','scooter','cat','bench'],['tree','tables','scooter','tree','cat'],['column','bench','tables','scooter'],['tree','scooter','tree','bench']];
+const L0=()=>({st:0,W:2640,gate:2500,rate:1,BL:[[0,214,352,0,'ΨΙΛΙΚΑ',138],[214,190,404,1,''],[404,232,300,2,'ΔΙΧΤΥΑ',581],[700,250,372,0,''],[950,196,424,1,'ΚΑΦΕΝΕΙΟ'],[1146,240,320,2,'ΦΑΡΜΑΚΕΙΟ'],[1450,216,392,1,''],[1666,250,340,0,'ΝΑΥΤΙΛΙΑΚΑ ΕΙΔΗ'],[1916,200,416,2,''],[2116,240,330,1,'ΦΟΥΡΝΟΣ']],
+ pr:[['stop',120],['door',500],['kiosk',826],['freezer',920],['pots',1096],['car',1330],['bowl',1604],['dump',1770],['cat',1856],['dog',1985],['door',2230]],
+ ky:['bowl','freezer','pots'],who:'Μαρία',hz:[410,650,1010,1215,1450,1530,1700,1925,2060,2340],nh:7,lore:{x:312,k:0},lau:0,dg:[]});
+function gen(st,rd,seed){if(!st)return L0();let s=(seed*7919+st*104729+rd*1299709)%2147483646+1;const r=()=>(s=s*16807%2147483647)/2147483647,R_=(a,b)=>a+r()*(b-a),sh=a=>a.map(x=>[r(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]),C=ST[st],slow=rd===1&&st<8,ch=C.th,gate=Math.round(st===8?(rd?3150:2700):slow?R_(3850,4050):R_(3150,3350)),wall=gate-144,L={st,rd,W:gate+140,gate,BL:[],pr:[],ky:[],dg:[],hz:[],rate:(slow?.85:1.200)*(C.pat?.62:1)*(1+st*.02),goal:st===8&&rd?'free':C.goal};
+ // κτίρια
+ const T=[[330,430],[420,470],[290,380],[300,400]][ch],sg=sh(SG[ch]);let x=0,i=0;while(x<wall){let w=Math.round(R_(188,256));if(wall-x-w<190)w=wall-x;if(w>330){w=Math.round(w/2)}L.BL.push([x,w,Math.round(R_(...T)),i%3,i%2?'':sg[(i>>1)%sg.length],0,ch===1&&r()<.7?1:0]);x+=w;i++;if(r()<.16&&wall-x>420)x+=64}
+ // κρυψώνες
+ const hh=[];let hx=430,p='';const step=slow?410:560;while(hx<gate-215){const o=HT[ch].filter(t=>t!==p&&!(t==='metro'&&L.pr.some(q=>q[0]==='metro')));p=o[r()*o.length|0];L.pr.push([p,Math.round(hx)]);hh.push(Math.round(hx));hx+=step+R_(-35,35)}
+ if(gate-hh[hh.length-1]>520){const q=gate-300;L.pr.push(['door',q]);hh.push(q)}
+ const mid=hh.slice(1).map((h,j)=>Math.round((h+hh[j])/2)),free=sh(mid.map((m,j)=>j));
+ if(L.goal==='key'){const t=sh(Object.keys(KS)).slice(0,3);t.forEach((k,j)=>{L.pr.push([k,mid[free[j]]]);L.ky.push(k)});L.who=pick(['Γιώργο','Άννα','Πέτρο','Βάσω'])}
+ if(L.goal==='code')for(let j=0;j<3;j++)L.dg.push({x:mid[free[j]],y:556,n:1+(r()*9|0)});
+ const used=L.goal==='key'||L.goal==='code'?3:0;const dc=sh(DC[ch]);free.slice(used).forEach((j,q)=>{if(q===0&&!C.pat)L.pr.push(['dog',mid[j]]);else L.pr.push([dc[q%dc.length].replace('crates0','bench'),mid[j]])});
+ // κάτω στον δρόμο
+ const n=(slow?11:6)+(st>4?1:0);for(let t=0;t<400&&L.hz.length<n;t++){const a=Math.round(R_(300,gate-160));if(hh.every(h=>Math.abs(h-a)>52)&&L.hz.every(h=>Math.abs(h-a)>95))L.hz.push(a)}
+ const k=LKS[st];if(k>=0){const j=1+(r()*(hh.length-2)|0);let a=hh[j]+(r()<.5?-1:1)*110;for(let t=0;t<30&&(L.hz.some(h=>Math.abs(h-a)<44)||L.pr.some(q=>q[0]==='dog'&&Math.abs(q[1]-a)<130));t++)a+=17;L.lore={x:Math.min(a,gate-170),k}}
+ if(C.pat){L.pt=[];for(const j of hh.length>=(slow?7:5)&&st>4?[1,hh.length-(slow?3:2)]:[Math.max(1,Math.floor(hh.length/2))])L.pt.push([hh[j]-(slow?300:330),Math.min(hh[j]+(slow?300:330),gate-120),hh[j]])}
+ /* όπου περπατάει κάποιος δεν έχει γυαλιά: εκεί δεν μπορείς να φωτίσεις */if(L.pt)L.hz=L.hz.filter(h=>L.pt.every(q=>h<q[0]-190||h>q[1]+60));L.hz.sort((a,b)=>a-b);L.nh=L.hz.length;
+ L.lau=L.BL[Math.min(3,L.BL.length-1)][0]+8;return L}
+function setLevel(){const L=LV=gen(S.st,S.rd,S.seed);W=L.W;GATE=L.gate;BL=L.BL;TH=ST[S.st].th;PR=[...L.pr];DOG=(PR.find(p=>p[0]==='dog')||[0,-9999])[1];
+ HD=PR.filter(p=>PT[p[0]][2]).map(p=>({x:p[1],n:PT[p[0]][2]})).sort((a,b)=>a.x-b.x);
+ KY=L.ky.map(k=>{const q=PR.find(p=>p[0]===k),o=KS[k];return{x:q[1],y:o[1],note:`«${L.who}, το κλειδί ${o[2]}.»`,w:o[3]}});
+ if(!L.goal)L.goal='key';if(['key','code'].includes(L.goal))PR.push(['gate',GATE+3]);SH=PR.filter(p=>p[0]!=='door').map(p=>[p[1]-PT[p[0]][0]-4,p[1]+PT[p[0]][1]+4]);LAU=L.lau;
+ PUD=[];for(let x=250,i=0;x<W;x+=275,i++)PUD.push([x+(i*53)%40,684+(i*37)%40,70+(i*29)%60,8+(i*7)%6]);
+ pats=(L.pt||[]).map((q,i)=>({x:i?q[0]:q[1],a:q[0],b:q[1],h:q[2],d:i?1:-1,w:0,st:0,hu:0,al:0,cp:i}));pat=pats[0]||null}
+const newHz=()=>{const j=S.st?6:14;return LV.hz.map(x=>x+rnd(-j,j)).sort(()=>Math.random()-.5).slice(0,LV.nh).sort((a,b)=>a-b).map(x=>({x,s:0,d:0}))};
+
+function kit(c,L){const P=L?{b:['#e0a95a','#c98a4b','#d79c55'],w:'#4a2f1b',sh:'#8c6236',r:'#5b3b20',led:'#fff0c4',ant:'#8c6236',gr:'#6e4a28',pv:'#a57a45',ink:'#23150b',a:'#b5783b',cl:'#fff4d2',g2:'#6b7a3c'}:{b:['#151c35','#121830','#171f3a'],w:'#0b1021',sh:'#0b1021',r:'#1b2340',led:'#1b2340',ant:'#151c35',gr:'#04060d',pv:'#0a0e1c',ink:'#0a0e1d',a:'#1b2442',cl:'#222c50',g2:'#1b2442'};
+const R=(x,y,w,h,f)=>{c.fillStyle=f;c.fillRect(x,y,w,h)},ln=(p,s,w=2)=>{c.strokeStyle=s;c.lineWidth=w;c.stroke(new Path2D(p))},fl=(p,f)=>{c.fillStyle=f;c.fill(new Path2D(p))};
+c.lineCap='round';return{P,R,ln,fl}
+}
+let WN=[];
+function world(c,L,S){ // L: φωτισμένο ή όχι
+const{P,R,ln,fl}=kit(c,L),st=LV.st,E=GATE-144;if(!L)WN=[];
+R(0,G,W,H-G,P.gr);R(0,G,W,34,P.pv);R(0,G,W,L?5:2,P.led);
+for(let x=0;x<W;x+=62)R(x,G+34,32,3,L?'#8f6636':'#0e1427');
+for(let x=0;x<W;x+=130)R(x,G+132,64,5,L?'#d9b173':'#0c1122');
+BL.forEach(([x,w,t,k,sg,sq,tl],i)=>{
+ R(x,t,w,G-t,P.b[k]);if(tl){fl(`M${x-7} ${t}l16-30h${w-18}l16 30z`,L?'#a65f35':'#1b2442');for(let q=0;q<w-10;q+=9)ln(`M${x+q} ${t-2}l${8-q/w*4} -24`,L?'#7a4526':'#141b34',1.500)}R(x,t,w,L?4:2,P.led);
+ if(!tl){ln(`M${x+34} ${t}v-36M${x+24} ${t-30}h20M${x+28} ${t-22}h12`,P.ant,3);R(x+w-66,t-20,38,20,P.a);
+ if(i%2){c.fillStyle=P.a;c.beginPath();c.ellipse(x+w*.45,t-14,20,9,0,0,7);c.fill()}}
+ const n=Math.floor((w-14)/46),x0=x+(w-n*46)/2;
+ for(let y=t+8;y<G-128;y+=52)for(let j=0;j<n;j++){const a=x0+j*46;R(a+11,y+8,24,27,P.w);if(!L&&y>330)WN.push([a+23,y+21]);
+  if(L){if((i*7+j*3+y)%5)for(let q=0;q<6;q++)R(a+11,y+11+q*4,((j+i)%3?11:24),1.800,P.sh);c.strokeStyle=P.r;c.lineWidth=1.500;for(let q=0;q<5;q++){c.beginPath();c.moveTo(a+9+q*7,y+24);c.lineTo(a+9+q*7,y+40);c.stroke()}ln(`M${a+5} ${y+24}h36`,P.r,2);if((i+j+(y/52|0))%4==0){fl(`M${a+8} ${y+24}q4 -12 9 0q4 -14 9 0z`,P.g2)}}
+  R(a+3,y+40,40,L?4:3,P.led)}
+ // κλιματιστικά, υδρορροή, λεκέδες, φως του φεγγαριού
+ ln(`M${x+w-7} ${t+4}V${G-104}`,L?'#8c6236':'#1f294b',4);for(let q=0;q<2;q++){const a=x0+((i*3+q*2)%n)*46+12,y=t+60+((i+q*2)%3)*52+36;if(y<G-130){R(a,y-6,22,15,L?'#fff4d2':'#26315a');c.strokeStyle=L?'#8c6236':'#141b36';c.lineWidth=1.500;c.beginPath();c.arc(a+8,y+1.500,5,0,7);c.stroke();if(L)ln(`M${a+11} ${y+10}v22`,'#8c623666',3)}}
+ if(L)for(let q=0;q<5;q++){c.fillStyle='#5b3b2018';c.beginPath();c.ellipse(x+((i*53+q*71)%w),t+40+((q*67+i*31)%(G-t-60)),16+q*5,30-q*3,0,0,7);c.fill()}
+ else{const g=c.createLinearGradient(x,0,x+w,0);g.addColorStop(0,'#5f79c824');g.addColorStop(.35,'#5f79c800');g.addColorStop(1,'#00000038');c.fillStyle=g;c.fillRect(x,t,w,G-t);const h=c.createLinearGradient(0,t,0,G);h.addColorStop(.4,'#04060d00');h.addColorStop(1,'#04060d66');c.fillStyle=h;c.fillRect(x,t,w,G-t)}
+ // ισόγειο
+ const gy=G-104;R(x,gy,w,3,P.led);
+ if(sg){R(x+16,gy+8,w-32,24,L?'#f2d391':'#1b2442');c.fillStyle=L?'#3b2413':'#2b3764';c.font='900 '+(sg.length>12?20:24)+'px SofiaX';c.textAlign='center';c.fillText(sg,sq||x+w/2,gy+28,sq?72:w-44);
+  const sx=x+20,sw=w-40;R(sx,gy+38,sw,G-gy-38,L?'#9a6a38':'#0e1429');for(let y=gy+44;y<G-4;y+=7)R(sx,y,sw,1.500,L?'#6f4824':'#151d38')}
+ else{R(x+w/2-26,gy+18,52,G-gy-18,L?'#4a2f1b':'#0a0e1d');ln(`M${x+w/2} ${gy+20}V${G}M${x+w/2-20} ${gy+34}h14v52h-14zM${x+w/2+6} ${gy+34}h14v52h-14z`,L?'#b5783b':'#19213f',2);R(x+w/2+30,gy+42,12,22,P.led)}
+});
+// μπουγάδα, γάτα, σύνθημα, σκιά στο παράθυρο
+if(L&&!st){fl('M740 372q-3-14 6-15l2-7 5 5h5l4-5 1 9q8 2 8 13z',P.ink);
+ c.save();c.translate(1456,556);c.rotate(-.05);c.fillStyle='#5b3b20';c.font='900 21px SofiaX';c.textAlign='left';c.fillText('ΠΟΥ ΕΙΝΑΙ',0,0);c.fillText('ΤΟ ΦΩΣ;',4,21);c.restore();
+ fl('M1739 420v-13q0-6 5-7q-3-9 4-9t4 9q5 1 5 7v13z','#0d0704')}
+// παπούτσι και κάρτα
+if(L&&LV.lore&&!(S&&S.lore[LV.lore.k]&&LV.lore.k)){const x=LV.lore.x,k=LV.lore.k;if(!k){fl(`M${x-16} 632q2-14 12-9q8 6 18 7q5 2 3 7h-33z`,'#3b2413');R(x-16,637,34,3,'#fff4d2')}else if(k===1){fl(`M${x-19} 640q-2-24 19-24t19 24z`,'#fff4d2');R(x-24,637,48,4,'#d9b173');R(x-3,617,6,20,'#d9b173')}else if(k===2){R(x-17,622,34,20,'#5b3b20');R(x-14,624,28,15,'#fff4d2');for(let q=0;q<3;q++)R(x-10,627+q*4,20,1.500,'#8c6236')}else{R(x-15,628,30,14,'#fff4d2');R(x-10,632,14,2,'#5b3b20');R(x-10,636,9,2,'#5b3b20')}}
+// αριθμοί με κιμωλία
+if(L)LV.dg.forEach((d,i)=>{c.fillStyle='#5b3b20';c.beginPath();c.arc(d.x,d.y,27,0,7);c.fill();c.fillStyle='#fff';c.font='900 44px SofiaX';c.textAlign='center';c.fillText(d.n,d.x,d.y+15);for(let q=0;q<=i;q++){c.beginPath();c.arc(d.x+(q-i/2)*11,d.y+37,3.500,0,7);c.fill()}});
+// εσοχές
+PR.forEach(([t,x])=>{if(t!=='door')return;R(x-30,G-100,60,100,L?'#2f1c0e':'#080b17');R(x-38,G-106,76,8,P.led);R(x-38,G-98,8,98,P.a);R(x+30,G-98,8,98,P.a)});
+// το τέλος του δρόμου
+const go=LV.goal;R(E,G-250,W-E,250,L?'#b98d55':'#131a33');R(E,G-254,W-E,8,P.led);
+if(go==='free'){R(GATE-92,G-164,232,164,L?'#2f1c0e':'#05070f');R(GATE-100,G-172,240,9,P.led)}
+else if(go==='home'){R(GATE-46,G-156,98,156,P.led);R(GATE-38,G-148,82,148,L?'#5b3b20':'#0c1226');R(GATE-30,G-138,30,96,L?'#8c6236':'#19213f');R(GATE+6,G-138,30,96,L?'#8c6236':'#19213f');R(GATE+58,G-104,16,34,L?'#fff4d2':'#26315a')}
+else{R(GATE-38,G-150,82,150,L?'#3b2413':'#070a14');if(go==='go')for(let q=0;q<6;q++)R(GATE-38+q*4,G-14-q*14,82-q*8,3,L?'#8c6236':'#1b2340')}
+if(L){if(go==='key'){R(GATE-92,G-112,36,46,'#fff4d2');ln(`M${GATE-86} 520h24M${GATE-86} 528h24M${GATE-86} 536h16`,'#5b3b20',2)}if(go==='code'){R(GATE-90,G-96,34,26,'#fff4d2');c.fillStyle='#3b2413';c.font='900 20px SofiaX';c.textAlign='center';c.fillText('? ? ?',GATE-73,G-76)}c.fillStyle='#5b3b20';c.font='900 24px SofiaX';c.textAlign='center';const t=go==='free'?'ΓΚΑΡΑΖ':go==='home'?'17':ST[st].to;c.fillText(t,GATE+3,G-(go==='free'?184:168),250)}
+// ό,τι κάνει θόρυβο κάτω
+if(L&&S)S.hz.forEach((h,i)=>{if(h.d)return;if(i%2){fl(`M${h.x-14} 640l8-9 3 9zM${h.x} 644l5-12 6 11zM${h.x+12} 638l8-5 1 8z`,'#fff');ln(`M${h.x-18} 646l5-3M${h.x+4} 632l2 3`,'#fff',1.500)}else{R(h.x-16,630,14,10,'#fff4d2');c.fillStyle='#fff4d2';c.beginPath();c.ellipse(h.x+10,638,10,6,.3,0,7);c.fill();ln(`M${h.x-16} 633h14M${h.x-16} 637h14`,'#5b3b20',1.500)}});
+}
+/* κάθε αντικείμενο ζωγραφίζεται γύρω από το δικό του κέντρο */
+const PO={stop:120,kiosk:826,freezer:920,pots:1096,car:1330,bowl:1604,dump:1796,cat:1860,dog:1985};
+function props(c,L,S){const{P,R,ln,fl}=kit(c,L),tx_=(t,x,y,z,k='#3b2413')=>{if(!L)return;c.fillStyle=k;c.font=`900 ${z}px SofiaX`;c.textAlign='center';c.fillText(t,x,y)};
+const wh=(x,r)=>{c.fillStyle=P.ink;c.beginPath();c.arc(x,G+2,r,0,7);c.fill();c.fillStyle=P.a;c.beginPath();c.arc(x,G+2,r*.4,0,7);c.fill()};
+const D={
+stop(){R(64,G-112,6,112,P.a);R(170,G-112,6,112,P.a);R(54,G-120,132,9,P.led);R(82,G-34,76,6,P.a);R(90,G-28,5,28,P.a);R(146,G-28,5,28,P.a);R(74,G-104,30,44,L?'#f2d391':'#141b34');
+if(L){c.fillStyle='#3b2413';c.font='900 17px SofiaX';c.textAlign='center';c.fillText('ΣΤΑΣΗ',89,G-88)}},
+kiosk(){R(784,G-94,84,94,L?'#b98a4c':'#1a2240');fl(`M770 ${G-94}h112l-10-22h-92z`,L?'#7a5a2c':'#202a4c');R(796,G-80,60,32,L?'#3b2413':'#0c1123');
+if(L){['#fff4d2','#d9b173','#f2d391','#8c6236','#fff4d2','#d9b173'].forEach((f,i)=>R(794+i*11,G-42,9,14,f));R(794,G-24,64,18,'#8c6236')}},
+freezer(){R(896,G-46,48,46,L?'#f6e3b4':'#1f2849');R(892,G-52,56,8,P.a);if(L){c.fillStyle='#5b3b20';c.font='900 16px SofiaX';c.textAlign='center';c.fillText('ΠΑΓΩΤΑ',920,G-20)}},
+pots(){[[1064,0],[1096,1],[1130,0]].forEach(([x,b])=>{fl(`M${x-12} ${G-24}h24l-4 24h-16z`,L?'#a65f35':'#1d2645');if(b){c.fillStyle=P.g2;c.beginPath();c.arc(x,G-36,17,0,7);c.fill()}else fl(`M${x} ${G-24}q-18 -20 -10 -36q8 12 10 24q4 -22 14 -28q2 24 -14 40`,P.g2)});},
+car(){fl(`M1262 ${G+2}v-26q0-8 12-10l22-4 20-24q4-4 10-4h44q6 0 10 5l16 23 12 4q8 2 8 10v26z`,L?'#8a6a45':'#1e2748');fl(`M1306 ${G-40}l14-17h20v17zM1346 ${G-57}h24l12 17h-36z`,L?'#3b2413':'#0c1123');
+[1290,1390].forEach(x=>{c.fillStyle=P.ink;c.beginPath();c.arc(x,G+2,13,0,7);c.fill();c.fillStyle=P.a;c.beginPath();c.arc(x,G+2,5,0,7);c.fill()});},
+bowl(){fl(`M1588 ${G-8}h32l-5 10h-22z`,L?'#fff4d2':'#232d52');if(L){c.fillStyle='#8c6236';c.beginPath();c.ellipse(1604,G-8,15,3,0,0,7);c.fill()}},
+dump(){[1744,1796].forEach((x,i)=>{fl(`M${x} ${G-54}h48l-4 54h-40z`,L?['#6b7a3c','#7f8a4c'][i]:'#1d2645');R(x-3,G-62,54,9,P.a)});},
+cat(){if(L)fl(`M1846 ${G}q-6-26 10-24q18-2 14 24z`,P.ink);},
+dog(){R(1950,G-10,74,10,P.a);fl(`M1962 ${G-10}q0-20 24-20q10 0 16 4q4-10 13-7q8 3 7 13q0 5-7 6v4z`,L?'#5b3b20':'#263058');if(L)ln(`M2008 ${G-22}h5`,'#23150b',1.500);},
+door(){},
+scooter(){fl(`M-34 ${G-14}q2-20 20-20h14l6-22h10l-4 26q16 2 18 18h-14q-2-10-12-8l-8 8h-12q0-10-10-8t-6 8z`,L?'#6b7a3c':'#222c50');R(-20,G-40,26,7,L?'#3b2413':'#2b3764');ln(`M8 ${G-58}l12-4`,P.ink,3);wh(-24,9);wh(26,9)},
+tree(){fl(`M-6 ${G}q4-50 0-86h10q0 40 4 86z`,L?'#5b3b20':'#161e3a');c.fillStyle=L?'#7f8a4c':'#1a2342';for(const[x,y,r]of[[0,-118,40],[-28,-98,26],[28,-100,27],[6,-142,24]]){c.beginPath();c.arc(x,G+y,r,0,7);c.fill()}if(L){c.fillStyle='#d9853a';for(const[x,y]of[[-20,-110],[10,-94],[26,-116],[-4,-138],[-34,-92]]){c.beginPath();c.arc(x,G+y,5,0,7);c.fill()}}R(-26,G-6,52,6,P.a)},
+bench(){R(-38,G-22,76,6,P.a);R(-38,G-42,76,6,P.a);R(-38,G-33,76,5,P.a);for(const x of[-32,26])R(x,G-42,6,42,P.a)},
+tables(){R(-22,G-34,44,5,L?'#fff4d2':'#26315a');R(-2,G-30,4,30,P.a);for(const d of[-1,1]){R(d*40-9,G-20,18,4,P.a);R(d>0?46:-49,G-42,4,42,P.a);R(d*33-1,G-18,3,18,P.a)}if(L){R(-10,G-46,6,12,'#6b7a3c');R(4,G-42,8,8,'#d9b173')}},
+column(){R(-52,G-14,104,14,L?'#f2d391':'#1f294b');for(const[x,h]of[[-32,96],[30,58]]){R(x-13,G-14-h,26,h,L?'#fff4d2':'#26315a');for(let q=-9;q<12;q+=6)R(x+q,G-14-h,1.500,h,L?'#d9b173':'#1a2342');R(x-17,G-20-h,34,7,L?'#fff4d2':'#26315a')}},
+mail(){R(-13,G-66,26,40,L?'#c98a4b':'#26315a');R(-15,G-70,30,7,P.a);R(-8,G-56,16,4,P.ink);R(-3,G-26,6,26,P.a)},
+crates(){for(const[x,y]of[[-52,0],[2,0],[-26,46]]){R(x,G-46-y,50,46,L?'#b98a4c':'#1f294b');c.strokeStyle=L?'#7a5a2c':'#141b34';c.lineWidth=2.500;c.strokeRect(x+3,G-43-y,44,40);ln(`M${x+3} ${G-43-y}l44 40`,L?'#7a5a2c':'#141b34',2.500)}},
+box(){R(-94,G-96,188,96,L?'#a65f35':'#1c2545');for(let x=-88;x<92;x+=9)R(x,G-92,3,88,L?'#8a4c28':'#151d38');tx_('ΝΑΥΛΟΣ 12',0,G-42,22,'#fff4d2')},
+trolley(){fl(`M-138 ${G-6}v-92q0-10 10-10h256q10 0 10 10v92z`,L?'#c98a4b':'#1f294b');for(let i=0;i<7;i++)R(-128+i*37,G-94,30,34,L?'#4a2f1b':'#0c1123');R(-138,G-48,276,6,L?'#fff4d2':'#2b3764');ln(`M-40 ${G-108}l-60-58M-20 ${G-108}l-60-58`,P.ant,3);wh(-90,14);wh(88,14);tx_('12',118,G-24,22,'#fff4d2')},
+metro(){R(-68,G-48,5,48,P.a);R(63,G-48,5,48,P.a);R(-68,G-48,136,6,P.a);for(let x=-56;x<60;x+=14)R(x,G-44,3,44,P.a);R(-34,G-126,68,28,L?'#6b7a3c':'#26315a');R(-3,G-98,6,52,P.a);tx_('ΜΕΤΡΟ',0,G-105,21,'#fff4d2')},
+gate(){if(S&&S.open)ln(`M-33 ${G}v-146M-25 ${G}v-146`,P.r,4);else{for(let x=-33;x<39;x+=12)ln(`M${x} ${G}v-146`,L?'#8c6236':'#2a3560',4);ln(`M-39 ${G-110}h78M-39 ${G-30}h78`,L?'#8c6236':'#2a3560',5);if(L)R(-7,G-82,16,18,'#f2d391')}}};
+for(const[t,x]of PR){c.save();c.translate(x-(PO[t]||0),0);D[t]();c.restore()}
+if(LV.goal==='crank'&&!(S&&S.open)){const u=(S&&S.prog||0)*0;for(let y=G-148;y<G-u;y+=9){R(GATE-38,y,82,8,L?'#9a6a38':'#141c38');R(GATE-38,y+7,82,1.500,L?'#6f4824':'#0a0f20')}R(GATE-6,G-14,18,6,P.led)}}
+
+/* ========== καμβάς ========== */
+const cv=$('cv'),cx=cv.getContext('2d');let vw=390,vh=844,sc=1,dpr=1,lk=1,LD,LL,LP,LS,FAR,FG,z=1,mist=0,fogS,tm2=document.createElement('canvas'),t2=tm2.getContext('2d'),tmp=document.createElement('canvas'),tx=tmp.getContext('2d'),sky=document.createElement('canvas');
+const PY=440,PH=212;/* λωρίδα με τα αντικείμενα */
+function canv(w,h,oy=0){const a=document.createElement('canvas');a.width=Math.ceil(w*lk);a.height=Math.ceil(h*lk);const c=a.getContext('2d');c.scale(lk,lk);c.translate(0,-oy);return[a,c]}
+function build(){let c;[LD,LL,LP,LS].forEach(a=>{if(a)a.width=0});[LD,c]=canv(W,H);world(c,false,S);props(c,false,S);CUR=WN.filter((w,i)=>i%7===3);[LL,c]=canv(W,H);world(c,true,S);[LP,c]=canv(W,PH,PY);props(c,true,S);[LS,c]=canv(W,PH,PY);props(c,true,S);c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-in';c.fillStyle='#0d0704';c.fillRect(0,0,LS.width,LS.height)}
+/* πίσω: λιμάνι και πλοίο. μπροστά: κολόνες, καλώδια, κλαδιά */
+/* πίσω: κάθε γειτονιά έχει τον δικό της ορίζοντα */
+function horizon(c,fw){if(!TH){c.strokeStyle=c.fillStyle='#0e1630';c.lineWidth=5;for(let x=30;x<fw;x+=290){c.beginPath();c.moveTo(x,570);c.lineTo(x+14,300);c.lineTo(x+120,262);c.moveTo(x+14,300);c.lineTo(x+36,570);c.moveTo(x+3,480);c.lineTo(x+30,430);c.lineTo(x+8,380);c.moveTo(x+98,270);c.lineTo(x+98,350);c.stroke();c.fillRect(x+86,350,24,10)}
+ const s=fw*.42;c.fillStyle='#111b3a';c.fill(new Path2D(`M${s-190} 520h430l-34 100h-370zM${s-150} 470h330v50h-330zM${s-120} 420h250v50h-250zM${s-90} 380h170v40h-170zM${s+20} 380l8-58h46l6 58z`));c.fillStyle='#0a1022';for(let i=0;i<11;i++){c.fillRect(s-136+i*27,484,13,13);if(i<8)c.fillRect(s-106+i*28,436,13,12)}c.fillStyle='#0c1329';c.fillRect(0,560,fw,60);
+return}
+ const temple=(x,y,k,f)=>{c.fillStyle=f;c.fillRect(x-48*k,y,96*k,6*k);for(let i=0;i<8;i++)c.fillRect(x-44*k+i*12*k,y-34*k,5*k,34*k);c.fillRect(x-48*k,y-41*k,96*k,8*k);c.beginPath();c.moveTo(x-50*k,y-41*k);c.lineTo(x,y-58*k);c.lineTo(x+50*k,y-41*k);c.fill()};
+ c.fillStyle='#0e1630';if(TH===1){c.beginPath();c.moveTo(-20,560);c.quadraticCurveTo(fw*.2,330,fw*.46,470);c.lineTo(fw*.55,430);c.lineTo(fw*.6,398);c.lineTo(fw*.78,396);c.lineTo(fw*.85,470);c.lineTo(fw+20,560);c.fill();temple(fw*.69,392,.8,'#1a2548')}
+ if(TH===2){const x=fw*.45;c.beginPath();c.moveTo(x-330,580);c.lineTo(x-230,420);c.lineTo(x-190,330);c.lineTo(x+190,322);c.lineTo(x+240,410);c.lineTo(x+340,580);c.fill();temple(x+30,322,1.700,'#1b264b');c.fillStyle='#18224400';c.fillRect(x-160,292,40,40)}
+ if(TH===3){const x=fw*.4;c.beginPath();c.moveTo(x-300,590);c.quadraticCurveTo(x-90,470,x-12,268);c.lineTo(x+14,268);c.quadraticCurveTo(x+110,470,x+330,590);c.fill();c.fillStyle='#1b264b';c.fillRect(x-12,250,26,20);c.beginPath();c.arc(x+1,250,9,3.140,0);c.fill();c.fillRect(x-1,232,3,12);c.fillStyle='#101835';c.fillRect(fw*.72,250,74,340);c.fillStyle='#0a1022';for(let i=0;i<12;i++)for(let j=0;j<4;j++)c.fillRect(fw*.72+8+j*16,264+i*24,10,13)}
+ c.fillStyle='#0c1329';for(let x=0,i=0;x<fw;x+=58,i++)c.fillRect(x,500+(i*37)%44,56,130)}
+function depth(){if(FAR)FAR.width=0;if(FG)FG.width=0;let c;const fw=vw+520;[FAR,c]=canv(fw,H);horizon(c,fw);
+ const g=c.createLinearGradient(0,400,0,620);g.addColorStop(0,'#31427a00');g.addColorStop(1,'#31427a66');c.fillStyle=g;c.fillRect(0,400,fw,220);
+ const F=W*1.35,lk0=lk;lk*=.6;[FG,c]=canv(F,H);lk=lk0;c.fillStyle=c.strokeStyle='#010207';c.lineCap='round';let sd=11;const rn=()=>(sd=sd*16807%2147483647)/2147483647;
+ const br=(x,y,a,l,w)=>{const X=x+Math.cos(a)*l,Y=y+Math.sin(a)*l;c.lineWidth=w;c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke();if(w<1.600){for(let i=0;i<4;i++){c.beginPath();c.ellipse(X+rn()*18-9,Y+rn()*18-9,8,3.600,rn()*3,0,7);c.fill()}return}br(X,Y,a-.25-rn()*.4,l*.76,w*.62);br(X,Y,a+.25+rn()*.4,l*.76,w*.62)};
+ for(let x=330,i=0;x<F;x+=760,i++){c.fillRect(x+3,0,11,H);c.fillRect(x-44,206,105,7);for(const o of[-38,-14,28,52]){c.fillRect(x+o,196,6,12)}c.lineWidth=2.500;for(const o of[-35,31]){c.beginPath();c.moveTo(x+o,198);c.quadraticCurveTo(x+o+380,268+o*.3,x+o+760,198);c.stroke()}if(!i){c.beginPath();c.moveTo(0,240);c.lineTo(x,198);c.stroke()}br(x+400,-20,i%2?1.050:2.050,150,11)}
+ [fogS,c]=canv(420,150);const q=c.createRadialGradient(210,75,0,210,75,75);q.addColorStop(0,'#8fa3dc40');q.addColorStop(1,'#8fa3dc00');c.setTransform(lk*2.800,0,0,lk,-378*lk,0);c.fillStyle=q;c.fillRect(135,0,150,150);tm2.width=Math.ceil(460*lk);tm2.height=Math.ceil(230*lk)}
+function size(){const w=innerWidth,h=innerHeight;dpr=Math.min(devicePixelRatio||1,2);cv.width=w*dpr;cv.height=h*dpr;sc=h/H;if(w/sc>1300)sc=w/1300;vw=w/sc;vh=h/sc;
+ const k=Math.min(1.5,sc*dpr);if(Math.abs(k-lk)>.02||!LD||!LD.width){lk=k;if(S)build()}depth();
+ tmp.width=tmp.height=Math.ceil(252*lk);
+ sky.width=Math.ceil((vw+200)*lk);sky.height=H*lk;const c=sky.getContext('2d');c.scale(lk,lk);const v=vw+200;c.fillStyle='#060913';c.fillRect(0,0,v,H);let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;c.fillStyle='#dfe6ff';for(let i=0;i<v/9;i++){c.globalAlpha=.4+r()*.6;c.beginPath();c.arc(r()*v,r()*440,.8+r(),0,7);c.fill()}c.globalAlpha=1;
+ const mg=c.createRadialGradient(v*.7,150,8,v*.7,150,120);mg.addColorStop(0,'#aebfee55');mg.addColorStop(1,'#aebfee00');c.fillStyle=mg;c.fillRect(v*.7-130,20,260,260);c.fillStyle='#c5d0f2';c.fill(new Path2D(`M${v*.7} 133a17 17 0 1 0 15 25a15 15 0 0 1 -15 -25z`));}
+
+/* ========== κατάσταση ========== */
+let fg=null,lp=null,km=0,lx=130,ay=585,aim=585,learn=0;
+let S=null,mode='home',T=null,mv=0,run=0,holdB=false,cam=0,van=null,anim=0,save_=0,tipT=0,dw={};
+const fresh=()=>({v:2,seed:1+Math.random()*1e6|0,pc:0,cur:'',st:0,rd:0,ch:1,nm:'',met:[],sg:[],lore:[0,0,0,0],fx:{},comp:'',place:0,exp:0,acc:'',...plan(),x:120,face:1,min:134,noise:0,D:100,key:0,known:0,ki:0,open:0,hz:[],hs:[],face2:0,dog:0,ph:1,left:2,lost:0,seen:0,air:1,hide:-1,tut:0,steps:0,dig:[0,0,0],prog:0,pho:0});
+const keep=()=>{if(S&&(mode==='play'||mode==='menu'))put(SAVE,{...S,hide:-1,air:1,seen:0,noise:0,D:van?60:Math.max(45,S.D)})};
+const RT=()=>Math.min(122,(S.ph?100:62)*FX('light'));
+const rate=()=>{const m=GW();return LV.rate*(m&&!S.exp?(m.t==='truth'?1.200:m.t==='lie'?.8:1):1)};
+const tw=()=>({x:S.x+lx,y:ay});
+
+/* ήχοι γραμμένοι: πάντα, ακόμα και χωρίς ήχο */
+let capT=0;function cap(t,side=0,red=0,s=2.200){const e=$('cap');e.className='on'+(side<0?' l':side>0?' rt':'')+(red?' v':'');e.firstChild.textContent=(side<0?'◀ ':'')+t+(side>0?' ▶':'');capT=s}
+let tipK='';function tip(t,s=0){if(t===tipK&&s===0)return;tipK=t;$('tip').hidden=!t;$('tip').firstChild.textContent=t;tipT=s}
+const buzz=p=>{if(O.vib&&navigator.vibrate)try{navigator.vibrate(p)}catch(e){}};
+
+/* ήχος */
+let AC,eng,engP,brG;function audio(){if(AC){AC.resume();return}try{AC=new(self.AudioContext||self.webkitAudioContext)()}catch(e){return}
+ const o=AC.createOscillator(),o2=AC.createOscillator(),f=AC.createBiquadFilter();eng=AC.createGain();engP=AC.createStereoPanner?AC.createStereoPanner():AC.createGain();o.type='sawtooth';o.frequency.value=44;o2.type='square';o2.frequency.value=31;f.type='lowpass';f.frequency.value=190;eng.gain.value=0;o.connect(f);o2.connect(f);f.connect(eng).connect(engP).connect(AC.destination);o.start();o2.start();
+ const n=AC.createBufferSource(),b=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;n.buffer=b;n.loop=true;const bf=AC.createBiquadFilter();bf.type='bandpass';bf.frequency.value=700;brG=AC.createGain();brG.gain.value=0;n.connect(bf).connect(brG).connect(AC.destination);n.start();AC._n=b}
+function burst(fr,g,d,q=1){if(!AC||!O.snd)return;const n=AC.createBufferSource(),f=AC.createBiquadFilter(),a=AC.createGain(),t=AC.currentTime;n.buffer=AC._n;f.type='bandpass';f.frequency.value=fr;f.Q.value=q;a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.001,t+d);n.connect(f).connect(a).connect(AC.destination);n.start(t,Math.random());n.stop(t+d)}
+function tone(fr,g,d,ty='sine'){if(!AC||!O.snd)return;const o=AC.createOscillator(),a=AC.createGain(),t=AC.currentTime;o.type=ty;o.frequency.value=fr;a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(a).connect(AC.destination);o.start();o.stop(t+d)}
+
+/* ========== η λογική ========== */
+const nearHide=()=>HD.findIndex(h=>Math.abs(h.x-S.x)<44);
+const AIR=()=>(O.easy?13:9)*FX('air');
+function startVan(side,warn){van={ph:'warn',t:warn,side,dir:-side,x:0,stop:S.noise>22||Math.random()<.45?rnd(2,3.200):0,said:0,hu:0};cap('βρρρμ… μηχανή',side,1,warn);buzz(80);tipT=0}
+function step(dt){if(mode!=='play')return;const s=S;s.min+=dt*.05;anim+=dt;
+ // το δάχτυλο: δεξιά ή αριστερά περπατάει, πάνω ή κάτω σηκώνει το φως
+ if(fg){const f=s.x-cam,wx=cam+f+(fg.x-f)/z,d=wx-s.x;fg.t+=dt;mv=Math.abs(d)<26||(s.hide>=0&&fg.t<.3)?0:Math.sign(d)}else mv=km;
+ if(fg||lp)aim=clamp(585+(fg?(fg.y-fg.y0)*1.500:0)+(lp?lp.d*1.600:0),330,650);
+ lx+=(s.face*130-lx)*Math.min(1,dt*7);ay+=(aim-ay)*Math.min(1,dt*7);
+ // κίνηση
+ if(mv&&s.hide>=0){s.hide=-1;holdB=false}
+ const sp=mv?(run?176:92)*(s.comp?.88:1):0,qt=FX('quiet');if(mv){s.face=mv;s.x=clamp(s.x+mv*sp*dt,40,GATE+20);s.steps+=dt*(run?4.600:2.500);if(s.steps>=1){s.steps-=1;burst(run?260:180,run?.16:.05,.09)}s.noise=Math.max(s.noise,(run?58:14)*qt)}
+ s.noise=Math.max(0,s.noise-dt*13);
+ // τζάμια και κουτιά
+ for(const h of s.hz)if(!h.d&&mv&&Math.abs(h.x-s.x)<9){if(h.s&&!run)continue;h.d=1;s.noise=Math.min(100,s.noise+48*qt);s.D-=14*qt;cap('ΚΡΑΤΣ!');burst(2400,.35,.25,.6);buzz([40,30,60]);tip(h.s?'Το ήξερες, αλλά έτρεχες. Αν περπατάς, περνάς από πάνω του χωρίς θόρυβο.':'Πάτησες κάτι. Αν το φωτίσεις πρώτα, περνάς χωρίς θόρυβο.',5);build();break}
+ // σκύλος
+ if(!s.dog&&(Math.abs(s.x-DOG)<46&&run&&mv)){wake()}
+ // φακός
+ let lit=null;if(T){const{x:wx,y:wy}=tw(),r=RT();s.D-=dt*.8;
+  const on=(k,x,y,t=.4,pad=26)=>{if(Math.hypot(x-wx,y-wy)<r*.55+pad){dw[k]=(dw[k]||0)+dt;return dw[k]>t}dw[k]=0;return false};
+  s.hz.forEach((h,i)=>{if(!h.s&&!h.d&&on('z'+i,h.x,636,.15)){h.s=1}});
+  HD.forEach((h,i)=>{if(!s.hs[i]&&on('h'+i,h.x,G-50,.25))s.hs[i]=1});
+  if(LV.lore&&!s.lore[LV.lore.k]&&on('lore',LV.lore.x,632,.3)){s.lore[LV.lore.k]=1;tip(LORE[LV.lore.k],9);tone(900,.06,.5);keep()}
+  LV.dg.forEach((d,i)=>{if(!s.dig[i]&&on('d'+i,d.x,d.y,.35)){s.dig[i]=1;const n=s.dig.filter(Boolean).length;tip(n<3?`Ένας αριθμός: το ${d.n}. Λείπουν ${3-n===1?'ένας':'δύο'} ακόμα.`:'Τους βρήκες και τους τρεις. Πήγαινε στην πόρτα.',5);tone(1500,.06,.4);keep()}});
+  if(!s.dog){if(on('dog',DOG,G-24,.15)&&dw.dog<.3)tip('Ένας σκύλος κοιμάται. Άφησε τον φακό πριν ξυπνήσει.',3);if(dw.dog>1.700)wake()}
+  if(KY.length&&!s.known&&on('note',GATE-74,G-90,.3)){s.known=1;tip(KY[s.ki].note+' Κάποιος το έγραψε για άλλον, αλλά σου κάνει.',8)}
+  if(!s.st&&!s.face2&&on('eye',1748,405,.4)){s.face2=1;tip('Στον τρίτο κάποιος σε κοιτάζει. Κλείνει την κουρτίνα.',5)}
+  KY.forEach((k,i)=>{if(on('k'+i,k.x,k.y,s.known?.45:2.200,20)){if(i===s.ki&&!s.key){if(Math.abs(s.x-k.x)<130){s.key=1;tip(k.w+' ήταν ένα κλειδί. Το πήρες.',5);tone(1900,.08,.5);tone(2500,.05,.7);keep()}else tip('Κάτι γυαλίζει εκεί. Πήγαινε πιο κοντά και ξαναφώτισε.',3)}else if(!s.key&&s.known&&!dw['n'+i]){dw['n'+i]=1;tip(k.w+' δεν υπάρχει τίποτα.',3)}}});
+ }
+ // αναπνοή
+ const hid=s.hide>=0,vd=van&&van.ph!=='warn'?Math.abs(van.x-s.x):9999,close=vd<215;
+ if(hid&&holdB){s.air-=dt/AIR();if(s.air<=0){s.air=0;holdB=false;s.noise=80;s.D-=20;cap('ΧΑΑΑ!');burst(900,.4,.6,.5);if(vd<320)return caught('gasp');tip('Δεν άντεξες άλλο και ακούστηκες. Κράτα την αναπνοή σου μόνο όταν το βαν είναι κοντά.',5)}}else s.air=Math.min(1,s.air+dt/3);
+ // σύντροφος, περίπολος, βαριές πόρτες
+ if(s.comp){mateStep(dt);const k=PP[s.comp].comp;if(k==='see')s.hz.forEach(h=>{if(Math.abs(h.x-s.x)<190)h.s=1});if(k==='hide')HD.forEach((h,i)=>{if(Math.abs(h.x-s.x)<520)s.hs[i]=1});if(s.comp===s.tr&&!s.pho&&s.x>GATE*.55&&!van){s.pho=1;const t=`${PP[s.comp].n} περπατάει λίγο πίσω σου. Μια οθόνη ανάβει μέσα στην τσέπη και σβήνει αμέσως.`;tip(t,6);sg(t)}}
+ let ps=0;if(pat){ps=patrol(dt);if(mode!=='play')return;if(!ps&&!van)s.seen=Math.max(0,s.seen-dt)}
+ if(actH&&s.x>GATE-90&&['crank','home','free'].includes(LV.goal)){if(van){actH=0;tip('Όχι τώρα. Το βαν είναι εδώ.',3)}else{s.noise=Math.max(s.noise,LV.goal==='home'?22:36);s.prog+=dt/(LV.goal==='home'?4:6);if(Math.random()<dt*6)burst(300,.12,.12,3);if(s.prog>=1)return done()}}
+ if(LV.goal==='go'&&s.x>GATE-6){if(!van)return done();tip('Περίμενε να περάσει το βαν.',2)}
+ // βαν
+ if(!van){if(s.tut&&!pats.some(p=>s.x>p.a-330&&s.x<p.b+200))s.D-=dt*(1.250+s.noise*.055)*rate();if(!s.tut&&s.x>345){s.tut=1;startVan(1,8);van.stop=1.600}else if(s.D<=0)startVan(Math.random()<.5?-1:1,(O.easy?7.500:5.500)+(s.comp&&PP[s.comp].comp==='van'?2.500:0))}
+ else if(van.ph==='warn'){van.t-=dt;if(van.t<=0){van.ph='go';van.x=s.x+van.side*(vw/2+430);cap('ΒΡΡΡΜ',van.side,1,2)}}
+ else{const d=van.x-s.x,ad=Math.abs(d),ap=Math.sign(d)===van.side||ad<4;
+  if(s.noise>40&&ap&&ad<600)van.stop=Math.max(van.stop,2.600);if(T&&ap&&ad<620)van.stop=Math.max(van.stop,2.200);
+  if(van.ph==='stop'){van.t-=dt;if(van.t<=0){van.ph='go';van.stop=0;cap('Ξεκινάει πάλι',0,1,1.500)}}
+  else{van.x+=van.dir*dt*(ap&&!van.stop&&ad<300?125:ap?165:185);if(van.stop&&ap&&ad<26){van.ph='stop';van.t=van.stop;van.o=anim;cap('Σταμάτησε μπροστά σου',0,1,van.stop);burst(3200,.12,.4,4)}}
+  // σε βλέπουν;
+  const rng=T?560:mv?300:230;if(!(hid&&!T)&&ad<rng){s.seen+=dt/((T?.45:run&&mv?.5:.85)/FX('dis'));if(s.seen>=1)return caught(T?'light':'open')}else if(!ps)s.seen=Math.max(0,s.seen-dt);
+  // σε ακούνε;
+  if(hid&&close&&!holdB){van.hu+=dt;if(van.hu>.9)return caught('breath')}else if(!close)van.hu=0;
+  if(!ap&&ad>vw/2+330){van=null;s.D=100;s.seen=0;cap('Έφυγε',0,0,2);if(s.tut===1){s.tut=2;tip('Θα ξαναπεράσει. Όσο πιο πολύ θόρυβο κάνεις, τόσο πιο γρήγορα.',6)}keep()}
+ }
+ // οδηγίες
+ tipT-=dt;if(tipT<=0){let t='';
+  if(van&&van.ph==='warn')t=hid?'Μείνε εδώ. Μόλις φανεί το βαν, κράτα πατημένο το κουμπί για να μην ανασαίνεις.':T?'Έρχεται. Άφησε τον φακό και βρες κρυψώνα.':nearHide()>=0?'Εδώ είναι κρυψώνα. Πάτα «Κρύψου».':'Έρχεται. Πήγαινε στην πιο κοντινή κρυψώνα, έχει ένα βελάκι από πάνω.';
+  else if(van&&hid)t=close?(holdB?'Μην αφήσεις ακόμα.':'Κράτα πατημένο, τώρα!'):'';
+  else if(hid&&!(pat&&Math.abs(pat.x-s.x)<150))t='Για να βγεις, κράτα το δάχτυλο στον δρόμο.';
+  else if(!s.tut&&s.x<175)t='Κράτα το δάχτυλο στην οθόνη, δεξιά από τον ήρωα, για να περπατήσει.';
+  else if(!s.tut&&!learn)t='Κράτα πατημένο το «Φακός» για να δεις τι έχεις μπροστά σου.';
+  else if(!s.tut&&s.x<320)t='Σύρε το δάχτυλο πάνω ή κάτω και κουνιέται και το φως. Προχώρα δεξιά: η έξοδος είναι στο τέλος του δρόμου.';
+  else if(pat&&hid&&Math.abs(pat.x-s.x)<150)t=holdB?'Μην αφήσεις ακόμα.':'Κράτα την αναπνοή σου μέχρι να περάσει.';
+  else if(KY.length&&!s.key&&!s.known&&s.x>GATE-170)t='Η πόρτα είναι κλειδωμένη. Δίπλα της υπάρχει ένα χαρτί. Φώτισέ το.';
+  tip(t)}
+ save_+=dt;if(save_>2){save_=0;keep()}
+}
+function wake(){S.dog=1;S.noise=100;S.D-=30;cap('ΓΑΒ! ΓΑΒ!');[0,260,520].forEach(t=>setTimeout(()=>{tone(210,.25,.12,'sawtooth');burst(500,.2,.1)},t));tip('Ξύπνησε. Τώρα το άκουσε όλος ο δρόμος.',4)}
+const hm=m=>{m=Math.floor(m);return String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+
+/* ========== σε έπιασαν ========== */
+const WHY={foot:'Σε είδε ο άντρας που περπατούσε.',gasp:'Δεν άντεξες. Πήρες ανάσα και σε άκουσαν.',breath:'Σε άκουσαν να ανασαίνεις.',light:'Είδαν το φως σου.',open:'Σε είδαν στον δρόμο.'};
+function caught(w){release();lamp(0);buzz([200,80,200]);tone(70,.5,.9,'sawtooth');S.lost++;hush();
+ if(S.left<=0){mode='over';persist();card(`<h2>Σε έπιασαν</h2><p>${WHY[w]}</p><p>Η πόρτα του βαν κλείνει. Αυτή τη φορά δεν υπάρχει στενό για να τρέξεις.</p><div class="st"><button class="main" data-k="re">Ξανά από την αρχή του κεφαλαίου</button><button class="sec" data-k="home">Αρχική</button></div>`,{re:again,home(){again(1);home()}});return}
+ mode='caught';/* αν κλείσει τη σελίδα τώρα, μετράει σαν να έτρεξε */put(SAVE,{...S,min:S.min+40,left:S.left-1,hide:-1,air:1,seen:0,noise:0,D:100,tut:2});const c=S.comp&&PP[S.comp];
+ card(`<h2>Σε βρήκαν</h2><p>${WHY[w]} Έχεις ένα δευτερόλεπτο.</p><div class="st"><button class="sec ch" data-k="run"><b>Τρέχεις στα στενά</b><small>Χάνεις 40 λεπτά</small></button>${S.ph?'<button class="sec ch" data-k="ph"><b>Πετάς το κινητό σου μακριά</b><small>Πάνε προς το φως. Μένεις με έναν αναπτήρα που φωτίζει λιγότερο</small></button>':''}${c?`<button class="sec ch" data-k="co"><b>${c.n} τρέχει από την άλλη</b><small>Τους τραβάει μακριά σου, αλλά συνεχίζεις χωρίς παρέα</small></button>`:''}</div><p style="margin-top:16px">${S.left===1?'Αν σε ξαναβρούν σε αυτό το κεφάλαιο, δεν ξεφεύγεις.':`Μετά από αυτή, ξεφεύγεις ακόμα ${S.left-1===1?'μία φορά':S.left-1+' φορές'} σε αυτό το κεφάλαιο.`}</p>`,
+ {run(){S.min+=40;go2('Έκανες τον γύρο από τα στενά. Πέρασαν 40 λεπτά.')},ph(){S.ph=0;go2('Το κινητό έσβησε κάπου στον δρόμο. Έχεις τον αναπτήρα σου.')},co(){const id=S.comp;S.comp='';if(id===S.tr){const t=`${c.n} έτρεξε από την άλλη, και το βαν ούτε που γύρισε να κοιτάξει.`;sg(t);go2(t)}else go2(`${c.n} χάθηκε στο σκοτάδι και το βαν πήγε από πίσω. Αργότερα ακούς ένα σφύριγμα: ξέφυγε.`)}})}
+function again(q){const k=get(CK,null),lost=S.lost;S=k&&k.v===2?Object.assign(fresh(),k):Object.assign(fresh(),{nm:S.nm});S.lost=lost;S.left=2+(S.fx.left||0);S.cur='';persist();if(q!==1)runStep()}
+function go2(t){capT=0;S.left--;van=null;actH=0;S.D=100;S.noise=0;S.seen=0;S.air=1;S.hide=-1;S.tut=Math.max(S.tut,2);for(const p of pats){p.x=Math.abs(p.a-S.x)>Math.abs(p.b-S.x)?p.a:p.b;p.d=p.x===p.a?-1:1;p.w=3.500;p.hu=p.al=0}uncard();mode='play';keep();tip(t,5)}
+
+/* ========== κάρτες ========== */
+let back=null;function card(h,A,esc){const o=$('ov');o.firstChild.innerHTML=h;o.hidden=false;o.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>A[b.dataset.k]&&A[b.dataset.k](b));back=esc||null;o.scrollTop=0;const f=o.querySelector('button');if(f)f.focus({preventScroll:true})}
+function uncard(){$('ov').hidden=true;back=null}
+function settings(done){const L=[['snd','Ήχος','Όλοι οι ήχοι γράφονται και στην οθόνη'],['vib','Δόνηση','Σε όσα κινητά το υποστηρίζουν'],['easy','Πιο εύκολα','Κρατάς πιο πολύ την αναπνοή σου και ακούς το βαν νωρίτερα'],['lite','Απλά γραφικά','Χωρίς σκιές, αντανακλάσεις και ομίχλη. Για κινητά που κολλάνε']];
+ card(`<h2>Ρυθμίσεις</h2>${L.map(([k,n,t])=>`<label><input type="checkbox" id="s_${k}" ${O[k]?'checked':''}><span>${n}<small>${t}</small></span></label>`).join('')}<div class="st"><button class="main" data-k="ok">Έτοιμο</button><button class="txt" data-shr>Στείλ’ το σε φίλο</button><button class="txt" data-k="wipe">Σβήσε την παρτίδα μου</button></div>`,{ok:done,wipe(b){if(b.dataset.s){del(SAVE);del(CK);S=null;van=null;home()}else{b.dataset.s=1;b.textContent='Σίγουρα; Πάτα ξανά για να σβηστεί'}}},done);
+ L.forEach(([k])=>$('s_'+k).onchange=e=>{O[k]=e.target.checked?1:0;if(k==='lite')O.man=1;put(SETK,O);if(!O.snd)hush()})}
+function menu(){if(mode!=='play'&&mode!=='menu')return;release();keep();mode='menu';hush();const G_={key:S.key?'Έχεις το κλειδί για την πόρτα στο τέλος του δρόμου.':S.known?'Το χαρτί στην πόρτα: '+KY[S.ki].note:'Η πόρτα στο δεξί τέλος του δρόμου είναι κλειδωμένη. Δίπλα της υπάρχει ένα χαρτί.',code:`Βρες τρεις αριθμούς στους τοίχους: ${LV.dg.map((d,i)=>S.dig[i]?d.n:'?').join(' ')}`,crank:'Φτάσε στο ρολό στο δεξί τέλος και κράτα το κουμπί για να το σηκώσεις.',go:'Φτάσε στο δεξί τέλος του δρόμου.',home:'Η πόρτα σου είναι στο δεξί τέλος του δρόμου.',free:'Το βαν είναι παρκαρισμένο στο δεξί τέλος του δρόμου.'}[LV.goal];
+ card(`<h2>Παύση</h2><p><b>${ST[S.st].n[S.rd]||ST[S.st].n[0]}, κεφάλαιο ${S.ch} από 5</b></p><p>${G_}</p><div class="st"><button class="main" data-k="c">Συνέχεια</button><button class="sec" data-k="n">Τετράδιο</button><div class="two"><button class="sec" data-k="how">Πώς παίζεται</button><button class="sec" data-k="s">Ρυθμίσεις</button></div><button class="txt" data-k="h">Σώσε και βγες</button><div class="two eq"><button class="txt" data-shr>Στείλ’ το σε φίλο</button><a class="txt" href="../">Όλα τα παιχνίδια</a></div></div>`,{c:resume,n:()=>nb_(menu),s:()=>settings(menu),h:home,how:()=>how(menu)},resume)}
+/* οδηγίες με εικόνες. κίτρινο μόνο το φως, κόκκινο μόνο το βαν */
+const me=(x,y=60,k=.62)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-5-26l-3 25M4-26l4 25" stroke="#35437a" stroke-width="9" stroke-linecap="round"/><rect x="-18" y="-56" width="12" height="25" rx="5" fill="#26315c"/><path d="M-11-24Q-13-60 0-60T11-24z" fill="#6677b8"/><circle cx="2" cy="-70" r="10" fill="#a9b5e2"/><path d="M8-77Q-2-86-9-74q-2 8 3 11z" fill="#26315c"/></g>`,fin=(x,y)=>`<circle cx="${x}" cy="${y}" r="12" fill="none" stroke="#cdd6f5" stroke-width="2"/><circle cx="${x}" cy="${y}" r="6" fill="#cdd6f5"/>`,vn='<path d="M34 58V32q0-4 4-4h26l10 14 8 3v13z" fill="#080b16" stroke="#6572a6" stroke-width="2"/><rect x="77" y="46" width="5" height="6" fill="#ff3b30"/><circle cx="46" cy="59" r="5" fill="#080b16" stroke="#6572a6" stroke-width="2"/><circle cx="70" cy="59" r="5" fill="#080b16" stroke="#6572a6" stroke-width="2"/>';
+const HOW=[['Στόχος','Γύρνα σπίτι πριν ξημερώσει, στις 06:45. Κάθε δρόμος έχει μια έξοδο στο δεξί του τέλος.','<path d="M44 60V16h28v44" fill="#070a14" stroke="#6572a6" stroke-width="2"/><path d="M50 60V18M57 60V18M64 60V18" stroke="#6572a6" stroke-width="2.500"/>'+me(22)],
+['Περπάτα','Κράτα το δάχτυλο στην οθόνη, δεξιά ή αριστερά από τον ήρωα. Σηκώνεις το δάχτυλο και σταματάει.',me(26)+fin(64,38)+'<path d="M40 38h8M45 34l4 4-4 4" stroke="#cdd6f5" stroke-width="2" fill="none"/>'],
+['Φακός','Ανάβει μόνο όσο κρατάς το κουμπί. Σύρε πάνω για να φωτίσεις ψηλά. Με το φως βλέπεις, αλλά σε βλέπουν κι αυτοί.','<path d="M30 34L62 14v44z" fill="#ffd76a55"/><circle cx="62" cy="36" r="20" fill="#ffd76a"/>'+me(20)],
+['Θόρυβος','Το τρέξιμο και τα σπασμένα γυαλιά φέρνουν το βαν. Αν τα έχεις φωτίσει, περνάς αθόρυβα περπατώντας.',me(24)+'<path d="M50 60l6-12 5 12zM62 60l4-8 6 8z" fill="#cdd6f5"/><path d="M50 38l-4-6M60 36v-8M70 38l4-6" stroke="#cdd6f5" stroke-width="2.500" stroke-linecap="round"/>'],
+['Κρύψου','Όταν ακούσεις μηχανή, πήγαινε σε κρυψώνα με βελάκι από πάνω και πάτα «Κρύψου».','<rect x="28" y="14" width="30" height="46" fill="#04060d" stroke="#6572a6" stroke-width="2"/><path d="M37 5l6 5 6-5" stroke="#cdd6f5" stroke-width="2.500" fill="none"/>'+me(42,60,.5)],
+['Μην ανασαίνεις','Όσο το βαν είναι μπροστά σου, κράτα πατημένο το ίδιο κουμπί. Αν αφήσεις νωρίς ή τελειώσει ο αέρας, σε ακούνε.',me(18,60,.5)+vn],
+['Ποιον εμπιστεύεσαι;','Ένας από όσους συναντάς δουλεύει γι’ αυτούς. Ρώτα, σύγκρινε και θυμήσου σε ποιον είπες τι. Όλα γράφονται στο τετράδιο.',me(24)+me(60)]];
+function how(done){card(`<h2>Πώς παίζεται</h2><ol>${HOW.map(([a,b,g])=>`<li><svg viewBox="0 0 84 68" aria-hidden="true"><path d="M0 61h84" stroke="#2b3354" stroke-width="2"/>${g}</svg><span><b>${a}</b>${b}</span></li>`).join('')}</ol><p style="margin-top:14px">Στον υπολογιστή: βέλη, F για φακό, Shift για τρέξιμο, κενό για κρύψιμο.</p><div class="st stk"><button class="main" data-k="ok">Κατάλαβα</button></div>`,{ok:done},done)}
+function resume(){uncard();mode='play';last=0}
+function home(){release();hush();keep();uncard();mode='home';$('game').hidden=true;$('intro').hidden=true;$('home').hidden=false;const s=get(SAVE,null),ok=s&&(s.v===1||s.v===2);$('go').textContent=ok?'Συνέχισε':'Πάμε!';$('new').hidden=!ok;$('hp').textContent=ok?`${s.v===2&&s.ch>1?CH[s.ch][0]:'Πειραιάς'}, ${hm(s.min)}. Η νύχτα σε περιμένει εκεί που την άφησες.`:'Σβήνει όλη η Αθήνα. Είδες κάτι που δεν έπρεπε, και τώρα σε ψάχνουν. Γύρνα σπίτι πριν ξημερώσει. Περπατάς στα σκοτεινά από τον Πειραιά ως τους Αμπελόκηπους, με έναν φακό που σε βοηθάει να βλέπεις, αλλά και να σε βλέπουν. Όταν ακούσεις το βαν, κρύψου και κράτα την αναπνοή σου. Στον δρόμο θα συναντήσεις ανθρώπους που θέλουν να βοηθήσουν. Ένας από αυτούς λέει στο βαν πού είσαι. Βρες ποιος.'}
+function play(){uncard();$('home').hidden=true;$('intro').hidden=true;$('game').hidden=false;van=null;dw={};z=1;cr=0;mist=0;puff=[];life.cur={};mt.x=S.x-52;mt.cr=0;life.sh=life.cat=life.bag=null;mv=0;run=0;$('run').setAttribute('aria-pressed',false);$('run').lastChild.textContent='Τρέξε';lamp(0);learn=0;release();lx=S.face*130;aim=ay=585;LD=null;size();cam=clamp(S.x-vw/2,0,W-vw);mode='play';last=0;capT=0;tipT=0;tip('');if(O.how!==2){mode='menu';how(()=>{O.how=2;put(SETK,O);resume()})}}
+function begin(nm){S=fresh();S.nm=nm||get('blackout-nm','')||'';put(CK,S);runStep()}
+
+/* ========== άνθρωποι ==========
+ odd: το παράξενο που λένε όλοι. ok: στέκει. bad: δεν στέκει, μόνο όταν είναι ο προδότης.
+ radio και find: δείχνουν τον προδότη πλάγια, από κάτι που είδες πάνω του (mem). */
+const PP={
+lefteris:{n:'Ο Λευτέρης',g:'m',w:'νυχτοφύλακας στο λιμάνι',b:{hat:'cap',hair:'#5b3b20',beard:1,cl:'#6b7a3c',bg:'stairs',ex:'keys'},
+ i:'Στα σκαλιά κατεβαίνει ένας άντρας με αδιάβροχο και ένα μεγάλο μάτσο κλειδιά. Σταματάει τρία σκαλιά πιο πάνω.',odd:'«Από τον δρόμο με το περίπτερο έρχεσαι, ε; Είδα φως.»',q:'Πώς το είδες από εκεί πάνω;',
+ ok:'Σε πάει στο κεφαλόσκαλο. Από εκεί φαίνεται όλος ο δρόμος, και το περίπτερο.',bad:'Δείχνει το κεφαλόσκαλο. Ανεβαίνεις και κοιτάς. Από εκεί φαίνεται μόνο ένας τοίχος.',
+ mem:'Αδιάβροχο, μεγάλο μάτσο κλειδιά με ταμπελάκια.',lie:'στο Κερατσίνι',t:'Βγάζει από την τσάντα του κάτι παλιές γαλότσες με μαλακή σόλα. «Βάλ’ τες πάνω από τα παπούτσια. Δεν ακούγεσαι ούτε στα χαλίκια.»',gn:'Περπατάς πιο αθόρυβα.',fx:{quiet:.55},l:'«Κερατσίνι; Πρόσεχε στη γέφυρα», λέει και ανεβαίνει ξανά.',
+ radio:'Πίσω από τη φωνή κουδουνίζουν κλειδιά, πολλά κλειδιά.',find:'Εκεί που είχε παρκάρει το βαν, ένα κλειδί με ταμπελάκι: «Πύλη 4, λιμάνι».'},
+katina:{n:'Η κυρία Κατίνα',g:'f',w:'με το καρότσι της λαϊκής',b:{hairS:'bun',hair:'#d9d2bd',old:1,cl:'#8c6236',bg:'stairs',ex:'candle'},
+ i:'Στα σκαλιά κάθεται μια ηλικιωμένη με ένα καρό καρότσι της λαϊκής, γεμάτο κεριά.',odd:'«Εσένα ψάχνουν. Σακίδιο και μπλε μπουφάν.»',q:'Ποιος σου το είπε;',
+ ok:'«Το φώναζαν από το βαν, παιδί μου.» Σωπαίνεις και το ακούς κι εσύ, μακριά: «…σακίδιο, μπλε μπουφάν…»',bad:'«Το είπε το ραδιόφωνο», λέει. Το ραδιόφωνο πάνω στο καρότσι δεν έχει μπαταρίες.',
+ mem:'Καρό καρότσι, κεριά, μυρωδιά από λιωμένο κερί.',lie:'στη Νίκαια',t:'Σου τυλίγει ένα γυαλί γύρω από το φως. «Έτσι έκαναν στα καΐκια. Φέγγει πιο μακριά.»',gn:'Το φως σου φτάνει πιο μακριά.',fx:{light:1.180},l:'«Στη Νίκαια; Έχω μια ξαδέρφη εκεί», λέει. Σου εύχεται καλό δρόμο.',
+ radio:'«Και καθάρισε το κάθισμα, γέμισε κερί», λέει η ίδια φωνή.',find:'Στο ρείθρο, λιωμένο κερί δίπλα σε φρέσκα ίχνη από ρόδες. Κάποιος κρατούσε φως στους άντρες του βαν.'},
+eleni:{n:'Η Ελένη',g:'f',w:'από την πολυκατοικία',b:{hairS:'long',hair:'#a8683a',cl:'#6b7a3c',bg:'door',ex:'glass'},
+ i:'Μια γυναίκα ανοίγει την πόρτα της πολυκατοικίας. «Μπες, γρήγορα.» Σου δίνει νερό σε ένα γαλάζιο ποτήρι με σπασμένο χείλος.',odd:'«Πιες, {N}.» Δεν της έχεις πει πώς σε λένε.',q:'Πώς ξέρεις το όνομά μου;',
+ ok:'Δείχνει το σακίδιό σου. Το όνομά σου είναι γραμμένο με μαρκαδόρο στο λουράκι. Το είχες ξεχάσει.',bad:'«Το γράφει στο σακίδιό σου.» Γυρίζεις το σακίδιο από όλες τις μεριές. Δεν γράφει τίποτα.',
+ mem:'Γαλάζιο ποτήρι με σπασμένο χείλος.',lie:'στο Κουκάκι',t:'Σε βάζει να καθίσεις και σου δείχνει πώς ανασαίνουν οι δύτες. «Αργά. Από την κοιλιά.»',gn:'Κρατάς περισσότερο την αναπνοή σου.',fx:{air:1.350},l:'«Κουκάκι», επαναλαμβάνει σιγά. Σου ανοίγει την πίσω πόρτα.',
+ radio:'«Ήπιε το νερό και έφυγε», λέει. Ακούγεται ένα ποτήρι που ακουμπάει σε νεροχύτη.',find:'Στο πεζοδρόμιο, δίπλα σε αποτσίγαρα από το βαν, ένα γαλάζιο ποτήρι με σπασμένο χείλος.'},
+manos:{n:'Ο Μάνος',g:'m',w:'ταβερνιάρης',b:{hairS:'bald',hair:'#5b3b20',beard:2,cl:'#fff4d2',bg:'shop',ex:'pencil'},
+ i:'Ένας άντρας με ποδιά μαζεύει καρέκλες στα σκοτεινά. Έχει ένα μολύβι πίσω από το αυτί.',odd:'«Κάτσε. Δεν ξαναπερνάνε πριν από ένα τέταρτο.»',q:'Πώς ξέρεις πότε περνάνε;',
+ ok:'Στο χάρτινο τραπεζομάντιλο έχει γράψει κάθε πέρασμα του βαν, με την ώρα δίπλα. Η τελευταία είναι αυτή που το άκουσες κι εσύ.',bad:'Δείχνει το χάρτινο τραπεζομάντιλο. Έχει γραμμένη μόνο μία ώρα, τη σωστή, και από κάτω ένα τηλέφωνο. Το κρύβει με το χέρι.',
+ mem:'Ποδιά με λαδιές, μολύβι στο αυτί, χάρτινο τραπεζομάντιλο.',lie:'στον Ταύρο',t:'Σου ζωγραφίζει στο χαρτί ένα πέρασμα μέσα από τις κουζίνες. «Γλιτώνεις μισή ώρα.»',gn:'Κερδίζεις 30 λεπτά.',fx:{time:-30},l:'«Στον Ταύρο; Όπως αγαπάς», λέει και γυρίζει στις καρέκλες.',
+ radio:'«Μου το έγραψε, αλλά το χαρτί έχει λαδιές», λέει ο ένας στον άλλο.',find:'Ένα σκισμένο κομμάτι χάρτινο τραπεζομάντιλο. Γράφει με μολύβι από πού πέρασες και τι ώρα.'},
+nefeli:{n:'Η Νεφέλη',g:'f',w:'φοιτήτρια με ποδήλατο',b:{hairS:'curly',hair:'#5b3b20',cl:'#7f8a4c',bg:'wall',ex:'bike'},
+ i:'Μια κοπέλα σπρώχνει ένα ποδήλατο με κουδούνι. Τα δάχτυλά της είναι λερωμένα με μελάνι.',odd:'«Τους είδα κι εγώ όταν τον πήραν. Γι’ αυτό φεύγω.»',q:'Τι ακριβώς είδες;',
+ ok:'«Δύο άντρες. Ο κοντός κοίταξε προς τη στάση.» Στη στάση στεκόσουν εσύ. Έτσι έγινε.',bad:'«Τρεις άντρες, και φορούσαν κουκούλες.» Ήταν δύο. Και είδες το πρόσωπό τους.',
+ mem:'Ποδήλατο με κουδούνι, δάχτυλα με μελάνι.',lie:'στο Θησείο',t:'«Πάμε μαζί. Ξέρω πού έχει γυαλιά, τρύπησα δύο λάστιχα απόψε.»',gn:'Έρχεται μαζί σου. Σου δείχνει τα γυαλιά, αλλά πας πιο αργά.',comp:'see',l:'«Θησείο; Εγώ πάω από αλλού», λέει και καβαλάει το ποδήλατο.',
+ radio:'Στο βάθος χτυπάει ένα κουδουνάκι ποδηλάτου.',find:'Μια φωτογραφία σου, τραβηγμένη από πίσω, απόψε. Στην άκρη έχει μελανιές από δάχτυλα.'},
+stathis:{n:'Ο Στάθης',g:'m',w:'ταξιτζής',b:{hairS:'short',hair:'#8c8273',must:1,cl:'#c98a4b',bg:'car',ex:'beads'},
+ i:'Ένα ταξί με σβηστά φώτα. Ο οδηγός παίζει το κομπολόι του με το παράθυρο ανοιχτό.',odd:'«Την Πειραιώς την έκλεισαν πιο πάνω. Μην πας από εκεί.»',q:'Ποιος σου το είπε;',
+ ok:'Γυρίζει το κουμπί του ασυρμάτου. Ένας συνάδελφος το λέει εκείνη τη στιγμή σε όλους.',bad:'«Ο ασύρματος», λέει. Κοιτάς τον ασύρματο. Το καλώδιό του κρέμεται κομμένο.',
+ mem:'Κομπολόι από κεχριμπάρι, ταξί με σβηστά φώτα.',lie:'στο Γκάζι',t:'Σου δίνει μια κόρνα από παλιό φορτηγό. «Αν σε στριμώξουν, πάτα την. Θα κοιτάξουν αλλού.»',gn:'Ξεφεύγεις μία φορά παραπάνω σε κάθε κεφάλαιο.',fx:{left:1},l:'«Στο Γκάζι. Μάλιστα», λέει, και οι χάντρες σταματάνε.',
+ radio:'Όσο μιλάει, κάτι κάνει τικ, τικ, τικ. Σαν χάντρες.',find:'Χάντρες από κεχριμπάρι σκορπισμένες δίπλα σε ίχνη από φαρδιές ρόδες.'},
+iro:{n:'Η Ηρώ',g:'f',w:'νοσοκόμα',b:{hairS:'bun',hair:'#3b2413',cl:'#fff4d2',bg:'wall',ex:'cross'},
+ i:'Μια γυναίκα με άσπρα τσόκαρα βγαίνει από την εφημερία. Μυρίζει οινόπνευμα. Σου κοιτάζει ένα γδάρσιμο στο χέρι και το δένει.',odd:'«Πριν από λίγο κατέβασαν έναν άντρα από ένα βαν, λίγο πιο κάτω.»',q:'Πώς ήταν;',
+ ok:'«Φορούσε ένα παπούτσι. Μόνο ένα.» Το θυμάσαι: του έφυγε το άλλο όταν τον φόρτωναν.',bad:'«Περπατούσε κανονικά, με καλογυαλισμένα παπούτσια.» Εσύ είδες το ένα του παπούτσι να πέφτει στον δρόμο.',
+ mem:'Άσπρα τσόκαρα, μυρωδιά από οινόπνευμα, επίδεσμοι.',lie:'στα Εξάρχεια',t:'Σου αφήνει δύο επιδέσμους και μια συμβουλή. «Όταν φοβάσαι, μέτρα ως το τέσσερα.»',gn:'Κρατάς λίγο περισσότερο την αναπνοή σου και ξεφεύγεις μία φορά παραπάνω.',fx:{air:1.150,left:1},l:'«Στα Εξάρχεια έχει κι άλλη εφημερία», λέει. Δεν ρωτάει τίποτα άλλο.',
+ radio:'«Άνοιξε παράθυρο, μυρίζει οινόπνευμα το κάθισμα», λέει ο οδηγός.',find:'Ένας επίδεσμος, ίδιος με αυτόν στο χέρι σου. Πάνω του γράφει πού σε άφησε και τι ώρα.'},
+rigas:{n:'Ο Ρήγας',g:'m',w:'αστυφύλακας',b:{hat:'police',hairS:'short',hair:'#23150b',cl:'#5b3b20',bg:'car',ex:'radio'},
+ i:'Ένας αστυφύλακας στέκεται μόνος δίπλα σε ένα περιπολικό. Έχει έναν ασύρματο στον ώμο.',odd:'«Είμαι μόνος μου απόψε. Κανείς δεν απαντάει.»',q:'Δεν δουλεύει ο ασύρματος;',
+ ok:'Σου ανοίγει το καπό. Η μπαταρία του περιπολικού είναι βγαλμένη, και ο ασύρματος δεν βγάζει ούτε παράσιτα.',bad:'«Νεκρός.» Εκείνη τη στιγμή ο ασύρματος ανάβει: «Έλα, Ρήγα. Τι λέει;» Τον κλείνει απότομα.',
+ mem:'Ασύρματος στον ώμο, περιπολικό, στολή.',lie:'στο Σύνταγμα',t:'«Δεν θα σε αφήσω έτσι. Έρχομαι.» Σου δείχνει πώς ακούς μηχανή από μακριά, με το χέρι στον τοίχο.',gn:'Έρχεται μαζί σου. Ακούς το βαν νωρίτερα, αλλά πας πιο αργά.',comp:'van',l:'«Σύνταγμα. Το σημειώνω», λέει και βγάζει το μπλοκάκι του.',
+ radio:'«Υπηρεσιακά, όπως τα μάθαμε στη σχολή», λέει γελώντας η φωνή.',find:'Μια σελίδα από υπηρεσιακό μπλοκάκι: το όνομά σου, το μπουφάν σου, ο δρόμος που πήρες.'},
+thodoris:{n:'Ο Θοδωρής',g:'m',w:'περιπτεράς',b:{hairS:'short',hair:'#3b2413',glasses:1,cl:'#8c6236',bg:'shop',ex:'coins'},
+ i:'Μέσα σε ένα περίπτερο κάποιος μετράει κέρματα στα σκοτεινά. Τα βάζει σε στοίβες των δέκα.',odd:'«Σβήσ’ το αυτό. Ο κοντός έχει καλό μάτι.»',q:'Τον ξέρεις τον κοντό;',
+ ok:'«Αγόρασε μπαταρίες πριν από λίγο. Τον είδα να με κοιτάζει μέσα στο σκοτάδι.» Δείχνει το άδειο ράφι και την απόδειξη με την ώρα.',bad:'«Πρώτη φορά τον είδα απόψε.» Πάνω στον πάγκο είναι ένα καπέλο. Το φορούσε ο ένας όταν έκλεινε την πόρτα του βαν.',
+ mem:'Κέρματα σε στοίβες των δέκα, περίπτερο, μπαταρίες.',lie:'στην Κυψέλη',t:'Ψάχνει στο συρτάρι και σου δίνει ένα παλιό κινητό με γεμάτη μπαταρία. «Μου το άφησαν ενέχυρο.»',gn:'Έχεις δυνατό φως, ακόμα κι αν είχες χάσει το κινητό σου.',fx:{ph:1,light:1.100},l:'«Στην Κυψέλη πάει το δύο», λέει. «Όταν έχει ρεύμα.»',
+ radio:'Κάποιος μετράει από μέσα του: «…οκτώ, εννιά, δέκα».',find:'Ένα κουτί μπαταρίες από περίπτερο και πάνω του μια στοίβα από δέκα κέρματα. Κάποιος πήρε την αμοιβή του.'},
+sofia:{n:'Η Σοφία',g:'f',w:'ηθοποιός',b:{hairS:'long',hair:'#a65f35',cl:'#5b3b20',bg:'door',ex:'feather'},
+ i:'Από την πίσω πόρτα ενός θεάτρου βγαίνει μια γυναίκα με παλτό από πούπουλα. Μυρίζει βιολέτα.',odd:'«Αυτό το μπουφάν το ξέρουν πια όλοι.»',q:'Ποιοι όλοι;',
+ ok:'Σε ανεβάζει στο καμαρίνι και μισανοίγει το παράθυρο. Από κάτω δύο άντρες ρωτάνε έναν περαστικό για μπλε μπουφάν.',bad:'«Τους άκουσα από το καμαρίνι», λέει και σου δείχνει το παράθυρο. Είναι χτισμένο με τούβλα.',
+ mem:'Παλτό με πούπουλα, κολόνια βιολέτα.',lie:'στο Μεταξουργείο',t:'Σου ρίχνει πάνω ένα μαύρο πανί από τα σκηνικά. «Στη σκηνή, όποιος φοράει μαύρα δεν υπάρχει.»',gn:'Αργούν περισσότερο να σε δουν.',fx:{dis:.65},l:'«Μεταξουργείο; Έπαιζα εκεί παλιά», λέει και χάνεται στα παρασκήνια.',
+ radio:'«Όλο το βαν βιολέτα μυρίζει», γκρινιάζει ο ένας.',find:'Ένα πούπουλο κολλημένο σε μια σβησμένη γόπα, εκεί που περίμεναν οι δύο άντρες.'},
+aris:{n:'Ο Άρης',g:'m',w:'ντελιβεράς',b:{hat:'helmet',hairS:'short',hair:'#23150b',cl:'#c98a4b',bg:'wall',ex:'star'},
+ i:'Ένας ντελιβεράς τσουλάει το μηχανάκι του χωρίς βενζίνη. Στο κράνος έχει ένα αυτοκόλλητο αστέρι.',odd:'«Σε ξέρω εσένα. Σου έχω φέρει φαγητό στο σπίτι.»',q:'Τότε τι γράφει το κουδούνι μου;',
+ ok:'«Το όνομά σου. Αλλά δεν δουλεύει, και χτυπάω πάντα της κυρίας από κάτω.» Έτσι ακριβώς είναι.',bad:'«Το όνομά σου. Το χτύπησα και χθες, κουδουνίζει δυνατά.» Το κουδούνι σου είναι χαλασμένο εδώ και έναν μήνα.',
+ mem:'Κράνος με αυτοκόλλητο αστέρι, μηχανάκι.',lie:'στου Γκύζη',t:'Σου δείχνει τα περάσματα που παίρνει με το μηχανάκι, πίσω από τις πολυκατοικίες.',gn:'Κερδίζεις 25 λεπτά.',fx:{time:-25},l:'«Στου Γκύζη; Νόμιζα πως έμενες αλλού», λέει και συνεχίζει να τσουλάει.',
+ radio:'Η φωνή ακούγεται πνιχτή, σαν να μιλάει μέσα από κράνος.',find:'Ένας πρόχειρος χάρτης με το σπίτι σου σε κύκλο. Στη γωνία του έχει ένα αυτοκόλλητο αστέρι.'},
+maria:{n:'Η Μαρία',g:'f',w:'από το σημείωμα στην πόρτα',b:{hairS:'long',hair:'#23150b',cl:'#6b7a3c',bg:'door',ex:'anchor'},
+ i:'Μια γυναίκα κάθεται σε ένα σκαλοπάτι και παίζει με ένα μπρελόκ, μια μικρή άγκυρα.',odd:'«Στον Πειραιά ήσουν πριν. Πήρες το κλειδί μου.»',q:'Τι έγραφε το σημείωμα;',
+ ok:'Σου λέει λέξη προς λέξη τι έγραφε το χαρτί στην πόρτα. «Το άφησε η αδελφή μου για μένα. Ήρθα με μηχανάκι πριν κλείσουν οι δρόμοι.»',bad:'«Ότι το κλειδί ήταν κάτω από το χαλάκι.» Το σημείωμα δεν έλεγε τίποτα για χαλάκι.',
+ mem:'Μπρελόκ με μικρή άγκυρα.',lie:'στο Γουδή',t:'«Μου χρωστάς ένα κλειδί. Έρχομαι μαζί σου.» Ξέρει κάθε εσοχή της γειτονιάς.',gn:'Έρχεται μαζί σου. Σου δείχνει τις κρυψώνες, αλλά πας πιο αργά.',comp:'hide',l:'«Στο Γουδή; Τότε καλό δρόμο», λέει και κλείνει την άγκυρα στη χούφτα της.',
+ radio:'Κάτι μικρό και μεταλλικό χτυπάει πάνω στον ασύρματο.',find:'Μια μικρή άγκυρα από μπρελόκ, πεσμένη εκεί που άνοιγε η πόρτα του βαν.'},
+kosmas:{n:'Ο κύριος Κοσμάς',g:'m',w:'συνταξιούχος τεχνικός',b:{hairS:'bald',hair:'#d9d2bd',old:1,must:1,glasses:1,cl:'#8c6236',bg:'wall',ex:'trans'},
+ i:'Ένας ηλικιωμένος κρατάει ένα τρανζιστοράκι στο αυτί του. Βγάζει μόνο παράσιτα, αλλά δεν το κλείνει.',odd:'«Τον Ηρακλή έχουν εκεί μέσα. Τον λυπάμαι.»',q:'Από πού τον ξέρεις;',
+ ok:'Βγάζει μια παλιά φωτογραφία: οι δυο τους με φόρμες, μπροστά στον πίνακα του Κέντρου Ελέγχου. «Εγώ τον έμαθα τη δουλειά.»',bad:'Βγάζει μια φωτογραφία. Το πρόσωπο του Ηρακλή είναι σε κύκλο, και πίσω έχει τη σημερινή ημερομηνία.',
+ mem:'Τρανζιστοράκι που βγάζει παράσιτα.',lie:'στο Χαλάνδρι',t:'«Άκουσα το βαν να μπαίνει σε ένα γκαράζ, δύο δρόμους από το σπίτι σου. Αν έχεις κουράγιο, εκεί είναι.»',gn:'Ξέρεις πού κρατάνε τον Ηρακλή.',fx:{place:1},l:'«Μακριά πας», λέει και ξαναβάζει το τρανζιστοράκι στο αυτί.',
+ radio:'Από πίσω ακούγονται παράσιτα, σαν ραδιόφωνο χωρίς σταθμό.',find:'Η πλάτη από ένα τρανζιστοράκι. Μέσα, αντί για μπαταρία, έχει έναν μικρό πομπό.'},
+zoi:{n:'Η Ζωή',g:'f',w:'με τον σκύλο της',b:{hairS:'bun',hair:'#8c4a2a',cl:'#7f8a4c',bg:'wall',ex:'dog'},
+ i:'Μια γυναίκα κρατάει έναν μεγάλο σκύλο από ένα πράσινο λουρί. Ο σκύλος σε μυρίζει και κάθεται.',odd:'«Βγήκαμε τη βόλτα μας. Δεν κοιμάται χωρίς βόλτα.»',q:'Τρεις η ώρα το πρωί;',
+ ok:'«Ο Μπάμπης δεν ξέρει από ρολόγια.» Ο σκύλος ακούει το όνομά του και κουνάει την ουρά. Το λουρί είναι φαγωμένο από τα χρόνια.',bad:'Φωνάζει τον σκύλο «Μπάμπη». Εκείνος δεν γυρίζει καν. Το λουρί έχει ακόμα πάνω το καρτελάκι με την τιμή.',
+ mem:'Μεγάλος σκύλος, πράσινο λουρί.',lie:'στου Ζωγράφου',t:'«Ερχόμαστε κι εμείς. Αυτός ακούει το βαν πριν από όλους.»',gn:'Έρχεται μαζί σου. Ακούς το βαν νωρίτερα, αλλά πας πιο αργά.',comp:'van',l:'«Στου Ζωγράφου; Καλή ανηφόρα», λέει. Ο σκύλος σε κοιτάζει που φεύγεις.',
+ radio:'Ένας σκύλος λαχανιάζει δίπλα στον ασύρματο.',find:'Ένα καρτελάκι με τιμή, από πράσινο λουρί σκύλου. Πίσω του είναι γραμμένο το όνομά σου.'}};
+const POOL=[['lefteris','katina'],['eleni','manos','nefeli','stathis'],['iro','rigas','thodoris','sofia'],['aris','maria','kosmas','zoi']];
+/* η σειρά της νύχτας: C κεφάλαιο, M χάρτης, S δρόμος, X τι άκουσες ή βρήκες, E συνάντηση, A ποιος σε πρόδωσε, H σπίτι ή γκαράζ */
+const SC=['S0','E0','M1','S1','X1','C2','M2','S2','X2','E1','M3','S3','X3','E2','C3','M4','S4','X4','E3','M5','S5','X5','E4','C4','M6','S6','X6','E5','M7','S7','X7','E6','C5','X8','A','H','S8','Z'];
+const ESL=[0,2,3,4,5,6,7];/* μετά από ποιον δρόμο είναι κάθε συνάντηση */
+const DAWN=405;/* 06:45 */
+const CH={2:['Πετράλωνα','Χαμηλά σπίτια και μυρωδιά από νεραντζιές. Εδώ οι γειτονιές κοιμούνται με ανοιχτά παράθυρα, και κάποιος πάντα ακούει.'],3:['Κέντρο','Η Ακρόπολη είναι μια μαύρη πέτρα πάνω από τη μαύρη πόλη. Στους άδειους δρόμους ακούγεται ένα δεύτερο ζευγάρι βήματα.'],4:['Αμπελόκηποι','Αρχίζεις να αναγνωρίζεις τους δρόμους. Το ίδιο κι εκείνοι. Κάποιος τους λέει πού είσαι.'],5:['Σπίτι','Δύο δρόμοι ακόμα. Το βαν δεν ψάχνει πια. Περιμένει.']};
+const sh_=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+function plan(){const a=sh_(POOL[0]),b=sh_(POOL[1]),c=sh_(POOL[2]),d=sh_(POOL[3]),sl=[[a[0],a[0]],[b[0],b[1]],[b[2],b[3]],[c[0],c[1]],[c[2],c[3]],[d[0],d[1]],[d[2],d[3]]],ts=Math.random()*6|0,t=pick(sl[ts]);sl[ts]=[t,t];/* τον προδότη τον συναντάς όποιον δρόμο κι αν πάρεις */
+ const k=ESL[ts],r1=k+1+(Math.random()*(7-k)|0),r2=r1+1+(Math.random()*(8-r1)|0);return{sl,tr:t,r1,r2}}
+const N_=()=>H_(S.nm||'Άλεξ'),H_=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),say_=t=>t.replace(/\{N\}/g,N_());
+const M=id=>S.met.find(m=>m.id===id),GW=()=>M(S.tr),told=m=>m.t==='truth'?'«Πάει στους Αμπελόκηπους.»':m.t==='lie'?`«Πάει ${PP[m.id].lie}.»`:'«Δεν είπε πού πάει.»';
+const FX=k=>S.fx[k]||1;
+const persist=()=>put(SAVE,{...S});
+const CK='blackout-ck';
+function card2(h,A,esc){mode='card';release();hush();$('home').hidden=true;$('intro').hidden=true;$('game').hidden=true;card(h,A,esc)}
+
+/* ---------- ζωγραφιές ---------- */
+function bust(o){const sk=o.old?'#e8c08a':'#e6b071',ink='#23150b',hs=o.hairS,hr=o.hair;let bk={stairs:'<path d="M0 170h90v-26h40v-26h40V92h40V66h150v134H0z" fill="#8c6236"/>',door:'<rect x="92" y="14" width="176" height="186" fill="#5b3b20"/><rect x="104" y="26" width="152" height="174" fill="#3b2413"/>',shop:'<path d="M0 34h360v24H0z" fill="#8c6236"/><path d="M20 58v142M340 58v142" stroke="#5b3b20" stroke-width="8"/><path d="M0 166h360v34H0z" fill="#7a5a2c"/>',car:'<path d="M20 200v-58q4-22 30-26l40-52q8-10 22-10h140q14 0 22 10l34 52q28 4 32 26v58z" fill="#7a5a2c"/><path d="M98 112l28-40h108l28 40z" fill="#3b2413"/>',wall:'<path d="M0 60h360M0 110h360M0 160h360M60 60v50M180 60v50M300 60v50M120 110v50M240 110v50M60 160v40M180 160v40M300 160v40" stroke="#7a5a2c" stroke-width="2"/>'}[o.bg];
+ const back=hs==='long'?`<path d="M140 74q0-46 40-46t40 46q6 40 10 74h-100q6-34 10-74z" fill="${hr}"/>`:hs==='curly'?`<g fill="${hr}">${[[148,62],[150,86],[212,62],[210,86],[160,42],[180,34],[200,42]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="18"/>`).join('')}</g>`:hs==='bun'?`<circle cx="180" cy="26" r="15" fill="${hr}"/>`:'';
+ const top=hs==='bald'?`<path d="M147 84q-6-6-2-18M213 84q6-6 2-18" stroke="${hr}" stroke-width="8" fill="none"/>`:`<path d="M146 76q-4-42 34-42t34 42q-6-20-20-24q-26 6-40-2q-6 8-8 26z" fill="${hr}"/>`;
+ const hat={cap:'<path d="M146 60q0-30 34-30t34 30z" fill="#5b3b20"/><path d="M176 60h52q0-8-14-8z" fill="#3b2413"/>',police:'<path d="M140 54q8-26 40-26t40 26z" fill="#3b2413"/><path d="M146 54h68v9h-68z" fill="#23150b"/><circle cx="180" cy="44" r="5" fill="#fff0c4"/>',helmet:'<path d="M142 78q-4-50 38-50t38 50h-12q-4-20-26-20t-26 20z" fill="#d9b173"/><path d="M180 36l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#fff"/>'}[o.hat]||'';
+ const ex={keys:'<circle cx="236" cy="150" r="13" fill="none" stroke="#fff0c4" stroke-width="4"/><path d="M230 162l-6 24M238 164l1 26M245 160l9 22" stroke="#fff0c4" stroke-width="5"/>',candle:'<rect x="236" y="130" width="14" height="44" fill="#fff4d2"/><path d="M243 112q9 10 0 18q-9-8 0-18" fill="#ffd76a"/>',glass:'<path d="M232 138l4-3 4 5 5-4 5 3 4-1-4 36h-14z" fill="#8fb2d9"/>',pencil:'<path d="M216 66l20-16" stroke="#fff0c4" stroke-width="5"/>',bike:'<circle cx="268" cy="172" r="30" fill="none" stroke="#23150b" stroke-width="5"/><path d="M230 126h30l8 46" stroke="#23150b" stroke-width="5" fill="none"/><circle cx="236" cy="121" r="7" fill="#fff0c4"/>',beads:`<g fill="#d9853a">${[0,1,2,3,4,5,6].map(i=>`<circle cx="${236+Math.sin(i*.9)*16}" cy="${152+Math.cos(i*.9)*18}" r="5"/>`).join('')}</g>`,cross:'<circle cx="202" cy="160" r="11" fill="#6b7a3c"/><path d="M202 153v14M195 160h14" stroke="#fff" stroke-width="4"/>',radio:'<rect x="214" y="124" width="18" height="28" rx="3" fill="#23150b"/><path d="M228 124v-20" stroke="#23150b" stroke-width="4"/>',coins:[0,1,2].map(i=>[0,1,2,3,4].slice(0,5-i).map(j=>`<rect x="${236+i*24}" y="${160-j*6}" width="20" height="5" rx="2" fill="#fff0c4"/>`).join('')).join(''),feather:'<path d="M130 134q-14 4-18 18M146 126q-16 0-24 12M214 126q16 0 24 12M230 134q14 4 18 18M122 160q-8 6-8 16M238 160q8 6 8 16" stroke="#fff4d2" stroke-width="6" stroke-linecap="round" fill="none"/>',star:'',anchor:'<path d="M240 126v36M230 136h20M226 150q2 14 14 14t14-14" stroke="#fff0c4" stroke-width="5" fill="none"/>',trans:'<rect x="212" y="72" width="26" height="38" rx="3" fill="#8c6236" stroke="#23150b" stroke-width="2"/><circle cx="225" cy="96" r="8" fill="#3b2413"/><path d="M236 72l12-30" stroke="#23150b" stroke-width="3"/>',dog:'<path d="M262 200v-44q0-24 24-24l4-14 12 10q16 2 18 16l12 6q0 12-16 12v38z" fill="#5b3b20"/><circle cx="306" cy="142" r="3" fill="#0b0704"/><path d="M280 160q14 6 26-2" stroke="#6b9a4c" stroke-width="6" fill="none"/>'}[o.ex]||'';
+ return`<svg class="pic" viewBox="0 0 360 200" aria-hidden="true"><defs><radialGradient id="bl" cx="50%" cy="46%" r="56%"><stop offset="0" stop-color="#ffd98a"/><stop offset=".55" stop-color="#d79c55"/><stop offset="1" stop-color="#6e4a28"/></radialGradient><radialGradient id="bv" cx="50%" cy="48%" r="58%"><stop offset=".5" stop-color="#04060d" stop-opacity="0"/><stop offset="1" stop-color="#04060d"/></radialGradient></defs><rect width="360" height="200" fill="url(#bl)"/>${bk}${back}<path d="M108 200q2-62 48-70l24 10 24-10q46 8 48 70z" fill="${o.cl}"/><path d="M156 130l24 26 24-26" fill="none" stroke="${ink}" stroke-opacity=".35" stroke-width="4"/><path d="M168 110h24v26q-12 12-24 0z" fill="#c98f55"/><path d="M148 76q0-36 32-36t32 36q0 44-32 48q-32-4-32-48z" fill="${sk}"/>${o.beard?`<path d="M149 88q4 ${o.beard>1?44:36} 31 ${o.beard>1?44:37}q27-1 31-37q-10 12-31 12t-31-12z" fill="${hr}"/>`:''}${top}${hat}<g fill="${ink}"><circle cx="167" cy="82" r="3.500"/><circle cx="193" cy="82" r="3.500"/></g><path d="M159 72q8-5 15-1M186 71q8-4 15 1" stroke="${ink}" stroke-width="3" fill="none"/><path d="M180 84l-5 14h7" stroke="#a96f3a" stroke-width="2.500" fill="none"/><path d="M170 107q10 4 20 0" stroke="${o.beard?'#e6b071':'#7a3f22'}" stroke-width="3" fill="none"/>${o.must?`<path d="M164 102q8-6 16-1q8-5 16 1q-8 4-16 2q-8 2-16-2z" fill="${hr}"/>`:''}${o.glasses?`<g fill="none" stroke="${ink}" stroke-width="2.500"><circle cx="167" cy="82" r="10"/><circle cx="193" cy="82" r="10"/><path d="M177 82h6"/></g>`:''}${o.old?'<path d="M153 96q4 4 3 10M207 96q-4 4-3 10" stroke="#b98452" stroke-width="2" fill="none"/>':''}${ex}<rect width="360" height="200" fill="url(#bv)"/></svg>`}
+const MP=[[40,214],[76,190],[108,164],[140,140],[172,120],[204,98],[238,82],[272,62],[312,42]];
+function mapSvg(i){const p=MP[i-1],q=MP[i],mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,at=(k,t,d)=>`<text x="${MP[k][0]+d}" y="${MP[k][1]+22}" fill="${i>k?'#b9c3e4':'#eef1fb'}" font-size="14" font-weight="600">${t}</text>`;let bl='';for(let y=12;y<250;y+=17)for(let x=(y*7)%13;x<360;x+=23)bl+=`<rect x="${x}" y="${y}" width="${14+(x*y)%6}" height="11"/>`;
+ return`<svg class="pic map" viewBox="0 0 360 250" role="img" aria-label="Χάρτης: ο γρήγορος δρόμος είναι ίσιος, ο κρυμμένος κάνει κύκλους"><defs><radialGradient id="mg"><stop offset="0" stop-color="#ffd76a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient><radialGradient id="mr"><stop offset="0" stop-color="#ff2b2b" stop-opacity=".6"/><stop offset="1" stop-color="#ff2b2b" stop-opacity="0"/></radialGradient></defs><rect width="360" height="250" fill="#080c1a"/><g fill="#10172e">${bl}</g><path d="M0 150q30 20 26 50t30 50H0z" fill="#060a16" stroke="#2b3354"/><path d="M150 176l12-14 22 0 12 14zM300 104l16-26 16 26z" fill="#1b264b"/><polyline points="${MP.slice(0,i).join(' ')}" fill="none" stroke="#6572a6" stroke-width="5" stroke-linejoin="round"/><path d="M${p}L${q}" stroke="#eef1fb" stroke-width="5"/><path d="M${p}q${-14} ${-34} ${(q[0]-p[0])/2-10} ${-34}t${(q[0]-p[0])/2+10} ${q[1]-p[1]+34}" fill="none" stroke="#8f9cd0" stroke-width="4" stroke-dasharray="3 7" stroke-linecap="round"/><circle cx="${mx+16}" cy="${my+16}" r="26" fill="url(#mr)"/><rect x="${mx+9}" y="${my+11}" width="14" height="9" rx="2" fill="#ff3b30"/>${MP.slice(i).map(m=>`<circle cx="${m[0]}" cy="${m[1]}" r="4" fill="#6572a6"/>`).join('')}<circle cx="${p[0]}" cy="${p[1]}" r="34" fill="url(#mg)"/><circle cx="${p[0]}" cy="${p[1]}" r="7" fill="#ffd76a"/><g font-family="Sofia">${at(0,'Πειραιάς',10)}${at(2,'Πετράλωνα',8)}${at(4,'Κέντρο',8)}${at(6,'Αμπελόκηποι',2)}${at(8,'Σπίτι',-12)}</g></svg>`}
+
+/* ---------- τετράδιο ---------- */
+function book(){const L=S.lore.map((v,i)=>v?LSH[i]:0).filter(Boolean);if(S.place&&!S.lore[3])L.push('Ο Ηρακλής είναι σε ένα γκαράζ κοντά στο σπίτι σου.');return`${L.length?'<h3>Για τον Ηρακλή</h3>'+L.map(x=>`<p>${x}</p>`).join(''):''}${S.met.length?'<h3>Ποιους συνάντησες</h3>'+S.met.map(m=>`<p><b>${PP[m.id].n}, ${PP[m.id].w}.</b> ${PP[m.id].mem} ${m.t==='truth'?'Είπες την αλήθεια για το πού πας.':m.t==='lie'?`Είπες ότι πας ${PP[m.id].lie}.`:'Δεν είπες πού πας.'} ${m.a?say_(m.id===S.tr?PP[m.id].bad:PP[m.id].ok):'Δεν ρώτησες για το παράξενο που είπε: '+say_(PP[m.id].odd)}</p>`).join(''):''}${S.sg.length?'<h3>Σημάδια</h3>'+S.sg.map(x=>`<p>${say_(x)}</p>`).join(''):''}`||'<p>Τίποτα ακόμα.</p>'}
+const nb_=back=>card(`<h2>Τετράδιο</h2>${book()}<div class="st stk"><button class="main" data-k="b">Πίσω</button></div>`,{b:back},back);
+
+/* ---------- ο οδηγός της νύχτας ---------- */
+function next(){S.pc++;S.cur='';runStep()}
+function runStep(){const k=SC[S.pc],n=+k.slice(1);persist();({S:street,E:meet,M:map,C:chap,X:trace,A:accuse,H:fork_,Z:finale})[k[0]](n)}
+const strip=()=>`<p class="tm"><b>${hm(S.min)}</b> ${S.min>=DAWN?'Ξημέρωσε.':'Ξημερώνει στις '+hm(DAWN)+'.'}</p>`;
+function chap(n){S.ch=n;S.left=2+(S.fx.left||0);persist();put(CK,S);tone(82,.25,1.400);card2(`${chPic(n)}<p class="tm">Κεφάλαιο ${n} από 5</p><h2>${CH[n][0]}</h2><p>${CH[n][1]}</p>${strip()}<div class="st"><button class="main" data-k="c">Συνέχεια</button><button class="sec" data-k="n">Τετράδιο</button></div>`,{c:next,n:()=>nb_(()=>chap(n))})}
+const chPic=n=>{let o='',s=n*37;const r=()=>(s=s*16807%2147483647)/2147483647;r();for(let x=-6;x<360;){const w=44+r()*34,h=n===2?34+r()*22:52+r()*44;o+=`<rect x="${x}" y="${170-h}" width="${w}" height="${h+30}" fill="#151c35"/>`;for(let y=178-h;y<156;y+=17)for(let a=x+7;a<x+w-9;a+=13)o+=`<rect x="${a}" y="${y}" width="6" height="9" fill="#0b1021"/>`;x+=w+(r()<.3?9:0)}
+ const tm=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="#26335f"><path d="M-48 0h96v6h-96zM-50-42h100l-50-18z"/>${[0,1,2,3,4,5,6,7].map(i=>`<path d="M${-45+i*12.200}-40h5v40h-5z"/>`).join('')}</g>`,b={2:`<path d="M-10 170q90-120 190-56l60-20 80 0 60 76z" fill="#0e1630"/>${tm(268,92,.55)}`,3:`<path d="M20 180l50-90 40-34h150l40 40 50 84z" fill="#0e1630"/>${tm(186,66,.95)}`,4:'<path d="M60 180Q150 130 186 36h8Q240 130 330 180z" fill="#0e1630"/><path d="M182 26h16v14h-16zM189 14h2v12h-2z" fill="#26335f"/>',5:'<path d="M60 180Q150 130 186 36h8Q240 130 330 180z" fill="#101b3e"/>'}[n];
+ return`<svg class="pic" viewBox="0 0 360 200" aria-hidden="true"><defs><radialGradient id="cy"><stop offset="0" stop-color="#ffd76a" stop-opacity=".85"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient></defs><rect width="360" height="200" fill="${n===5?'#0d1735':'#070b18'}"/><g fill="#dfe6ff">${[[30,22],[80,44],[130,16],[240,24],[300,40],[340,18]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="1.200"/>`).join('')}</g>${b}${o}<path d="M0 186h360v14H0z" fill="#04060d"/><circle cx="${80+n*18}" cy="160" r="44" fill="url(#cy)"/>${me(62+n*18,188,.52)}</svg>`};
+const RD=[8,20];
+function map(n){const s=ST[n];card2(`${mapSvg(n)}<h2 class="sm">Από πού θα πας;</h2><div class="st"><button class="sec ch" data-k="a"><b>${s.n[0]}</b><small>Γρήγορος, ${RD[0]} λεπτά. Εκτεθειμένος: λίγες κρυψώνες και το βαν περνάει πιο συχνά.</small></button><button class="sec ch" data-k="b"><b>${s.n[1]}</b><small>Κρυμμένος, ${RD[1]} λεπτά. Πιο μακρύς, με πολλές κρυψώνες και πολλά γυαλιά κάτω.</small></button><button class="txt" data-k="n">Τετράδιο</button></div>${strip()}`,{a:()=>rd(0),b:()=>rd(1),n:()=>nb_(()=>map(n))});const rd=r=>{S.rd=r;S.min+=RD[r];next()}}
+function street(n){if(S.cur!==SC[S.pc]){Object.assign(S,{cur:SC[S.pc],st:n,x:n?90:120,face:1,noise:0,D:100,key:0,known:0,ki:Math.random()*3|0,open:0,face2:0,dog:0,hide:-1,seen:0,air:1,steps:0,dig:[0,0,0],prog:0,tut:n?2:0,pho:0});if(!n)S.rd=0;setLevel();S.hz=newHz();S.hs=HD.map(()=>0)}else setLevel();play();keep();if(n&&S.x<100){cap(ST[n].n[S.rd],0,0,3);tip(n===8&&S.rd?'Το γκαράζ είναι στο τέλος του δρόμου. Το βαν είναι παρκαρισμένο εκεί.':ST[n].t,7)}}
+function done(){mode='over';hush();release();const c=S.comp;S.open=1;if(S.st===0)build();if(S.st<8)burst(420,.3,.9,3);if(c)S.min+=4;setTimeout(next,650)}
+
+/* ---------- συναντήσεις ---------- */
+function meet(s,asked){const id=S.sl[s][S.rd]||S.sl[s][0],p=PP[id],tr=id===S.tr,he=p.g==='m';
+ card2(`${bust(p.b)}<p>${say_(p.i)}</p><p class="q">${say_(p.odd)}</p>${asked?`<p><b>«${p.q}»</b> ${say_(tr?p.bad:p.ok)}</p>`:''}<div class="st">${asked?'':`<button class="sec ch" data-k="q"><b>«${p.q}»</b><small>Χάνεις 3 λεπτά, αλλά βλέπεις αν στέκει</small></button>`}<button class="sec ch" data-k="t"><b>${he?'Τον':'Την'} εμπιστεύεσαι</b><small>Λες πού πας και δέχεσαι βοήθεια. 8 λεπτά</small></button><button class="sec ch" data-k="l"><b>Λες ψέματα</b><small>«Πάω ${p.lie}.» 5 λεπτά</small></button><button class="sec ch" data-k="f"><b>Φεύγεις</b><small>Δεν λες τίποτα</small></button></div>`,
+ {q(){S.min+=3;meet(s,1)},t(){end('truth',8)},l(){end('lie',5)},f(){end('left',1)}});
+ const end=(t,m)=>{S.min+=m;S.met.push({id,t,a:asked?1:0});let x='',g='';if(t==='truth'){x=p.t;g=p.gn;const f=p.fx||{};for(const k in f){if(k==='time')S.min=Math.max(134,S.min+f[k]);else if(k==='ph')S.ph=1;else if(k==='place')S.place=1;else if(k==='left'){S.fx.left=(S.fx.left||0)+f[k];S.left+=f[k]}else S.fx[k]=(S.fx[k]||1)*f[k]}if(p.comp){if(S.comp)g+=` ${PP[S.comp].n} σε αποχαιρετά και φεύγει από άλλον δρόμο.`;S.comp=id}}else x=t==='lie'?p.l:(he?'Τον αφήνεις πίσω σου. Δεν σου φωνάζει.':'Την αφήνεις πίσω σου. Δεν σου φωνάζει.');
+  S.pc++;S.cur='';persist();card2(`${bust(p.b)}<p>${say_(x)}</p>${g?`<p><b>${g}</b></p>`:''}${strip()}<div class="st"><button class="main" data-k="c">Συνέχεια</button></div>`,{c:runStep})}}
+
+/* ---------- σημάδια: τα βλέπεις πάντα, όποιον δρόμο κι αν πάρεις ---------- */
+const RADIO='<svg class="pic" viewBox="0 0 360 150" aria-hidden="true"><defs><radialGradient id="rr"><stop offset="0" stop-color="#ff2b2b" stop-opacity=".7"/><stop offset="1" stop-color="#ff2b2b" stop-opacity="0"/></radialGradient></defs><rect width="360" height="150" fill="#060913"/><ellipse cx="190" cy="106" rx="170" ry="70" fill="url(#rr)"/><path d="M110 126V46q0-10 10-10h140q10 0 10 10v80z" fill="#080b16" stroke="#4a578a" stroke-width="2.500"/><path d="M190 36v90" stroke="#4a578a" stroke-width="2"/><path d="M122 48h58v30h-58zM200 48h58v30h-58z" fill="#161e3c"/><rect x="114" y="92" width="11" height="18" fill="#ff3b30"/><rect x="255" y="92" width="11" height="18" fill="#ff3b30"/><path d="M290 60q12 14 0 30M304 50q20 24 0 50" fill="none" stroke="#ff5a50" stroke-width="4" stroke-linecap="round"/></svg>';
+const FOUND='<svg class="pic" viewBox="0 0 360 150" aria-hidden="true"><defs><radialGradient id="ff"><stop offset="0" stop-color="#ffd76a"/><stop offset=".5" stop-color="#d79c55"/><stop offset="1" stop-color="#d79c55" stop-opacity="0"/></radialGradient></defs><rect width="360" height="150" fill="#060913"/><ellipse cx="180" cy="86" rx="130" ry="58" fill="url(#ff)"/><path d="M60 118q50-14 110-10t130-8M64 134q60-12 116-9t124-9" fill="none" stroke="#3b2413" stroke-width="8" stroke-dasharray="12 5"/><path d="M160 86l18-14 22 6 6 16-24 8z" fill="#fff4d2" stroke="#3b2413" stroke-width="2.500"/></svg>';
+function trace(n){const m=GW(),p=PP[S.tr];if(m&&n===S.r1){const t=`Στον ασύρματο του βαν: ${told(m)} ${p.radio}`;sg(t);tone(140,.12,.5,'sawtooth');return card2(`${RADIO}<p>Το βαν σταματάει στη γωνία με το παράθυρο ανοιχτό. Κρατάς την αναπνοή σου και ακούς τον ασύρματο.</p><p class="q">${told(m)}</p><p>${p.radio}</p><p><b>Κάποιος από όσους συνάντησες τους μιλάει.</b></p><div class="st"><button class="main" data-k="c">Συνέχεια</button><button class="sec" data-k="n">Τετράδιο</button></div>`,{c:next,n:()=>nb_(()=>trace(n))})}
+ if(m&&n===S.r2){sg(p.find);return card2(`${FOUND}<p>Εδώ στάθηκε το βαν. Τα ίχνη από τις ρόδες είναι ακόμα βρεγμένα.</p><p class="q">${say_(p.find)}</p><div class="st"><button class="main" data-k="c">Συνέχεια</button><button class="sec" data-k="n">Τετράδιο</button></div>`,{c:next,n:()=>nb_(()=>trace(n))})}next()}
+const sg=t=>{if(!S.sg.includes(t)){S.sg.push(t);persist()}};
+
+/* ---------- ποιος τους μιλάει; ---------- */
+function accuse(){card2(`<h2 class="sm">Ποιος τους λέει πού είσαι;</h2><p>Λίγο πριν από το σπίτι σταματάς. Αν ξέρεις ποιος είναι, μπορείς να του κόψεις τον δρόμο. Αν κάνεις λάθος, χάνεις έναν δικό σου άνθρωπο.</p>${S.sg.map(x=>`<p class="q">${say_(x)}</p>`).join('')}<div class="st">${S.met.map(m=>`<button class="sec ch" data-k="${m.id}"><b>${PP[m.id].n}</b><small>${PP[m.id].mem}</small></button>`).join('')}<button class="txt" data-k="no">Δεν ξέρω. Συνεχίζω.</button><button class="txt" data-k="nb">Τετράδιο</button></div>`,{no:next,nb:()=>nb_(accuse),...Object.fromEntries(S.met.map(m=>[m.id,()=>blame(m.id)]))})}
+function blame(id){const p=PP[id],ok=id===S.tr;S.acc=id;let t;if(ok){S.exp=1;S.place=1;t=`${p.n} κοιτάζει κάτω. «Μου είπαν ότι θέλουν μόνο να σου μιλήσουν.» Έπειτα, πιο σιγά: «Τον έχουν στο γκαράζ, δύο δρόμους από το σπίτι σου. Πήγαινε πριν φέξει. Δεν θα τους ξαναμιλήσω.»`}else t=`${p.n} σε κοιτάζει για ώρα. Δεν λέει τίποτα. Φεύγει μέσα στο σκοτάδι, και κάπου κοντά μια μηχανή παίρνει μπρος.`;if(S.comp===id)S.comp='';S.pc++;S.cur='';persist();card2(`${bust(p.b)}<p>${t}</p><p><b>${ok?'Το βρήκες. Το βαν δεν ξέρει πια πού είσαι.':'Δεν ήταν '+(p.g==='m'?'αυτός':'αυτή')+'.'}</b></p><div class="st"><button class="main" data-k="c">Συνέχεια</button></div>`,{c:runStep})}
+function fork_(){const k=S.place||S.lore[3],go=r=>{S.rd=r;S.min+=r?10:5;next()};card2(`<h2 class="sm">${k?'Δεξιά το σπίτι, αριστερά το γκαράζ':'Ο δρόμος σου'}</h2><p>${k?`Στο σπίτι σε περιμένει ένα κρεβάτι. Στο γκαράζ είναι ο ${S.lore[0]?'Ηρακλής':'άνθρωπος από το βαν'}. Αν ξημερώσει, θα τον πάνε αλλού.`:'Φαίνεται η πόρτα σου. Ακόμα δεν ξέρεις πού πήγαν τον άνθρωπο από το βαν.'}</p>${strip()}<div class="st"><button class="sec ch" data-k="h"><b>Πας σπίτι</b><small>5 λεπτά</small></button>${k?'<button class="sec ch" data-k="g"><b>Πας στο γκαράζ</b><small>10 λεπτά. Κάποιος φυλάει τον δρόμο</small></button>':''}<button class="txt" data-k="n">Τετράδιο</button></div>`,{h:()=>go(0),g:()=>go(1),n:()=>nb_(fork_)})}
+
+/* ---------- τέλη ---------- */
+const EN={home:['Στο σπίτι','#16204a'],save:['Δύο γύρισαν','#16204a'],sold:['Σε πούλησαν','#1a0b14'],dawn:['Ξημέρωσε','#27396f']};
+const ending=()=>{const m=GW();if(S.min>=DAWN)return'dawn';if(m&&m.t==='truth'&&!S.exp)return'sold';return S.rd?'save':'home'};
+function endPic(e){const w=(x,t,W_,k)=>{let o=`<rect x="${x}" y="${t}" width="${W_}" height="${190-t}" fill="#151c35"/>`;for(let y=t+10;y<160;y+=26)for(let a=x+8;a<x+W_-12;a+=22)o+=`<rect x="${a}" y="${y}" width="12" height="14" fill="${k&&(a*3+y)%4>1?'#c7d3ff':'#0b1021'}"/>`;return o};const lit=e==='dawn';return`<svg class="pic" viewBox="0 0 360 200" aria-hidden="true"><defs><linearGradient id="eg" x2="0" y2="1"><stop offset="0" stop-color="${EN[e][1]}"/><stop offset="1" stop-color="${lit?'#a9bbea':'#060913'}"/></linearGradient><radialGradient id="ey"><stop offset="0" stop-color="#ffd76a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient><radialGradient id="er"><stop offset="0" stop-color="#ff2b2b" stop-opacity=".8"/><stop offset="1" stop-color="#ff2b2b" stop-opacity="0"/></radialGradient></defs><rect width="360" height="200" fill="url(#eg)"/>${w(0,50,110,lit)}${w(118,78,120,lit)}${w(246,40,114,lit)}<path d="M0 188h360v12H0z" fill="#04060d"/>${e==='home'?'<circle cx="178" cy="150" r="60" fill="url(#ey)"/><rect x="160" y="130" width="36" height="58" fill="#5b3b20"/>'+me(178,188,.6):e==='save'?'<circle cx="180" cy="150" r="70" fill="url(#ey)"/>'+me(160,188,.6)+`<g transform="translate(366 0) scale(-1 1)">${me(166,188,.64)}</g>`:e==='sold'?'<ellipse cx="250" cy="150" rx="150" ry="70" fill="url(#er)"/><path d="M196 188v-60q0-8 8-8h100q8 0 8 8v60z" fill="#080b16" stroke="#4a578a" stroke-width="2"/><rect x="200" y="158" width="8" height="13" fill="#ff3b30"/><rect x="300" y="158" width="8" height="13" fill="#ff3b30"/>'+me(100,188,.6):me(180,188,.6)}</svg>`}
+function finale(){const e=ending(),m=GW(),p=m&&PP[S.tr],L=S.lore,nm=L[0]?'Ο Ηρακλής':'Ο άνθρωπος από το βαν',c=S.comp&&PP[S.comp];const E=get('blackout-ends',{});E[e]=1;put('blackout-ends',E);del(CK);
+ const T={home:['Κλειδώνεις από μέσα. Δύο φορές. Κάθεσαι στο πάτωμα με το μπουφάν ακόμα επάνω σου και ακούς.',c?`${c.n} σου γνέφει από το απέναντι πεζοδρόμιο και φεύγει.`:'','Το βαν περνάει κάτω από το παράθυρο, αργά, και δεν σταματάει. Πριν ξημερώσει, το ψυγείο ξαναρχίζει να βουίζει.',L[2]?'Το ημερολόγιο του Ηρακλή είναι πάνω στο τραπέζι. Το πρωί θα το δώσεις σε κάποιον. Πρέπει μόνο να διαλέξεις σωστά.':'Κάπου εκεί έξω είναι ακόμα ένας άνθρωπος με ένα παπούτσι.'],
+ save:[`Η πόρτα του βαν ανοίγει. ${nm} σε κοιτάζει σαν να μην πιστεύει ότι υπάρχεις. Του λείπει ένα παπούτσι.`,'Τρέχετε από την πίσω πλευρά, χωρίς φως, με τα χέρια στους τοίχους.',L[2]?'Του δίνεις το ημερολόγιό του. «Το βρήκες», λέει. «Τώρα θα μας πιστέψουν.»':'«Έκοψαν το ρεύμα από μέσα», λέει. «Και τώρα είμαστε δύο που το ξέρουμε.»',c?`${c.n} σας περιμένει στη γωνία. Ανεβαίνετε μαζί τις σκάλες.`:'Ανεβαίνετε τις σκάλες μαζί, και κλειδώνεις δύο φορές.'],
+ sold:[p?`Μπροστά στην πόρτα στέκεται ${p.n.replace(/^Ο /,'ο ').replace(/^Η /,'η ')}. Χαμογελάει κουρασμένα. «Συγγνώμη, ${N_()}.»`:'','Πίσω ανάβουν δύο κόκκινα φώτα. Το βαν ήταν εκεί από πριν. Ήξεραν τον δρόμο, γιατί τους τον είπες εσύ, όταν εμπιστεύτηκες.','Η πόρτα του βαν γλιστράει. Μέσα κάποιος λέει σιγά: «Κι εσένα;»','Τα φώτα της πόλης ανάβουν ακριβώς τη στιγμή που κλείνει.'],
+ dawn:[S.rd?'Το γκαράζ είναι άδειο. Στο πάτωμα έχει μείνει μόνο ένα παπούτσι.':'Φτάνεις στην πόρτα σου μαζί με το πρώτο φως. Ο δρόμος είναι γεμάτος κόσμο που πάει για δουλειά.','Το ρεύμα γύρισε. Λες για το βαν, για τους δύο άντρες, για εκείνον που πήραν. Σε ακούνε ευγενικά.',L[2]?'Δείχνεις το ημερολόγιο. «Οποιοσδήποτε θα μπορούσε να τα έχει γράψει», λένε, και σου το δίνουν πίσω.':'«Μια βλάβη ήταν», λένε. «Βλάβη στο δίκτυο. Κοιμηθείτε λίγο.»','Στη γωνία ένα βαν βάζει μπρος, σαν όλα τα άλλα βαν.']}[e];
+ const n=Object.keys(E).length,q=e==='sold'||S.exp?'':m?`<h3>Ποιος τους μιλούσε</h3><p>${p.n}. ${say_(p.bad)}</p>`:'';S.end=e;persist();
+ card2(`${endPic(e)}<p class="tm">Τέλος ${n} από 4 που έχεις βρει</p><h2>${EN[e][0]}</h2>${T.filter(Boolean).map(t=>`<p>${t}</p>`).join('')}${e==='sold'?`<h3>Τα σημάδια</h3><p>${say_(p.bad)}</p>${S.sg.map(x=>`<p>${say_(x)}</p>`).join('')}`:q}<dl><dt>Ώρα</dt><dd>${hm(S.min)}</dd><dt>Συναντήσεις</dt><dd>${S.met.length}</dd><dt>Φορές που σε βρήκαν</dt><dd>${S.lost}</dd><dt>Στοιχεία για τον Ηρακλή</dt><dd>${L.filter(Boolean).length} από 4</dd></dl><div class="st"><button class="main" data-k="re">Άλλη νύχτα, άλλος προδότης</button><button class="sec" data-k="h">Αρχική</button></div>`,{re(){const nm=S.nm;del(SAVE);begin(nm)},h(){del(SAVE);S=null;home()}})}
+
+/* ---------- σύντροφος στον δρόμο ---------- */
+let mt={x:0,f:1,cr:0,w:0,mv:0},pat=null,pats=[],actH=0;
+const COL={nefeli:'#5f7a78',rigas:'#3c4670',maria:'#6a5f94',zoi:'#587a94'};
+function mateStep(dt){const g=S.x-S.face*52,d=g-mt.x;if(Math.abs(S.x-mt.x)>420)mt.x=g;const m=Math.abs(d)>(mt.mv?6:26);mt.mv=m?Math.sign(d):0;if(m){mt.x+=Math.sign(d)*Math.min(Math.abs(d),dt*(run?165:96));mt.f=Math.sign(d)}else mt.f=S.face;mt.w+=dt*(run?12:7.200);mt.cr+=((S.hide>=0?1:0)-mt.cr)*Math.min(1,dt*7)}
+let PAL=null;
+function pup(x,f,m,w){const c=cx,p=m?Math.sin(w*1.300)*7:0;c.save();c.translate(x,645);c.scale(f,1);c.strokeStyle=c.fillStyle='#3a477c';c.lineCap='round';c.lineWidth=5;c.beginPath();c.moveTo(-14,-18);c.lineTo(-16-p,0);c.moveTo(-10,-18);c.lineTo(-10+p,0);c.moveTo(12,-18);c.lineTo(14+p,0);c.moveTo(15,-18);c.lineTo(17-p,0);c.moveTo(-17,-24);c.quadraticCurveTo(-28,-30,-27,-40);c.stroke();c.beginPath();c.ellipse(0,-23,19,9,0,0,7);c.fill();c.fill(new Path2D('M12-26l4-18 5-6 4 6 12 4q2 7-6 8l-7 2-4 8z'));c.strokeStyle='#6f9a5c';c.lineWidth=3;c.beginPath();c.moveTo(15,-32);c.lineTo(22,-28);c.stroke();c.restore()}
+function mate(){const s=[S.face,mv,cr,hd,T,wk,holdB,S.hide];S.face=mt.f;mv=mt.mv;cr=mt.cr;hd=mt.f;T=null;wk=mt.w;holdB=false;if(mt.mv)S.hide=-1;const c=COL[S.comp]||'#5f6a94';PAL={'#4c5c9c':c,'#6677b8':c,'#5a6bad':c,'#1f2950':'#00000000','#33406e':'#00000000','#26315c':S.comp==='rigas'?'#1a2140':'#4a3a4e'};person(mt.x-cam,lerp(641,631,cr),lerp(.95,.6,cr));PAL=null;if(S.comp==='zoi')pup(mt.x-cam-mt.f*34,mt.f,mt.mv,mt.w);[S.face,mv,cr,hd,T,wk,holdB,S.hide]=s}
+/* ---------- ο άντρας που περπατάει ---------- */
+function patrol(dt){let sees=0;for(const p of pats){const q=patrol1(dt,p);if(mode!=='play')return 1;sees=sees||q}pat=pats.reduce((a,b)=>Math.abs(b.x-S.x)<Math.abs(a.x-S.x)?b:a);return sees}
+function patrol1(dt,p){const s=S,dx=s.x-p.x,ad=Math.abs(dx),ah=Math.sign(dx)===p.d;if(p.w>0){p.w-=dt;if(p.w<=0)p.d=p.nd||-p.d,p.nd=0}else{p.x+=p.d*50*dt;p.st+=dt;if(p.d>0&&p.x>=p.b||p.d<0&&p.x<=p.a){p.x=clamp(p.x,p.a,p.b);p.w=1.700}}
+ if(s.noise>45&&ad<290&&!p.al&&!ah){p.al=3;p.d=Math.sign(dx);p.w=0;cap('Ποιος είναι;',-Math.sign(dx),1,2)}p.al=Math.max(0,(p.al||0)-dt);
+ p.cp=(p.cp||0)-dt;if(p.cp<0&&ad<640&&!van){p.cp=2.600;if(ad>vw*.4)cap(p.w>0?'βήματα, σταμάτησαν':ah?'βήματα, πλησιάζουν':'βήματα, απομακρύνονται',-Math.sign(dx),1,1.900);burst(120,.1*(1-ad/700),.08)}
+ const hid=s.hide>=0,sees=!hid&&(ah&&ad<(T?300:168)||ad<30);if(sees){s.seen+=dt/(.85/FX('dis'));if(s.seen>=1)return caught('foot'),1}
+ if(hid&&ad<66&&!holdB){p.hu+=dt;if(p.hu>1)return caught('breath'),1}else if(ad>80)p.hu=0;return sees}
+function drawPat(p){const c=cx,x=p.x-cam;if(x<-330||x>vw+330)return;c.save();c.translate(x,642);c.scale(p.d,1);c.globalCompositeOperation='lighter';let g=c.createLinearGradient(16,0,215,0);g.addColorStop(0,'#ff3b3066');g.addColorStop(1,'#ff3b3000');c.fillStyle=g;c.beginPath();c.moveTo(18,-52);c.lineTo(215,-92);c.lineTo(215,4);c.lineTo(18,-46);c.fill();c.globalCompositeOperation='source-over';const w=p.w>0?0:Math.sin(p.st*6.500)*13;c.strokeStyle='#0a0e1c';c.lineCap='round';c.lineWidth=10;c.beginPath();c.moveTo(0,-40);c.lineTo(w,-4);c.moveTo(0,-40);c.lineTo(-w,-4);c.stroke();c.translate(0,8);guy(c,0,1.050,92,.6);c.strokeStyle='#020308';c.lineWidth=8;c.beginPath();c.moveTo(4,-70);c.lineTo(18,-58);c.stroke();c.fillStyle='#ff3b30';c.fillRect(17,-61,6,7);c.restore()}
+/* το βαν στο γκαράζ */
+const PV={ph:'stop',x:0,dir:-1,t:9,o:0};
+function parked(){const x=GATE+40-cam;if(x<-300||x>vw+300)return;cx.save();cx.translate(x,634);const g=cx.createRadialGradient(0,-50,10,0,-50,190);g.addColorStop(0,'#ff2b2b44');g.addColorStop(1,'#ff2b2b00');cx.fillStyle=g;cx.fillRect(-200,-240,400,300);cx.scale(-.86,.86);vanBody(cx,0,PV);cx.restore()}
+
+/* ========== εισαγωγή ========== */
+const wins=(on)=>{let o='<rect width="390" height="844" fill="#060913"/>';[[0,142,352],[142,108,404],[250,140,340]].forEach(([x,w,t],b)=>{o+=`<rect x="${x}" y="${t}" width="${w}" height="300" fill="#151c35"/>`;for(let y=t+12;y<560;y+=52)for(let a=x+12;a<x+w-24;a+=46)o+=`<rect x="${a}" y="${y}" width="24" height="27" fill="${on&&(a*7+y*3+b)%5>1?'#c7d3ff':'#0b1021'}"/>`});return o+'<rect y="620" width="390" height="224" fill="#04060d"/>'};
+const vanB='<ellipse cx="250" cy="606" rx="120" ry="70" fill="url(#redg)"/><path d="M190 540q0-12 12-12h96q12 0 12 12v68H190z" fill="#090c17" stroke="#2b3354" stroke-width="2"/><path d="M250 530v78" stroke="#2b3354" stroke-width="2"/><rect x="195" y="576" width="11" height="17" fill="#ff3b30"/><rect x="294" y="576" width="11" height="17" fill="#ff3b30"/>';
+const man=(x,t='')=>`<g transform="translate(${x} 556)" fill="#04060d" stroke="#5a688f" stroke-width="1.500"><path d="M0 66v-36q0-14 12-14t12 14v36z"/><circle cx="12" cy="6" r="9"/>${t}</g>`;
+const IN=[[()=>wins(1),'Πειραιάς, 02:14. Το τελευταίο λεωφορείο δεν ήρθε ποτέ.'],[()=>wins(0),'Και ξαφνικά σβήνουν όλα. Τα φανάρια, τα παράθυρα, το λιμάνι. Όλη η Αθήνα.'],[()=>wins(0)+vanB+man(150)+man(110)+'<path d="M126 590h42" stroke="#5a688f" stroke-width="12" stroke-linecap="round"/>','Στη γωνία δύο άντρες σηκώνουν κάποιον και τον βάζουν σε ένα βαν.'],[()=>wins(0)+vanB+man(120,'<circle cx="8" cy="5" r="1.500" fill="#eef1fb" stroke="none"/><circle cx="16" cy="5" r="1.500" fill="#eef1fb" stroke="none"/>'),'Ο ένας γυρίζει το κεφάλι. Σε κοιτάζει.'],[()=>wins(0),'Το σπίτι σου είναι στην άλλη άκρη της πόλης. Με τα πόδια, πριν ξημερώσει. Φύγε από τον δρόμο.']];
+function name_(then=begin){const v=get('blackout-nm','');card2(`<h2 class="sm">Πώς σε φωνάζουν;</h2><p>Γράψε το όνομά σου όπως ακούγεται όταν σε φωνάζουν, π.χ. Νίκο ή Μαρία. Κάποιος ίσως το πει απόψε.</p><input id="nmi" maxlength="14" autocomplete="off" aria-label="Το όνομά σου" placeholder="Άλεξ"><div class="st"><button class="main" data-k="ok">Φύγαμε</button></div>`,{ok(){const n=$('nmi').value.trim()||'Άλεξ';put('blackout-nm',n);then(n)}});$('nmi').value=v;$('nmi').onkeydown=e=>{if(e.key==='Enter')$('ov').querySelector('.main').click()}}
+function intro(i=0){$('home').hidden=true;$('intro').hidden=false;mode='intro';$('is').innerHTML='<defs><radialGradient id="redg"><stop offset="0" stop-color="#ff2b2b" stop-opacity=".75"/><stop offset="1" stop-color="#ff2b2b" stop-opacity="0"/></radialGradient></defs>'+IN[i][0]();const I=$('intro');I.querySelector('p').textContent=IN[i][1];if(i===1){burst(90,.5,.8);buzz(60)}if(i===3)tone(60,.4,1.200,'sawtooth');const b=I.querySelector('button');b.onclick=()=>i<IN.length-1?intro(i+1):name_();b.focus({preventScroll:true})}
+
+/* ========== ζωγραφική ========== */
+const lerp=(a,b,t)=>a+(b-a)*t,TAU=Math.PI*2;
+/* ο ήρωας: μπουφάν, σακίδιο, γόνατα, κεφάλι που γυρίζει προς τον ήχο */
+let hd=1,cr=0,wk=0,puff=[];
+function person(x,y,a,sil){const c=cx,go=mv&&S.hide<0,F=S.face,st=run?21:14,A=a;c.save();c.translate(x,y);c.scale(F,1);c.globalAlpha=A;c.lineCap=c.lineJoin='round';
+ const K=sil?null:1,col=k=>K?(PAL&&PAL[k]||k):'#0d0704',hip=lerp(-43,-25,cr)+(go?Math.abs(Math.cos(wk))*-2:Math.sin(anim*2)*.4*(1-cr)),ln_=lerp(go&&run?.3:go?.08:0,.42,cr);
+ const leg=(p,f)=>{let fx=go?Math.sin(p)*st:lerp(p?5:-5,p?13:-11,cr),fy=go?-Math.max(0,Math.cos(p))*(run?13:7):0;const mx=fx/2,my=(hip+fy)/2,d=Math.hypot(fx,hip-fy),h=Math.sqrt(Math.max(0,23*23-d*d/4));c.strokeStyle=col(f);c.lineWidth=9;c.beginPath();c.moveTo(0,hip);c.lineTo(mx+h*Math.abs(hip-fy)/d,my+h*fx/d*.4);c.lineTo(fx,fy-4);c.stroke();c.strokeStyle=col('#8a98cf');c.lineWidth=6;c.beginPath();c.moveTo(fx-2,fy-2);c.lineTo(fx+7,fy-2);c.stroke()};
+ leg(go?wk+Math.PI:0,'#26315c');leg(go?wk:1,'#35437a');
+ c.translate(0,hip);c.rotate(ln_);
+ const sw=go?Math.sin(wk)*(run?.95:.5):0,arm=(r,f,hand)=>{c.save();c.translate(1,-29);c.rotate(r);c.strokeStyle=col(f);c.lineWidth=8;c.beginPath();c.moveTo(0,0);c.lineTo(0,13);c.lineTo(go&&run?9:3,24);c.stroke();c.fillStyle=col('#a9b5e2');c.beginPath();c.arc(go&&run?10:3,26,3.600,0,7);c.fill();if(hand){c.fillStyle=S.ph?'#1a2140':'#6572a6';c.fillRect(-1,26,9,5);c.fillStyle='#ffd76a';c.fillRect(1,30,5,3)}c.restore()};
+ arm(-sw,'#2c386a');
+ c.fillStyle=col('#1f2950');c.beginPath();c.roundRect(-21,-34,13,27,5);c.fill();c.fillStyle=col('#33406e');c.fillRect(-21,-22,12,3);
+ c.fillStyle=col('#4c5c9c');c.fill(new Path2D('M-11 5Q-14 -20 -9 -33Q0 -40 8 -33Q14 -18 11 5Q0 8 -11 5Z'));c.fillStyle=col('#6677b8');c.fill(new Path2D('M4 -35Q14 -20 11 5L6 6Q8 -16 1 -36Z'));c.strokeStyle=col('#26315c');c.lineWidth=2.500;c.beginPath();c.moveTo(-9,-31);c.quadraticCurveTo(-3,-20,-9,-8);c.moveTo(-11,1);c.lineTo(11,1);c.stroke();
+ c.fillStyle=col('#7485c6');c.beginPath();c.roundRect(-8,-39,16,8,4);c.fill();
+ if(T)arm(-1.350-ln_,'#5a6bad',1);else arm(cr>.5?-.9:sw,'#5a6bad');
+ c.translate(1,-47);c.rotate(-ln_*.8+(cr>.5&&!sil?Math.sin(anim*2.200)*.03:0));c.scale(clamp(hd*F,-1,1)||.1,1);c.fillStyle=col('#a9b5e2');c.beginPath();c.ellipse(0,0,8.500,10,0,0,7);c.fill();c.beginPath();c.moveTo(7,-2);c.lineTo(11,2);c.lineTo(7,4);c.fill();
+ c.fillStyle=col('#26315c');c.fill(new Path2D('M6 -8Q2 -14 -5 -12Q-13 -9 -10 3Q-8 7 -5 6Q-6 0 -2 -3Q4 -4 6 -8Z'));c.strokeStyle=c.fillStyle=col('#0b1022');c.lineWidth=1.500;if(holdB){c.beginPath();c.moveTo(3,-1);c.lineTo(7,-1);c.stroke()}else{c.beginPath();c.arc(5,-1,1.300,0,7);c.fill()}
+ c.restore()}
+/* δύο άντρες στην ανοιχτή πόρτα */
+function guy(c,x,k,h,look){c.save();c.translate(x,-14);c.fillStyle='#020308';c.strokeStyle='#ff5a5066';c.lineWidth=1.200;c.beginPath();c.moveTo(-13*k,0);c.lineTo(-15*k,-h*.62);c.quadraticCurveTo(-14*k,-h*.8,-4,-h*.82);c.lineTo(4,-h*.82);c.quadraticCurveTo(14*k,-h*.8,15*k,-h*.62);c.lineTo(13*k,0);c.closePath();c.fill();c.stroke();c.translate(0,-h*.92);c.beginPath();c.ellipse(look*2,0,8,10,0,0,7);c.fill();c.stroke();c.beginPath();c.ellipse(look*7,-5,9,2.500,0,0,7);c.fill();c.restore()}
+function vanBody(c,op,v=van){const p=new Path2D('M-126 -10V-116q0-12 12-12H40q10 0 16 8l30 42 28 8q12 4 12 16v44z');c.fillStyle='#080b16';c.strokeStyle='#4a578a';c.lineWidth=2.500;c.fill(p);c.stroke(p);
+ const g=c.createLinearGradient(0,-128,0,-10);g.addColorStop(0,'#5a688f33');g.addColorStop(.3,'#5a688f00');c.fillStyle=g;c.fill(p);c.fillStyle='#161e3c';c.fill(new Path2D('M32 -116h8q5 0 9 5l24 34H32z'));c.strokeStyle='#8a98cf55';c.beginPath();c.moveTo(42,-110);c.lineTo(62,-82);c.stroke();
+ c.strokeStyle='#2f3a66';c.lineWidth=2;c.stroke(new Path2D('M24 -126V-12M78 -76V-14M-126 -46H126M84 -60h34'));
+ // πόρτα
+ if(op>0){const w=74*op;c.save();c.beginPath();c.rect(22-w,-118,w,104);c.clip();const q=c.createRadialGradient(-12,-60,4,-12,-60,76);q.addColorStop(0,'#c5201c');q.addColorStop(1,'#3a0709');c.fillStyle=q;c.fillRect(-60,-120,90,108);const lk_=Math.sin(anim*2.400);guy(c,-31,1,86,lk_);guy(c,2,.9,78,-lk_);c.restore();c.fillStyle='#0b1022';c.strokeStyle='#4a578a';c.fillRect(-52-w,-119,74,106);c.strokeRect(-52-w,-119,74,106)}else c.stroke(new Path2D('M-52 -119V-14M-46 -62h14'));
+ c.fillStyle='#ff3b30';c.beginPath();c.roundRect(116,-52,11,16,3);c.fill();c.fillRect(-128,-56,7,22);c.fillStyle='#0f1530';c.fillRect(96,-26,34,11);for(const w of[-80,80]){c.fillStyle='#03050b';c.strokeStyle='#4a578a';c.lineWidth=2;c.beginPath();c.arc(w,-8,21,0,7);c.fill();c.stroke();c.save();c.translate(w,-8);c.rotate(v.ph==='stop'?0:v.x*v.dir/21);c.beginPath();for(let i=0;i<5;i++){c.rotate(TAU/5);c.moveTo(0,4);c.lineTo(0,13)}c.stroke();c.restore()}}
+function drawVan(){const c=cx,x=van.x-cam,y=708,d=van.dir,op=van.ph==='stop'?Math.min(1,(anim-van.o)*3.200,van.t*3.500):0,j=van.ph==='go'&&!calm?Math.sin(anim*31)*.7:0;let g;
+ if(!O.lite){c.save();c.translate(x,y+12);c.scale(d,-.55);c.globalAlpha=.3;vanBody(c,op);c.restore()}
+ c.save();c.translate(x,y+j);g=c.createRadialGradient(0,-40,20,0,-40,270);g.addColorStop(0,'#ff2b2b80');g.addColorStop(1,'#ff2b2b00');c.fillStyle=g;c.fillRect(-280,-320,560,460);c.scale(d,1);vanBody(c,Math.max(0,op));
+ c.globalCompositeOperation='lighter';g=c.createLinearGradient(120,0,470,0);g.addColorStop(0,'#ff3b3070');g.addColorStop(1,'#ff3b3000');c.fillStyle=g;c.beginPath();c.moveTo(124,-50);c.lineTo(480,-140);c.lineTo(480,26);c.lineTo(124,-38);c.fill();g=c.createRadialGradient(124,-44,0,124,-44,34);g.addColorStop(0,'#ffb0a8');g.addColorStop(.3,'#ff3b3099');g.addColorStop(1,'#ff3b3000');c.fillStyle=g;c.fillRect(90,-80,70,70);c.restore()}
+/* σκιές: το σχήμα μεγαλώνει γύρω από την πηγή του φωτός */
+function cast(c,lx,ly,x0,x1,al,m){c.save();c.beginPath();c.rect(x0,300,x1-x0,G-300);c.clip();for(const[a,b]of SH){const X=lx+(a-lx)*m,X2=lx+(b-lx)*m;if(Math.max(X,X2)<x0||Math.min(X,X2)>x1)continue;for(const e of[0,.05]){const n=m+e;c.globalAlpha=al;c.drawImage(LS,a*lk,0,(b-a)*lk,PH*lk,lx+(a-lx)*n,ly+(PY-ly)*n,(b-a)*n,PH*n)}}c.restore()}
+/* μπουγάδα που κουνιέται */
+function laundry(c,L,o=0){if(LAU==null)return;c.save();c.translate(o+(LAU?LAU-214:0),o*.35);const k=L===2?'#0d0704':L?'#23150b':'#1b2442';c.strokeStyle=k;c.lineWidth=2;c.beginPath();c.moveTo(214,470);c.quadraticCurveTo(310,492,404,468);c.stroke();[['M-11 0h22l0 33h-22z',250,477],['M-14 0h28l5 11-7 2v22h-24v-22l-7-2z',290,481],['M-8 0h15l9 37-10 2-6-22-6 21-10-1z',336,479],['M-9 0h18v20h-18z',372,474]].forEach(([d,x,y],i)=>{c.save();c.translate(x,y);c.rotate(calm?0:Math.sin(anim*1.300+i*.8)*.09+Math.sin(anim*2.900+i)*.03);const p=new Path2D(d);c.fillStyle=L===2?k:L?'#fff4d2':'#26315a';c.fill(p);if(L===1)c.stroke(p);c.restore()});c.restore()}
+/* γάτα, σακούλα, κουρτίνες, μια σκιά που δεν έχει άνθρωπο */
+const life={cat:null,ct:14,bag:null,bt:6,sh:null,cur:{},was:0};
+function alive(dt){const L=life;L.ct-=dt;if(L.ct<0&&!van&&!L.cat){const d=Math.random()<.5?-1:1;L.cat={x:cam+(d>0?-40:vw+40),d};L.ct=rnd(25,45)}if(L.cat){L.cat.x+=L.cat.d*dt*210;if(L.cat.x<cam-90||L.cat.x>cam+vw+90)L.cat=null}
+ L.bt-=dt;if(L.bt<0&&!L.bag){L.bag={x:cam-30,t:0};L.bt=rnd(16,30)}if(L.bag){L.bag.t+=dt;L.bag.x+=dt*(60+40*Math.sin(L.bag.t*1.700));if(L.bag.x>cam+vw+60)L.bag=null}
+ if(T&&!L.was&&S.tut>1&&!van&&!L.sh&&Math.random()<.14){const w=tw();if(w.y>470)L.sh={x:w.x+(w.x>S.x?26:-26),d:w.x>S.x?1:-1,t:0}}L.was=!!T;if(L.sh){L.sh.t+=dt;if(L.sh.t>.7)L.sh.x+=L.sh.d*dt*190;if(L.sh.t>2.200)L.sh=null}
+ if(T){const w=tw();for(const[x,y]of CUR){const k=x;if(L.cur[k]===undefined&&Math.hypot(x-w.x,y-w.y)<60)L.cur[k]=0}}for(const k in L.cur)L.cur[k]=Math.min(1,L.cur[k]+dt*.9);
+ wk+=dt*(run?12:7.200);hd+=((van?(van.ph==='warn'?van.side:Math.sign(van.x-S.x)||1):S.face)-hd)*Math.min(1,dt*9);cr+=((S.hide>=0?1:0)-cr)*Math.min(1,dt*8);z+=((S.hide>=0&&!calm?1.150:1)-z)*Math.min(1,dt*3);
+ mist=clamp(mist+dt*(S.hide>=0&&!holdB?.5:-.7),0,1);if(!calm&&!holdB&&Math.random()<dt*(run&&mv?5:S.hide>=0?3:.6))puff.push({x:S.x+S.face*12,y:cr>.5?575:552,t:0,d:S.face});puff=puff.filter(p=>(p.t+=dt)<1.300)}
+function man2(c,x){c.fillStyle='#0d0704';c.globalAlpha*=.62;c.fill(new Path2D(`M${x-20} 620q-2-52 4-78q2-14 12-16q-8-6-7-18q1-13 12-13t12 13q0 12-7 18q11 2 13 16q6 26 3 78z`));c.globalAlpha=1}
+const seg=(im,x,y,w,h)=>cx.drawImage(im,x*lk,y*lk,w*lk,h*lk,x-cam,y,w,h);
+function torch(){const{x,y}=tw(),r=RT(),R=126,fk=S.ph?1:.92+Math.sin(anim*17)*.05,c=tx,ox=x-R,oy=y-R;c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-over';c.globalAlpha=1;c.clearRect(0,0,tmp.width,tmp.height);c.setTransform(lk,0,0,lk,-ox*lk,-oy*lk);
+ c.drawImage(LL,ox*lk,oy*lk,2*R*lk,2*R*lk,ox,oy,2*R,2*R);
+ for(const[a,b]of CUR){const v=life.cur[a];if(v===undefined||Math.abs(a-x)>130)continue;c.fillStyle='#f2d391';c.fillRect(a-12,b-13,12*v,27);c.fillRect(a+12-12*v,b-13,12*v,27);c.fillStyle='#b5783b';for(let q=0;q<3;q++){c.fillRect(a-11+q*4*v,b-13,1,27);c.fillRect(a+11-q*4*v,b-13,1,27)}}
+ const ly=560+(y-600)*.12;if(!O.lite){cast(c,S.x,ly,ox,ox+2*R,.45,1.350);c.globalAlpha=.4;laundry(c,2,((LAU||214)+86-S.x)*.09+14);c.globalAlpha=1;if(life.sh){c.globalAlpha=Math.min(1,life.sh.t*4,(2.200-life.sh.t)*2);man2(c,life.sh.x);c.globalAlpha=1}}
+ c.drawImage(LP,0,0,LP.width,LP.height,0,PY,LP.width/lk,LP.height/lk);laundry(c,1);
+ c.setTransform(1,0,0,1,0,0);const q=R*lk;let g=c.createRadialGradient(q,q,0,q,q,q);g.addColorStop(0,'#fff0c455');g.addColorStop(.5,'#ffd76a10');g.addColorStop(1,'#2a120066');c.globalCompositeOperation='source-atop';c.fillStyle=g;c.fillRect(0,0,2*q,2*q);
+ c.globalCompositeOperation='destination-in';g=c.createRadialGradient(q,q,0,q,q,r*fk*lk);g.addColorStop(0,'#000');g.addColorStop(.6,'#000');g.addColorStop(1,'#0000');c.fillStyle=g;c.fillRect(0,0,tmp.width,tmp.height);return{x:x-cam,y,r,R}}
+/* τα φώτα του βαν σαρώνουν τους τοίχους */
+function sweep(){const x0=van.dir>0?van.x+70:van.x-530,w=460,h=230,y0=G-h,c=t2;if(x0>cam+vw||x0+w<cam)return;c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-over';c.clearRect(0,0,tm2.width,tm2.height);c.setTransform(lk,0,0,lk,-x0*lk,-y0*lk);c.drawImage(LL,x0*lk,y0*lk,w*lk,h*lk,x0,y0,w,h);cast(c,van.x+van.dir*60,640,x0,x0+w,.42,1.300);c.drawImage(LP,0,0,LP.width,LP.height,0,PY,LP.width/lk,LP.height/lk);
+ c.globalCompositeOperation='multiply';c.fillStyle='#d8201c';c.fillRect(x0,y0,w,h);c.globalCompositeOperation='destination-in';c.translate(x0+w/2,G-70);c.scale(1.500,1);const g=c.createRadialGradient(0,0,10,0,0,148);g.addColorStop(0,'#000c');g.addColorStop(1,'#0000');c.fillStyle=g;c.fillRect(-160,-200,320,320);cx.drawImage(tm2,x0-cam,y0,w,h)}
+/* βρεγμένος δρόμος */
+function water(t){const c=cx,A=648,hx=S.x-cam;c.save();c.beginPath();for(const[x,y,a,b]of PUD){if(x+a<cam-9||x-a>cam+vw+9)continue;c.moveTo(x-cam+a,y);c.ellipse(x-cam,y,a,b,0,0,TAU);c.moveTo(x-cam+a*1.200,y+b*.5);c.ellipse(x-cam+a*.6,y+b*.5,a*.6,b*.7,0,0,TAU)}c.clip();c.fillStyle='#101a38';c.fillRect(0,650,vw,110);
+ c.save();c.transform(1,0,calm?0:Math.sin(anim*1.600)*.03,-.6,0,A*1.600);c.globalAlpha=.9;seg(LD,Math.max(0,cam),380,Math.min(vw,W-cam),240);if(t){c.globalAlpha=1;c.drawImage(tmp,t.x-t.R,t.y-t.R,2*t.R,2*t.R)}c.globalAlpha=.8;person(hx,640,.8);c.restore();
+ if(t){const g=c.createRadialGradient(t.x,690,0,t.x,690,t.r*1.500);g.addColorStop(0,'#ffd76a80');g.addColorStop(1,'#ffd76a00');c.fillStyle=g;c.fillRect(t.x-160,650,320,110)}
+ if(van){const w=van.ph==='warn',x=w?(van.side<0?-20:vw+20):van.x-cam+van.dir*90,k=w?.35+.45*clamp(1-van.t/6,0,1)+(calm?0:.12*Math.sin(anim*9)):1,g=c.createRadialGradient(x,690,0,x,690,w?300:360);g.addColorStop(0,`rgba(255,59,48,${k*.95})`);g.addColorStop(1,'rgba(255,59,48,0)');c.fillStyle=g;c.fillRect(0,650,vw,110)}
+ c.strokeStyle='#cdd6f526';c.lineWidth=1.200;PUD.forEach(([x,y,a,b],i)=>{const X=x-cam;if(X<-150||X>vw+150)return;for(let q=0;q<2;q++){const f=calm?.5:(anim*.45+i*.37+q*.5)%1,k=((i*7+q*5+Math.floor(anim*.45+i*.37+q*.5))%7)/7-.5;c.globalAlpha=1-f;c.beginPath();c.ellipse(X+k*a*1.200,y,f*24,f*5,0,0,TAU);c.stroke()}});c.restore();
+ // γυάλισμα σε όλη την άσφαλτο
+ if(t){c.save();c.globalCompositeOperation='lighter';c.translate(t.x,656);c.scale(1,.8);const g=c.createRadialGradient(0,0,0,0,0,t.r*1.300);g.addColorStop(0,'#ffd76a3a');g.addColorStop(1,'#ffd76a00');c.fillStyle=g;c.fillRect(-150,0,300,140);c.restore()}}
+function critters(){const c=cx,L=life;if(L.cat){const p=Math.sin(anim*19),k=L.cat;c.save();c.translate(k.x-cam,646+Math.abs(p)*-4);c.scale(k.d,1);c.strokeStyle=c.fillStyle='#38457c';c.lineCap='round';c.lineWidth=4;c.beginPath();c.moveTo(-10,-10);c.lineTo(-14-p*8,0);c.moveTo(9,-10);c.lineTo(13+p*8,0);c.moveTo(-13,-13);c.quadraticCurveTo(-26,-18,-30,-27);c.stroke();c.beginPath();c.ellipse(0,-13,15,6,0,0,7);c.fill();c.fill(new Path2D('M12 -14l1-13 4 5 5-5 3 9q-1 8-8 8z'));c.fillStyle='#eef1fb';c.fillRect(20,-19,2,2);c.restore()}
+ if(L.bag){const b=L.bag;c.save();c.translate(b.x-cam,636-Math.abs(Math.sin(b.t*1.700))*46);c.rotate(b.t*2);c.fillStyle='#4a5a9288';c.fill(new Path2D('M-9 -7q8 -6 17 0l2 12q-10 7-19 1z'));c.restore()}}
+function draw(dt=0){const k=sc*dpr,oy=H-vh,rich=!O.lite;alive(dt);cx.setTransform(k,0,0,k,0,-oy*k);const tc=clamp(S.x-vw/2+S.face*36,0,Math.max(0,W-vw));cam+=(tc-cam)*.09;const hx=S.x-cam,hid=S.hide>=0;
+ cx.translate(hx*(1-z),600*(1-z));cx.scale(z,z);
+ cx.drawImage(sky,Math.min(200,cam*.03)*lk,0,vw*lk,H*lk,0,0,vw,H);{const k=clamp((S.min-315)/90,0,1);if(k){const g=cx.createLinearGradient(0,0,0,600);g.addColorStop(0,`rgba(24,40,92,${k*.7})`);g.addColorStop(1,`rgba(120,146,214,${k*.75})`);cx.fillStyle=g;cx.fillRect(0,0,vw,620)}}cx.drawImage(FAR,Math.min(500,cam*.19)*lk,0,vw*lk,H*lk,0,0,vw,H);cx.drawImage(LD,cam*lk,0,vw*lk,H*lk,0,0,vw,H);
+ cx.save();cx.translate(-cam,0);laundry(cx,0);cx.restore();
+ if(van&&van.ph!=='warn'&&rich)sweep();
+ let t=null;if(T){t=torch();const{x,y,r,R}=t,hy=cr>.5?592:578,a=Math.atan2(y-hy,x-hx),q=r*.8;cx.drawImage(tmp,x-R,y-R,2*R,2*R);if(S.ph){const g=cx.createLinearGradient(hx,hy,x,y);g.addColorStop(0,'#ffd76a50');g.addColorStop(1,'#ffd76a08');cx.fillStyle=g;cx.beginPath();cx.moveTo(hx+S.face*24,hy);cx.lineTo(x-Math.sin(a)*q,y+Math.cos(a)*q);cx.lineTo(x+Math.sin(a)*q,y-Math.cos(a)*q);cx.fill()}
+  const g=cx.createRadialGradient(x,y,0,x,y,r*1.550);g.addColorStop(0,'#ffd76a4d');g.addColorStop(1,'#ffd76a00');cx.fillStyle=g;cx.fillRect(x-r*1.6,y-r*1.6,r*3.2,r*3.2)}
+ if(rich){for(let i=0;i<5;i++){const w=620,x=((i*430+anim*(calm?0:9)*(1+i%2)-cam*1.050)%2150+2150)%2150-w;cx.drawImage(fogS,x,500+i%3*34,w,170)}water(t)}
+ cx.lineWidth=2;cx.strokeStyle='#8f9cd0';S.hz.forEach(h=>{if(h.s&&!h.d){const x=h.x-cam;cx.beginPath();cx.moveTo(x-9,642);cx.lineTo(x-3,631);cx.lineTo(x+2,641);cx.lineTo(x+7,633);cx.lineTo(x+11,642);cx.stroke()}});
+ HD.forEach((h,i)=>{if(!hid&&(S.hs[i]||Math.abs(h.x-S.x)<44)){const x=h.x-cam,y=G-136+(calm?0:Math.sin(anim*3)*2);cx.beginPath();cx.moveTo(x-8,y);cx.lineTo(x,y+8);cx.lineTo(x+8,y);cx.stroke()}});
+ if(LV.goal==='free')parked();pats.forEach(drawPat);critters();if(S.comp)mate();person(hx,lerp(645,633,cr),lerp(1,.72,cr));
+ for(const p of puff){cx.fillStyle=`rgba(190,204,245,${.2*(1-p.t/1.300)})`;cx.beginPath();cx.arc(p.x-cam+p.d*p.t*16,p.y-p.t*12,3+p.t*9,0,7);cx.fill()}
+ if(van&&van.ph!=='warn')drawVan();
+ cx.setTransform(k,0,0,k,0,-oy*k);
+ if(rich)cx.drawImage(FG,cam*.81*lk,0,vw*lk*.6,H*lk*.6,0,0,vw,H);
+ // κρυψώνα: σκοτεινές άκρες και θαμπάδα από την ανάσα
+ if(cr>.02){const g=cx.createRadialGradient(hx,600,90,hx,600,Math.max(vw,420)*.95);g.addColorStop(0,'#02030800');g.addColorStop(1,'#020308f2');cx.globalAlpha=cr;cx.fillStyle=g;cx.fillRect(0,oy,vw,vh);cx.globalAlpha=1;if(mist>.02&&rich){const m=mist*(calm?.8:.7+.3*Math.sin(anim*3.500));cx.save();cx.translate(vw/2,H-150);cx.scale(Math.min(1.500,vw/330),.62);const q=cx.createRadialGradient(0,0,10,0,0,200);q.addColorStop(0,`rgba(176,192,236,${.26*m})`);q.addColorStop(.7,`rgba(176,192,236,${.14*m})`);q.addColorStop(1,'rgba(176,192,236,0)');cx.fillStyle=q;cx.fillRect(-220,-220,440,440);cx.restore()}}
+ let r=0,rx=100;if(van){if(van.ph==='warn'){rx=van.side<0?0:100;r=.35+.25*Math.sin(anim*5)}else{rx=clamp((van.x-cam)/vw*100,0,100);r=clamp(.8-Math.abs(van.x-S.x)/800,.15,.6)}}$('red').style.opacity=calm&&van?.5:r;$('red').style.setProperty('--rx',rx+'%');
+}
+$('nb').innerHTML='<i></i>'.repeat(12);const NB=[...$('nb').children];let hudK='';
+function hud(){const hi=nearHide(),h=S.hide>=0,st=van?(van.ph==='warn'?'έρχεται':'εδώ'):S.D>60?'μακριά':S.D>28?'γυρίζει':'κοντά',act=S.x>GATE-90?({key:S.key?'Ξεκλείδωσε':'',code:S.dig.every(Boolean)?`Άνοιξε το λουκέτο: ${LV.dg.map(d=>d.n).join(' ')}`:'',crank:'Κράτα πατημένο: σήκωσε το ρολό',home:'Κράτα πατημένο: ξεκλείδωσε',free:'Κράτα πατημένο: άνοιξε το βαν'}[LV.goal]||''):'',n=Math.ceil(S.noise/100*12);
+ const k=[Math.floor(S.min),n,st,h,holdB,hi>=0,act,run,!!pat&&h&&Math.abs(pat.x-S.x)<150,!!T,learn,S.x>=175,van&&van.ph].join();$('act').style.backgroundImage=S.prog?`linear-gradient(90deg,#8f9cd0 ${S.prog*100}%,transparent 0)`:'none';$('hid').firstChild.style.transform=`scaleX(${h?S.air:0})`;if(k===hudK)return;hudK=k;
+ $('clk').textContent=hm(S.min);NB.forEach((e,i)=>e.className=i<n?'on':'');$('vs').textContent='Το βαν: '+st;$('vs').className=van||S.D<=28?'r':'';
+ const b=$('hid');b.className=h?'can'+(holdB?' on':''):hi>=0?'can':'';b.lastChild.textContent=h?(holdB?'Κρατάς την αναπνοή σου':'Κράτα την αναπνοή σου'):hi>=0?'Κρύψου':'Καμία κρυψώνα εδώ';
+ $('act').hidden=!act;$('hid').classList.toggle('pulse',!!van&&(h?van.ph!=='warn'&&!holdB:hi>=0)||!!pat&&h&&!holdB&&Math.abs(pat.x-S.x)<150);$('lamp').classList.toggle('pulse',(!S.tut&&S.x>=175&&!learn)||(!!van&&!!T));$('act').textContent=act}
+/* αν το κινητό ζορίζεται, απλοποιώ μόνο του τα γραφικά */
+let gn=0,gt=0;function gauge(dt){if(O.lite||O.man||mode!=='play'||!dt)return;gn++;gt+=dt;if(gt>5){if(gn/gt<27){O.lite=1;put(SETK,O);tip('Έκανα πιο απλά τα γραφικά για να μην κολλάει. Αλλάζει από τις ρυθμίσεις.',5)}gn=gt=0}}
+let last=0;function frame(t){requestAnimationFrame(frame);if(!S||$('game').hidden)return;const dt=last?Math.min(.05,(t-last)/1000):0;last=t;step(dt);if(!S)return;
+ capT-=dt;if(capT<=0)$('cap').className='';draw(dt);hud();gauge(dt);
+ if(AC&&eng){let g=0,p=0;if(van&&O.snd&&mode==='play'){if(van.ph==='warn'){g=.05+.05*(1-van.t/8);p=van.side}else{const d=van.x-S.x;g=clamp(.34-Math.abs(d)/2600,.05,.34)*(van.ph==='stop'?.55:1);p=clamp(d/400,-1,1)}}eng.gain.setTargetAtTime(g,AC.currentTime,.12);if(engP.pan)engP.pan.setTargetAtTime(p,AC.currentTime,.1);brG.gain.setTargetAtTime(O.snd&&mode==='play'&&S.hide>=0&&!holdB?.03+.03*Math.sin(anim*3.500):0,AC.currentTime,.08)}}
+const hush=()=>{if(AC&&eng){eng.gain.setTargetAtTime(0,AC.currentTime,.05);brG.gain.setTargetAtTime(0,AC.currentTime,.05)}};
+
+/* ========== χειρισμός ========== */
+function release(){mv=km=0;fg=null;holdB=false;actH=0;tid=null;lp=null;aim=585;if(T)lamp(0)}
+function lamp(on){T=on?{}:null;if(on)learn=1;$('lamp').setAttribute('aria-pressed',!!on)}
+let tid=null;const tp=e=>({x:e.clientX/sc,y:e.clientY/sc,y0:e.clientY/sc,t:0});
+cv.onpointerdown=e=>{if(mode!=='play'||tid!==null)return;tid=e.pointerId;try{cv.setPointerCapture(tid)}catch(x){}fg=tp(e)};cv.onpointermove=e=>{if(e.pointerId===tid&&fg){const n=tp(e);fg.x=n.x;fg.y=n.y}};
+cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=e=>{if(e.pointerId===tid){tid=null;fg=null}};
+const hold=(el,on,off)=>{el.addEventListener('pointerdown',e=>{e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch(x){}on()});for(const n of['pointerup','pointercancel','lostpointercapture'])el.addEventListener(n,off)};
+const mvOn=d=>{if(mode==='play'){km=d;fg=null}},mvOff=d=>{if(km===d)km=0};
+const hOn=()=>{if(mode!=='play')return;if(S.hide<0){const i=nearHide();if(i<0)return;S.hide=i;S.hs[i]=1;S.x=HD[i].x;mv=km=0;fg=null;lamp(0)}if(S.air>.12)holdB=true};
+hold($('hid'),hOn,()=>holdB=false);
+const tog=()=>{run=run?0:1;$('run').setAttribute('aria-pressed',!!run);$('run').lastChild.textContent=run?'Τρέχεις':'Τρέξε'};const tap=(e,f)=>{e.addEventListener('pointerdown',v=>{v.preventDefault();f()});e.addEventListener('click',v=>{if(!v.detail)f()})};tap($('run'),tog);
+/* ο φακός ανάβει μόνο όσο τον κρατάς. αν σύρεις πάνω ή κάτω, κουνιέται το φως */
+const lOn=()=>{if(mode!=='play')return;if(S.hide>=0)return tip('Όσο κρύβεσαι, ο φακός μένει σβηστός.',2.500);lamp(1)},lOff=()=>{lp=null;if(!fg)aim=585;if(T)lamp(0)};
+hold($('lamp'),lOn,lOff);$('lamp').addEventListener('pointerdown',e=>{lp={y:e.clientY,d:0}});$('lamp').addEventListener('pointermove',e=>{if(lp)lp.d=(e.clientY-lp.y)/sc});
+const doAct=()=>{if(mode!=='play'||S.x<=GATE-90)return;actH=1;if(LV.goal==='key'?S.key:LV.goal==='code'&&S.dig.every(Boolean)){if(van)return tip('Όχι τώρα. Η κλειδαριά κάνει θόρυβο και το βαν είναι εδώ.',3);done()}};hold($('act'),doAct,()=>actH=0);$('mn').onclick=menu;
+addEventListener('keydown',e=>{const k=e.key;if(k==='Escape'){if(mode==='play')return menu();if(back)return back()}if(mode!=='play'||e.repeat)return;if(k==='ArrowLeft'||e.code==='KeyA')mvOn(-1);else if(k==='ArrowRight'||e.code==='KeyD')mvOn(1);else if(k===' '){if(document.activeElement&&document.activeElement.id!=='hid')document.activeElement.blur();e.preventDefault();hOn()}else if(k==='Shift')tog();else if(e.code==='KeyF')lOn();else if(k==='ArrowUp'||e.code==='KeyW')aim=clamp(aim-60,330,650);else if(k==='ArrowDown'||e.code==='KeyS')aim=clamp(aim+60,330,650);else if(e.code==='KeyE'||k==='Enter'&&document.activeElement===document.body)doAct()});
+addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.code==='KeyA')mvOff(-1);else if(e.key==='ArrowRight'||e.code==='KeyD')mvOff(1);else if(e.key===' ')holdB=false;else if(e.code==='KeyF')lOff();else actH=0});
+addEventListener('contextmenu',e=>{if(mode==='play')e.preventDefault()});
+addEventListener('blur',release);document.addEventListener('visibilitychange',()=>{if(document.hidden){if(mode==='play')menu();if(AC)AC.suspend()}else if(AC)AC.resume()});addEventListener('pagehide',keep);
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(S&&!$('game').hidden)size()},80)});
+const hm_=e=>{if(!e.clientX&&!e.clientY)return;const s=$('hs'),m=s.getScreenCTM();if(!m)return;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());document.querySelectorAll('#hs .lt').forEach(c=>{c.setAttribute('cx',p.x);c.setAttribute('cy',p.y)})};$('home').onpointermove=$('home').onpointerdown=hm_;
+$('go').onclick=()=>{audio();const s=get(SAVE,null);if(s&&s.v===2){S=Object.assign(fresh(),s);S.end?finale():runStep()}else if(s&&s.v===1){/* παρτίδα από την πρώτη δοκιμή: συνεχίζει στον ίδιο δρόμο */S=Object.assign(fresh(),s,{v:2,lore:[s.shoe||0,0,0,0],cur:'S0',nm:get('blackout-nm','')});put(CK,fresh());S.nm?runStep():name_(n=>{S.nm=n;runStep()})}else intro()};$('new').onclick=()=>{audio();del(SAVE);del(CK);S=null;intro()};$('hset').onclick=()=>settings(home);$('hhow').onclick=()=>how(home);
+/* εικονίδιο για τα άλλα παιχνίδια, κουμπί Σαλόνι LIVE και sw.js: μόνο πάνω στο site */
+if(SITE){const A=document.querySelector(".allg"),I=A.firstChild;A.hidden=false;I.onerror=()=>{I.onerror=null;I.src="all-games.png"};I.src=I.dataset.s;const t=document.createElement('script');t.src='/assets/tvbtn.js';document.body.append(t);if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}
+home();requestAnimationFrame(frame);document.fonts&&document.fonts.load('900 20px SofiaX','ΑΒ').then(()=>{if(S&&LD)build()}).catch(()=>{});
+self.BK={draw,life,caught,step,lamp,O,PP,ST,SC,gen,plan,POOL,setLevel,run:runStep,ending,set holdB(v){holdB=v},get S(){return S},set S(v){S=v},get van(){return van},get pat(){return pat},get pats(){return pats},get mode(){return mode},set km(v){km=v},set act(v){v?doAct():actH=0},get aim(){return aim},set aim(v){aim=ay=v},get T(){return T},get cam(){return cam},get KY(){return KY},get HD(){return HD},get LV(){return LV},get DOG(){return DOG},get GATE(){return GATE}};
+}
+</script>
+</body>
+</html>
