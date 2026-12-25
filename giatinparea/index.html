@@ -3915,7 +3915,7 @@ function dlFinal(){const G=dlG(),el=$('deal'),o=dlMoneyOthers()[0];
       $('dlfx').innerHTML=`Το άλλο κουτί (#${other+1}) είχε ${eur(G.b[other].v)}. ${G.won>G.b[other].v?'Ατσάλινα νεύρα! 💪':'Αχ… 😅'}`;
       $('dlrr').innerHTML='<button class="dlgo" id="dlgg">Στο Χρυσό Κουτί 🏆</button>';$('dlgg').onclick=dlGold},1100)};
   $('dlk').onclick=()=>go(false);$('dls').onclick=()=>go(true)}
-function dlGold(){const G=dlG(),q=dlQ([5]);
+function dlGold(){const G=dlG(),q=dlQ([5]);if(!$('ov2').classList.contains('show'))open2('');
   P.classList.add('dlp');
   P.innerHTML=`<h2 class="dlh">🏆 Το Χρυσό Κουτί</h2><p class="dlst">${nm(G.pi)}, μία ερώτηση των 500. Σωστό: τα κέρδη σου ×1,5 (${eur(G.won)} → ${eur(dl15(G.won))}). Λάθος: κρατάς όσα έχεις.</p>
    <p class="dlst">${esc(q.c)}</p><p class="dlq">${esc(q.q)}</p><div id="dlga"><div class="row"><button class="go" id="dlgs">Δείξε απάντηση</button></div></div>`;
