@@ -81,7 +81,7 @@ function drawDay(){const c=dayNow();if(!$('day'))return;const [id,t]=DAY[c.i],g=
  const b=$('dsw');if(b)b.onclick=()=>{c.i=(c.i+1)%DAY.length;c.sw=1;c.b=met(DAY[c.i][0]);JS('seira-day',c);drawDay()}}
 /* ---------- «Συνέχισε» ---------- */
 const opened=id=>{const o=opens();o[id]=(o[id]||0)+1;JS('seira-open',o);JS('seira-last',{id,t:Date.now()})};
-document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented)return;const g=ALL.find(g=>dir(g)===a.getAttribute('href'));if(g)opened(g.id)});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||a.matches('a.tile[data-i],a.tile[data-d]'))return;const g=ALL.find(g=>dir(g)===a.getAttribute('href'));if(g)opened(g.id)});
 function drawCont(){const l=J('seira-last'),g=l&&byId(l.id),p=g&&prog(g.id);$('cont').hidden=!g;if(!g)return;$('cont').href=dir(g);$('cont').innerHTML=`<img src="${dir(g)}icon-192.png?v=6" alt=""><div><small>Συνέχισε</small><b>${g.name}</b><span>${p?H(p.l):'Το τελευταίο που άνοιξες'}</span></div><i class="arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4l9 8-9 8Z" fill="#1d1033" stroke="#1d1033" stroke-width="3" stroke-linejoin="round"/></svg></i>`}
 const sub=g=>{const p=prog(g.id);return p?`<small>${H(p.s)}</small>`:''};
 /* ---------- είδος: κουτάκια πάντα στην οθόνη ---------- */

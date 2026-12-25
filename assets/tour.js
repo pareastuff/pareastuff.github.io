@@ -7,8 +7,7 @@ let i=-1,B=null,T=null,raf=0,trying=0,tm=0,lastR='';
 const tile=()=>document.querySelector('.tile[data-i="0"] .face')||document.querySelector('.tile .face');
 const S=[
  {t:'Καλώς ήρθες!',p:'Είμαι το πιόνι σου. Εδώ έχει παιχνίδια για έναν και για παρέα. Έλα να σου δείξω πώς παίζεις.',big:1,next:'Πάμε!'},
- {el:tile,t:'Κάθε πλακίδιο, ένα παιχνίδι',p:'Πατάς πάνω του και ξεκινάς. Δεν χρειάζεται ούτε εγγραφή ούτε κατέβασμα.'},
- {el:()=>document.querySelector('.say[data-s]'),r:16,t:'Τι είναι αυτό;',p:'Το συννεφάκι σου λέει τι παίζεις, με εικόνες.',go:{sel:()=>document.querySelector('.say[data-s]'),ask:'Πάτα το συννεφάκι',ok:()=>!!E('bub')||E('dlg').open,then(){setTimeout(()=>{if(E('dlg').open)E('dlg').close();try{shut()}catch(e){}step(i+1)},2800)},see:()=>E('bub')||(E('dlg').open?E('dlg'):null)}},
+ {el:tile,t:'Κάθε πλακίδιο, ένα παιχνίδι',p:'Πατάς πάνω του και σου λέει τι παίζεις, με εικόνες. Μετά «Παίξε τώρα», χωρίς εγγραφή και χωρίς κατέβασμα.',go:{sel:()=>{const t=tile();return t&&t.closest('.tile')},ask:'Πάτα το πλακίδιο',ok:()=>E('dlg').open,then(){setTimeout(()=>{if(E('dlg').open)E('dlg').close();step(i+1)},2800)},see:()=>E('dlg').open?E('dlg'):null}},
  {el:()=>document.querySelector('#track .slv')||E('slf'),t:'Είστε παρέα;',p:'Το Σαλόνι LIVE παίζεται στην τηλεόραση, με τον καθένα στο κινητό του. Το βρίσκεις πάντα και κάτω αριστερά.'},
  {el:()=>document.querySelector('.hb'),r:30,t:'Κάθε μέρα, οκτώ μικρά',p:'Τα Dailies: γυρνάς τη ροδέλα και παίζεις ό,τι κάτσει. Αύριο έχει άλλα.'},
  {el:()=>E('knd'),t:'Τι όρεξη έχεις;',p:'Μυστήριο, μουσική, μόδα; Διάλεξε είδος και μένουν μόνο αυτά.',go:{sel:()=>E('knd'),ask:'Πάτα όποιο είδος θέλεις',ok:()=>!!F.k,then(){setTimeout(()=>{F=F0();useF();step(i+1)},calm()?700:1700)}}},
