@@ -116,7 +116,7 @@ function instBox(){
   open_('Βάλε το στο κινητό',(inst?'<button class="big" id="now">Εγκατάσταση τώρα</button>':'')+(ios?HOW.ios+HOW.and:HOW.and+HOW.ios)+'<p class="tip"><b>Άνοιξες το link από Messenger, Instagram ή Viber;</b> Άνοιξέ το πρώτα στον browser του κινητού.</p><p class="tip">Με τα ίδια βήματα βάζεις και κάθε παιχνίδι ξεχωριστά, με το δικό του εικονίδιο.</p>');
   const n=$('now');if(n)n.onclick=()=>{inst.prompt();inst.userChoice.finally(()=>{inst=null;$('dlg').close()})}}
 </script>
-<script src="assets/geitonia.js"></script>
+<script src="assets/spitia.js"></script><script src="assets/geitonia.js"></script>
 <script>
 /* σύνδεσμοι: #m=… ανοίγει κάτι του μενού, ?xenagisi ξεκινάει τον οδηγό, ?filos=… είναι κάλεσμα φίλου */
 fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;D0={games:j.games,dev:j.dev||[]};applySet();setCity();plus();GEIT.start();count();$('qz').onclick=()=>quiz();$('mb').onclick=menu;$('pn').onclick=()=>{pawnDo($('pn'),'pj');setTimeout(pawnBox,still?0:420)};Cloud.start();drawBar();
