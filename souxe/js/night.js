@@ -1,0 +1,85 @@
+/* Πλατίνα, δόση 9: η νύχτα. Σεζόν, θέσεις, σχήματα, παζάρια.
+   Χειμώνας: πρώτη εβδομάδα Οκτωβρίου ως τη Μεγάλη Εβδομάδα. Καλοκαίρι: μετά το Πάσχα ως τέλος Αυγούστου. Τα μπαρ δεν κλείνουν ποτέ.
+   S.np[μαγαζί]={k:σεζόν,L:[{a,p,d}],nk:επόμενη,N:[...]} είναι οι ξένοι. Οι δικοί μου μένουν στο S.rz: {a,v,p,n,d,f,y,k,t0,t1}. S.ny[μαγαζί+καλλιτέχνης]=πόσες σεζόν.
+   Κέντρο: μία θέση p για κάθε όνομα (0 ως 4), όλες τις βραδιές. Live club: ως δύο ονόματα την ίδια μέρα. Μπαρ: ένα όνομα κάθε μέρα. d: μέρες, 0 Δευτέρα ως 6 Κυριακή. */
+'use strict';
+const VKN={bar:'Μπαρ',live:'Live club',ken:'Μπουζούκια'},VPS=['Πρώτο όνομα','Δεύτερο όνομα','Τρίτο όνομα','Τέταρτο όνομα','Νέο πρόσωπο'],VPL=['Πρώτο όνομα','Ανοίγει τη βραδιά'],VPM=[1.12,.86,.55,.44,.36],VPF=[0,8,20,27,33],
+vPS=(v,p)=>v.k==='ken'?VPS[p]:v.k==='live'?VPL[p]||VPL[1]:'Δική του βραδιά',
+WDS=['Δε','Τρ','Τε','Πέ','Πα','Σά','Κυ'],WDN=['Δευτέρα','Τρίτη','Τετάρτη','Πέμπτη','Παρασκευή','Σάββατο','Κυριακή'],WDW=[-14,-10,-6,0,7,10,1],
+vDays=v=>v.k==='bar'?[0,1,2,3,4,5,6]:v.nn>3?[3,4,5,6]:v.nn>2?[4,5,6]:[4,5],VSE={y:'Κάθε μέρα, όλο τον χρόνο',w:'Οκτώβριο ως Πάσχα',s:'Μετά το Πάσχα ως Αύγουστο',b:'Χειμώνα και καλοκαίρι'},
+dNm=d=>d.length>6?'κάθε μέρα':d.length>2&&d.every((x,i)=>!i||x===d[i-1]+1)?WDN[d[0]]+' ως '+WDN[d[d.length-1]]:d.map(x=>d.length>2?WDS[x]:WDN[x]).join(d.length>2?', ':' και '),
+/* Πάσχα: τη Μεγάλη Εβδομάδα τα κέντρα κλείνουν */
+east=y=>{const a=y%4,b=y%7,c=y%19,d=(19*c+15)%30,e=(2*a+4*b-d+34)%7,f=d+e+114;return Date.UTC(y,Math.floor(f/31)-1,f%31+1+13)},holy=t=>{const w=dt(t).getTime(),E=east(yr(t))-6*864e5;return Math.abs(w-E)<3*864e5},
+/* ποια σεζόν είναι: w2027, s2028, b αλλαγή, h Μεγάλη Εβδομάδα */
+sRaw=t=>{const m=mo(t),y=yr(t);if(m>8)return'w'+y;if(m===8)return'b'+y;if(holy(t))return'h'+y;return dt(t).getTime()<east(y)-6*864e5?'w'+(y-1):'s'+y},
+vKy=(v,t=S.t)=>{const k=sRaw(t),y=+k.slice(1);if(v.k==='bar')return k[0]==='b'?'s'+y:k[0]==='h'?'w'+(y-1):k;return k[0]===v.se||v.se==='b'&&(k[0]==='w'||k[0]==='s')?k:''},
+VRG={},vRg=(v,k)=>{const q=(v.k==='bar'?'y':'')+k;if(VRG[q])return VRG[q];const y=+k.slice(1),z=v.k==='bar'?v:{k:'ken',se:'b'};let t=Math.round((Date.UTC(y,k[0]==='w'?10:6,10)-D0)/6048e5),a=t,b=t;while(vKy(z,a-1)===k)a--;while(vKy(z,b+1)===k)b++;return VRG[q]=[a,b]},
+vOpn=(v,t=S.t)=>!!vKy(v,t),VNX={},
+/* η επόμενη σεζόν του μαγαζιού και αν έχουν ανοίξει τα παζάρια */
+vNk=v=>{const q=S.t+(v.k==='bar'?'y':v.se);if(VNX[q])return VNX[q];const c=vKy(v);let t=S.t+1;while(!vKy(v,t)||vKy(v,t)===c)t++;return VNX[q]=vKy(v,t)},
+vWin=v=>{const k=vNk(v);return S.t>=vRg(v,k)[0]-(k[0]==='w'?5:8)},vNxt=v=>vOpn(v)?0:vRg(v,vNk(v))[0]-S.t,
+vCurK=v=>vKy(v)||vNk(v),seaT=k=>k[0]==='w'?`Χειμώνας ${k.slice(1)}-${String(+k.slice(1)+1).slice(2)}`:`Καλοκαίρι ${k.slice(1)}`,vEnd=(v,k)=>vRg(v,k||vCurK(v))[1],
+/* ---------- ποιοι παίζουν ---------- */
+rzA=a=>(S.rz||[]).filter(r=>r.a===a&&!r.x&&r.t1>=S.t),
+rzV=(v,k)=>{const[a,b]=vRg(v,k||vCurK(v));return(S.rz||[]).filter(r=>r.v===v.id&&!r.x&&r.t1>=S.t&&r.t0<=b&&r.t1>=a)},
+/* το σχήμα: ξένοι και δικοί μου μαζί, με σειρά */
+vPr=(v,k)=>{k=k||vCurK(v);const P=S.np&&S.np[v.id],L=P?(P.k===k?P.L:P.nk===k?P.N:[]):[];return[...L.filter(e=>AR[e.a]&&!S.M[e.a]),...rzV(v,k).map(r=>({a:r.a,p:r.p,d:r.d,r}))].sort((x,y)=>x.p-y.p||(x.d[0]??0)-(y.d[0]??0))},
+/* θέσεις που μένουν. Κέντρο: αριθμοί θέσεων. Άλλα: μέρες */
+vFr=(v,k)=>{const L=vPr(v,k);if(v.k==='ken'){const u=new Set(L.map(e=>e.p));return[...Array(v.sl).keys()].filter(p=>!u.has(p))}return vDays(v).filter(d=>L.filter(e=>e.d.includes(d)).length<v.sl)},
+/* στο live club: αν υπάρχει πρώτο όνομα εκείνη τη μέρα, ο άλλος ανοίγει */
+vPd=(v,d,k)=>v.k!=='live'?0:d.some(x=>vPr(v,k).some(e=>e.d.includes(x)&&!e.p))?1:0,
+vLu=(v,k)=>[...new Set(vPr(v,k).map(e=>e.a))],vFulT=(v,k)=>{const n=vFr(v,k).length,T=v.k==='ken'?v.sl:v.nn,w=v.k==='ken';return n?w?n===T?'Όλες οι θέσεις ελεύθερες':`${n} ${n===1?'θέση ελεύθερη':'θέσεις ελεύθερες'}`:v.k==='bar'?`${n} ${n===1?'μέρα ελεύθερη':'μέρες ελεύθερες'}`:`${n} ${n===1?'βραδιά με θέση':'βραδιές με θέση'}`:'Γεμάτο πρόγραμμα'},
+vBusy=()=>Object.values(S.np||{}).flatMap(P=>[...P.L,...P.N||[]].map(e=>e.a)),
+/* πόσο δένει ένα σχήμα */
+vChm=(v,L)=>{if(L.length<2)return[52,'Μόνο ένα όνομα','Όλο το βάρος πέφτει πάνω του.'];const f=L.map(i=>S.A[i].fg),A=L.map(i=>AR[i]);let s=50;for(let i=0;i<A.length;i++)for(let j=i+1;j<A.length;j++)s+=(A[i].g.some(g=>A[j].g.includes(g))?6:-7)/Math.max(1,(A.length-1)*.7);const two=Math.abs(f[0]-f[1])<11&&f[1]>v.f-10,mix=A[0].k!==A[1].k,nw=f.length>2&&f[f.length-1]<f[0]-20;if(two)s+=9;if(mix)s+=5;if(nw)s+=5;if(f[0]<v.f-8)s-=9;s=cl(s,10,95);return[s,s>68?'Δένει πολύ':s>56?'Καλός συνδυασμός':s>44?'Μέτριος συνδυασμός':'Δεν δένει',two?'Δύο μεγάλα ονόματα στην ίδια πίστα.':nw?'Μεγάλο όνομα και φρέσκα πρόσωπα.':s<45?'Άλλο κοινό ο καθένας.':'Ο κόσμος βλέπει ένα πρόγραμμα, όχι πολλά.']},
+/* ---------- η πρόταση: o={p,d,n,f,y ποσοστό,k σεζόν} ---------- */
+/* ένα μαγαζί δεν δίνει πάνω από όσα βγάζει η βραδιά */
+vMx=(v,p)=>v.cap*({bar:15,live:18,ken:21}[v.k])*(v.k==='live'?[1,.5][p?1:0]:[1,.75,.45,.32,.25][p]),vLow=(v,a,p,f)=>f<gigP(a)*(p?.3:.45),
+vFe=(v,a,p,d)=>{const w=v.k==='ken'||!d||!d.length?1:1+d.reduce((s,x)=>s+WDW[x],0)/d.length*.011;return rn2(Math.min(vMx(v,p)*w,gigP(a)*(v.k==='live'?[1.12,.55][p?1:0]:VPM[p])*v.pay*w)*(1+Math.min(.24,(sNy(v,a))*.06)))},
+/* παίζει αλλού τις ίδιες μέρες; */
+vClh=(a,v,k,d)=>{const[t0,t1]=vRg(v,k);return rzA(a).find(r=>r.t0<=t1&&r.t1>=Math.max(S.t,t0)&&!(r.v===v.id&&r.k===k&&0)&&(r.d||[]).some(x=>d.includes(x)))},
+sNy=(v,a)=>(S.ny||{})[v.id+'_'+a]||0,
+vWt=(v,a,p,o)=>{const A=AR[a],d=S.A[a],f=A.g.includes(v.g[0])?8:A.g.some(g=>v.g.includes(g))?4:-14,fee=o.f/Math.max(1,vFe(v,a,p,o.d)),L=vPr(v,o.k),F=v.k==='live'?[0,16][p?1:0]:VPF[p],up=p===0&&v.k==='ken'&&L.length?Math.max(...L.map(e=>S.A[e.a].fg)):0,dn=p>0&&v.k==='ken'?Math.max(0,...L.filter(e=>e.p<p).map(()=>0)):0,D=o.d&&o.d.length&&v.k!=='ken'?o.d.reduce((s,x)=>s+WDW[x],0)/o.d.length*.55:0,ch=v.k==='ken'&&L.length?(vChm(v,[...L.filter(e=>e.p<p).map(e=>e.a),a,...L.filter(e=>e.p>p).map(e=>e.a)])[0]-52)*.16:0;
+ return 54+Math.min(24,(Math.max(d.fg,d.fw*.8)-(v.f-F))*2.1)+f+sq('li')*.13+S.rep*.06-(fee-1)*(o.y?52:70)+(o.y?4:0)-(v.k!=='ken'?Math.max(0,o.n-1)*(v.k==='bar'?3.5:2.5)+Math.max(0,D):0)+(S.M[a].hp-20)*.12-(up>d.fg+4?22:0)-dn+ch+Math.min(12,sNy(v,a)*4)+(o.pk||0)},
+vSay=u=>u<34?['Δεν γίνεται',0]:u<47?['Δύσκολο',1]:u<56?['Στο όριο',2]:u<70?['Μάλλον ναι',3]:['Σε θέλουν',4],tNc=a=>a.n;
+function vBook(v,a,p,n,f,o={}){const k=o.k||vCurK(v),[t0,t1]=vRg(v,k),d=o.d||vPick(v,n,k),r={id:S.tn++,a,v:v.id,p,n:d.length,d,f,y:o.y?1:0,k,t0:Math.max(S.t+1,t0),t1,oc:0,h:[],sa:60,ev:0};S.rz.push(r);if(!o.q)addN('m',`${tNc(AR[a])} στο ${v.n}, ${vPS(v,p).toLowerCase()}`,a);if(p===0&&v.k==='ken'&&S.A[a].fg>50)addN('g',`${v.n}: πρώτο όνομα ${oi(AR[a])} ${AR[a].n}`,a);note(a,`${v.n}, ${seaT(k).toLowerCase()}`);return r}
+/* οι καλύτερες ελεύθερες μέρες */
+function vPick(v,n,k){if(v.k==='ken')return vDays(v).slice(v.nn>3&&n<4?1:0).slice(0,Math.max(1,n));const F=vFr(v,k).sort((x,y)=>WDW[y]-WDW[x]);return F.slice(0,Math.max(1,n)).sort((x,y)=>x-y)}
+const vAdd=r=>{const v=VEN[r.v],L=v.k==='ken'?vDays(v):vFr(v,r.k),x=L.filter(d=>!r.d.includes(d)).sort((a,b)=>WDW[b]-WDW[a])[0];if(x==null)return 0;r.d=[...r.d,x].sort((a,b)=>a-b);r.n=r.d.length;return 1},vCut=r=>{const x=[...r.d].sort((a,b)=>WDW[a]-WDW[b])[0];r.d=r.d.filter(d=>d!==x);r.n=r.d.length};
+/* ---------- οι ξένοι γεμίζουν τις θέσεις ---------- */
+let NPO=null,NPT=-1;const vPool=()=>{if(NPT===S.t+S.rs&&NPO)return NPO;NPT=S.t+S.rs;return NPO=ALL.filter(a=>a.p==='g'&&!S.M[a.id]&&!S.A[a.id].rt&&S.A[a.id].l!==-1)};
+function vFind(v,F,L,us){const n=v.f-F,G=vPool().filter(a=>!L.some(e=>e.a===a.id)&&a.g.some(g=>v.g.includes(g))),Q=G.filter(a=>!us.has(a.id)&&S.A[a.id].fg>n-8&&S.A[a.id].fg<n+12);return Q.length?R.p(Q):G.filter(a=>v.k==='bar'||!us.has(a.id)).sort((x,y)=>Math.abs(S.A[x.id].fg-n)-Math.abs(S.A[y.id].fg-n))[R.i(0,3)]}
+/* c: πόση πιθανότητα έχει κάθε άδεια θέση να πιαστεί */
+function vFill(v,L,k,c,us){const my=rzV(v,k),ks=k===S.np[v.id].k;if(v.k==='ken'){for(let p=0;p<v.sl;p++){if(L.some(e=>e.p===p)||my.some(r=>r.p===p))continue;if(!R.c(c*[1.25,.95,1,.8,.62][p]))continue;const a=vFind(v,VPF[p],L,us);if(!a)continue;L.push({a:a.id,p,d:vDays(v)});us.add(a.id)}
+ L.sort((x,y)=>x.p-y.p);const N=L.filter(e=>1),F=N.map(e=>e.a).sort((x,y)=>S.A[y].fg-S.A[x].fg);if(!ks&&!my.length)N.forEach((e,i)=>e.a=F[i])}
+ else for(const d of R.sh([...vDays(v)])){const q=L.filter(e=>e.d.includes(d)).length+my.filter(r=>r.d.includes(d)).length;if(q>=v.sl)continue;const w=v.k==='bar'?c*(WDW[d]>0?.75:.4):c*(q?.38:1.1);if(!R.c(w))continue;const p=q&&v.k==='live'?1:0,o=L.find(e=>e.p===p&&e.d.length<(v.k==='bar'?1:2)&&!e.d.includes(d));if(o&&R.c(.5)){o.d=[...o.d,d].sort((x,y)=>x-y);continue}const a=vFind(v,p?16:0,L,us);if(a){L.push({a:a.id,p,d:[d]});us.add(a.id)}}}
+const vUse=kk=>{const u=new Set();for(const P of Object.values(S.np))for(const e of[...(P.k&&P.k[0]===kk?P.L:[]),...(P.nk&&P.nk[0]===kk?P.N:[])])u.add(e.a);for(const r of S.rz)if(!r.x)u.add(r.a);return u};
+function vIni(v){const k=vCurK(v),P=S.np[v.id]={k,L:[],nk:'',N:[]};if(vOpn(v)||v.k==='bar')vFill(v,P.L,k,.86,vUse(k[0]));else P.k=''}
+function nightIni(){if(!S.np){S.np={};S.ny={};delete S.vl}
+ for(const r of S.rz)if(!r.d){const v=VEN[r.v];r.k=vCurK(v);r.old=1;r.d=vDays(v).sort((x,y)=>WDW[y]-WDW[x]).slice(0,Math.min(r.n,v.nn)).sort((x,y)=>x-y);if(v.k!=='ken')r.p=0}
+ for(const v of VEN)if(!S.np[v.id])vIni(v)}
+function resWk(){nightIni();const dead=e=>!AR[e.a]||S.A[e.a].rt||S.A[e.a].l===-1;
+ for(const v of VEN){const P=S.np[v.id],c=vKy(v);P.L=P.L.filter(e=>!dead(e));P.N=(P.N||[]).filter(e=>!dead(e));
+  /* ένα όνομα που υπέγραψε μαζί σου συνεχίζει εκεί που παίζει ήδη */
+  for(const K of['L','N'])for(const e of P[K].filter(e=>S.M[e.a])){P[K]=P[K].filter(x=>x!==e);const k=K==='L'?P.k:P.nk;if(k&&vRg(v,k)[1]>S.t&&(K==='N'||c)){vBook(v,e.a,e.p,e.d.length,vFe(v,e.a,e.p,e.d),{k,d:e.d,q:1});line(e.a,`Συνεχίζει στο ${v.n}, το είχε ήδη κλείσει`,'ok','ven',v.id)}}
+  if(c&&P.k!==c){const o=P.L;P.L=P.nk===c?P.N:[];if(!P.L.length&&P.nk!==c)P.L=o.filter(()=>R.c(.4));P.k=c;P.nk='';P.N=[];vFill(v,P.L,c,.72,vUse(c[0]))}
+  const nk=vNk(v);if(vWin(v)&&nk!==P.nk){P.nk=nk;P.N=[];const sm=nk[0]===(P.k||' ')[0]||v.se!=='b'&&v.k!=='bar',W=VEN.find(z=>z.si===v.n),B=W&&nk[0]==='s'?S.np[W.id].L:sm?P.L:[],us=vUse(nk[0]),my=rzV(v,nk);
+   for(const e of B)if(R.c(e.p?.25:W?.7:.45)&&(W||!us.has(e.a))&&!my.some(r=>v.k==='ken'?r.p===e.p:r.d.some(d=>e.d.includes(d)))&&e.p<v.sl)P.N.push({a:e.a,p:e.p,d:v.k==='ken'?vDays(v):e.d})}
+  if(P.nk){const L=vRg(v,P.nk)[0]-S.t;vFill(v,P.N,P.nk,L>3?.13:.24,vUse(P.nk[0]))}
+  if(c){if(v.k!=='bar'&&P.L.length>1&&R.c(.006)){const e=R.p(P.L);P.L=P.L.filter(x=>x!==e);addN('g',`${v.n}: ${oi(AR[e.a])} ${AR[e.a].n} ${vb(AR[e.a],'έφυγε','έφυγαν')} από το πρόγραμμα`,e.a);P.fr=S.t}
+   if(R.c(.12)&&S.t-(P.fr||-99)>3&&vRg(v,c)[1]-S.t>6)vFill(v,P.L,c,.18,vUse(c[0]))}}
+ for(const r of S.rz){if(r.x||S.t<r.t0)continue;const v=VEN[r.v],m=S.M[r.a];if(!m){r.x=1;continue}if(S.t>r.t1){r.x=1;vDone(v,r);continue}if(holy(S.t)&&v.k!=='bar'){line(r.a,`${v.n}: κλειστά για τη Μεγάλη Εβδομάδα`,'ok');continue}
+  if(!r.d.length)r.d=vPick(v,1,r.k);
+  const cl0=Math.max(0,m.nt+r.n-5),n=Math.max(0,r.n-cl0),L=v.k==='ken'?vLu(v):[...new Set([...(r.p?vPr(v).filter(e=>!e.p&&e.d.some(d=>r.d.includes(d))).map(e=>e.a):[]),r.a,...vPr(v).filter(e=>e.p&&e.d.some(d=>r.d.includes(d))).map(e=>e.a)])],f=L.map(i=>S.A[i].fg),big=Math.max(...f),pull=v.k==='ken'?big*.62+(f.length>1?[...f].sort((a,b)=>b-a)[1]:big*.62)*.26+Math.min(5,f.length)*.024*v.f:f[0]*.86+(f[1]?f[1]*.16:f[0]*.12),
+   chm=v.k==='ken'?vChm(v,L)[0]-52:0,dw=v.k==='ken'?0:r.d.reduce((s,x)=>s+WDW[x],0)/r.d.length,oc=cl(58+(pull-v.f+(v.k==='bar'?6:v.k==='live'?3:2))*1.5+chm*.22+dw+(m.hp-25)*.16+([4,2,0,-3,0,3,6,6,-2,0,3,9][mo()])+R.g(0,5),12,100);r.oc=Math.round(oc);r.h.push(r.oc);if(r.h.length>40)r.h.shift();if(!n){r.sa-=5;line(r.a,`${v.n}: καμία βραδιά αυτή την εβδομάδα, έτρεχε η τουρ`,'down');continue}
+  const pg=pgQ(r),q=shwQ(r.a,{q:4+pg[0]}),at=v.cap*oc/100*n,fee=rn2(r.f*n*(r.y?.35+1.15*Math.max(0,(oc-40)/50):1)),fl=v.k==='ken'?rn2(at*.8*[.55,.35,.14,.09,.06][r.p]*(q/65)):0,all=rn2((fee+fl)*(1-pg[1])),me=all*m.ct.live/100;pay('gig',me,r.a);m.wal+=all-me;m.wk+=all-me;m.nt+=n;m.gn=(m.gn||0)+n;m.en=cl(m.en-(v.k==='ken'?1.1+.65*n:.5+.7*n));r.tt=(r.tt||0)+all;r.fl=(r.fl||0)+fl;r.me=(r.me||0)+me;r.nn=(r.nn||0)+n;const pf=v.k==='live'?[1,.6][r.p]:[1,.8,.55,.48,.42][r.p];m.core=cl(m.core+(q-52)*.012*n*pf);m.bz+=Math.log10(1+at)*.22;S.A[r.a].fg=cl(S.A[r.a].fg+Math.max(0,(q-48)*.0011*Math.log10(1+at)*(r.p?pf:1)*room(AR[r.a],S.A[r.a].fg)));merS(r.a,at*.25,q);r.sa=cl(r.sa+(oc-62)*.12);
+  const w=S.t-r.t0;if(r.h.length===1)line(r.a,`Πρεμιέρα στο ${v.n}: γεμάτο ${r.oc}%, ${eurS(all)}`,oc>75?'win':'ok','ven',v.id);else if(w%4===0)line(r.a,`${v.n}: ${n} ${n===1?'βραδιά':'βραδιές'}, γεμάτο ${r.oc}%${fl>400?`, λουλούδια ${eurS(fl)}`:''}`,oc>85?'up':oc<45?'down':'ok','ven',v.id);
+  if(w>4&&r.sa<34&&r.ev<2&&!S.ev.some(e=>e.x===r.id)){r.ev++;push('cut',{a:r.a,x:r.id})}else if(w>5&&r.sa>82&&!r.up){r.up=1;push('ext',{a:r.a,x:r.id})}else if(v.k==='ken'&&w>1&&w<9&&!r.bl&&r.p<2&&L.length>1&&R.c(.12)){const o=L.find(i=>i!==r.a&&!S.M[i]);if(o&&Math.abs(S.A[o].fg-S.A[r.a].fg)<12){r.bl=1;push('bill',{a:r.a,x:r.id,y:o})}}}
+ S.rz=S.rz.filter(r=>!r.x||S.t-r.t1<60);
+ /* όποιος πήγε καλά ανανεώνει πρώτος */
+ for(const v of VEN){const P=S.np[v.id];if(!P.nk)continue;for(const r of S.rz)if(r.v===v.id&&!r.rn&&S.M[r.a]&&S.M[r.a].en>30&&r.sa>58&&r.h.length>5&&S.t-r.t1<40&&(r.t1>=S.t||r.x&&S.t-r.t1<30)&&(v.k==='bar'||v.se!=='b'||(r.k||'')[0]===P.nk[0]||r.sa>76)&&!rzV(v,P.nk).some(x=>x.a===r.a)&&!S.ev.some(e=>e.k==='renv'&&e.a===r.a)&&!vClh(r.a,v,P.nk,r.d)){r.rn=1;const p=v.k==='ken'?(vFr(v,P.nk).includes(r.p)?r.p:vFr(v,P.nk).find(q=>q>=r.p)??vFr(v,P.nk)[0]):vPd(v,r.d,P.nk);if(p!=null&&(v.k==='ken'||r.d.some(d=>vFr(v,P.nk).includes(d))))push('renv',{a:r.a,x:r.id,y:v.id,z:p,q:P.nk,n:rn2(Math.min(Math.max(r.f*1.04,vFe(v,r.a,p,r.d)*(.95+r.sa/800)),vFe(v,r.a,p,r.d)*1.25))})}}
+ /* τα μαγαζιά τηλεφωνούν μόνα τους */
+ if(R.c(.1+sq('li')*.0012))for(const id of R.sh(mine()).filter(i=>S.M[i].en>42)){const C=[];for(const v of R.sh([...VEN])){if(!AR[id].g.some(g=>v.g.includes(g)))continue;const k=S.np[v.id].nk||(vOpn(v)&&vEnd(v)-S.t>7?vKy(v):'');if(!k||rzV(v,k).some(r=>r.a===id))continue;for(const x of v.k==='ken'?vFr(v,k):[...vFr(v,k)].sort((a,b)=>WDW[b]-WDW[a]).slice(0,1)){const p=v.k==='ken'?x:vPd(v,[x],k),d=v.k==='ken'?vDays(v):[x];if(!vClh(id,v,k,d)&&!vLow(v,id,p,vFe(v,id,p,d))&&(!p||S.A[id].fg<v.f-VPF[p]+24)&&vWt(v,id,p,{n:1,d,k,f:vFe(v,id,p,d)})>58){C.push([v,p,k,d]);break}}if(C.length)break}
+  const c=C[0];if(c&&rzA(id).filter(r=>r.t1>=vRg(c[0],c[2])[0]).reduce((s,r)=>s+r.n,0)+c[3].length<5&&!S.ev.some(e=>e.k==='seat'&&e.a===id)){push('seat',{a:id,v:0,y:c[0].id,z:c[1],n:c[3].length,d:c[3],q:c[2],x:rn2(vFe(c[0],id,c[1],c[3])*(.88+R.n()*.2))});break}}}
+/* τέλος σεζόν: μετράει για το «όνομα του μαγαζιού» */
+function vDone(v,r){if(r.h.length>5){const k=v.id+'_'+r.a;S.ny[k]=(S.ny[k]||0)+1;if(S.ny[k]===3&&v.k!=='bar'){addN('m',`${tNc(AR[r.a])}: τρεις σεζόν στο ${v.n}. Έγινε το όνομα του μαγαζιού`,r.a);S.rep=cl(S.rep+1.5)}}line(r.a,`Τελείωσε η σεζόν στο ${v.n}. Πήρες ${eurS(r.me||0)}`,'ok','ven',v.id)}
