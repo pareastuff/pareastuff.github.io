@@ -42,7 +42,7 @@ function mkT(g,gr){for(let k=0;k<30;k++){let t;const z=R.n();if(!gr)t=z<.7?R.p(T
 const cap=s=>s[0].toUpperCase()+s.slice(1);
 /* ---------- streams ---------- */
 const DIF=[{n:'Χαλαρή',p:'Διπλά έσοδα από streams, οι καλλιτέχνες λένε πιο εύκολα ναι.',m:2,u:9,g:1.4,a:.8},{n:'Ρεαλιστική',p:'Αληθινά μεγέθη της ελληνικής αγοράς.',m:1,u:0,g:1,a:1},{n:'Σκληρή',p:'Οι αντίπαλοι πιέζουν και οι καλλιτέχνες ζητούν περισσότερα.',m:.75,u:-8,g:.75,a:1.35}];
-const trd=g=>S.tr[g]||.5,seas=(g,t)=>{const m=mo(t);return/dance|latin|reggaeton|house|disco|nisiotiko|balkan|laikopop/.test(g)?[.86,.88,.92,.97,1.05,1.18,1.24,1.2,1,.92,.88,.92][m]:/ballad|entechno|rebetiko|jazz/.test(g)?[1.1,1.1,1.05,1,.95,.88,.84,.86,1,1.1,1.12,1.12][m]:1};
+const trd=g=>S.tr[g]||.5,seas=(g,t=S.t)=>sea0(g,t)*epF(g,t),sea0=(g,t)=>{const m=mo(t);return/dance|latin|reggaeton|house|disco|nisiotiko|balkan|laikopop/.test(g)?[.86,.88,.92,.97,1.05,1.18,1.24,1.2,1,.92,.88,.92][m]:/ballad|entechno|rebetiko|jazz/.test(g)?[1.1,1.1,1.05,1,.95,.88,.84,.86,1,1.1,1.12,1.12][m]:1};
 const PK=16e5;
 /* δύναμη ανά εβδομάδα στην κορυφή: ποιότητα, φήμη */
 const pkG=(q,f)=>PK*10**((f-92)/50)*10**((q-82)/40),pkW=(q,f)=>46e6*10**((f-95)/22)*10**((q-84)/34);
@@ -58,7 +58,7 @@ function newGame(o){S={v:1,rs:(Date.now()^hsh(o.lab.n+o.me.n))|0,t:0,me:o.me,lab
  /* η αγορά έχει ήδη ιστορία: τρέχουν 40 εβδομάδες πριν μπεις */
  for(let t=-40;t<0;t++)others(t);for(let t=-6;t<0;t++)charts(t);
  for(const id of o.pick||[]){const f=o.paid?rn2(ask(id).adv):0;sign(id,{adv:f,roy:ask(id).roy,alb:2,live:10,ctl:1,mas:1,yrs:3},1)}
- if(o.st)hire(o.st);liveIni();lifeIni();gloryIni();empIni();euIni();wrtIni();clipIni();bigIni();shoIni();hofIni();chrIni();stfIni();catIni();syncSt();S.cash=o.cash-(o.paid?(o.pick||[]).reduce((s,id)=>s+rn2(ask(id).adv),0):0);S.cash0=S.cash;S.ledT={};market(1);market(1);
+ if(o.st)hire(o.st);liveIni();lifeIni();gloryIni();empIni();euIni();wrtIni();clipIni();bigIni();shoIni();hofIni();chrIni();stfIni();catIni();soulIni();syncSt();S.cash=o.cash-(o.paid?(o.pick||[]).reduce((s,id)=>s+rn2(ask(id).adv),0):0);S.cash0=S.cash;S.ledT={};market(1);market(1);
  S.off=!o.free||!(o.pick||[]).length?offers6():[];
  return S}
 const pickLab=a=>R.w(RIVALS,r=>(r.g[0]===a.g[0]?8:r.g.includes(a.g[0])?5:r.g.includes(a.g[1])?2:.25)*(r.pw/70)*(a.tier>3?r.pw/70:1)).id;
@@ -102,7 +102,7 @@ function weigh(id,o){const a=AR[id],d=S.A[id],q=ask(id),h=hsh(id+'n'),L=[],m=S.M
  add(cl(36*Math.log10(Math.max(100,o.adv)/q.adv),-60,26),'Η προκαταβολή');add((o.roy-q.roy)*1.7,'Το ποσοστό από τα τραγούδια');add(-(o.live-q.live*.55)*(.45+f/130),'Τι παίρνεις από τα live');add((2-o.alb)*4.5*(f>55?1.3:.7),'Πόσα άλμπουμ δεσμεύεται');
  add([-9-f*.08,1,9][o.mas],'Σε ποιον μένουν τα τραγούδια');add([-7-(a.w?8:0),4,9][o.ctl],'Ποιος αποφασίζει για τα τραγούδια');add((3-o.yrs)*3,'Τα χρόνια');
  add(cl((S.rep-f*.72)*.55,-26,14),'Το όνομα της εταιρείας');add((sq('le')-25)*.09*(sq('le')?1:0),'');add(m?(m.rel-55)*.6:0,'Η σχέση σας');add(DIF[S.diff].u,'');add(a.p==='s'?-6:0,'Μια ελληνική εταιρεία, τόσο μακριά');add((h%13)-6,'');
- if(!m)add(sndB(a),'Ο ήχος της εταιρείας');if(!d.l&&!m)add(6,'');if(!m&&grpL(d.l))add(7,'Είναι ήδη στον όμιλό σου');return{u:51+L.reduce((s,x)=>s+x[0],0),bad:L.filter(x=>x[0]<-4&&x[1]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]),good:L.filter(x=>x[0]>5&&x[1]).sort((x,y)=>y[0]-x[0]).map(x=>x[1])}}
+ if(m)add(cl(ryV('a',id)*3,-9,9),'Όσα έχετε περάσει μαζί');if(!m)add(sndB(a),'Ο ήχος της εταιρείας');if(!d.l&&!m)add(6,'');if(!m&&grpL(d.l))add(7,'Είναι ήδη στον όμιλό σου');return{u:51+L.reduce((s,x)=>s+x[0],0),bad:L.filter(x=>x[0]<-4&&x[1]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]),good:L.filter(x=>x[0]>5&&x[1]).sort((x,y)=>y[0]-x[0]).map(x=>x[1])}}
 const say5=u=>u<30?['Δεν το συζητάει',0]:u<44?['Μάλλον όχι',1]:u<52?['Στο όριο',2]:u<66?['Μάλλον ναι',3]:['Το θέλει πολύ',4];
 function sign(id,o,quiet){const a=AR[id],d=S.A[id],old=d.l,ren=S.M[id];const fee=ren?0:relFee(id);
  pay('adv',-(o.adv),id);if(fee)pay('buy',-fee,id);if(old&&S.vs[old]){if(trOk(old)){S.vs[old].tr=0;vMem(old,-28,`Έσπασες τη συμφωνία και πήρες ${tN(a)}`)}else vMem(old,fee?-6:-10,`Πήρες ${tN(a)}`)}
@@ -166,9 +166,9 @@ function mySongs(){for(const s of S.my){if(s.s==='rec'&&S.t>=s.rd){finish(s);lin
   const pr=Math.log10(1+(s.pw||0)/900),ra=sq('ra'),di=sq('di');F.pr=1+pr*(.24+ra*.0026)*Math.exp(-n/5);
   if(!s.pl&&n<14&&R.c((.012+di*.0011)*(s.fq/70)**3*(.6+fg/90)))s.pl=[S.t,R.i(4,9),1.25+R.n()*.35+di*.0022,di>60&&s.fq>80&&R.c(.25)?1:0];F.pl=s.pl&&S.t-s.pl[0]<s.pl[1]?s.pl[2]:1;
   const rf=/laiko|laikopop|pop|ballad|dance|entechno|latin|nisiotiko/.test(s.g)?1:.45;s.ra=cl((s.ra||0)+((s.sg?cl(ra*.55+pr*13+(s.fq-55)*.9+fg*.16-20,0,100)*rf*Math.exp(-n/22):0)-(s.ra||0))*.3);F.ra=1+s.ra*.0042;
-  const cK=clS(s),cA=clAge(s);F.cl=1+cK*(.12+sq('im')*.0012)*Math.exp(-cA/9);F.rv=r&&r.rv&&r.rv.length?1+(r.rv.reduce((x,y)=>x+y.s,0)/r.rv.length-6)*.022:1;F.gi=1+(m?m.gig*.022+Math.min(.12,(m.bz||0)*.025):0);F.vr=bxF(s,'vr');F.aw=bxF(s,'aw');F.su=bxF(s,'su');F.sy=bxF(s,'sy');F.eu=bxF(s,'eu');F.hl=1+(n>26?(S.hal||{})[s.a]||0:0);F.se=seas(s.g,S.t);F.tr=trd(s.g);
+  const cK=clS(s),cA=clAge(s);F.cl=1+cK*(.12+sq('im')*.0012)*Math.exp(-cA/9);F.rv=r&&r.rv&&r.rv.length?1+(r.rv.reduce((x,y)=>x+y.s,0)/r.rv.length-6)*.022:1;F.gi=1+(m?m.gig*.022+Math.min(.12,(m.bz||0)*.025):0);F.vr=bxF(s,'vr');F.aw=bxF(s,'aw');F.su=bxF(s,'su');F.sy=bxF(s,'sy');F.eu=bxF(s,'eu');F.hl=1+(n>26?(S.hal||{})[s.a]||0:0);F.se=seas(s.g,S.t)*(n<20&&mo()>4&&mo()<8&&mo(s.t0)===4?1.1:1);F.tr=trd(s.g);
   if(!s.vi&&n>1&&n<60&&R.c(.0011+(s.q.h>84?.002:0)+di*.00001))s.vi=[S.t,1.9+R.n()*2.2];F.vi=s.vi?1+(s.vi[1]-1)*Math.exp(-(S.t-s.vi[0])/3.5):1;
-  F.li=life(n,s.fq,s.lk,s.gr);F.fa=10**((fg-92)/50)*(m?.8+m.core*.0042:1);const base=PK*10**((s.fq-82)/40)*Math.exp(s.lk)*(s.sg?1:.26)*.78*(a&&(a.c==='GR'||a.c==='CY')?1:.62);
+  F.li=life(n,s.fq,s.lk,s.gr);if(s.xm)F.li=xmL(s,n,F.li);F.fa=10**((fg-92)/50)*(m?.8+m.core*.0042:1);const base=PK*10**((s.fq-82)/40)*Math.exp(s.lk)*(s.sg?1:.26)*.78*(a&&(a.c==='GR'||a.c==='CY')?1:.62);
   const bo=F.pr*F.pl*F.ra*F.cl*F.rv*F.gi*F.vr*F.aw*F.su*F.sy*F.eu*F.hl,G0=F.se*F.tr*F.vi*F.li*F.fa*bo**.62*base,G=G0/(1+G0/5e6),old=s.g0||0;s.f=F;
   const fo=a&&a.c==='GR'?(wOf(s)&&/^(e|es|fr|it|de|pt)$/.test(wOf(s).l)?1.5:.75):1.2,W=pkW(s.fq,fw)*F.li*Math.exp(s.lk)*(s.sg?1:.3)*fo*(s.pl&&s.pl[3]&&F.pl>1?3:1)*F.vi+G*.07+(s.eu?s.eu[1]*Math.exp(-(S.t-s.eu[0])/s.eu[2]):0)+(s.bw?s.bw[1]*Math.exp(-(S.t-s.bw[0])/s.bw[2]):0);
   s.why=old&&n>0?whyF(pf,F,old):[];s.g0=G;
