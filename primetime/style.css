@@ -103,7 +103,7 @@ input[type=text],textarea,select{width:100%;min-height:50px;border:var(--bw) sol
 .tile.nt{grid-column:1/-1;background:var(--info);color:var(--dk)}.tile.nt .dim{color:#4a4470}
 .row>.tag{flex:none}
 
-/* αρχική: κουμπί προς τη «Σειρά σου!» και μενού */
+/* αρχική: κουμπί προς τη Γειτονιά και μενού */
 .hm{position:relative}.hm .gear{position:absolute;right:0;top:4px}.allg{position:absolute;left:0;top:4px;display:block;width:50px;height:50px;border:3px solid #fff;border-radius:15px;overflow:hidden;box-shadow:0 5px 0 #1c1442;-webkit-tap-highlight-color:transparent}.allg img{display:block;width:100%;height:100%}.allg:active{transform:translateY(5px);box-shadow:none}
 .prog.q{display:grid;grid-template-columns:minmax(0,1fr) 54px}.plus{border:0;border-left:var(--bw) solid var(--line);background:var(--go);color:#1c1442;font-size:30px;font-weight:700;line-height:1;padding:0}.prog.q>.plus{display:block;padding:0;border-left:var(--bw) solid var(--line);background:var(--go);min-height:0;text-align:center}.prog.q>button:first-child{grid-template-columns:50px minmax(0,1fr) auto}.prog.q .face{width:50px;height:50px}
 .env{display:flex;gap:14px;align-items:center;text-align:left;width:calc(100% - var(--gap));color:var(--ink)}.env b{display:block}

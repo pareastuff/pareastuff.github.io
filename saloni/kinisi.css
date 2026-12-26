@@ -1,0 +1,25 @@
+/* κινήσεις των χαρακτήρων, ίδιες με του site */
+
+.std{display:none}.up .std{display:block}.up .sit{display:none}
+.fc{opacity:0}.fc.f0{opacity:1}
+.up .bod{transform:translateY(-62px)}.bod{transition:transform .25s cubic-bezier(.3,1.6,.6,1)}.vas.up .bod{transform:translateY(-34px)}
+.lid,.wk1{opacity:0}.up .bod{will-change:transform}
+.twi .news{transition:transform .3s cubic-bezier(.3,1.5,.6,1)}.twi.up .news{transform:translateY(118px)}.ziz.up .bod,.alf.up .bod,.vou.up .bod{transform:translateY(-22px)}.bab.up .bod,.tho.up .bod{transform:translateY(-30px)}
+@media (prefers-reduced-motion:no-preference){
+.fc{animation:fc 12s steps(1) infinite}.fc.f1{animation-delay:-9s}.fc.f2{animation-delay:-6s}.fc.f3{animation-delay:-3s}@keyframes fc{0%{opacity:1}25%{opacity:0}}
+.hed{animation:hed 3.4s ease-in-out infinite}.par .hed{transform-origin:0 -350px}.vas .hed{transform-origin:0 -380px;animation-duration:4.6s}@keyframes hed{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
+.chip{transform-origin:88px -306px;animation:chip 3s ease-in-out infinite}@keyframes chip{0%,55%,100%{transform:none}70%,82%{transform:rotate(-9deg) translate(-6px,-8px)}}
+.wave{transform-origin:-64px -336px;animation:wave 2.4s ease-in-out infinite}@keyframes wave{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(6deg)}}
+.olg .hed{transform-origin:0 -350px;animation:oh 6s ease-in-out infinite}@keyframes oh{0%,20%,100%{transform:translateX(-5px)}50%,70%{transform:translateX(6px)}}.zm{transform-box:fill-box;transform-origin:center;animation:zm 4s ease-in-out infinite}@keyframes zm{0%,40%,100%{transform:none}50%,80%{transform:scale(1.28)}}.rec{animation:tw 1.4s steps(2) infinite}
+.wk0{animation:wk 4.6s steps(1) infinite}.wk1{animation:wk 4.6s steps(1) infinite reverse}@keyframes wk{0%{opacity:1}86%{opacity:0}}
+.wk1{animation:wq 4.6s steps(1) infinite}@keyframes wq{0%{opacity:0}86%{opacity:1}}
+.fl{transform-box:fill-box;transform-origin:50% 100%;animation:fl .7s ease-in-out infinite alternate}@keyframes fl{from{transform:scale(1,.93) rotate(-3deg)}to{transform:scale(.95,1.09) rotate(4deg)}}
+.shd{animation:sh 5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}@keyframes sh{0%,100%{transform:none}35%{transform:skewX(-5deg) scaleY(1.05)}65%{transform:skewX(6deg)}}.claw{transform-box:fill-box;transform-origin:50% 100%;animation:cl 1.7s ease-in-out infinite alternate}.claw.c2{animation-delay:-.8s}@keyframes cl{from{transform:rotate(-9deg)}to{transform:rotate(12deg)}}
+.look{animation:lk 5s ease-in-out infinite}@keyframes lk{0%,30%,100%{transform:translateX(-5px)}45%,80%{transform:translateX(6px)}}
+.ziz .hed{transform-origin:0 -520px;animation-duration:5.4s}.tear{animation:te 3s ease-in-out infinite}@keyframes te{0%,100%{transform:none}70%{transform:translateY(9px)}78%{transform:translateY(5px)}}.stm{animation:sm 3s ease-in-out infinite}.chip2{transform-box:fill-box;transform-origin:20% 90%;animation:cl 2.6s ease-in-out infinite alternate}.bab .chip2,.tho .chip2{animation-name:c3}@keyframes c3{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
+.ear{animation:none}.lid{animation:lid 4.2s steps(1) infinite}@keyframes lid{0%{opacity:0}94%{opacity:1}98%{opacity:0}}
+.tw{animation:tw 1.9s ease-in-out infinite}.tw.t2{animation-delay:-.95s}@keyframes tw{0%,100%{opacity:1}50%{opacity:.1}}
+.led{animation:tw 1.6s steps(2) infinite}.glow{animation:gl 5s ease-in-out infinite}@keyframes gl{50%{opacity:.72}}
+.roll{animation:ro 7s ease-in-out infinite}@keyframes ro{0%,40%,100%{transform:translate(0,0)}48%{transform:translate(5px,-2px)}54%{transform:translate(0,-6px)}60%{transform:translate(-5px,-2px)}66%{transform:translate(0,4px)}}
+.smoke{animation:sm 4s ease-in-out infinite}.smoke.s2{animation-delay:-2s}@keyframes sm{0%,100%{transform:none;opacity:.95}50%{transform:translateY(-14px);opacity:.6}}
+}

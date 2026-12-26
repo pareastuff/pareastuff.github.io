@@ -61,7 +61,7 @@ textarea,input[type=text]{width:100%;font:14px/1.35 ui-monospace,monospace;font-
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .itm,.crd{overflow-wrap:anywhere}.hc{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}
 
-/* αρχική: λογότυπο, κουμπί προς τη «Σειρά σου!» και ρυθμίσεις */
+/* αρχική: λογότυπο, κουμπί προς τη Γειτονιά και ρυθμίσεις */
 .allg,.gear{position:absolute;top:calc(12px + env(safe-area-inset-top));z-index:4;width:50px;height:50px;border:3px solid #fff;border-radius:15px;overflow:hidden;box-shadow:0 5px 0 #1d1033;-webkit-tap-highlight-color:transparent}
 .allg{left:14px;display:block}.allg img{display:block;width:100%;height:100%}.gear{right:14px;padding:0;display:grid;place-items:center;background:#1d1033;color:#fff}.hero .gear svg{width:26px;height:26px;min-height:0}
 .allg:active,.gear:active{transform:translateY(5px);box-shadow:none}

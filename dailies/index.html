@@ -1360,7 +1360,7 @@ function tileArt(id,m){const[a,b,p,t]=TILEDEF[id],art=(id==='giagia'?granny(m):i
 const SNOWTOP=`<svg class="sc" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M4 30Q0 8 26 9Q60 0 100 5T176 8Q200 8 196 30Q188 40 178 28Q168 22 158 31Q146 40 134 27Q120 20 108 30Q94 39 82 27Q70 20 58 31Q44 40 32 27Q18 22 12 33Q6 38 4 30z" fill="#eef2ff" stroke="${INK}" stroke-width="5"/></svg>`;
 
 /* ===== ΟΘΟΝΕΣ ===== */
-const HOME='https://pareastuff.gr/';        // πού πάει το κουμπί «Σειρά σου!»
+const HOME='https://pareastuff.gr/';        // πού πάει το κουμπί «Η Γειτονιά»
 const SITE='pareastuff.gr/dailies/';        // τι γράφει η κοινοποίηση
 const SERIAL=/*SERIAL*/true;   // «Ο Κακός της Σειράς»: κλειστός μέχρι να είναι έτοιμη όλη η σεζόν
 const GAMES=[ // όταν προστεθεί νέο παιχνίδι, μπαίνει εδώ, και σφραγίδες/σύνολο προσαρμόζονται μόνα τους
@@ -1449,7 +1449,7 @@ function hub(n){const w=wdOf(n),m=MOODS[w],old=n!==today,d=day(n),G=gl(n),k=G.fi
  const cur=G.findIndex(g=>!(rec(n,g.id)||{}).done),ST=136,H=G.length*ST+110,sn=festive(dateOf(n)),X=i=>i%2?74:26,Yy=i=>i*ST+74;
  const road=G.map((_,i)=>i?`Q${X(i)*4} ${Yy(i-1)} ${X(i)*4} ${Yy(i)}`:`M${X(0)*4} ${Yy(0)}`).join('');
  const why=(g,r)=>r&&r.done?DONE[g.id](r):g.id==='serial'&&S.serial&&S.serial.hist.length?(S.serial.dead?'Χτυπάει το κουδούνι':`Τηλεθέαση ${S.serial.T}%`):'';
- app.innerHTML=`<div class="top">${old?`<button class="w" id="tod">${UI.back}Σήμερα</button>`:`<a class="btn w" href="${HOME}">${UI.back}Σειρά σου!</a>`}<span class="pill" title="Καλύτερο σερί: ${st.best}">${UI.fire}Σερί ${st.now}</span></div>
+ app.innerHTML=`<div class="top">${old?`<button class="w" id="tod">${UI.back}Σήμερα</button>`:`<a class="btn w" href="${HOME}">${UI.back}Η Γειτονιά</a>`}<span class="pill" title="Καλύτερο σερί: ${st.best}">${UI.fire}Σερί ${st.now}</span></div>
  <h1 class="logo" aria-label="Τα Dailies">${[...'Τα Dailies'].map(c=>`<span aria-hidden="true">${c}</span>`).join('')}</h1>
  <p class="subt">${m.name} ${m.e}</p>
  ${old?`<div class="tag">Από το αρχείο. Δεν μετράει στο σερί.</div>`:''}

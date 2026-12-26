@@ -3058,11 +3058,11 @@ function fly5(id){const a=$('.tw strong')||$('.g12 strong'),r=$('#b-'+id);if(!a|
 {const s0=vsound;vsound=function(){if(PH5){SND.hush(PD5/1000+.1);return}SND.hush(0);s0()};const n0=A.vnext,k0=A.vskip;A.vnext=v=>{if(PH5){fin5();return 1}return n0(v)};A.vskip=v=>{clearTimeout(ct5);PH5=0;return k0(v)};
  const g0=go;go=function(...a){stop5();clr5();q5a=0;clearTimeout(ct5);PH5=0;lk5=-1;document.querySelectorAll('.fly5').forEach(e=>e.remove());return g0(...a)};
  const t0=A.tab;A.tab=v=>{stop5();clr5();q5a=0;clearTimeout(ct5);PH5=0;lk5=-1;return t0(v)}}
-/* ---- Ό,τι είναι κοινό με τα άλλα παιχνίδια του «Σειρά σου!»: αρχική, μενού σε κάθε οθόνη, ρυθμίσεις, καθαρισμός.
+/* ---- Ό,τι είναι κοινό με τα άλλα παιχνίδια της Γειτονιάς: αρχική, μενού σε κάθε οθόνη, ρυθμίσεις, καθαρισμός.
    Μπαίνει μέσα στο παιχνίδι από το prosarmogi.py, λίγο πριν ξεκινήσει. ---- */
 let front=1;
 const B3='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
-const SBAR='<a class="allg" href="../" aria-label="Άλλα παιχνίδια: Σειρά σου!"><img src="all-games.png" alt=""></a><button class="gear" data-a="ssets" aria-label="Ρυθμίσεις">'+B3+'</button><h1 class="logoi"><img src="title.png" alt="From Demo to Douze, a Eurovision game" width="640" height="295"></h1>';
+const SBAR='<a class="allg" href="../" aria-label="Άλλα παιχνίδια: Η Γειτονιά"><img src="all-games.png" alt=""></a><button class="gear" data-a="ssets" aria-label="Ρυθμίσεις">'+B3+'</button><h1 class="logoi"><img src="title.png" alt="From Demo to Douze, a Eurovision game" width="640" height="295"></h1>';
 const lastS=()=>DB.last!=null&&DB.slots[DB.last]?DB.last:DB.slots.findIndex(Boolean);
 const homeV=V.home;
 V.home=function(){

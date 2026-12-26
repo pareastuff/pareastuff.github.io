@@ -1,10 +1,10 @@
-/* Θέμα «Πόλη»: ουρανός, πολυκατοικίες, εποχή και ώρα της ημέρας. Το παλιό θέμα «Ταμπλό» μένει όπως ήταν και διαλέγεται στις Ρυθμίσεις.
+/* Η πόλη: ουρανός, πολυκατοικίες, εποχή και ώρα της ημέρας.
    Φορτώνει πρώτο, πριν φανεί η σελίδα, για να μην αλλάζουν χρώματα μπροστά στα μάτια. */
 const cJ=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
 const cSET=()=>Object.assign({epoxi:'auto',th:'city',ora:'auto'},cJ('seira-set',{}));
 const cQ=k=>new URLSearchParams(location.search).get(k);
 function season(d=new Date()){const q=cQ('epoxi');if(['xmas','winter','spring','summer','autumn'].includes(q))return q;const e=cSET().epoxi;if(e!=='auto')return e;const m=d.getMonth()+1,n=d.getDate();return m===12||m===1&&n<=7?'xmas':m<=2?'winter':m<=5?'spring':m<=8?'summer':'autumn'}
-const isCity=()=>cSET().th!=='old';
+const isCity=()=>true;
 /* ---------- ώρα ---------- */
 const ORA=['dawn','noon','sunset','night'],ORN={dawn:'Πρωί',noon:'Μεσημέρι',sunset:'Ηλιοβασίλεμα',night:'Βράδυ'};
 /* ανατολή και δύση για την Ελλάδα, σε λεπτά της ημέρας */

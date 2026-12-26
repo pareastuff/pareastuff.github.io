@@ -2,7 +2,7 @@
 (function(){
 const K=globalThis.K,{U,esc,on,btn,draw,dlg,icon:ic,closeDlg}=K;let front=1;
 const B3='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
-const bar=()=>`<a class="allg" href="../" aria-label="Άλλα παιχνίδια: Σειρά σου!"><img src="all-games.png" alt=""></a><button class="gear" aria-label="Ρυθμίσεις" ${on(()=>K.optsDlg())}>${B3}</button>`;
+const bar=()=>`<a class="allg" href="../" aria-label="Άλλα παιχνίδια: Η Γειτονιά"><img src="all-games.png" alt=""></a><button class="gear" aria-label="Ρυθμίσεις" ${on(()=>K.optsDlg())}>${B3}</button>`;
 const logo='<h1 class="logoi"><img src="title.png" alt="Το Κουμπί" width="640" height="275"></h1>';
 const noSave=()=>K.memOnly?'<p class="hot">Αυτός ο browser δεν κρατάει αποθηκεύσεις. Πριν κλείσεις, πάρε αντίγραφο από τις «Θέσεις».</p>':'';
 U.home=function(){

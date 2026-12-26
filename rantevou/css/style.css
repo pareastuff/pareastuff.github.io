@@ -56,7 +56,7 @@ code.big{display:block;background:#fff;border-radius:14px;padding:12px;font:13px
 @media(max-width:779px){.two .faces{order:-1;grid-template-columns:repeat(6,1fr);gap:6px}.two .faces button{font-size:11px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.two .faces .hb{width:18px;height:18px}.two .faces .hb svg{width:11px}.fig{max-width:150px!important}#prof{scroll-margin-top:8px}}
 .mk .pv [data-full] svg{height:196px}@media(min-width:780px){.mk .pv [data-full] svg{height:440px}}
 
-/* αρχική: λογότυπο, κουμπί προς τη «Σειρά σου!» και ρυθμίσεις */
+/* αρχική: λογότυπο, κουμπί προς τη Γειτονιά και ρυθμίσεις */
 .allg,.gear{position:absolute;top:calc(12px + env(safe-area-inset-top));z-index:4;width:50px;height:50px;border:3px solid #fff;border-radius:15px;overflow:hidden;box-shadow:0 5px 0 #1d1033;-webkit-tap-highlight-color:transparent}
 .allg{left:14px;display:block}.allg img{display:block;width:100%;height:100%}.gear{right:14px;padding:0;display:grid;place-items:center;background:#1d1033;color:#fff}.hero .gear svg{width:26px;height:26px;min-height:0}
 .allg:active,.gear:active{transform:translateY(5px);box-shadow:none}

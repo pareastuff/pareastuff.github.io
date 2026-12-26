@@ -3,66 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>*{touch-action:manipulation}</style><script>var OLDV=false,FIRST=false;try{OLDV=localStorage.length>0;FIRST=!Object.keys(localStorage).some(function(k){return/^seira-/.test(k)})}catch(e){}/* διπλό πάτημα: όχι ζουμ */document.addEventListener("dblclick",function(e){e.preventDefault()},{passive:false})</script>
-<meta name="robots" content="noindex">
-<title>Σειρά σου!</title><!--og--><meta property="og:title" content="Σειρά σου!"><meta property="og:description" content="Ρίξε ζάρι ή διάλεξε παιχνίδι."><meta property="og:type" content="website"><meta property="og:url" content="https://pareastuff.gr/"><meta property="og:image" content="https://pareastuff.gr/icon-512.png"><meta name="twitter:card" content="summary"><!--/og-->
-<meta name="theme-color" content="#0f7b6c">
+<title>Η Γειτονιά | Παιχνίδια για έναν και για παρέα</title><!--og--><meta name="description" content="Μια γειτονιά γεμάτη παιχνίδια στα ελληνικά. Σε κάθε πόρτα μένει και μια άλλη ιστορία. Παίξε μόνος σου, ή ελάτε παρέα στο Σαλόνι. Χωρίς εγγραφή και χωρίς κατέβασμα."><link rel="canonical" href="https://pareastuff.gr/"><meta property="og:title" content="Η Γειτονιά"><meta property="og:description" content="Μια γειτονιά γεμάτη παιχνίδια. Παίξε μόνος σου, ή ελάτε παρέα στο Σαλόνι."><meta property="og:type" content="website"><meta property="og:locale" content="el_GR"><meta property="og:site_name" content="Η Γειτονιά"><meta property="og:url" content="https://pareastuff.gr/"><meta property="og:image" content="https://pareastuff.gr/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><!--/og-->
+<meta name="theme-color" content="#0f1240">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Σειρά σου!">
+<meta name="apple-mobile-web-app-title" content="Η Γειτονιά">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
-<link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png?v=2">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
-<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=3">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/comfortaa-greek-700-normal.woff2">
 <style>
-@font-face{font-family:Zen;src:url(assets/zen-greek.woff2);unicode-range:U+370-3FF;font-display:swap}
-@font-face{font-family:Zen;src:url(assets/zen-latin.woff2);unicode-range:U+0-FF;font-display:swap}
-*{box-sizing:border-box}
 :root{--ink:#1d1033;--paper:#fdf0d2}
-body{margin:0;background:#0f7b6c;color:var(--ink);font:16px/1.4 system-ui,sans-serif;min-height:100vh}
-main{max-width:460px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom))}
-#board{position:relative;background:var(--paper);border:6px solid var(--ink);border-radius:26px;padding-top:24px;overflow:hidden}
-h1{font:400 42px/1.05 Zen,serif;-webkit-text-stroke:1.2px var(--ink);text-align:center;margin:0}
-#say{text-align:center;font-size:17px;margin:5px 12px 0;min-height:24px}
-#track{position:relative;margin-top:14px}
-#track>svg{position:absolute;inset:0;width:100%;height:100%}
-.tile{position:absolute;text-align:center;font-weight:800;font-size:16px;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
-.face{display:block;aspect-ratio:1;border:6px solid var(--ink);border-radius:23%;overflow:hidden;box-shadow:0 7px 0 var(--ink);background:#fff;transition:transform .12s}
-.face img{display:block;width:100%;height:100%}
-a.tile:active .face{transform:translateY(5px)}
-.tile u{display:inline-block;text-decoration:none;background:var(--paper);border-radius:8px;padding:2px 9px;margin:11px -12px 0;white-space:nowrap}
-.tile.hit .face{outline:6px solid #ff4f6d;outline-offset:2px}
-.slv{position:absolute;z-index:2;display:block;-webkit-tap-highlight-color:transparent}.slv svg{display:block;width:100%;overflow:visible;transition:transform .14s;filter:drop-shadow(0 7px 0 rgba(12,8,34,.55))}.slv:active svg{transform:translateY(4px)}@media(hover:hover){.slv:hover svg{transform:scale(1.03) rotate(-1deg)}}.slv .led{animation:sl 1.6s steps(2) infinite}@keyframes sl{50%{opacity:.25}}
-.soon .face{border-style:dashed;box-shadow:none;display:grid;place-content:center;font:400 22px/1.15 Zen,serif;-webkit-text-stroke:.5px var(--ink)}
-/* συννεφάκι: περιγραφή κάθε παιχνιδιού */
-.say{position:absolute;z-index:4;width:52px;height:48px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}
-.say svg{display:block;width:100%;height:100%;overflow:visible}.say:active{transform:scale(.9)}.say[aria-expanded=true] path{fill:#ffd257}
-/* το + ενώνει δύο παιχνίδια που συνδυάζονται */
-.plus{position:absolute;z-index:2;width:42px;height:42px;border-radius:50%;border:5px solid var(--ink);background:linear-gradient(var(--ink),var(--ink)) center/18px 5px no-repeat,linear-gradient(var(--ink),var(--ink)) center/5px 18px no-repeat,#ff9ed0}
 .shots{display:flex;align-items:flex-start;gap:10px;overflow-x:auto;margin:12px -16px 0;padding:0 16px 4px;scroll-snap-type:x proximity;scroll-padding:16px;scrollbar-width:none}.shots::-webkit-scrollbar{display:none}
 .shots button{flex:none;width:116px;padding:0;border:0;background:none;color:inherit;font:700 14px/1.2 system-ui,sans-serif;scroll-snap-align:start;cursor:pointer}
 .shots img{display:block;width:116px;height:190px;object-fit:cover;object-position:top;border:4px solid var(--ink);border-radius:16px;background:var(--paper);margin-bottom:6px}
-/* το συννεφάκι χωράει ολόκληρο, και σε μικρή οθόνη */#bub{scroll-margin:16px 0 22px}#bub .shots img{height:clamp(84px,calc(100svh - 515px),190px)}
 .zoom{display:block;height:min(66vh,680px);max-width:100%;margin:16px auto 0;border:5px solid var(--ink);border-radius:24px}
-#bub{position:absolute;left:10px;right:10px;z-index:6;background:#fff;border:5px solid var(--ink);border-radius:24px;padding:15px 16px 16px;box-shadow:0 7px 0 var(--ink);animation:pop .18s ease-out}
-#bub::before{content:'';position:absolute;left:var(--tx);width:22px;height:22px;background:#fff;border:5px solid var(--ink);border-right:0;border-bottom:0;transform:rotate(45deg);top:-16px}
-#bub.up::before{top:auto;bottom:-16px;transform:rotate(225deg)}
-#bub b{display:block;font:400 26px/1.1 Zen,serif;-webkit-text-stroke:.6px var(--ink);margin-right:44px}
-#bub p{margin:8px 0 0;font-size:17px}#bub .tg{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}#bub .tg span{background:var(--paper);border-radius:99px;padding:4px 12px;font-weight:700;font-size:15px}
-#bub .go{display:block;margin-top:13px;background:#ffd257;border-radius:14px;padding:13px;text-align:center;font-weight:800;font-size:17px;color:inherit;text-decoration:none}
-#bub .cl{position:absolute;right:6px;top:6px;width:44px;height:44px;border:0;background:none;color:inherit;font:800 24px system-ui,sans-serif;cursor:pointer}
-@keyframes pop{from{transform:scale(.9);opacity:0}}
-#pawn{position:absolute;width:40px;pointer-events:none;z-index:3;left:0;top:0;transition:transform .27s ease-in-out;filter:drop-shadow(0 3px 0 rgba(29,16,51,.3))}
-#pawn.hop svg{animation:hop .27s}
-#pawn svg{display:block;width:100%}
-@keyframes hop{50%{transform:translateY(-26px)}}
-#die{position:absolute;border:0;background:none;padding:0;cursor:pointer;font:800 16px system-ui,sans-serif;color:inherit;-webkit-tap-highlight-color:transparent}
-#die svg{display:block;width:88px;height:88px;margin:0 auto 6px;transform:rotate(-10deg)}
-#die.roll svg{animation:roll .7s}
-@keyframes roll{to{transform:rotate(710deg)}}
 .big{display:flex;width:100%;min-height:58px;align-items:center;justify-content:center;gap:10px;margin-top:14px;border:0;border-radius:16px;background:#ffd257;color:var(--ink);font:800 18px system-ui,sans-serif;cursor:pointer}
 .big i{font-style:normal;background:#d61f45;color:#fff;border-radius:99px;font-size:14px;padding:3px 10px}
-#dl{background:none;color:#fff;min-height:48px;margin-top:4px;font-size:16px;text-decoration:underline;text-underline-offset:4px}
-:focus-visible{outline:4px solid #5b46e0;outline-offset:3px}
 dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:460px;max-height:86vh;border-radius:28px 28px 0 0;background:#fff6e6;color:var(--ink);overscroll-behavior:contain}
 dialog::backdrop{background:rgba(10,24,22,.72)}
 .in{padding:24px 20px calc(26px + env(safe-area-inset-bottom))}
@@ -76,61 +34,46 @@ h2{font:400 30px/1.1 Zen,serif;-webkit-text-stroke:.8px var(--ink);margin:0}
 .e b{font-size:18px}
 .e ul,.how{margin:4px 0 0;padding-left:20px}
 .how li{margin:7px 0}.os{border-bottom:2px solid #ecdcc0;padding:16px 0 12px}.os>b{font-size:19px}.os p{margin:10px 0 0}.tip{margin:14px 0 0}
-[hidden]{display:none!important}
-/* παιχνίδια υπό ανάπτυξη: έξω από το ταμπλό, το ζάρι δεν τα διαλέγει */
-#dev{margin-top:22px;background:#0b5f54;color:#fff;border:5px dashed #ffd257;border-radius:26px;padding:20px 12px 18px;text-align:center}
-#dev h2{font-size:27px;-webkit-text-stroke:.7px #fff}#dev>p{margin:6px 0 18px;font-size:16px}
-#devs{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,calc((100% - 24px)/3)));justify-content:center;gap:18px 12px}#devs .t{position:relative}#devs .tile{position:static;display:block;font-size:15px;line-height:1.2}#devs .face{border-width:5px}#devs .tile b{display:block;margin-top:13px}#devs .say{width:42px;height:39px;right:-9px;top:-13px}
-.pcd .shots{margin:14px -20px 0;padding:0 20px 4px}.pcd p{font-size:17px;margin:12px 0 0}.pcd .tg{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}.pcd .tg span{background:#f3e2bd;border-radius:99px;padding:4px 12px;font-weight:700;font-size:15px}.pcd .go{display:block;margin-top:15px;background:#ffd257;border-radius:14px;padding:14px;text-align:center;font-weight:800;font-size:18px;color:inherit;text-decoration:none}
-/* ---- υπολογιστής ---- */
-@media (min-width:1000px){
-main{max-width:1240px;padding:22px 28px 26px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
-#board{flex:0 0 100%;box-sizing:border-box;border-width:7px;border-radius:34px;padding-top:26px}
-h1{font-size:60px}#say{font-size:20px}.big{width:auto;flex:0 1 330px;margin:0;font-size:19px;transition:transform .12s}.big:hover{transform:translateY(-3px)}#dl{flex:0 1 260px;margin:0}
-.tile{font-size:18px}a.tile .face{transition:transform .16s}a.tile:hover .face{transform:translateY(-7px) rotate(-1.5deg)}#die:hover svg{transform:rotate(6deg) scale(1.06)}#die svg{transition:transform .16s;width:112px;height:112px}#die{font-size:19px}.say:hover{transform:scale(1.1)}
-#dev{flex:0 0 100%;box-sizing:border-box;order:9;margin:8px 0 0;border-width:6px;border-radius:34px;padding:28px 20px 30px}#dev h2{font-size:38px}#dev>p{font-size:18px;margin-bottom:24px}#devs{grid-template-columns:repeat(auto-fit,168px);gap:28px 76px;justify-content:center}#devs .tile{font-size:18px}#devs .face{border-width:6px}#devs .say{width:52px;height:48px;right:-22px;top:-20px}
-dialog{margin:auto;max-width:760px;max-height:88vh;border-radius:30px}.in{padding:30px 34px 34px}h2{font-size:38px}
-.pcd .shots{margin:18px 0 0;padding:0 0 4px;gap:16px}.pcd .shots button{width:150px;font-size:16px}.pcd .shots img{width:150px;height:246px}.pcd p{font-size:19px;line-height:1.5;margin:18px 0 0}.pcd .tg{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.pcd .tg span{background:#f3e2bd;border-radius:99px;padding:5px 14px;font-weight:700}.pcd .go{display:block;margin-top:20px;background:#ffd257;border-radius:16px;padding:17px;text-align:center;font-weight:800;font-size:21px;color:inherit;text-decoration:none}.pcd .go:hover{background:#ffdd7c}
-}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.tile .nw{position:absolute;left:-10px;top:-9px;z-index:3;transform:rotate(-13deg);background:#ff2e4d;color:#fff;border:3px solid #fff;outline:3px solid #1d1033;border-radius:9px;padding:3px 8px 2px;font:900 16px/1.1 system-ui,sans-serif;letter-spacing:.06em;box-shadow:0 5px 0 2px #1d1033;pointer-events:none}@media(min-width:860px){.tile .nw{font-size:20px;left:-14px}}.tile .nw.rt{left:auto;right:-10px;transform:rotate(11deg)}
-.tile .lng{position:absolute;left:50%;top:0;margin-top:calc(100% - 13px);transform:translateX(-50%);z-index:3;white-space:nowrap;background:#fff;color:#1d1033;border:3px solid #1d1033;border-radius:9px;padding:2px 8px 3px;font:800 13px/1.15 system-ui,sans-serif;pointer-events:none}.tile .lng~u{margin-top:19px}
 </style>
+<link rel="stylesheet" href="saloni/kinisi.css">
 <link rel="stylesheet" href="assets/plus.css">
 <link rel="stylesheet" href="assets/city.css">
 <link rel="stylesheet" href="assets/night.css">
-<link rel="stylesheet" href="assets/tour.css">
 <link rel="stylesheet" href="assets/dailies.css">
+<link rel="stylesheet" href="assets/geitonia.css">
 </head>
 <body>
 <div id="cty" aria-hidden="true"></div>
 <script src="assets/city.js"></script>
 <div id="sky" aria-hidden="true"></div>
-<main>
-  <div id="bar"><button id="pn" aria-label="Το πιόνι σου"></button><button id="me" hidden></button><button id="tq" aria-label="Ξενάγηση: πώς παίζεις" title="Ξενάγηση" onclick="TOUR.go()">?</button><button id="mb" aria-label="Μενού"></button></div>
-  <a class="card" id="cont" hidden></a>
-  <div id="board">
-    <div id="gar" aria-hidden="true"></div>
-    <h1><span class="t0">Σειρά σου!</span><svg class="t1" viewBox="0 0 420 120" aria-hidden="true"><g transform="rotate(-3 210 60) translate(9 0)"><path class="ts" d="M2.5 86V73.2L15.7 58.3L3.2 44.1V31.4H43.3V45.3H22.3L33.5 58.4L21.7 72.1H43.9V86ZM66.9 87.2Q57.7 87.2 52.4 83.8Q47.1 80.4 47.1 74.3Q47.1 71 49.1 68.5Q51.1 66 54.8 64.7Q51.4 63.4 49.7 61.2Q47.9 58.9 47.9 55.7Q47.9 52.3 50.2 49.7Q52.6 47.2 56.9 45.7Q61.2 44.3 67 44.3Q72.5 44.3 76.8 45.2Q81.1 46.2 85.3 48.4L80.3 59.3Q78 57.6 75.1 56.8Q72.1 55.9 68.9 55.9Q66.9 55.9 65.4 56.2Q64 56.5 63.2 57.1Q62.5 57.7 62.5 58.6Q62.5 59.6 63.5 60.1Q64.6 60.6 66.8 60.6H73.6V70.2H67.5Q65.8 70.2 64.7 70.5Q63.6 70.7 63.1 71.2Q62.5 71.6 62.5 72.5Q62.5 73.9 64.2 74.6Q65.8 75.2 68.8 75.2Q72.2 75.2 75.4 74.4Q78.6 73.6 81.7 72L86 82.4Q82.4 84.8 77.6 86Q72.8 87.2 66.9 87.2ZM104.4 87.1Q99.9 87.1 96.5 85.4Q93.1 83.7 91.3 80.1Q89.4 76.6 89.4 71V45.4H105V69.4Q105 72 106 73Q106.9 74.1 108.6 74.1Q109.3 74.1 110.1 73.9Q110.9 73.7 111.8 73.4L113.6 85.7Q111.1 86.4 108.8 86.7Q106.5 87.1 104.4 87.1ZM116.4 102.4V66.7Q116.4 60.3 119.3 55.2Q122.3 50.1 127.5 47.2Q132.8 44.3 139.7 44.3Q146.5 44.3 151.7 47.2Q156.9 50.1 159.8 55Q162.7 59.9 162.7 65.7Q162.7 70.3 161.2 74.2Q159.7 78.1 156.9 81Q154.2 83.9 150.5 85.6Q146.8 87.2 142.3 87.2Q139.5 87.2 136.9 86.4Q134.2 85.6 131.9 84V102.4ZM139.7 73.9Q142 73.9 143.7 72.9Q145.5 71.9 146.5 70.1Q147.5 68.3 147.5 65.7Q147.5 63.2 146.5 61.4Q145.5 59.5 143.7 58.5Q141.9 57.5 139.7 57.5Q137.6 57.5 135.8 58.5Q134 59.5 133 61.4Q131.9 63.2 131.9 65.7Q131.9 68.3 133 70.1Q134 71.9 135.7 72.9Q137.5 73.9 139.7 73.9ZM183.8 87.2Q178.6 87.2 174.1 84.6Q169.7 82.1 167 77.3Q164.3 72.5 164.3 65.7Q164.3 60.6 165.9 56.6Q167.4 52.6 170.1 49.9Q172.8 47.1 176.2 45.7Q179.7 44.3 183.6 44.3Q186.3 44.3 188.8 45Q191.3 45.8 193.4 47.3Q195.5 48.8 197 51.3L198 45.4H212.3L208.4 65.7Q207.9 68.3 207.9 70.1Q207.9 71.8 208.5 72.7Q209.2 73.6 210.5 73.7Q211.8 73.8 213.9 73.2L215.3 85.3Q211.6 87.2 207.9 87.2Q204.1 87.1 201.2 85.3Q198.2 83.5 197.1 80.2Q194.5 83.7 191.3 85.4Q188.1 87.2 183.8 87.2ZM185.6 73.9Q187.2 73.9 188.7 73Q190.2 72.1 191.3 70.1Q192.5 68.1 192.9 65Q192.7 63.6 192.2 62.4Q191.8 61.3 191.1 60.4Q190.4 59.4 189.6 58.8Q188.7 58.2 187.7 57.9Q186.8 57.5 185.7 57.5Q183.9 57.5 182.5 58.5Q181.1 59.5 180.3 61.3Q179.5 63.1 179.5 65.6Q179.5 69.7 181.4 71.8Q183.3 73.9 185.6 73.9ZM182.6 40.4 188.1 25.8H203.5L196.6 40.4ZM255.1 87.2Q248.6 87.2 243.4 84.6Q238.2 82.1 235.2 77.4Q232.1 72.7 232.1 66.4Q232.1 62.1 233.6 58.3Q235.1 54.4 238.2 51.6Q241.3 48.7 246.1 47.1Q251 45.4 257.8 45.4H283V58.1H273.2Q275.3 60.5 276.2 63.3Q277.2 66.2 277.2 69.2Q277.2 73 275.7 76.3Q274.1 79.6 271.3 82Q268.4 84.5 264.3 85.8Q260.2 87.2 255.1 87.2ZM255.1 73.9Q257.3 73.9 259.1 72.9Q260.8 72 261.9 70.2Q262.9 68.5 262.9 66.1Q262.9 62.6 260.7 60.5Q258.5 58.3 255.1 58.3Q252.8 58.3 251.1 59.3Q249.3 60.3 248.3 62Q247.3 63.8 247.3 66.1Q247.3 69.6 249.5 71.8Q251.7 73.9 255.1 73.9ZM306.9 87.2Q300.1 87.2 294.9 84.2Q289.8 81.3 286.9 76.4Q284 71.6 284 65.7Q284 61.5 285.6 57.6Q287.3 53.8 290.3 50.8Q293.4 47.8 297.6 46Q301.8 44.3 306.9 44.3Q313.7 44.3 318.8 47.2Q324 50.1 326.9 55Q329.8 59.9 329.8 65.7Q329.8 69.9 328.2 73.8Q326.5 77.7 323.4 80.7Q320.4 83.7 316.2 85.4Q312 87.2 306.9 87.2ZM306.9 73.9Q309.1 73.9 310.9 72.9Q312.6 71.9 313.7 70.1Q314.7 68.2 314.7 65.7Q314.7 63.2 313.7 61.4Q312.7 59.5 310.9 58.5Q309.1 57.5 306.9 57.5Q304.7 57.5 302.9 58.5Q301.1 59.5 300.1 61.4Q299.1 63.2 299.1 65.7Q299.1 68.3 300.1 70.1Q301.2 71.9 302.9 72.9Q304.7 73.9 306.9 73.9ZM354.7 87.2Q347 87.2 342.4 84.6Q337.8 82.1 335.8 77.7Q333.8 73.3 333.8 67.7V45.4H349.4V67.5Q349.4 70.6 350.7 72.2Q352.1 73.9 354.7 73.9Q356.2 73.9 357.3 73.3Q358.4 72.6 359.2 71.4Q360 70.2 360.4 68.4Q360.8 66.6 360.8 64.4Q360.8 61.6 360.3 59Q359.8 56.3 358.8 53.9Q357.9 51.4 356.4 49.3L369.8 44.7Q372.8 48.8 374.5 54.4Q376.2 59.9 376.2 65.5Q376.2 72.6 373.7 77.4Q371.2 82.2 366.4 84.7Q361.6 87.1 354.7 87.2ZM380.4 30H399.4L396.4 65H383.4ZM389.9 69a9 9 0 1 0 .1 0Z" transform="translate(0 8)"/><path class="to" d="M2.5 86V73.2L15.7 58.3L3.2 44.1V31.4H43.3V45.3H22.3L33.5 58.4L21.7 72.1H43.9V86ZM66.9 87.2Q57.7 87.2 52.4 83.8Q47.1 80.4 47.1 74.3Q47.1 71 49.1 68.5Q51.1 66 54.8 64.7Q51.4 63.4 49.7 61.2Q47.9 58.9 47.9 55.7Q47.9 52.3 50.2 49.7Q52.6 47.2 56.9 45.7Q61.2 44.3 67 44.3Q72.5 44.3 76.8 45.2Q81.1 46.2 85.3 48.4L80.3 59.3Q78 57.6 75.1 56.8Q72.1 55.9 68.9 55.9Q66.9 55.9 65.4 56.2Q64 56.5 63.2 57.1Q62.5 57.7 62.5 58.6Q62.5 59.6 63.5 60.1Q64.6 60.6 66.8 60.6H73.6V70.2H67.5Q65.8 70.2 64.7 70.5Q63.6 70.7 63.1 71.2Q62.5 71.6 62.5 72.5Q62.5 73.9 64.2 74.6Q65.8 75.2 68.8 75.2Q72.2 75.2 75.4 74.4Q78.6 73.6 81.7 72L86 82.4Q82.4 84.8 77.6 86Q72.8 87.2 66.9 87.2ZM104.4 87.1Q99.9 87.1 96.5 85.4Q93.1 83.7 91.3 80.1Q89.4 76.6 89.4 71V45.4H105V69.4Q105 72 106 73Q106.9 74.1 108.6 74.1Q109.3 74.1 110.1 73.9Q110.9 73.7 111.8 73.4L113.6 85.7Q111.1 86.4 108.8 86.7Q106.5 87.1 104.4 87.1ZM116.4 102.4V66.7Q116.4 60.3 119.3 55.2Q122.3 50.1 127.5 47.2Q132.8 44.3 139.7 44.3Q146.5 44.3 151.7 47.2Q156.9 50.1 159.8 55Q162.7 59.9 162.7 65.7Q162.7 70.3 161.2 74.2Q159.7 78.1 156.9 81Q154.2 83.9 150.5 85.6Q146.8 87.2 142.3 87.2Q139.5 87.2 136.9 86.4Q134.2 85.6 131.9 84V102.4ZM139.7 73.9Q142 73.9 143.7 72.9Q145.5 71.9 146.5 70.1Q147.5 68.3 147.5 65.7Q147.5 63.2 146.5 61.4Q145.5 59.5 143.7 58.5Q141.9 57.5 139.7 57.5Q137.6 57.5 135.8 58.5Q134 59.5 133 61.4Q131.9 63.2 131.9 65.7Q131.9 68.3 133 70.1Q134 71.9 135.7 72.9Q137.5 73.9 139.7 73.9ZM183.8 87.2Q178.6 87.2 174.1 84.6Q169.7 82.1 167 77.3Q164.3 72.5 164.3 65.7Q164.3 60.6 165.9 56.6Q167.4 52.6 170.1 49.9Q172.8 47.1 176.2 45.7Q179.7 44.3 183.6 44.3Q186.3 44.3 188.8 45Q191.3 45.8 193.4 47.3Q195.5 48.8 197 51.3L198 45.4H212.3L208.4 65.7Q207.9 68.3 207.9 70.1Q207.9 71.8 208.5 72.7Q209.2 73.6 210.5 73.7Q211.8 73.8 213.9 73.2L215.3 85.3Q211.6 87.2 207.9 87.2Q204.1 87.1 201.2 85.3Q198.2 83.5 197.1 80.2Q194.5 83.7 191.3 85.4Q188.1 87.2 183.8 87.2ZM185.6 73.9Q187.2 73.9 188.7 73Q190.2 72.1 191.3 70.1Q192.5 68.1 192.9 65Q192.7 63.6 192.2 62.4Q191.8 61.3 191.1 60.4Q190.4 59.4 189.6 58.8Q188.7 58.2 187.7 57.9Q186.8 57.5 185.7 57.5Q183.9 57.5 182.5 58.5Q181.1 59.5 180.3 61.3Q179.5 63.1 179.5 65.6Q179.5 69.7 181.4 71.8Q183.3 73.9 185.6 73.9ZM182.6 40.4 188.1 25.8H203.5L196.6 40.4ZM255.1 87.2Q248.6 87.2 243.4 84.6Q238.2 82.1 235.2 77.4Q232.1 72.7 232.1 66.4Q232.1 62.1 233.6 58.3Q235.1 54.4 238.2 51.6Q241.3 48.7 246.1 47.1Q251 45.4 257.8 45.4H283V58.1H273.2Q275.3 60.5 276.2 63.3Q277.2 66.2 277.2 69.2Q277.2 73 275.7 76.3Q274.1 79.6 271.3 82Q268.4 84.5 264.3 85.8Q260.2 87.2 255.1 87.2ZM255.1 73.9Q257.3 73.9 259.1 72.9Q260.8 72 261.9 70.2Q262.9 68.5 262.9 66.1Q262.9 62.6 260.7 60.5Q258.5 58.3 255.1 58.3Q252.8 58.3 251.1 59.3Q249.3 60.3 248.3 62Q247.3 63.8 247.3 66.1Q247.3 69.6 249.5 71.8Q251.7 73.9 255.1 73.9ZM306.9 87.2Q300.1 87.2 294.9 84.2Q289.8 81.3 286.9 76.4Q284 71.6 284 65.7Q284 61.5 285.6 57.6Q287.3 53.8 290.3 50.8Q293.4 47.8 297.6 46Q301.8 44.3 306.9 44.3Q313.7 44.3 318.8 47.2Q324 50.1 326.9 55Q329.8 59.9 329.8 65.7Q329.8 69.9 328.2 73.8Q326.5 77.7 323.4 80.7Q320.4 83.7 316.2 85.4Q312 87.2 306.9 87.2ZM306.9 73.9Q309.1 73.9 310.9 72.9Q312.6 71.9 313.7 70.1Q314.7 68.2 314.7 65.7Q314.7 63.2 313.7 61.4Q312.7 59.5 310.9 58.5Q309.1 57.5 306.9 57.5Q304.7 57.5 302.9 58.5Q301.1 59.5 300.1 61.4Q299.1 63.2 299.1 65.7Q299.1 68.3 300.1 70.1Q301.2 71.9 302.9 72.9Q304.7 73.9 306.9 73.9ZM354.7 87.2Q347 87.2 342.4 84.6Q337.8 82.1 335.8 77.7Q333.8 73.3 333.8 67.7V45.4H349.4V67.5Q349.4 70.6 350.7 72.2Q352.1 73.9 354.7 73.9Q356.2 73.9 357.3 73.3Q358.4 72.6 359.2 71.4Q360 70.2 360.4 68.4Q360.8 66.6 360.8 64.4Q360.8 61.6 360.3 59Q359.8 56.3 358.8 53.9Q357.9 51.4 356.4 49.3L369.8 44.7Q372.8 48.8 374.5 54.4Q376.2 59.9 376.2 65.5Q376.2 72.6 373.7 77.4Q371.2 82.2 366.4 84.7Q361.6 87.1 354.7 87.2ZM380.4 30H399.4L396.4 65H383.4ZM389.9 69a9 9 0 1 0 .1 0Z"/><path class="c0" d="M2.5 86V73.2L15.7 58.3L3.2 44.1V31.4H43.3V45.3H22.3L33.5 58.4L21.7 72.1H43.9V86Z"/><path class="c1" d="M66.9 87.2Q57.7 87.2 52.4 83.8Q47.1 80.4 47.1 74.3Q47.1 71 49.1 68.5Q51.1 66 54.8 64.7Q51.4 63.4 49.7 61.2Q47.9 58.9 47.9 55.7Q47.9 52.3 50.2 49.7Q52.6 47.2 56.9 45.7Q61.2 44.3 67 44.3Q72.5 44.3 76.8 45.2Q81.1 46.2 85.3 48.4L80.3 59.3Q78 57.6 75.1 56.8Q72.1 55.9 68.9 55.9Q66.9 55.9 65.4 56.2Q64 56.5 63.2 57.1Q62.5 57.7 62.5 58.6Q62.5 59.6 63.5 60.1Q64.6 60.6 66.8 60.6H73.6V70.2H67.5Q65.8 70.2 64.7 70.5Q63.6 70.7 63.1 71.2Q62.5 71.6 62.5 72.5Q62.5 73.9 64.2 74.6Q65.8 75.2 68.8 75.2Q72.2 75.2 75.4 74.4Q78.6 73.6 81.7 72L86 82.4Q82.4 84.8 77.6 86Q72.8 87.2 66.9 87.2Z"/><path class="c2" d="M104.4 87.1Q99.9 87.1 96.5 85.4Q93.1 83.7 91.3 80.1Q89.4 76.6 89.4 71V45.4H105V69.4Q105 72 106 73Q106.9 74.1 108.6 74.1Q109.3 74.1 110.1 73.9Q110.9 73.7 111.8 73.4L113.6 85.7Q111.1 86.4 108.8 86.7Q106.5 87.1 104.4 87.1Z"/><path class="c0" d="M116.4 102.4V66.7Q116.4 60.3 119.3 55.2Q122.3 50.1 127.5 47.2Q132.8 44.3 139.7 44.3Q146.5 44.3 151.7 47.2Q156.9 50.1 159.8 55Q162.7 59.9 162.7 65.7Q162.7 70.3 161.2 74.2Q159.7 78.1 156.9 81Q154.2 83.9 150.5 85.6Q146.8 87.2 142.3 87.2Q139.5 87.2 136.9 86.4Q134.2 85.6 131.9 84V102.4ZM139.7 73.9Q142 73.9 143.7 72.9Q145.5 71.9 146.5 70.1Q147.5 68.3 147.5 65.7Q147.5 63.2 146.5 61.4Q145.5 59.5 143.7 58.5Q141.9 57.5 139.7 57.5Q137.6 57.5 135.8 58.5Q134 59.5 133 61.4Q131.9 63.2 131.9 65.7Q131.9 68.3 133 70.1Q134 71.9 135.7 72.9Q137.5 73.9 139.7 73.9Z"/><path class="c1" d="M183.8 87.2Q178.6 87.2 174.1 84.6Q169.7 82.1 167 77.3Q164.3 72.5 164.3 65.7Q164.3 60.6 165.9 56.6Q167.4 52.6 170.1 49.9Q172.8 47.1 176.2 45.7Q179.7 44.3 183.6 44.3Q186.3 44.3 188.8 45Q191.3 45.8 193.4 47.3Q195.5 48.8 197 51.3L198 45.4H212.3L208.4 65.7Q207.9 68.3 207.9 70.1Q207.9 71.8 208.5 72.7Q209.2 73.6 210.5 73.7Q211.8 73.8 213.9 73.2L215.3 85.3Q211.6 87.2 207.9 87.2Q204.1 87.1 201.2 85.3Q198.2 83.5 197.1 80.2Q194.5 83.7 191.3 85.4Q188.1 87.2 183.8 87.2ZM185.6 73.9Q187.2 73.9 188.7 73Q190.2 72.1 191.3 70.1Q192.5 68.1 192.9 65Q192.7 63.6 192.2 62.4Q191.8 61.3 191.1 60.4Q190.4 59.4 189.6 58.8Q188.7 58.2 187.7 57.9Q186.8 57.5 185.7 57.5Q183.9 57.5 182.5 58.5Q181.1 59.5 180.3 61.3Q179.5 63.1 179.5 65.6Q179.5 69.7 181.4 71.8Q183.3 73.9 185.6 73.9ZM182.6 40.4 188.1 25.8H203.5L196.6 40.4Z"/><path class="c2" d="M255.1 87.2Q248.6 87.2 243.4 84.6Q238.2 82.1 235.2 77.4Q232.1 72.7 232.1 66.4Q232.1 62.1 233.6 58.3Q235.1 54.4 238.2 51.6Q241.3 48.7 246.1 47.1Q251 45.4 257.8 45.4H283V58.1H273.2Q275.3 60.5 276.2 63.3Q277.2 66.2 277.2 69.2Q277.2 73 275.7 76.3Q274.1 79.6 271.3 82Q268.4 84.5 264.3 85.8Q260.2 87.2 255.1 87.2ZM255.1 73.9Q257.3 73.9 259.1 72.9Q260.8 72 261.9 70.2Q262.9 68.5 262.9 66.1Q262.9 62.6 260.7 60.5Q258.5 58.3 255.1 58.3Q252.8 58.3 251.1 59.3Q249.3 60.3 248.3 62Q247.3 63.8 247.3 66.1Q247.3 69.6 249.5 71.8Q251.7 73.9 255.1 73.9Z"/><path class="c0" d="M306.9 87.2Q300.1 87.2 294.9 84.2Q289.8 81.3 286.9 76.4Q284 71.6 284 65.7Q284 61.5 285.6 57.6Q287.3 53.8 290.3 50.8Q293.4 47.8 297.6 46Q301.8 44.3 306.9 44.3Q313.7 44.3 318.8 47.2Q324 50.1 326.9 55Q329.8 59.9 329.8 65.7Q329.8 69.9 328.2 73.8Q326.5 77.7 323.4 80.7Q320.4 83.7 316.2 85.4Q312 87.2 306.9 87.2ZM306.9 73.9Q309.1 73.9 310.9 72.9Q312.6 71.9 313.7 70.1Q314.7 68.2 314.7 65.7Q314.7 63.2 313.7 61.4Q312.7 59.5 310.9 58.5Q309.1 57.5 306.9 57.5Q304.7 57.5 302.9 58.5Q301.1 59.5 300.1 61.4Q299.1 63.2 299.1 65.7Q299.1 68.3 300.1 70.1Q301.2 71.9 302.9 72.9Q304.7 73.9 306.9 73.9Z"/><path class="c1" d="M354.7 87.2Q347 87.2 342.4 84.6Q337.8 82.1 335.8 77.7Q333.8 73.3 333.8 67.7V45.4H349.4V67.5Q349.4 70.6 350.7 72.2Q352.1 73.9 354.7 73.9Q356.2 73.9 357.3 73.3Q358.4 72.6 359.2 71.4Q360 70.2 360.4 68.4Q360.8 66.6 360.8 64.4Q360.8 61.6 360.3 59Q359.8 56.3 358.8 53.9Q357.9 51.4 356.4 49.3L369.8 44.7Q372.8 48.8 374.5 54.4Q376.2 59.9 376.2 65.5Q376.2 72.6 373.7 77.4Q371.2 82.2 366.4 84.7Q361.6 87.1 354.7 87.2Z"/><path class="c2" d="M380.4 30H399.4L396.4 65H383.4ZM389.9 69a9 9 0 1 0 .1 0Z"/></g></svg></h1>
-    <p id="say" aria-live="polite">Ρίξε ζάρι ή διάλεξε παιχνίδι.</p>
-    <div id="knd" role="group" aria-label="Είδος παιχνιδιού"></div>
-    <div id="tls"><button id="fb" aria-expanded="false" aria-controls="flt">Φίλτρα</button><button id="qz">Δεν ξέρω τι να παίξω</button></div>
-    <div id="flt" hidden></div>
-    <div id="track"></div>
-  </div>
-  <button class="big" id="play" hidden></button>
-  <button class="big" id="news">Τι νέο υπάρχει <i id="cnt" hidden></i></button>
-</main>
-<div id="slf"></div>
-<button id="ora" onclick="rollOra()"><svg class="o-dawn" viewBox="0 0 64 64" aria-hidden="true"><path d="M0 0h64v64H0Z" fill="#ffd9b8"/><circle cx="32" cy="38" r="15" fill="#ff9f3c"/><path d="M0 46h12V36h10v-8h12v12h10V32h12v14h8v18H0Z" fill="#9a86c4"/></svg><svg class="o-noon" viewBox="0 0 64 64" aria-hidden="true"><path d="M0 0h64v64H0Z" fill="#5dbdf3"/><g transform="translate(6.4 6.4) scale(.8)"><path d="M32 9v-6" transform="rotate(0 32 32)" stroke="#ffd23c" stroke-width="5" stroke-linecap="round"/><path d="M32 9v-6" transform="rotate(45 32 32)" stroke="#ffd23c" stroke-width="5" stroke-linecap="round"/><path d="M32 9v-6" transform="rotate(90 32 32)" stroke="#ffd23c" stroke-width="5" stroke-linecap="round"/><path d="M32 9v-6" transform="rotate(135 32 32)" stroke="#ffd23c" stroke-width="5" stroke-linecap="round"/><path d="M32 9v-6" transform="rotate(180 32 32)" stroke="#ffd23c" stroke-width="5" stroke-linecap="round"/><path d="M32 9v-6" transform="rotate(225 32 32)" stroke="#ffd23c" stroke-width="5" stroke-linecap="round"/><path d="M32 9v-6" transform="rotate(270 32 32)" stroke="#ffd23c" stroke-width="5" stroke-linecap="round"/><path d="M32 9v-6" transform="rotate(315 32 32)" stroke="#ffd23c" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="32" r="16" fill="#ffd23c"/></g></svg><svg class="o-sunset" viewBox="0 0 64 64" aria-hidden="true"><path d="M0 0h64v64H0Z" fill="#a93f93"/><path d="M0 26h64v38H0Z" fill="#f0667a"/><circle cx="32" cy="42" r="17" fill="#ffdf7c"/><path d="M0 46h12V36h10v-8h12v12h10V32h12v14h8v18H0Z" fill="#54296e"/></svg><svg class="o-night" viewBox="0 0 64 64" aria-hidden="true"><path d="M0 0h64v64H0Z" fill="#1b1d55"/><path d="M40 13a20 20 0 1 0 11 27a16 16 0 0 1-11-27Z" fill="#fff3b8"/><g fill="#fff"><circle cx="48" cy="18" r="2.500"/><circle cx="14" cy="14" r="1.800"/><circle cx="54" cy="31" r="1.800"/><circle cx="12" cy="50" r="2"/></g></svg></button><div id="orp" role="status"></div>
+<svg id="defs" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
+<section id="hi" hidden aria-label="Αρχή"><div class="in"><span class="logo lg"></span>
+<div class="bxx"><p>Μια γειτονιά γεμάτη παιχνίδια. Σε κάθε πόρτα μένει και μια άλλη ιστορία.</p><h2>Τι ψάχνεις;</h2>
+<button class="pk a" data-go="solo"><svg viewBox="0 0 66 62" aria-hidden="true"><path d="M8 28L33 7 58 28V57H8Z" fill="#ff7fb8" stroke="#1d1033" stroke-width="4" stroke-linejoin="round"/><path d="M27 57V41h12v16" fill="#fff" stroke="#1d1033" stroke-width="4"/><circle cx="33" cy="27" r="6" fill="#ffd23c" stroke="#1d1033" stroke-width="3.500"/></svg><i style="font-style:normal"><b>Παίζω μόνος</b><span>Ιστορίες, καριέρες και κουίζ για έναν</span></i></button>
+<button class="pk b2" data-go="saloni"><svg viewBox="0 0 66 62" aria-hidden="true"><g stroke="#1d1033" stroke-width="4" stroke-linejoin="round"><circle cx="17" cy="20" r="8" fill="#5ff0ea"/><circle cx="49" cy="20" r="8" fill="#ffd23c"/><circle cx="33" cy="15" r="9" fill="#fff"/><path d="M6 32Q6 26 13 26H53Q60 26 60 32V45H6Z" fill="#8d7bff"/><path d="M3 39Q3 33 9 33T15 39V43H51V39Q51 33 57 33T63 39V55H3Z" fill="#6a4fd8"/></g></svg><i style="font-style:normal"><b>Παίζω με παρέα</b><span>Παιχνίδια για όλους μαζί</span></i></button>
+<button class="pk c" data-go="walk"><svg viewBox="0 0 66 62" aria-hidden="true"><g stroke="#1d1033" stroke-width="4" stroke-linejoin="round"><path d="M4 57V30H20V57M20 57V16H42V57M42 57V34H62V57Z" fill="#8d7bff"/><path d="M4 30L12 21 20 30M42 34L52 24 62 34" fill="#ff7fb8"/></g><path d="M27 24h8v8h-8zM27 38h8v8h-8zM9 36h6v7H9zM49 41h6v7h-6z" fill="#ffd23c"/></svg><i style="font-style:normal"><b>Μια βόλτα στη γειτονιά</b><span>Βλέπεις τα πάντα και διαλέγεις μετά</span></i></button>
+</div></div></section>
+<script>if(FIRST&&!/^#m=/.test(location.hash)&&!/[?&](xenagisi|filos)/.test(location.search)&&!/smart-?tv|web0s|webos|tizen(?!.*mobile)|hbbtv|googletv|android ?tv|bravia|vidaa/i.test(navigator.userAgent)){document.getElementById('hi').hidden=false;document.body.classList.add('first')}</script>
+<main id="geit"><div id="stk"><button id="stl" aria-label="Η Γειτονιά: πίσω στην αρχή"><span class="logo"></span></button><span class="stx"><button class="rb" id="stq" aria-label="Πώς παίζεται">?</button><button class="rb" id="stm" aria-label="Μενού"><svg viewBox="0 0 26 26"><path d="M4 7H22M4 13H22M4 19H22" stroke="#1d1033" stroke-width="3.600" stroke-linecap="round"/></svg></button></span></div>
+<header id="top"><button id="pn" aria-label="Η γάτα σου"></button><button id="me" hidden></button><button class="rb" id="tq" aria-label="Πώς παίζεται">?</button><button class="rb" id="mb" aria-label="Μενού"></button></header>
+<h1 class="logo lgb" aria-label="Η Γειτονιά"></h1>
+<div id="mem"></div><p class="one"><b>Μόνος σου,</b> στη γειτονιά. <br><b>Με παρέα,</b> στο Σαλόνι.</p>
+<div class="wrap" id="map"><div id="mpv"></div><button id="salh" data-go="saloni" aria-label="Σαλόνι LIVE: 24 παιχνίδια για όλη την παρέα"></button></div>
+<section id="solo"><div class="hd2"><h2>Χτύπα όποια πόρτα θες</h2><p>Κάθε σπίτι, ένα παιχνίδι για έναν</p></div><div id="flb"><div id="tls"><button id="fb" aria-expanded="false" aria-controls="fbox"></button><button id="qz">Δεν ξέρω τι να παίξω</button></div><div id="fbox" hidden><div id="knd" role="group" aria-label="Είδος παιχνιδιού"></div><button id="mf" aria-expanded="false" aria-controls="flt">Κι άλλα φίλτρα</button><div id="flt" hidden></div></div><p id="say" aria-live="polite" hidden></p></div><div id="street"></div></section>
+<button id="news">Τι νέο υπάρχει <i id="cnt" hidden></i></button><p id="ft">Παίζονται όλα χωρίς εγγραφή και χωρίς κατέβασμα.</p><button id="slf" data-go="saloni" aria-label="Σαλόνι LIVE"></button></main>
+<div id="oraBox"><button id="ora" onclick="rollOra()"><svg class="o-dawn" viewBox="0 0 64 64" aria-hidden="true"><path d="M0 0h64v64H0Z" fill="#ffd9b8"/><circle cx="32" cy="38" r="15" fill="#ff9f3c"/><path d="M0 46h12V36h10v-8h12v12h10V32h12v14h8v18H0Z" fill="#9a86c4"/></svg><svg class="o-noon" viewBox="0 0 64 64" aria-hidden="true"><path d="M0 0h64v64H0Z" fill="#5dbdf3"/><g transform="translate(6.4 6.4) scale(.8)"><path d="M32 9v-6" transform="rotate(0 32 32)" stroke="#ffd23c" stroke-width="5" stroke-linecap="round"/><path d="M32 9v-6" transform="rotate(45 32 32)" stroke="#ffd23c" stroke-width="5" stroke-linecap="round"/><path d="M32 9v-6" transform="rotate(90 32 32)" stroke="#ffd23c" stroke-width="5" stroke-linecap="round"/><path d="M32 9v-6" transform="rotate(135 32 32)" stroke="#ffd23c" stroke-width="5" stroke-linecap="round"/><path d="M32 9v-6" transform="rotate(180 32 32)" stroke="#ffd23c" stroke-width="5" stroke-linecap="round"/><path d="M32 9v-6" transform="rotate(225 32 32)" stroke="#ffd23c" stroke-width="5" stroke-linecap="round"/><path d="M32 9v-6" transform="rotate(270 32 32)" stroke="#ffd23c" stroke-width="5" stroke-linecap="round"/><path d="M32 9v-6" transform="rotate(315 32 32)" stroke="#ffd23c" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="32" r="16" fill="#ffd23c"/></g></svg><svg class="o-sunset" viewBox="0 0 64 64" aria-hidden="true"><path d="M0 0h64v64H0Z" fill="#a93f93"/><path d="M0 26h64v38H0Z" fill="#f0667a"/><circle cx="32" cy="42" r="17" fill="#ffdf7c"/><path d="M0 46h12V36h10v-8h12v12h10V32h12v14h8v18H0Z" fill="#54296e"/></svg><svg class="o-night" viewBox="0 0 64 64" aria-hidden="true"><path d="M0 0h64v64H0Z" fill="#1b1d55"/><path d="M40 13a20 20 0 1 0 11 27a16 16 0 0 1-11-27Z" fill="#fff3b8"/><g fill="#fff"><circle cx="48" cy="18" r="2.500"/><circle cx="14" cy="14" r="1.800"/><circle cx="54" cy="31" r="1.800"/><circle cx="12" cy="50" r="2"/></g></svg></button></div><div id="orp" role="status"></div>
+<dialog id="dg" aria-label="Παιχνίδι"></dialog>
 <dialog id="dlg"><div class="in" id="dlgIn"></div></dialog>
 <script src="saloni/art.js"></script>
+<script src="saloni/art2.js"></script>
+<script src="saloni/retire.js"></script>
 <script src="saloni/logo.js"></script>
 <script src="assets/plus.js"></script>
 <script src="assets/pawn.js"></script>
+<script src="assets/koutia.js"></script>
 <script src="assets/menu.js"></script>
 <script src="assets/dailies.js"></script>
-<script src="assets/tour.js"></script>
+<script src="assets/odigos.js"></script>
 <script src="assets/cloud-config.js"></script>
 <script src="assets/cloud.js"></script>
 <script src="assets/friends.js"></script>
@@ -139,83 +82,18 @@ dialog{margin:auto;max-width:760px;max-height:88vh;border-radius:30px}.in{paddin
 const $=i=>document.getElementById(i),INK='#1d1033';
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const stillOS=matchMedia('(prefers-reduced-motion:reduce)').matches;let still=stillOS,D0;const wait=ms=>new Promise(r=>setTimeout(r,still?0:ms));
-/* το Σαλόνι LIVE μπαίνει δίπλα στο «Για την Παρέα», όσο αυτό είναι πρώτο στον δρόμο */
-const SLV=()=>self.SALONI_LOGO&&D.games[0]&&D.games[0].id==='giatinparea';
-const slv=(x,y,w)=>`<a class="slv" href="/saloni/" aria-label="Σαλόνι LIVE: παίξτε σε μεγάλη οθόνη, ο καθένας από το κινητό του" style="left:${x}px;top:${y}px;width:${w}px">${SALONI_LOGO}</a>`;
-let D,TH=0,pos=[],at=-1,pip=5,busy=false,inst=null;
-const PIP={1:[[1,1]],2:[[0,0],[2,2]],3:[[0,0],[1,1],[2,2]],4:[[0,0],[2,0],[0,2],[2,2]],5:[[0,0],[2,0],[1,1],[0,2],[2,2]],6:[[0,0],[2,0],[0,1],[2,1],[0,2],[2,2]]};
+let D,busy=false,inst=null;
 const dir=g=>g.path||g.id+'/'; /* φάκελος παιχνιδιού */
-const die=n=>`<svg viewBox="0 0 78 78" aria-hidden="true"><rect x="4" y="4" width="70" height="70" rx="16" fill="#ff4f6d" stroke="${INK}" stroke-width="6"/>${PIP[n].map(([x,y])=>`<circle cx="${22+x*17}" cy="${22+y*17}" r="6.5" fill="#fff"/>`).join('')}</svg>`;
-const PC=()=>innerWidth>=1000;
-/* σε υπολογιστή ο δρόμος απλώνεται σε σειρές των πέντε */
-function drawPC(){if(!D.games.length){$('track').innerHTML='';$('track').style.height='10px';TH=10;return}
-  const T=$('track'),W=T.clientWidth,n=D.games.length,C=5,cw=W/C,s=Math.min(cw*.7,168),rh=s+(D.games.some(g=>prog(g.id))?114:92),sv=SLV()?2:0,at_=j=>{const i=j&&sv?j+sv:j,r=Math.floor(i/C),k=i%C,c=r%2?C-1-k:k;return{x:cw*(c+.5)-s/2,y:18+r*rh+(k%2?16:0),r}};
-  pos=D.games.map((g,i)=>at_(i));const e=at_(n),H=(Math.floor((n+sv)/C)+1)*rh+44;T.style.height=H+'px';TH=H;
-  const c=[...pos,e].map(p=>[p.x+s/2,p.y+s/2,p.r]);let d=`M${c[0][0]} ${c[0][1]}`;
-  for(let i=1;i<c.length;i++){const[a,b,r]=c[i-1],[x,y,q]=c[i];if(r===q){const m=(a+x)/2;d+=`C${m} ${b} ${m} ${y} ${x} ${y}`}else{const o=r%2?-1:1;d+=`C${a+o*cw*.52} ${b} ${x+o*cw*.52} ${y} ${x} ${y}`}}
-  const l=(w,k,z='')=>`<path d="${d}" fill="none" stroke="${k}" stroke-width="${w}" ${z}/>`;
-  T.innerHTML=`<svg aria-hidden="true">${l(66,INK)}${l(53,'#fff')}${l(53,ROAD[season()],'stroke-dasharray="36 36"')}</svg>`+D.games.map((g,i)=>{const st=`style="left:${pos[i].x}px;top:${pos[i].y}px;width:${s}px"`;return g.soon?`<div class="tile soon" ${st}><span class="face" style="font-size:${s*.165}px">Έρχεται σύντομα</span><u>${g.name}</u></div>`:`<a class="tile" data-i="${i}" href="${dir(g)}" ${st}><span class="face"><img src="${dir(g)}icon-512.png?v=6" alt=""></span>${new_(g)}<u>${nm_(g)}${sub(g)}</u></a>`}).join('')
-   +`<button id="die" aria-label="Ρίξε το ζάρι" style="left:${e.x+s/2-70}px;width:140px;top:${e.y+8}px">${die(pip)}<span>${at<0?'Ρίξε ζάρι':'Ξαναρίξε'}</span></button>`
-   +D.games.map((g,i)=>g.with&&i&&D.games[i-1].id==='dragrace'?`<span class="plus" aria-hidden="true" style="left:${(c[i-1][0]+c[i][0])/2-21}px;top:${(c[i-1][1]+c[i][1])/2-21}px"></span>`:'').join('')
-   +(sv?slv(cw*2-Math.min(cw*1.62,390)/2,-8,Math.min(cw*1.62,390)):'')
-   +`<div id="pawn">${pawnSvg()}</div>`;
-  $('die').onclick=roll;
-  const w=$('pawn');w.style.transition='none';put(at);void w.offsetWidth;w.style.transition='';if(at>=0)mark(at);
-}
-/* πάτημα σε παιχνίδι: παράθυρο με το τι είναι, εικόνες και «Παίξε τώρα». Το κρατημένο πάτημα και το ctrl ανοίγουν κατευθείαν */
-const about=g=>{const p=prog(g.id);open_(g.name,`<div class="abw"><div class="abh"><img src="${dir(g)}icon-512.png?v=6" alt=""><div class="tg">${(g.tags||[]).map(t=>`<span>${t}</span>`).join('')}</div></div>${p?`<p class="abp"><b>Είχες μείνει εδώ:</b> ${H(p.l)}</p>`:''}<p class="abd">${g.desc}</p>${g.shots?`<div class="shots">${g.shots.map(([f,t],k)=>`<button data-z="${k}"><img src="${f}" alt="" loading="lazy">${t}</button>`).join('')}</div>`:''}<div class="abf"><a class="go" href="${dir(g)}">${p?'Συνέχισε':'Παίξε τώρα'}</a>${heart(g.id)}<button class="snd" data-g="${g.id}" aria-label="Στείλ’ το σε φίλο">${SEND}</button></div></div>`);
-  $('dlgIn').querySelectorAll('[data-z]').forEach(z=>z.onclick=()=>{const[f,t]=g.shots[z.dataset.z];open_(t,`<img class="zoom" src="${f}" alt=""><button class="big abk">Πίσω στο παιχνίδι</button>`);$('dlgIn').querySelector('.abk').onclick=()=>about(g)})};
-document.addEventListener('click',e=>{const t=e.target.closest('a.tile[data-i],a.tile[data-d]');if(!t||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;const g=t.dataset.d!=null?DV[+t.dataset.d]:D.games[+t.dataset.i];if(!g||!g.desc)return;e.preventDefault();if(!busy&&!(performance.now()<calm))about(g)});
-function drawDev(){const L=DV;if(!$('devs'))return;$('devs').innerHTML=L.map((g,i)=>`<div class="t"><a class="tile" data-d="${i}" href="${dir(g)}"><span class="face"><img src="${dir(g)}icon-512.png?v=6" alt=""></span>${new_(g)}<b>${nm_(g)}</b>${sub(g)}</a></div>`).join()}
-/* στάμπα NEW: 10 μέρες από το since (ημερομηνία που βγήκε) του data.json */
-const new_=(g,rt)=>{const d=g.since?(Date.now()-new Date(g.since+'T00:00'))/864e5:-1;return(d>=0&&d<10?'<i class="nw'+(rt?' rt':'')+'" aria-label="Νέο παιχνίδι">NEW</i>':'')+(g.lang?'<i class="lng">'+g.lang+'</i>':'')};
-const nm_=g=>(favs().includes(g.id)?'<i class="fv" aria-label="αγαπημένο">♥</i> ':'')+(g.brk||g.name);
-function draw(){
-  if(PC())return drawPC();
-  const T=$('track'),W=T.clientWidth,s=Math.min(W*.385,150),m=W*.06,n=D.games.length,ys=[],sv=SLV()?W*.55:0;if(!n){T.innerHTML='';T.style.height='10px';TH=10;return}D.games.forEach((g,i)=>ys.push(i?Math.max(ys[i-1]+s*(g.with&&D.games[i-1].id==='dragrace'?.42:.8),i>1?ys[i-2]+s+(prog(D.games[i-2].id)?80:62):0,sv&&i===1?14+sv*.92+26:0):sv?26:14));const H=ys[n-1]+Math.max(s+(prog(D.games[n-1].id)?78:58),s*.2+182+(n>1&&prog(D.games[n-2].id)?20:0));
-  T.style.height=H+'px';TH=H;pos=D.games.map((g,i)=>({x:i%2?W-m-s:m,y:ys[i]}));
-  const c=pos.map(p=>[p.x+s/2,p.y+s/2]);let d=`M${c[0]}`;
-  for(let i=1;i<n;i++){const[a,b]=c[i-1],[x,y]=c[i],o=i%2?1:-1;d+=`C${a+o*s*1.25} ${b-s*.1} ${x+o*s*.12} ${y-s*1.05} ${x} ${y}`}
-  const l=(w,k,e='')=>`<path d="${d}" fill="none" stroke="${k}" stroke-width="${w}" ${e}/>`;
-  T.innerHTML=`<svg aria-hidden="true">${l(60,INK)}${l(48,'#fff')}${l(48,ROAD[season()],'stroke-dasharray="32 32"')}</svg>`+D.games.map((g,i)=>{
-    const st=`style="left:${pos[i].x}px;top:${pos[i].y}px;width:${s}px"`;
-    return g.soon?`<div class="tile soon" ${st}><span class="face" style="font-size:${s*.165}px">Έρχεται σύντομα</span><u>${g.name}</u></div>`:`<a class="tile" data-i="${i}" href="${dir(g)}" ${st}><span class="face"><img src="${dir(g)}icon-512.png?v=6" alt=""></span>${new_(g,i%2)}<u>${nm_(g)}${sub(g)}</u></a>`}).join('')
-    +`<button id="die" aria-label="Ρίξε το ζάρι" style="${(n-1)%2?'left':'right'}:${m+s/2-55}px;width:110px;top:${pos[n-1].y+s*.2+52+(n>1&&prog(D.games[n-2].id)?20:0)}px">${die(pip)}<span>${at<0?'Ρίξε ζάρι':'Ξαναρίξε'}</span></button>`
-    +D.games.map((g,i)=>g.with&&i&&D.games[i-1].id==='dragrace'?`<span class="plus" aria-hidden="true" style="left:${W/2-21}px;top:${pos[i-1].y+s*.84-21}px"></span>`:'').join('')
-    +(sv?slv(W-sv-2,8,sv):'')
-    +`<div id="pawn">${pawnSvg()}</div>`;
-  $('die').onclick=roll;const w=$('pawn');w.style.transition='none';put(at,s);void w.offsetWidth;w.style.transition='';if(at>=0)mark(at);
-}
 /* Κανένα παιχνίδι δεν ανοίγει κατά λάθος:
    1. μόλις εμφανιστεί η σελίδα ή κουνηθεί κάτι κάτω από το δάχτυλο, τα παιχνίδια δεν ακούν για λίγο
-   2. με ανοιχτή περιγραφή, το πάτημα έξω απλώς την κλείνει
-   3. το σύρσιμο πίσω ή μπροστά μένει στο μενού */
+   2. το σύρσιμο πίσω ή μπροστά μένει στο μενού */
 let calm=0,armed=true;const hush=(ms=700)=>{calm=Math.max(calm,performance.now()+ms)};hush();
 addEventListener('pageshow',()=>{hush();armed=true});
-document.addEventListener('click',e=>{const go=e.target.closest('a[href],#play');if(!go)return;
-  const out=$('bub')&&!e.target.closest('#bub');if(performance.now()<calm||out){e.preventDefault();e.stopPropagation();if(out)shut()}},true);
+document.addEventListener('click',e=>{const go=e.target.closest('a[href]');if(go&&performance.now()<calm){e.preventDefault();e.stopPropagation()}},true);
 const guard=()=>{armed=false;try{history.pushState({menu:1},'')}catch(e){}};
 const viaGame=navigator.standalone===true||matchMedia('(display-mode:standalone)').matches||(document.referrer.startsWith(location.origin+'/')&&new URL(document.referrer).pathname!=='/');
 document.addEventListener('click',()=>{if(armed)guard()});
-addEventListener('popstate',()=>{hush();if($('dlg').open)$('dlg').close();if(viaGame)guard();armed=true});
-function shut(){const b=$('bub');if(b){b.remove();$('track').style.height=TH+'px'}document.querySelectorAll('.say').forEach(x=>x.setAttribute('aria-expanded','false'))}
-function tell(i,b){shut();const g=D.games[i],T=$('track'),e=document.createElement('div');e.id='bub';e.setAttribute('role','dialog');e.setAttribute('aria-label',g.name);
-  e.innerHTML=`<button class="cl" aria-label="Κλείσιμο">✕</button><b>${g.name}</b>${g.shots?`<div class="shots">${g.shots.map(([f,c],k)=>`<button data-z="${k}"><img src="${f}" alt="" loading="lazy">${c}</button>`).join('')}</div>`:''}<p>${g.desc}</p>${g.tags?`<div class="tg">${g.tags.map(t=>`<span>${t}</span>`).join('')}</div>`:''}${goRow(g)}`;
-  T.append(e);const y=b.offsetTop,h=e.offsetHeight,fit=y+66+h<=T.clientHeight-10,up=!fit&&y-h-16>=-90;if(!fit&&!up)T.style.height=y+66+h+18+'px';e.classList.toggle('up',up);e.style.top=(up?y-h-16:y+64)+'px';
-  e.style.setProperty('--tx',Math.max(24,b.offsetLeft)+'px');b.setAttribute('aria-expanded','true');hush(450);e.querySelector('.cl').onclick=()=>{shut();b.focus()};e.querySelectorAll('[data-z]').forEach(z=>z.onclick=()=>{const [f,c]=g.shots[z.dataset.z];open_(c,`<img class="zoom" src="${f}" alt="">`)});e.scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'})}
-document.addEventListener('click',e=>{if(!e.target.closest('#bub,dialog'))shut()});document.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
-function put(i,s){if(PC()){const p=i<0?{x:pos[0].x-26,y:pos[0].y-30}:{x:pos[i].x-20,y:pos[i].y-14};$('pawn').style.transform=`translate(${p.x}px,${p.y}px)`;return}const W=$('track').clientWidth;s=s||Math.min(W*.385,150);
-  const p=i<0?SLV()?{x:W*.06-14,y:0}:{x:W*.06+s+18,y:14}:{x:i%2?pos[i].x+s-24:pos[i].x-16,y:pos[i].y-6};$('pawn').style.transform=`translate(${p.x}px,${p.y}px)`}
-function mark(i){document.querySelectorAll('.tile').forEach(t=>t.classList.toggle('hit',t.dataset.i==i))}
-async function roll(){
-  if(busy||!D.games.length)return;busy=true;{const s=st();s.rolls++;JS('seira-st',s)}shut();mark(-1);$('play').hidden=true;
-  const live=D.games.map((g,i)=>g.soon?-1:i).filter(i=>i>=0),k=1+Math.floor(Math.random()*6),b=$('die');
-  $('say').textContent='Για να δούμε…';b.classList.add('roll');pawnDo($('pawn'),'pq');pawnDo($('pn'),'pq');await wait(700);b.classList.remove('roll');
-  pip=k;b.innerHTML=die(k)+'<span>Ξαναρίξε</span>';$('say').textContent=`Έφερες ${k}!`;
-  for(let j=0,q=live.indexOf(at);j<k;j++){q=(q+1)%live.length;at=live[q];const w=$('pawn');w.classList.remove('hop');void w.offsetWidth;w.classList.add('hop');put(at);await wait(300)}
-  const g=D.games[at];mark(at);pawnDo($('pawn'),'pv');pawnDo($('pn'),'pj');confetti($('pawn'));$('say').textContent=`Έφερες ${k}! Παίζετε ${g.name}.`;
-  const p=$('play');p.textContent='Παίξε '+g.name;p.hidden=false;hush(900);p.scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'});p.onclick=()=>{opened(g.id);location.href=dir(g)};busy=false;
-}
+addEventListener('popstate',()=>{hush();for(const d of['dlg','dg'])if($(d).open)$(d).close();if(self.ODIGOS)ODIGOS.stop();if(viaGame)guard();armed=true});
 function open_(t,h){$('dlgIn').innerHTML=`<div class="hd"><h2>${t}</h2><button class="x">Κλείσιμο</button></div>`+h;$('dlgIn').querySelector('.x').onclick=()=>$('dlg').close();if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
 $('dlg').addEventListener('close',()=>hush(450));
 $('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
@@ -225,7 +103,7 @@ let BASE=null;function seen_(){const top=Math.max(0,...D.updates.map(u=>u.n));if
 function count(){const s=seen_(),n=D.updates.filter(u=>u.n>s).length;$('cnt').hidden=!n;$('cnt').textContent=n;if(self.drawBar&&$('mb').innerHTML)drawBar()}
 function newsBox(){if(!D)return;let day='',h='';
   for(const u of [...D.updates].sort((a,b)=>b.n-a.n)){if(u.date!==day)h+=`<p class="d">${day=u.date}</p>`;
-    h+=`<div class="e"><img src="${u.game?dir(byId(u.game)||{id:u.game}):''}icon-192.png?v=6" alt=""><div><b>${u.title}</b><ul>${u.items.map(i=>`<li>${i}</li>`).join('')}</ul></div></div>`}
+    h+=`<div class="e"><img src="${u.game?dir(byId(u.game)||{id:u.game}):''}icon-192.png?v=7" alt=""><div><b>${u.title}</b><ul>${u.items.map(i=>`<li>${i}</li>`).join('')}</ul></div></div>`}
   const so=D.games.filter(g=>g.soon);if(so.length)h+=`<p class="d">Έρχεται σύντομα</p><div class="e"><b>${so.map(g=>g.name).join(', ')}</b></div>`;
   open_('Τι νέο υπάρχει',h);set('seira-seen',Math.max(0,...D.updates.map(u=>u.n)));count()}
 $('news').onclick=newsBox;
@@ -237,7 +115,14 @@ function instBox(){
   const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   open_('Βάλε το στο κινητό',(inst?'<button class="big" id="now">Εγκατάσταση τώρα</button>':'')+(ios?HOW.ios+HOW.and:HOW.and+HOW.ios)+'<p class="tip"><b>Άνοιξες το link από Messenger, Instagram ή Viber;</b> Άνοιξέ το πρώτα στον browser του κινητού.</p><p class="tip">Με τα ίδια βήματα βάζεις και κάθε παιχνίδι ξεχωριστά, με το δικό του εικονίδιο.</p>');
   const n=$('now');if(n)n.onclick=()=>{inst.prompt();inst.userChoice.finally(()=>{inst=null;$('dlg').close()})}}
-fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;D0={games:j.games,dev:j.dev||[]};applySet();setCity();plus();draw();drawDev();count();$('fb').onclick=()=>{const o=$('flt').hidden;$('flt').hidden=!o;$('fb').setAttribute('aria-expanded',o)};$('qz').onclick=()=>quiz();$('mb').onclick=menu;$('pn').onclick=()=>{pawnDo($('pn'),'pj');setTimeout(pawnBox,still?0:420)};Cloud.start();drawBar();if(self.SALONI_LOGO)$('slf').innerHTML=`<a class="slv" href="/saloni/" aria-label="Σαλόνι LIVE">${SALONI_LOGO}</a>`;if(!FIL.came())TOUR.auto();{const m=/^#m=(\w+)$/.exec(location.hash);if(m){history.replaceState(null,'',location.pathname);let n=0;const f=()=>{if(!menu(m[1])&&n++<12)setTimeout(f,300)};setTimeout(f,250)}}let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w&&!busy){w=innerWidth;setCity();drawSeason();draw()}})}).catch(()=>{$('say').textContent='Δεν φόρτωσαν τα παιχνίδια. Κάνε ανανέωση.'});
+</script>
+<script src="assets/geitonia.js"></script>
+<script>
+/* σύνδεσμοι: #m=… ανοίγει κάτι του μενού, ?xenagisi ξεκινάει τον οδηγό, ?filos=… είναι κάλεσμα φίλου */
+fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;D0={games:j.games,dev:j.dev||[]};applySet();setCity();plus();GEIT.start();count();$('qz').onclick=()=>quiz();$('mb').onclick=menu;$('pn').onclick=()=>{pawnDo($('pn'),'pj');setTimeout(pawnBox,still?0:420)};Cloud.start();drawBar();
+ const f=FIL.came(),m=/^#m=(\w+)$/.exec(location.hash);if(location.hash==='#enas')setTimeout(()=>$('solo').scrollIntoView({behavior:'instant'}),60);
+ if(m){history.replaceState(null,'',location.pathname);let n=0;const g=()=>{if(!menu(m[1])&&n++<12)setTimeout(g,300)};setTimeout(g,250)}
+ if(/[?&]xenagisi/.test(location.search)){document.body.classList.remove('first');$('hi').hidden=true;setTimeout(()=>GEIT.guide(),700)}}).catch(e=>{console.error(e);$('say').hidden=false;$('say').textContent='Δεν φόρτωσαν τα παιχνίδια. Κάνε ανανέωση.'});
 if('serviceWorker'in navigator&&isSecureContext){navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.getRegistrations().then(R=>R.forEach(r=>r.update().catch(()=>{}))).catch(()=>{})}
 </script>
 <script defer src="/assets/tvbtn.js"></script>

@@ -3,7 +3,7 @@
 const Cloud=(()=>{
 const SV={giatinparea:['tvshow-','tvgames-','ptxo-'],drag:['drq2-','dragLife','dl-'],topmodel:['topmodel-save'],masterchef:['masterchef'],primetime:['primetime.'],ploio:['to-teleftaio-ploio'],velonia:['velonia-'],rififi:['to-rififi'],trapezi:['protoTrapezi.'],soldout:['soldout_save'],koumpi:['koumpi_save'],douze:['dodeka-'],eisitirio:['xoris-eisitirio'],rantevou:['ep7:'],blackout:['blackout-'],souxe:['platina.'],dailies:['pareastuff_dailies_v1']};
 const NO=['tvgames-face:','pareastuff_dailies_v1_']; /* φωτογραφίες προσώπων δεν φεύγουν ποτέ από τη συσκευή */
-const NAME=id=>id==='drag'?'Drag Race και Drag Life':id==='dailies'?'Τα Dailies':(byId(id)||{name:id}).name,ICO=id=>dir(byId(id==='drag'?'dragrace':id)||{id})+'icon-192.png?v=6';
+const NAME=id=>id==='drag'?'Drag Race και Drag Life':id==='dailies'?'Τα Dailies':(byId(id)||{name:id}).name,ICO=id=>dir(byId(id==='drag'?'dragrace':id)||{id})+'icon-192.png?v=7';
 const pr=id=>{const f=i=>{const p=prog(i);return p?p.l:''};return id==='drag'?[f('dragrace'),f('draglife')].filter(Boolean).join(' · '):f(id)};
 let au,db,me=null,ready=null,run=null,last=0,note='',use=0;const rest=()=>{if(!run&&!use)db.goOffline()};
 /* κάτι δικό μου στη βάση, μόνο με προφίλ */
@@ -61,7 +61,7 @@ const name=()=>{const L=J('seira-cloud',{});return CLOUD&&J('seira-cloud-on',0)?
 async function guest(f){await load();if(!au.currentUser)await slow(au.signInAnonymously());db.goOnline();try{return await slow(f(db,au.currentUser.uid))}finally{rest()}}
 function show(){if(up&&$('dlg').open&&$('pfb'))body()}
 function body(){const b=$('pfb');if(!b)return;
-  if(!me){b.innerHTML=`<p class="lead">Συνδέσου και οι παρτίδες σου θα σε βρίσκουν σε κάθε κινητό και υπολογιστή.</p><button class="ggl" id="gg" ${au?'':'disabled'}>${G}Συνέχεια με Google</button><p class="note" id="pn" role="status">${H(note)}</p><p class="tip">Δεν είναι υποχρεωτικό. Χωρίς προφίλ παίζεις όπως πάντα.</p><p class="tip">Κρατάω μόνο το όνομα που θα διαλέξεις, το πιόνι, τα τρόπαια και τις παρτίδες σου. Τα σβήνεις όποτε θέλεις.</p>`;$('gg').onclick=enter;return}
+  if(!me){b.innerHTML=`<p class="lead">Συνδέσου και οι παρτίδες σου θα σε βρίσκουν σε κάθε κινητό και υπολογιστή.</p><button class="ggl" id="gg" ${au?'':'disabled'}>${G}Συνέχεια με Google</button><p class="note" id="pn" role="status">${H(note)}</p><p class="tip">Δεν είναι υποχρεωτικό. Χωρίς προφίλ παίζεις όπως πάντα.</p><p class="tip">Κρατάω μόνο το όνομα που θα διαλέξεις, τη γάτα, τα τρόπαια και τις παρτίδες σου. Τα σβήνεις όποτε θέλεις.</p>`;$('gg').onclick=enter;return}
   const L=base(),n=Object.keys(L.g).filter(k=>L.g[k].h&&SV[k]);const a=document.activeElement;if(a&&a.id==='pfn')return void($('pst').textContent=note);
   b.innerHTML=`<div class="pfh"><i>${pawnSvg()}</i><label>Το όνομά σου<input id="pfn" maxlength="18" autocomplete="off" value="${H(L.n||'')}"></label></div><p class="note" id="pst" role="status">${H(note)}</p>${n.length?`<p class="tip"><b>Κρατάω τις παρτίδες σου από:</b></p><div class="pfg">${n.map(k=>`<img src="${ICO(k)}" alt="${H(NAME(k))}">`).join('')}</div>`:''}<button class="ggl y" id="ps" ${run?'disabled':''}>Σώσε τώρα</button><p class="tip">Σώζονται μόνες τους κάθε φορά που γυρίζεις σε αυτή τη σελίδα.</p><div class="pfe"><button class="lnk" id="po">Αποσύνδεση</button><button class="lnk" id="px">Σβήσε το προφίλ μου</button></div>`;
   $('pfn').onchange=e=>{const v=e.target.value.trim();if(!v)return;const L=base();L.n=L.nn=v;JS('seira-cloud',L);e.target.blur();btn_();sync()};$('ps').onclick=()=>sync(1);

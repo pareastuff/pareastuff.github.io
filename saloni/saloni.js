@@ -1,3 +1,4 @@
+/* Το δωμάτιο όπως φαίνεται στην τηλεόραση όσο ο αρχηγός διαλέγει (skini.html). Η σελίδα του Σαλονιού για κινητά και υπολογιστές είναι στο neo.js. */
 (function(){
 const A=window.ART,K=A.K,$=i=>document.getElementById(i),DEMO=!!window.SALONI_DEMO;
 /* ?tv=ΚΩΔΙΚΟΣ&n=ΟΝΟΜΑ: ο αρχηγός διαλέγει για όλους · ?scene: η ίδια ζωγραφιά μέσα στη σελίδα της τηλεόρασης */
@@ -11,7 +12,7 @@ const CH=[
   say:['Δεν είμαστε εδώ. Κι η Τούλα δεν είναι ούτε εκεί.','Η αγελάδα πίνει καφέ. Επαναλαμβάνω, σκέτο.','Διαβάζουμε ειδήσεις. Του 1987, αλλά με ενδιαφέρον.','Αν ρωτήσει κανείς, είμαστε λάμπες.','Σούλα, μας βλέπουν. Ξέρω, Τούλα. Γύρνα σελίδα.']},
  {id:'olga',g:'bb',c:'olg',who:'Η Όλγα',game:'Η Μεγάλη Αδελφή',pl:'4-14 παίκτες',txt:'Κρυφές αποστολές, εξομολογήσεις και ψηφοφορίες. Κάποιος φεύγει απόψε.',m:[142,1656,.84],d:[474,770,.7],h:600,w:250,seat:1,
   say:['Σε είδα που πήρες το τελευταίο κουλουράκι.','Εγώ δεν κοιτάω. Παρατηρώ.','Το γράφω. Κι αυτό το γράφω.','Στις 21:04 γέλασες ψεύτικα. Το έχω στο ντοσιέ.','Κάτσε άνετα. Σε βλέπω έτσι κι αλλιώς.']},
- {id:'paris',c:'par',who:'Ο Πάρης',game:'Για την Παρέα',pl:'1-20 παίκτες',txt:'Κουίζ, μουσική και χαβαλές. Παίζεται και με ένα κινητό.',g:'',m:[390,1656,.9],d:[656,770,.74],h:600,w:270,seat:1,
+ {id:'paris',c:'par',who:'Ο Πάρης',game:'Η βιβλιοθήκη',pl:'1-20 παίκτες',txt:'Κουίζ, μουσική και χαβαλές. Παίζεται και με ένα κινητό.',g:'',m:[390,1656,.9],d:[656,770,.74],h:600,w:270,seat:1,
   say:['Κάτσε όπου θες, εκτός από εκεί. Εκεί έχει σάλτσα.','Μία ερώτηση ακόμα και πάμε για ύπνο. Το λέω από τις δέκα.','Πατατάκι; Το έχω ήδη δαγκώσει, αλλά ελάχιστα.','Ξέρω όλες τις απαντήσεις. Απλώς όχι με τη σωστή σειρά.','Φέρτε κι άλλους! Έχουμε ακόμα δύο καρέκλες κι ένα σκαμπό.']},
  {id:'romaios',g:'bach',c:'rom',who:'Ο Ρωμαίος',game:'Ένα Τριαντάφυλλο για Σένα',pl:'4-12 παίκτες',txt:'Ένας ψάχνει τον έρωτα, οι άλλοι τον διεκδικούν. Όποιος δεν πάρει τριαντάφυλλο, φεύγει.',m:[640,1656,.84],d:[842,770,.7],h:610,w:270,seat:1,
   say:['Πιστεύω στον έρωτα με την πρώτη ματιά. Και με τη δεύτερη. Και με την τρίτη.','Μμμφ. Συγγνώμη, είχα αγκάθι.','Εσύ κι εγώ. Κι άλλοι δέκα, αλλά κυρίως εσύ.','Το φωτιστικό μού έριξε ματιά. Θα δούμε.','Έχω μόνο ένα τριαντάφυλλο. Και τρία στο αυτοκίνητο.']},
@@ -55,8 +56,8 @@ function shut(f){if(window.SALONI_LEAD)SALONI_LEAD.pick('');$('room').style.marg
 const LGS=c=>c.g?'logo/'+c.g+'.svg':'../giatinparea/icon-512.png';addEventListener('load',()=>setTimeout(()=>CH.forEach(c=>{if(c.on!==false)new Image().src=LGS(c)}),1500));
 function pick(i,q){const hl=window.SALONI_LEAD;window.SALONI_LEAD=null;shut();window.SALONI_LEAD=hl;sel=i;mark();const c=CH[i],B=big(),p=B?c.d:c.m,R=$('room');let n=q;if(n==null)do n=Math.floor(Math.random()*c.say.length);while(n===last[i]);last[i]=n;if(window.SALONI_LEAD)SALONI_LEAD.pick(c.id,n);
  const s=document.createElement('div');s.className='say';s.setAttribute('role','status');s.textContent=c.say[n];R.append(s);
- const x=OX+p[0]*S,l=Math.max(s.offsetWidth/2+8,Math.min(R.clientWidth-s.offsetWidth/2-8,x));s.style.left=l+'px';s.style.setProperty('--tx',Math.max(26,Math.min(s.offsetWidth-34,x-l+s.offsetWidth/2))+'px');
- s.style.top=Math.max(s.offsetHeight+(SCN&&l-s.offsetWidth/2<innerHeight*.55?innerHeight*.32:B?84:8),OY+(p[1]-(c.h+(c.seat?45:22))*p[2])*S)+'px';
+ const x=OX+p[0]*S,l=Math.max(s.offsetWidth/2+(SCN?innerHeight*.32:8),Math.min(R.clientWidth-s.offsetWidth/2-8,x));s.style.left=l+'px';s.style.setProperty('--tx',Math.max(26,Math.min(s.offsetWidth-34,x-l+s.offsetWidth/2))+'px');
+ s.style.top=Math.max(s.offsetHeight+(B?84:8),OY+(p[1]-(c.h+(c.seat?45:22))*p[2])*S)+'px';
  if(SCN)return;
  const d=document.createElement('div');d.id='card';d.setAttribute('role','dialog');d.setAttribute('aria-label',c.game);d.innerHTML=`<button class="cl" aria-label="Κλείσιμο">✕</button><img class="lg" src="${LGS(c)}" alt=""><h2>${c.game}</h2><p class="wh">${c.who}</p><p>${c.txt}</p><div class="r"><span class="pl">${c.pl}</span><button class="go">Πάμε!</button></div>`;
  if(B&&p[0]>W*.6)d.className='lf';document.body.append(d);d.querySelector('.cl').onclick=()=>shut(1);d.querySelector('.go').onclick=()=>window.SALONI_ASK?SALONI_ASK.play(c,()=>go(c)):go(c);d.querySelector('.go').focus({preventScroll:true});

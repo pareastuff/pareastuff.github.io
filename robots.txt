@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /tv/
+Sitemap: https://pareastuff.gr/sitemap.xml
