@@ -12,7 +12,7 @@ dNm=d=>d.length>6?'κάθε μέρα':d.length>2&&d.every((x,i)=>!i||x===d[i-1]+
 east=y=>{const a=y%4,b=y%7,c=y%19,d=(19*c+15)%30,e=(2*a+4*b-d+34)%7,f=d+e+114;return Date.UTC(y,Math.floor(f/31)-1,f%31+1+13)},holy=t=>{const w=dt(t).getTime(),E=east(yr(t))-6*864e5;return Math.abs(w-E)<3*864e5},
 /* ποια σεζόν είναι: w2027, s2028, b αλλαγή, h Μεγάλη Εβδομάδα */
 sRaw=t=>{const m=mo(t),y=yr(t);if(m>8)return'w'+y;if(m===8)return'b'+y;if(holy(t))return'h'+y;return dt(t).getTime()<east(y)-6*864e5?'w'+(y-1):'s'+y},
-vKy=(v,t=S.t)=>{const k=sRaw(t),y=+k.slice(1);if(v.k==='bar')return k[0]==='b'?'s'+y:k[0]==='h'?'w'+(y-1):k;return k[0]===v.se||v.se==='b'&&(k[0]==='w'||k[0]==='s')?k:''},
+vKy=(v,t=S.t)=>{const k=sRaw(t),y=+k.slice(1);if(v.k==='bar')return k[0]==='b'?'s'+y:k[0]==='h'?'w'+(y-1):k;return(k[0]==='w'||k[0]==='s')&&(v.se==='b'||k[0]===v.se)?k:''},
 VRG={},vRg=(v,k)=>{const q=(v.k==='bar'?'y':'')+k;if(VRG[q])return VRG[q];const y=+k.slice(1),z=v.k==='bar'?v:{k:'ken',se:'b'};let t=Math.round((Date.UTC(y,k[0]==='w'?10:6,10)-D0)/6048e5),a=t,b=t;while(vKy(z,a-1)===k)a--;while(vKy(z,b+1)===k)b++;return VRG[q]=[a,b]},
 vOpn=(v,t=S.t)=>!!vKy(v,t),VNX={},
 /* η επόμενη σεζόν του μαγαζιού και αν έχουν ανοίξει τα παζάρια */
@@ -73,6 +73,9 @@ function vIni(v){const k=vCurK(v),P=S.np[v.id]={k,L:[],nk:'',N:[]};if(vOpn(v)||v
 function nightIni(){if(!S.np){S.np={};S.ny={};delete S.vl}
  for(const r of S.rz)if(!r.d){const v=VEN[r.v];r.k=vCurK(v);r.old=1;r.d=vDays(v).sort((x,y)=>WDW[y]-WDW[x]).slice(0,Math.min(r.n,v.nn)).sort((x,y)=>x-y);if(v.k!=='ken')r.p=0}
  if(S.vv!==2){S.vv=2;S.np={};S.vno={};S.vck={}}
+ /* ως τη δόση 22 ο Σεπτέμβριος περνούσε για σεζόν (κλειδί b2028) στα μαγαζιά που δουλεύουν όλο τον χρόνο. Ό,τι κλείστηκε εκεί πάει στον χειμώνα που αρχίζει */
+ if(S.vsb!==1){S.vsb=1;for(const v of VEN){const P=S.np[v.id];if(!P||v.k==='bar')continue;if((P.k||'')[0]==='b'){P.k=vKy(v);P.nk='';P.N=[];if(!P.k)P.L=[]}if((P.nk||'')[0]==='b'){P.nk='';P.N=[]}}for(const r of S.rz)if((r.k||'')[0]==='b'&&!r.x&&r.t1>=S.t){r.k='w'+r.k.slice(1);const[t0,t1]=vRg(VEN[r.v],r.k);r.t0=Math.max(S.t+1,t0);r.t1=t1}for(const e of S.ev)if(e.q&&String(e.q)[0]==='b'&&e.k==='renv')e.q='w'+String(e.q).slice(1)}
+ if(S.stop&&S.stop.live==null)S.stop.live=1;if(S.stop&&S.stop.end==null)S.stop.end=1;if(S.stop&&S.stop.pl==null)S.stop.pl=1;
  for(const v of VEN)if(!S.np[v.id])vIni(v);
  if(S.vhd!==1){S.vhd=1;for(const v of VEN){if(v.k==='bar')continue;const P=S.np[v.id];for(const[K,k]of[['L',P.k],['N',P.nk]]){if(!k||!P[K])continue;const B=P[K].filter(e=>e.p>0&&!S.M[e.a]&&vHd(e.a)&&!vDu2(v,k,e.a)).sort((x,y)=>S.A[y.a].fg-S.A[x.a].fg);if(!B.length)continue;P[K]=P[K].filter(e=>!B.includes(e));
    if(v.k==='ken'&&!P[K].some(e=>!e.p)&&!rzV(v,k).some(r=>!r.p))P[K].push({...B[0],p:0});vFill(v,P[K],k,.8,vUse(k[0]))}}}}

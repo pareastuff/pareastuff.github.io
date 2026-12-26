@@ -109,6 +109,6 @@ function mtWk(){for(const h of[...S.mt.h]){let r=null;try{r=S.t-h.t>2?ADV[h.k].c
  /* ό,τι δεν συζητήθηκε, ξαναλέγεται αργότερα */
  for(const o of S.mt.L)if(!o.dn)S.mt.cd[o.key]=Math.max(S.mt.cd[o.key]??-99,S.t-5);S.mt.t=S.t;S.mt.L=mtMk()}
 function stfIni(){if(!S.mt)S.mt={t:S.t,L:[],cd:{},h:[]};if(!S.mrec)S.mrec={};if(!S.tmw)S.tmw={};if(!S.tmy)S.tmy={y:yr()}}
-function stfWk(){stfIni();tmWk();pnWk();mtWk()}
+function stfWk(){stfIni();tmWk();pnWk();if(typeof plWk24==='function')plWk24();mtWk()}
 /* όσα του πλάνου δεν έχουν γίνει ακόμα, για το ημερολόγιο */
 const pnO=id=>{const p=S.M[id].pn;if(!p)return[];const D=pnD(id);let sg=0;return pnS(p).filter(z=>!(z.k==='sg'?++sg<=D.sg:z.k==='al'?D.al:D.lv)&&z.t>=S.t)};

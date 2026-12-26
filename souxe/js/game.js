@@ -94,8 +94,12 @@ function syncNu(){for(let i=ALL.length-1;i>=0;i--)if(ALL[i].z||ALL[i].id[0]==='w
 /* ---------- το κουμπί ---------- */
 function week(){const y=yr();S.t++;S.evn=0;if(yr()!==y)yearEnd();others(S.t);outs();mySongs();wjWk();charts(S.t);proms();liveWk();mineWk();lifeWk();gloryWk();empWk();clipWk();bigWk();topWk();chrWk();catWk();soulWk();stfWk();rmCl();euWeek();fameAll();worldWk();moneyWk();
  for(const e of[...S.ev])if(S.t>e.dl||e.a&&!S.M[e.a]&&e.k!=='offer'||EV[e.k].ok&&!EV[e.k].ok(e)){const d=EV[e.k];if(!d.keep&&S.t>e.dl&&d.d!==-1&&!(d.ok&&!d.ok(e))){const T=d.t(e);choose(e.id,d.d<-1?d.o(e).length-1:d.d);line(e.a||0,`Πέρασε η προθεσμία: ${T}`,'down')}S.ev=S.ev.filter(x=>x.id!==e.id)}auto();S.cq=(S.cq||[]).concat(Math.round(S.cash)).slice(-26)}
-const urg=()=>S.ev.filter(e=>(S.stop.con&&e.k==='end'||S.stop.big&&EV[e.k].big&&e.k!=='end'||S.stop.small&&!EV[e.k].big)&&e.s===S.t);
-function advance(month){RP=newRP();S.lm={};const b4={};mine().forEach(i=>b4[i]=[S.M[i].wt||0,S.M[i].gn||0,S.A[i].fg]);const m0=mo(S.t+1);let n=0;do{week();n++;if(S.over)break;if(month&&urg().length){RP.st=1;break}}while(month&&mo(S.t+1)===m0&&n<6);RP.to=S.t;RP.n=n;RP.led={...S.lm};RP.ar=mine().map(i=>{const m=S.M[i],o=b4[i]||[0,0,S.A[i].fg];return[i,Math.round(m.st||0),(m.gn||0)-o[1],Math.round((m.wt||0)-o[0]),Math.round((S.A[i].fg-o[2])*10)/10]});
+const urg=()=>S.ev.filter(e=>(S.stop.con&&e.k==='end'||S.stop.big&&EV[e.k].big&&e.k!=='end'||S.stop.small&&!EV[e.k].big)&&e.s===S.t),
+/* πρόταση για μία βραδιά που χάνεται αυτή την εβδομάδα. Όχι σε κάθε καινούρια: έρχονται σχεδόν κάθε εβδομάδα και ο μήνας δεν θα προχωρούσε ποτέ */
+urL=()=>!!S.stop.live&&(S.go||[]).some(o=>o.x===S.t&&S.M[o.a]),
+/* εμφανίσεις που τελειώνουν: τέσσερις εβδομάδες πριν, και την τελευταία */
+urE=()=>!!S.stop.end&&typeof en23==='function'&&en23().some(x=>x.w===4||x.w===0);
+function advance(month){RP=newRP();S.lm={};const b4={};mine().forEach(i=>b4[i]=[S.M[i].wt||0,S.M[i].gn||0,S.A[i].fg]);const m0=mo(S.t+1);let n=0;do{week();n++;if(S.over)break;if(month&&(urg().length||urL()||urE()||typeof ur24==='function'&&ur24())){RP.st=1;break}}while(month&&mo(S.t+1)===m0&&n<6);RP.to=S.t;RP.n=n;RP.led={...S.lm};RP.ar=mine().map(i=>{const m=S.M[i],o=b4[i]||[0,0,S.A[i].fg];return[i,Math.round(m.st||0),(m.gn||0)-o[1],Math.round((m.wt||0)-o[0]),Math.round((S.A[i].fg-o[2])*10)/10]});
  const T=S.my.filter(s=>s.s==='out'&&S.t-s.t0<200).sort((a,b)=>b.G-a.G).slice(0,8).map(s=>s.id);RP.top=T;const r=RP;S.last=r;RP=null;save();return r}
 /* ---------- βοηθός: τι ξέχασες ---------- */
 /* υπενθύμιση που έκλεισε με Χ: μένει κλειστή όσο ισχύει το ίδιο πράγμα */
