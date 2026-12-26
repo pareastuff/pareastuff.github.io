@@ -32,7 +32,7 @@ async function screen(){body('tvp ptv nvy');emLoad();A.innerHTML=msg('📺','Μ�
   ls.s('tv-room',code);let ppl={},h=null;room.child('t').on('value',s=>{if(!s.val())room.child('t').set({u:TVNet.uid(),t:firebase.database.ServerValue.TIMESTAMP}).catch(()=>{})});let sal=null;/* ο αρχηγός έκλεισε το κινητό του: η τηλεόραση περιμένει 3 λεπτά και μετά γυρίζει μόνη της στην αρχή, με το μεγάλο QR. Αν ξαναμπεί, συνεχίζει από εκεί που ήταν */
   let hT=0;const out=()=>!!h&&h.on!==1,lost=()=>out()&&!(TVNet.ago(h)&&TVNet.ago(h)<18e4);
   const redraw=()=>{clearInterval(hT);const o=out(),l=lost();gone_(o&&!l?h:null,ppl,()=>room.remove());if(o&&!l)hT=setInterval(()=>{if(lost())redraw();else gone_(h,ppl)},1000);if(l){TVSH.off();return welcome(ppl,null,null)}frame&&h?stage():welcome(ppl,h,sal)};
-  room.child('p').on('value',s=>{ppl=s.val()||{};for(const k in ppl)if(!ppl[k]||!ppl[k].n)delete ppl[k];redraw()});room.child('h').on('value',s=>{h=s.val();if(h&&!h.u)h=null;if(!h)frame=null;redraw()});watchCv();
+  room.child('p').on('value',s=>{ppl=s.val()||{};for(const k in ppl)if(!ppl[k]||!ppl[k].n)delete ppl[k];redraw()});room.child('h').on('value',s=>{h=s.val();if(h&&h.on===1&&h.g==='kouzina')return void(location.href='../kouzina/?r=tv&tv='+code);if(h&&!h.u)h=null;if(!h)frame=null;redraw()});watchCv();
   TVNet.watch(room.child('s'),f=>{const w=!f||['menu','setup','saloni'].includes(f.g);sal=w?f:null;frame=w?null:f;redraw()});
   alive();setInterval(alive,60000);sound();lite();try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}
   addEventListener('resize',fit);setInterval(fit,1500)}
@@ -65,7 +65,7 @@ let seenP={};
 const QRU=()=>location.origin+location.pathname.replace(/index\.html$/,'')+'#'+code;
 /* το QR φαίνεται πάντα, σε όλες τις οθόνες της τηλεόρασης */
 function qrc(){let e=document.getElementById('qrc');if(!e){e=E('div');e.id='qrc';document.body.append(e)}if(e._c!==code){e._c=code;e.innerHTML='<i class="tqr">'+tvQR(QRU())+'</i><span>Σκάναρε<br>και μπες<b>'+TVNet.show(code)+'</b></span>'}}
-let salSt=null;const CHG={ntm:'zizel',agents:'twins',bb:'olga',bach:'romaios',sv:'babis',trt:'alfa',drag:'vasilo',kid:'voula'};
+let salSt=null;const CHG={ntm:'zizel',agents:'twins',bb:'olga',bach:'romaios',sv:'babis',trt:'alfa',drag:'vasilo',kid:'voula',kouzina:'thomas'};
 const salPush=()=>{const e=document.getElementById('salF');if(e&&salSt)try{e.contentWindow.SALONI.scene(salSt)}catch(x){}};addEventListener('message',e=>{if(e.data==='saloni')salPush()});
 function saloni(L,lead,sal){if(sal&&sal.g==='setup'&&TVSH.has(sal.fl)&&poster(L,lead,sal))return;TVSH.off();body('tvp ptv wlc nvy slo');A._s=0;A._w='';qrc();const g=sal&&sal.g,c=g==='saloni'?sal.c:g==='menu'?'paris':g==='setup'?CHG[sal.fl]||'paris':'';
   salSt={code,qr:'',sel:c||'',say:g==='saloni'&&sal.q!=null?sal.q:c?0:null,go:g==='saloni'?sal.go:'',txt:g==='setup'?lead+' ετοιμάζει το παιχνίδι':g==='menu'?lead+' διαλέγει από τη βιβλιοθήκη':lead+' διαλέγει παιχνίδι',L:L.map((x,i)=>({n:x.n,src:pSrc(x.w,i)}))};
@@ -114,7 +114,7 @@ async function enter(c,n){code=c;body('tvp phn nvy');A.innerHTML=mbg()+`<div cla
   const mine=P.child(u),hi=()=>{mine.update(myP?{n,on:1,w:myP}:{n,on:1});TVNet.bye(mine.child('on'))};TVNet.mark(c);setInterval(()=>TVNet.mark(c),30000);bye_=()=>{TVNet.mark('','');return Promise.race([mine.child('on').onDisconnect().cancel().then(()=>mine.remove()),new Promise(r=>setTimeout(r,1500))])};TVNet.ref('.info/connected').on('value',s=>s.val()&&hi());
   /* ο αρχηγός έλειψε για λίγο: όλοι μένουν στο παιχνίδι και περιμένουν. Μετά από 3 λεπτά μπορεί να το πάρει άλλος */
   let h=null,f=null,last={},ppl={},hw=0;const lost=()=>!h||h.on!==1&&!(TVNet.ago(h)&&TVNet.ago(h)<18e4);P.on('value',s=>{ppl=s.val()||{};if(lost())draw()});const draw=()=>{clearInterval(hw);const w=!!h&&h.on!==1&&!lost();away(w?(ppl[h.u]||{}).n||'Ο αρχηγός':'');if(w)hw=setInterval(()=>{if(lost())draw()},5000);if(lost())return lobby(h,n,ppl);LEAD=(ppl[h.u]||{}).n||'';pad(f,n)};
-  room.child('h').on('value',s=>{const h0=h;h=s.val();if(h&&h.u===u&&TVNet.here(h))return void(location.href=back_(n));if(h&&h.on&&(!h0||!h0.on||h0.t!==h.t))setTimeout(()=>{const x=memGet();if(x)room.child('a').push({u,k:'mem',x}).catch(()=>{})},600);draw()});room.child('t').on('value',s=>{if(!s.val()){TVNet.mark('','');away('');join('Η τηλεόραση έκλεισε το δωμάτιο.')}});
+  room.child('h').on('value',s=>{const h0=h;h=s.val();if(h&&h.g==='kouzina'&&(h.on===1||h.u===u&&TVNet.here(h))){const w=()=>{location.href='../kouzina/?r=p&tv='+code+'&n='+encodeURIComponent(n)};return void Promise.race([mine.child('on').onDisconnect().cancel(),new Promise(r=>setTimeout(r,800))]).then(w,w)}if(h&&h.u===u&&TVNet.here(h))return void(location.href=back_(n));if(h&&h.on&&(!h0||!h0.on||h0.t!==h.t))setTimeout(()=>{const x=memGet();if(x)room.child('a').push({u,k:'mem',x}).catch(()=>{})},600);draw()});room.child('t').on('value',s=>{if(!s.val()){TVNet.mark('','');away('');join('Η τηλεόραση έκλεισε το δωμάτιο.')}});
   TVNet.watch(room.child('c/'+u),x=>{f=x;if(x&&x.fm)memAdd(x.fm);frame=x;document.body.classList.remove('busy');draw()});watchCv();wire(u);
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}}
 /* ο αρχηγός που ξαναμπαίνει γυρίζει στο ίδιο παιχνίδι, εκεί που ήταν */
