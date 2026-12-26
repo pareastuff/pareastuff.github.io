@@ -4,6 +4,8 @@
    'playback': ακούγεται και στο αθόρυβο, αλλά σταματάει ό,τι άλλο παίζει. Μόνο αν το ανοίξει ο ίδιος («Ήχοι και στο αθόρυβο», κλειδί seira-loud) ή όσο παίζει ολόκληρο τραγούδι που ζήτησε (ask). */
 (function(){
 if(window.IXOS)return;
+/* 26/12: όποιος είχε μείνει με ανοιχτό το «Ήχοι και στο αθόρυβο» γυρίζει μία φορά στο κλειστό, για να μη σταματάει η μουσική του */
+try{if(!localStorage.getItem('seira-loud2')){localStorage.removeItem('seira-loud');localStorage.setItem('seira-loud2','1')}}catch(e){}
 var N=navigator,L=[],el=null,mic=null,ios=/iP(hone|ad|od)/.test(N.userAgent)||N.platform==='MacIntel'&&N.maxTouchPoints>1;
 function loud(v){try{if(v===undefined)return localStorage.getItem('seira-loud')==='1';localStorage.setItem('seira-loud',v?'1':'0')}catch(e){}mode();return!!v}
 /* ask(): ένα παιχνίδι μπορεί να πει 'ambient' όσο παίζει τραγούδι από την εφαρμογή του Spotify, ή 'playback' όσο παίζει δικό του τραγούδι */

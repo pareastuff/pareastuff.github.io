@@ -4207,7 +4207,7 @@ const SFXV=k=>(k==='tak'||k==='click'?.035:k==='tick'?.18:.28)*(window.TVH?1.9:1
 const songOn=()=>{try{return (S.phase==='ntt'&&S.ntt&&S.ntt.st==='play')||[...document.querySelectorAll('iframe')].some(f=>/spotify/.test(f.src)&&!f.closest('#ntt')&&f.getClientRects().length>0)}catch(e){return false}};
 if(window.IXOS)IXOS.ask=()=>songOn()?'playback':document.querySelector('.drspot')&&document.querySelector('.drspot').getClientRects().length?'ambient':null;
 function sndUnlock(){if(window.IXOS)IXOS.mode();
-  try{ACX=ACX||(window.IHOI&&IHOI.ctx())||new (window.AudioContext||window.webkitAudioContext)();if(ACX.state!=='running')ACX.resume();const b=ACX.createBuffer(1,1,22050),q=ACX.createBufferSource();q.buffer=b;q.connect(ACX.destination);q.start(0)}catch(e){}}
+  try{ACX=ACX||(window.IHOI&&IHOI.ctx())||new (window.AudioContext||window.webkitAudioContext)();if(window.IHOI&&IHOI.hush()&&!IHOI.on())IHOI.use(ACX);if(ACX.state!=='running')ACX.resume();const b=ACX.createBuffer(1,1,22050),q=ACX.createBufferSource();q.buffer=b;q.connect(ACX.destination);q.start(0)}catch(e){}}
 ['pointerdown','touchstart','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,sndUnlock,{capture:true,passive:true}));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ACX&&ACX.state!=='running'){try{ACX.resume()}catch(e){}}});
 /* ποιος ήχος της κοινής τράπεζας (/assets/ihoi.js) παίζει για κάθε όνομα. Ό,τι δεν είναι εδώ παίζει από την τράπεζα με το ίδιο όνομα, αλλιώς από το SFX. */

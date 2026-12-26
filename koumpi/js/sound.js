@@ -18,7 +18,7 @@ function build(ctx){
 function vol(hard){ if(!C)return; const p=o(),t=now(),on=p.snd!==false?1:0; [[sfx,on*(p.vs===undefined?.8:p.vs)*1.1],[mus,on*(p.vm===undefined?.6:p.vm)*.9]].forEach(([g,v])=>{ if(hard)g.gain.value=v; else {g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(v,t,.03);} }); }
 K.sndVol=()=>vol(false);
 /* Τα κινητά ανοίγουν τον ήχο μόνο μέσα σε πάτημα. Το ζητάμε σε κάθε πάτημα, ώσπου να ανοίξει. */
-function mode(){ let loud=false; try{loud=localStorage.getItem('seira-loud')==='1';}catch(e){} const mix=!loud; try{ if(navigator.audioSession){navigator.audioSession.type=mix?'ambient':'playback';return;} }catch(e){}
+function mode(){ let loud=false; try{if(!localStorage.getItem('seira-loud2')){localStorage.removeItem('seira-loud');localStorage.setItem('seira-loud2','1');}loud=localStorage.getItem('seira-loud')==='1';}catch(e){} const mix=!loud; try{ if(navigator.audioSession){navigator.audioSession.type=mix?'ambient':'playback';return;} }catch(e){}
   /* παλιότερα iPhone: ένας σιωπηλός ήχος κάνει τη σελίδα να ακούγεται και με κλειστό διακόπτη */
   try{ if(mix){ if(el){el.pause();el=null;} return; } if(!el&&/iP(hone|ad|od)/.test(navigator.userAgent)){ const n=800,b=new Uint8Array(44+n),w=(i,s)=>{for(let k=0;k<s.length;k++)b[i+k]=s.charCodeAt(k);},u=(i,v,l)=>{for(let k=0;k<l;k++)b[i+k]=v>>(8*k)&255;}; w(0,'RIFF');u(4,36+n,4);w(8,'WAVEfmt ');u(16,16,4);u(20,1,2);u(22,1,2);u(24,8000,4);u(28,8000,4);u(32,1,2);u(34,8,2);w(36,'data');u(40,n,4);b.fill(128,44); el=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'}))); el.loop=true; } if(el&&el.paused)el.play().catch(()=>{}); }catch(e){} }
 K.sndMode=mode;

@@ -7,7 +7,11 @@ if(window.IHOI)return;
 var AC=window.AudioContext||window.webkitAudioContext,C=null,G=null,NB={},CL={},vol=1;
 function graph(c){if(c.ihG)return c.ihG;var k=c.createDynamicsCompressor(),g=c.createGain();k.threshold.value=-14;k.ratio.value=5;k.attack.value=.003;k.release.value=.18;g.connect(k);k.connect(c.destination);return c.ihG=g}
 function use(c){C=c;G=graph(c)}
-function ctx(){if(!C){if(!AC)return null;use(new AC())}return C}
+/* ΚΑΝΟΝΑΣ: σε κινητό αυτό το αρχείο δεν ανοίγει ΠΟΤΕ ήχο μόνο του, γιατί σταμάτησε τη μουσική του Τζώρτζη (26/12). Ανοίγει μόνο αν ο παίκτης το ζητήσει από τον διακόπτη «Ήχοι» (κλειδί ihoi-on).
+   Τηλεόραση και υπολογιστής παίζουν κανονικά. Όποιο παιχνίδι είχε δικό του ήχο από πριν δίνει τον δικό του με use(). */
+function phone(){var n=navigator;if(/smart-?tv|web0s|webos|tizen(?!.*mobile)|netcast|hbbtv|googletv|android ?tv|bravia|aft[a-z]{1,3}\b|crkey|viera|vidaa|hisense|roku/i.test(n.userAgent))return false;return/iP(hone|ad|od)|Android|Mobile/.test(n.userAgent)||n.platform==='MacIntel'&&n.maxTouchPoints>1}
+function hush(){if(!phone())return false;try{return localStorage.getItem('ihoi-on')!=='1'}catch(e){return true}}
+function ctx(){if(!C){if(!AC||hush())return null;use(new AC())}return C}
 function env(p,t,a,v,d){p.setValueAtTime(.0001,t);p.exponentialRampToValueAtTime(Math.max(.0002,v),t+a);p.exponentialRampToValueAtTime(.0001,t+Math.max(a+.01,d))}
 /* τόνος: f συχνότητα, d διάρκεια, v ένταση, o {ty, f2 πού καταλήγει, a πόσο αργά μπαίνει, lp φίλτρο} */
 function T(t,f,d,v,o){o=o||{};var s=C.createOscillator(),g=C.createGain();s.type=o.ty||'sine';s.frequency.setValueAtTime(f,t);if(o.f2)s.frequency.exponentialRampToValueAtTime(o.f2,t+(o.fd||d));env(g.gain,t,o.a||.006,v,d);var e=s;if(o.lp){var q=C.createBiquadFilter();q.type='lowpass';q.frequency.setValueAtTime(o.lp,t);if(o.lp2)q.frequency.exponentialRampToValueAtTime(o.lp2,t+d);s.connect(q);e=q}e.connect(g);g.connect(o.to||G);s.start(t);s.stop(t+d+.05)}
@@ -124,7 +128,7 @@ function ask(told){if(B)return B;var had=0,was=null,st=document.createElement('s
  B=document.createElement('button');B.id='okSnd';B.type='button';B.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#1d1033" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.6L12.500 19V5L7.600 9.500z" fill="#1d1033"/><path d="M16 9a4.500 4.500 0 0 1 0 6M18.800 6.300a8.300 8.300 0 0 1 0 11.400"/></svg><span></span>';B.lastChild.textContent=TVU?'Πάτα OK για ήχο':'Κάνε ένα κλικ για ήχο';
  var see=function(){var r=!!C&&C.state==='running';B.hidden=r;if(r===was)return;was=r;if(r){if(!had){had=1;B.className='sm';IHOI.play('up',.8)}}else if(TVU)try{B.focus()}catch(e){}if(told)told(r?1:0)};
  (document.body||document.documentElement).appendChild(B);B.onclick=function(){setTimeout(see,120)};wake();see();setInterval(function(){see();if(!B.hidden&&TVU&&document.activeElement!==B&&!/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||''))try{B.focus({preventScroll:true})}catch(e){}},700);return B}
-window.IHOI={play:play,use:use,ctx:ctx,ask:ask,has:function(k){return!!S[k]},names:Object.keys(S),on:function(){return!!C&&C.state==='running'},vol:function(v){if(v!=null)vol=v;return vol}};
+window.IHOI={phone:phone,hush:hush,play:play,use:use,ctx:ctx,ask:ask,has:function(k){return!!S[k]},names:Object.keys(S),on:function(){return!!C&&C.state==='running'},vol:function(v){if(v!=null)vol=v;return vol}};
 function wake(){try{if(!C)ctx();if(C&&C.state!=='running')C.resume().catch(function(){})}catch(e){}}
 ['pointerdown','touchend','keydown','click'].forEach(function(e){document.addEventListener(e,wake,{capture:true,passive:true})});
 /* όποιο παιχνίδι ανοίξει κανείς στον browser της τηλεόρασης ζητάει το OK μόνο του */
