@@ -1,4 +1,4 @@
-/* Η Γειτονιά: ο χάρτης, οι δρόμοι με τα σπίτια, η γάτα, το ζάρι, το Περίπτερο και τα φίλτρα της κεντρικής.
+/* Στου Ζάρη: ο χάρτης, οι δρόμοι με τα σπίτια, η γάτα, το ζάρι, το Περίπτερο και τα φίλτρα της κεντρικής.
    Παιχνίδια, πρόοδος, αγαπημένα, τρόπαια και μενού έρχονται από data.json, plus.js και menu.js.
    Νέο παιχνίδι: βάλ’ το σε έναν δρόμο (STR) και δώσ’ του μία γραμμή και χρώμα (G). Αν ξεχαστεί, μπαίνει μόνο του στον πρώτο δρόμο που χωράει. */
 const GEIT=(()=>{
@@ -114,12 +114,12 @@ dg.onclick=e=>{const q=s=>e.target.closest(s);if(e.target===dg||q('[data-x]'))re
  if(b=q('[data-fv]')){const on=favToggle(b.dataset.fv);b.setAttribute('aria-pressed',on);return flash(on?'Μπήκε στα αγαπημένα.':'Βγήκε από τα αγαπημένα.')}
  if(b=q('[data-sn]'))return send(byId(b.dataset.sn));if(q('[data-kiosk]'))return kiosk();if(b=q('[data-b]'))return box(b.dataset.b);if(q('[data-op]')){const o=opens();o.giatinparea=(o.giatinparea||0)+1;return JS('seira-open',o)}
  if(b=q('[data-z]')){const g=byId(b.dataset.zg),[f,t]=g.shots[b.dataset.z];return win(`<h2>${t}</h2><img class="zm_" src="${f}" alt=""><button class="go" data-bk="${g.id}">Πίσω στο παιχνίδι</button>`)}
- if(b=q('[data-bk]'))return solo(b.dataset.bk);if(q('[data-tourh]')){dg.close();return guide()}if(q('[data-first]')){dg.close();return hello()}if(q('[data-how]')){dg.close();return howBox()}};
+ if(b=q('[data-bk]'))return solo(b.dataset.bk);if(q('[data-tourh]')){dg.close();return guide()}if(q('[data-first]')){dg.close();return hello()}if(q('[data-how]')){dg.close();return howBox()}if(q('[data-ist]')){dg.close();return ISTORIA.box()}};
 /* ---------- βοήθεια, αρχή και οδηγός ---------- */
-function help(){win('<h2>Πώς παίζεται</h2><ol><li>Θες να παίξεις μόνος; Χτύπα ένα σπίτι.</li><li>Είστε παρέα; Μπείτε στο Σαλόνι.</li><li>Δεν ξέρεις; Ρίξε το ζάρι και η γάτα σου διαλέγει σπίτι.</li></ol><button class="go" data-tourh>Δείξε μου τη γειτονιά βήμα βήμα</button><button class="lnk" data-how>Οδηγίες για κάθε παιχνίδι</button><button class="lnk" data-first>Δείξε μου πάλι την αρχή</button>')}
+function help(){win('<h2>Πώς παίζεται</h2><ol><li>Θες να παίξεις μόνος; Χτύπα ένα σπίτι.</li><li>Είστε παρέα; Μπείτε στο Σαλόνι.</li><li>Δεν ξέρεις; Ρίξε το ζάρι και ο Ζάρης διαλέγει σπίτι.</li></ol><button class="go" data-tourh>Δείξε μου τη γειτονιά βήμα βήμα</button><button class="lnk" data-how>Οδηγίες για κάθε παιχνίδι</button><button class="lnk" data-ist>Η ιστορία του Ζάρη</button><button class="lnk" data-first>Δείξε μου πάλι την αρχή</button>')}
 const TELOS=()=>scrollTo({top:$('#solo').offsetTop+200,behavior:'instant'});
 const GD={
- geit:[[0,'Καλώς ήρθες στη Γειτονιά!','Είμαι η γάτα σου. Εδώ κάθε σπίτι είναι και ένα παιχνίδι. Έλα να σου δείξω.'],
+ geit:[[0,'Καλώς ήρθες!','Είμαι ο Ζάρης. Εδώ κάθε σπίτι είναι και ένα παιχνίδι. Έλα να σου δείξω.'],
   ['#map','Ο χάρτης','Πάτα έναν δρόμο και σε πάω κατευθείαν εκεί. Κάθε δρόμος έχει το θέμα του.'],
   ['#salh','Το Σαλόνι','Είστε παρέα; Εδώ είναι τα παιχνίδια που παίζετε όλοι μαζί.'],
   ['[data-st="7"]','Το Περίπτερο','Κουίζ και μουσική στα γρήγορα, και για έναν.'],
@@ -141,7 +141,7 @@ function mem(){const l=J('seira-last'),g=l&&l.id!=='giatinparea'&&byId(l.id),p=g
 $('#mf').onclick=()=>{const o=$('#flt').hidden;$('#flt').hidden=!o;$('#mf').setAttribute('aria-expanded',o);$('#mf').textContent=o?'Λιγότερα φίλτρα':'Κι άλλα φίλτρα'};$('#fb').onclick=()=>{const o=$('#fbox').hidden;$('#fbox').hidden=!o;$('#fb').setAttribute('aria-expanded',o)};
 /* όποιο παιχνίδι δεν έχει μπει σε δρόμο μπαίνει μόνο του */
 function place(){const on=new Set(STR.flatMap(s=>s.g));live().forEach(g=>{if(on.has(g.id))return;const s=[...STR.slice(0,7)].sort((a,b)=>a.g.length-b.g.length)[0];s.g.push(g.id)})}
-let up=0;return{filters,street,mapa,mem,solo,kiosk,box,guide,hello,start(){if(!up){up=1;$('#defs').innerHTML=A.DEFS;place();document.fonts.load('700 150px Comf','Γειτονιά').catch(()=>{}).then(()=>{const l=TITLOS();$$('.logo').forEach(e=>e.innerHTML=l)})}mapa();filters();mem()}}})();
+let up=0;return{filters,street,mapa,mem,solo,kiosk,box,guide,hello,start(){if(!up){up=1;$('#defs').innerHTML=A.DEFS;place();document.fonts.load('700 150px Comf','Στου Ζάρη').catch(()=>{}).then(()=>{const l=TITLOS();$$('.logo').forEach(e=>e.innerHTML=l)})}mapa();filters();mem()}}})();
 /* τα ονόματα που περιμένουν τα plus.js, menu.js, cloud.js και friends.js */
 function useF(){GEIT.filters()}function draw(){GEIT.mapa();GEIT.street()}function drawCont(){GEIT.mem()}
 function drawSeason(){document.body.dataset.s=season();$('sky').innerHTML=fall(season())}

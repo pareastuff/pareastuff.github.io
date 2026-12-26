@@ -3,7 +3,7 @@
   var SO = r.SO, G = SO.G, X = SO.Store, U = SO.UI, A = U.A, V = U.V, esc = U.esc, btn = U.btn, $ = function (q) { return document.querySelector(q); }, front = 1;
   var B3 = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
   var ic = G.i; G.i = function (k) { return k === 'bars' ? B3.replace('<svg ', '<svg class="ic" width="24" height="24" ') : ic.apply(G, arguments); };
-  var BAR = '<a class="allg" href="../" aria-label="Άλλα παιχνίδια: Η Γειτονιά"><img src="all-games.png" alt=""></a><button class="gear" data-a="sets" aria-label="Ρυθμίσεις">' + B3 + '</button><h1 class="logoi"><img src="title.png" alt="Sold Out" width="640" height="215"></h1>';
+  var BAR = '<a class="allg" href="../" aria-label="Άλλα παιχνίδια: Στου Ζάρη"><img src="all-games.png" alt=""></a><button class="gear" data-a="sets" aria-label="Ρυθμίσεις">' + B3 + '</button><h1 class="logoi"><img src="title.png" alt="Sold Out" width="640" height="215"></h1>';
   /* αρχική: τι είναι το παιχνίδι. Μετά ανοίγει το μενού */
   V.title = function () {
     var l = X.data.last, s = l != null && X.data.slots[l], used = X.data.slots.some(Boolean), no = X.ok ? '' : '<p class="nosv">Αυτός ο browser δεν κρατάει αποθηκεύσεις. Μπορείς να παίξεις, αλλά βγάλε αντίγραφο πριν κλείσεις.</p>';

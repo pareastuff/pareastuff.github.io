@@ -1,4 +1,4 @@
-/* Η Γειτονιά: πρόοδος, «Συνέχισε», φίλτρα, βοηθός, πιόνι, τρόπαια, πρόκληση της μέρας, εποχές.
+/* Στου Ζάρη: πρόοδος, «Συνέχισε», φίλτρα, βοηθός, πιόνι, τρόπαια, πρόκληση της μέρας, εποχές.
    Διαβάζει μόνο ό,τι έχουν σώσει τα παιχνίδια σε αυτή τη συσκευή και δεν γράφει ποτέ πάνω τους. */
 const J=(k,d=null)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},JS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const safe=(f,d)=>{try{const v=f();return v==null?d:v}catch(e){return d}},H=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');

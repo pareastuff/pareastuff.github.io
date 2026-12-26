@@ -3062,7 +3062,7 @@ function fly5(id){const a=$('.tw strong')||$('.g12 strong'),r=$('#b-'+id);if(!a|
    Μπαίνει μέσα στο παιχνίδι από το prosarmogi.py, λίγο πριν ξεκινήσει. ---- */
 let front=1;
 const B3='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
-const SBAR='<a class="allg" href="../" aria-label="Άλλα παιχνίδια: Η Γειτονιά"><img src="all-games.png" alt=""></a><button class="gear" data-a="ssets" aria-label="Ρυθμίσεις">'+B3+'</button><h1 class="logoi"><img src="title.png" alt="From Demo to Douze, a Eurovision game" width="640" height="295"></h1>';
+const SBAR='<a class="allg" href="../" aria-label="Άλλα παιχνίδια: Στου Ζάρη"><img src="all-games.png" alt=""></a><button class="gear" data-a="ssets" aria-label="Ρυθμίσεις">'+B3+'</button><h1 class="logoi"><img src="title.png" alt="From Demo to Douze, a Eurovision game" width="640" height="295"></h1>';
 const lastS=()=>DB.last!=null&&DB.slots[DB.last]?DB.last:DB.slots.findIndex(Boolean);
 const homeV=V.home;
 V.home=function(){
