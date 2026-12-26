@@ -50,7 +50,7 @@ function bcEnd(){const b=S.bc;if(!b)return;const L=b.ids.map(sgo).filter(s=>s&&s
 /* αν κάτι που άφησες γίνει επιτυχία, θα το μάθεις */
 function lostWk(){for(const o of S.lo||[]){if(o[4])continue;const i=S.ch.g.findIndex(r=>r[0]==='x'+o[2]);if(i>=0&&i<15){o[4]=1;line(o[1],`Το «${o[0]}», που άφησες στο bootcamp, είναι στο ${i+1} με ${tN(AR[o[1]])}`,'down')}}}
 /* ---------- ντέμο: ξαναγράψιμο, πώληση, δοκιμή ---------- */
-const rwK=s=>Object.keys(s.q).filter(k=>k!=='p').reduce((b,k)=>s.q[k]<s.q[b]?k:b,'h'),rwC=(s,k)=>rn2((KR[k]?kFee(KR[k])*.45:0)+80),slP=s=>rn2(260*10**((ovr(s.q)-40)/36));
+const rwK=s=>typeof U!=='undefined'&&U.rwq&&U.rwq[0]===s.id&&s.q[U.rwq[1]]!=null?U.rwq[1]:Object.keys(s.q).filter(k=>k!=='p').reduce((b,k)=>s.q[k]<s.q[b]?k:b,'h'),rwC=(s,k)=>rn2((KR[k]?kFee(KR[k])*.45:0)+80),slP=s=>rn2(260*10**((ovr(s.q)-40)/36));
 /* ---------- μέντορες και μαθήματα ---------- */
 const mnOk=(x,y)=>x!==y&&(S.A[x].fg>S.A[y].fg+12||age(AR[x])>age(AR[y])+10)&&!S.mn.some(m=>m.m===x||m.s===y);
 function devWk(){for(const n of S.mn){if(!S.M[n.m]||!S.M[n.s]){n.x=1;continue}S.M[n.m].en=cl(S.M[n.m].en-.5);if(S.t>=n.t1){n.x=1;const a=AR[n.m],b=AR[n.s],K=Object.keys(STN).filter(k=>a.st[k]>b.st[k]+4).sort((x,y)=>(a.st[y]-b.st[y])-(a.st[x]-b.st[x])).slice(0,2),v=frV(n.m,n.s),G=K.map(k=>[k,grow(n.s,k,3+cl(v/30,-1,2)+R.g(0,.6))]).filter(x=>x[1]);frAdd(n.m,n.s,12);S.M[n.s].rel=cl(S.M[n.s].rel+5);S.M[n.m].rel=cl(S.M[n.m].rel+2);line(n.s,G.length?`${b.n}, μετά από έξι μήνες με μέντορα: ${G.map(x=>`${STN[x[0]].toLowerCase()} +${x[1]}`).join(', ')}`:`Τελείωσε η καθοδήγηση ${tou(b)} ${gen(b)}`,'up','art',n.s)}}S.mn=S.mn.filter(n=>!n.x);

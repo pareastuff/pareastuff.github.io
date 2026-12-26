@@ -52,7 +52,7 @@ const thTit=(th,g)=>{const L=th.flatMap(k=>THT[k]||[]).filter(t=>!S.my.some(s=>s
 /* ---------- δουλειές ---------- */
 const WSP=[['Γρήγορα','Τους τρέχεις. Λίγο χειρότερα και πιο ακριβά.',-3,1.3],['Κανονικά','Με τον ρυθμό τους.',0,1],['Με την ησυχία τους','Αργεί, βγαίνει πιο δουλεμένο.',3,1.12]],WCW=[1,2,4],
 wjo=id=>S.wj.find(j=>j.id===+id),wjA=a=>S.wj.find(j=>j.a===a&&j.k!=='com'),wjL=j=>Math.max(1,Math.ceil((j.w-j.d)/(j.ru?1.6:1))),
-wjN=j=>j.k==='com'?`Παραγγελία, ${GEN[j.g[0]].toLowerCase()}`:j.k==='wrt'?'Γράφουν τραγούδια':`${j.ds==='ep'?'EP':'Άλμπουμ'}${rlo(j.r)&&rlo(j.r).n?` «${rlo(j.r).n}»`:''}`,
+wjN=j=>j.br?`Για: ${j.br.n}`:j.k==='com'?`Παραγγελία, ${GEN[j.g[0]].toLowerCase()}`:j.k==='wrt'?'Γράφουν τραγούδια':`${j.ds==='ep'?'EP':'Άλμπουμ'}${rlo(j.r)&&rlo(j.r).n?` «${rlo(j.r).n}»`:''}`,
 wrR=(a,c)=>{const q=c&&KR[c]?KR[c].q*.6+AR[a].st.wr*.4:AR[a].st.wr;return cl(.42+(q-50)*.007,.3,.8)},albW=(n,sp)=>Math.max(3,Math.round((n*.75+1.5)*[.6,1,1.4][sp]));
 function wrtIni(){if(!S.wj)S.wj=[];if(S.evl==null)S.evl=1}
 function crewFor(gs,a,lv,own){const cap_=[420,1700,8e3][lv],P=CREAT.filter(k=>k.r.includes('c')&&kOk(k,a)&&k.ge.some(g=>gs.includes(g))).sort((x,y)=>y.q-x.q),L=P.filter(k=>kFee(k)<=cap_),C=(L.length?L:[...P].sort((x,y)=>kFee(x)-kFee(y))).slice(0,own?2:4).map(k=>k.id);
@@ -67,7 +67,7 @@ const wjQ=(s,j)=>{const v=WSP[j.sp][2]-(j.ru?3:0)+(j.a&&S.M[j.a]&&S.M[j.a].en<26
 function wjDone(j,s){j.ids.push(s.id);if(j.a)s.fr=j.a}
 function wjWk(){wrtIni();for(const j of[...S.wj]){if(j.a&&!S.M[j.a]&&(j.k!=='com')){S.wj=S.wj.filter(x=>x!==j);continue}
   const m=j.a?S.M[j.a]:null,sp=(j.ru?1.6:1)*(j.k!=='com'&&m&&(m.nt||0)>=3?.5:1),a=j.a?AR[j.a]:null;
-  if(j.k==='com'){j.d+=sp;if(j.d+.01>=j.w){const s=demo({c:j.c,l:j.l,p:j.p,g:j.g[0],ths:j.th,a:j.a||0});s.co=j.co;wjQ(s,j);wjDone(j,s);if(!m)s.fr=0;S.wj=S.wj.filter(x=>x!==j);line(m?j.a:0,`Έτοιμο το ντέμο που παράγγειλες: «${s.t}»`,'up','song',s.id)}continue}
+  if(j.k==='com'){j.d+=sp;if(j.d+.01>=j.w){const s=demo({c:j.c,l:j.l,p:j.p,g:j.g[0],ths:j.th,a:j.a||0});s.co=j.co;wjQ(s,j);wjDone(j,s);if(!m)s.fr=0;S.wj=S.wj.filter(x=>x!==j);if(j.br){if(m){brDone(j,s)}continue}line(m?j.a:0,`Έτοιμο το ντέμο που παράγγειλες: «${s.t}»`,'up','song',s.id)}continue}
   if(j.k==='wrt'){j.d+=1;m.en=cl(m.en-3-(j.ru?3:0));m.rel=cl(m.rel+(j.ru?-1.1:a.w?.5:.1));j.pr+=wrR(j.a,j.c)*sp*(m.en<28?.6:1);const last=j.d>=j.w;while(j.pr>=1||last&&j.pr>.55){j.pr-=1;const f=j.c&&KR[j.c]?rn2(kFee(KR[j.c])*.8):0;if(f&&S.cash<f){line(j.a,'Το γράψιμο σταμάτησε, το ταμείο δεν φτάνει για τον συνεργάτη','bad');j.d=j.w;break}
     const me=a.w>0,s=demo({c:j.c&&(!me||R.c(.5))?j.c:me?j.a:j.c,l:me?j.a:j.c,p:a.w===3?j.a:j.c||j.a,g:R.p(j.g),ths:j.th.length?[R.p(j.th),...(j.th.length>1&&R.c(.5)?[R.p(j.th)]:[])]:[],a:j.a});if(f){pay('dem',-f,j.a);S.kw[j.c]=(S.kw[j.c]||0)+.5}s.co=f;wjQ(s,j);wjDone(j,s)}
    if(j.d>=j.w){S.wj=S.wj.filter(x=>x!==j);const n=j.ids.length;line(j.a,n?`Τελείωσε το γράψιμο: ${n===1?'ένα νέο ντέμο':n+' νέα ντέμο'}`:'Τελείωσε το γράψιμο χωρίς κάτι που να στέκεται',n?'up':'down',n?'song':'',n?j.ids[0]:0)}continue}
@@ -85,3 +85,14 @@ function relStop(r){if(r.s!=='set')return 0;const b=rn2(PROM[r.pro||0][1]*.4);pa
 function recStop(s){if(s.s!=='rec')return;s.s='demo';s.fr=s.a;s.a=0;s.ft=0;s.rd=0}
 /* λιγότερες μικρές αποφάσεις: πόσες το πολύ την εβδομάδα, οι σοβαρές έρχονται πάντα */
 const EVQ=[1,2,99],EVS=new Set('add2 seat radio plist ext brand ft offer rmx judg press cred other jeal duo album own demo'.split(' '));
+/* ---------- τραγούδι κατά παραγγελία για ζήτηση: j.br={t:'bg'|'jb',id,au στείλ' το μόνο του}. Γράφεται, ηχογραφείται και στέλνεται ---------- */
+const BRW=[[1,'Σε 1 εβδομάδα','Βιαστικό. Θα φανεί λίγο.'],[2,'Σε 2 εβδομάδες','Κανονικός ρυθμός.'],[4,'Σε 4 εβδομάδες','Πιο δουλεμένο.']],BRC=[['Μαζεμένα',0],['Κανονικά',1],['Τα καλύτερα',2]],
+brO=(t,id)=>{if(t==='bg'){const e=bgO(id);return e&&{t,id:+id,n:bgN(e),g:e.g,th:e.th,x:e.t1,op:e.st===0&&!e.me,c:BEV[e.k].c,o:e}}const j=(S.jb||[]).find(j=>j.id===+id);return j&&j.k!==4?{t:'jb',id:+id,n:jbT(j),g:j.g,th:[j.th],x:j.x,op:!j.s,o:j}:null},
+brJ=(t,id)=>(S.wj||[]).find(j=>j.br&&j.br.t===t&&j.br.id===+id),
+/* πόσο κοντά είναι ο καλλιτέχνης στα είδη που ζητάνε */
+brG=(o,a)=>AR[a].g.find(g=>o.g.includes(g))||'',brF=(o,s)=>o.t==='bg'?bgFit(o.o,s.g,vSng(s)):(s.g===o.g[0]?14:o.g.includes(s.g)?9:-6)+(thHas(s,o.th[0])?10:0),
+brP=(d)=>{const c=crewFor([d.g],d.a,d.lv),p={c:c.cr[0],l:(c.cr.find(k=>KR[k]&&KR[k].r.includes('l'))||c.cr[0]),p:c.p,st:c.st};const f=[p.c,p.l].filter((x,i,q)=>q.indexOf(x)===i).reduce((s,k)=>s+(KR[k]?kFee(KR[k]):0),0),r=recCost({st:p.st,p:p.p,sp:d.w});return{...p,co:rn2(f*[1.3,1,1.1][d.w]),re:Math.round(r.sum),sum:rn2(f*[1.3,1,1.1][d.w])+Math.round(r.sum)}},
+brGo=d=>{const o=brO(d.t,d.id),p=brP(d);if(!o||!o.op||S.cash<p.sum)return null;pay('dem',-p.co,d.a);pay('rec',-p.re,d.a);for(const k of[p.c,p.l,p.p])if(KR[k])S.kw[k]=(S.kw[k]||0)+1;S.M[d.a].en=cl(S.M[d.a].en-[4,6,8][d.w]);return wjNew({k:'com',a:d.a,c:p.c,l:p.l,p:p.p,g:[d.g],th:d.th,w:BRW[d.w][0],sp:d.w,co:p.co,st:p.st,br:{t:d.t,id:d.id,au:d.au?1:0,n:o.n}})};
+/* τελείωσε: έτοιμο τραγούδι, και αν το ζήτησες στέλνεται αμέσως */
+function brDone(j,s){s.a=j.a;s.st=j.st;s.sp=j.sp;s.by[2]=j.p;finish(s);s.fo=j.br.n;const o=brO(j.br.t,j.br.id),go=j.br.t==='bg'?'bgv':'syn';if(!o||!o.op){line(j.a,`Έτοιμο το «${s.t}». Για «${j.br.n.replace(/[«»]/g,'')}» δεν δέχονται πια, αλλά το τραγούδι είναι δικό σου`,'ok','song',s.id);return}
+ if(!j.br.au){line(j.a,`Έτοιμο το «${s.t}». Στείλ’ το πριν κλείσουν: ${o.n}`,'up',go,o.id);return}if(o.t==='bg'){const p=S.cash>=BPI[1][1]*3?1:0;if(p)pay('pro',-BPI[p][1],s.a);o.o.me={s:s.id,p,f:1};note(s.a,`Πρόταση για: ${o.n}`)}else o.o.s=s.id;line(j.a,`Έτοιμο το «${s.t}», και στάλθηκε: ${o.n}`,'win',go,o.id)}
