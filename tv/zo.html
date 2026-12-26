@@ -1,0 +1,4 @@
+<!DOCTYPE html><html lang="el"><meta charset="utf-8"><meta name="robots" content="noindex"><title>.</title><script src="net.js"></script><script>
+/* κρυφή σελίδα της αρχικής: είναι ακόμα ανοιχτή η τηλεόραση με αυτόν τον κωδικό; Λέει «ζω» κάθε λεπτό (alive στο tv.js) */
+(async()=>{const c=location.hash.slice(1);let ok=false;try{if(/^\d{5}$/.test(c)){await TVNet.start();const t=(await TVNet.ref('r/'+c+'/t').once('value')).val();await new Promise(r=>setTimeout(r,400));ok=!!t&&TVNet.now()-t.t<15e4;if(!t)TVNet.mark('','')}}catch(e){return}parent.postMessage({tvzo:c,ok},location.origin)})();
+</script></html>
