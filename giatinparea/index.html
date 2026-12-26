@@ -1159,7 +1159,7 @@ body.tvT .tvbuzz button{color:#fff;background:#8b5e34}
 .tvtsc div{flex:1 0 auto;min-width:86px;background:#fff8ea;border:2px solid #d9c3a0;border-radius:12px;padding:6px 8px;text-align:center;position:relative}
 .tvtsc div{color:#3b2a17}
 .tvtsc div.on{border-color:#ffd9a0;background:#8b5e34;color:#fff;box-shadow:0 0 12px #d9a066}
-.tvtsc b{display:block;font-size:13px}.tvtsc span{font-weight:900}.tvtsc i{position:absolute;top:-6px;right:-4px;font-style:normal}
+.tvhp{letter-spacing:2px;font-size:20px;white-space:nowrap}.tvwsc div.tvhp,.tvtsc div.tvhp{justify-content:center;flex:0 0 auto}.tvtsc b{display:block;font-size:13px}.tvtsc span{font-weight:900}.tvtsc i{position:absolute;top:-6px;right:-4px;font-style:normal}
 .tvpol{width:150px;background:#fff;padding:8px 8px 10px;box-shadow:0 6px 14px #5a3a1a44;border-radius:3px;text-align:center;color:#3b2a17;font-family:Georgia,'Times New Roman',serif;display:inline-block;vertical-align:top}
 .tvpol .tvpimg{height:58px;background:linear-gradient(135deg,#c89b6d,#8b5e34);display:flex;align-items:center;justify-content:center;font-size:30px;filter:sepia(.4)}
 .tvpol p{font-size:13px;line-height:1.3;margin:8px 0 6px;min-height:3.9em}
@@ -2476,7 +2476,7 @@ const HOWTO={
  deal:['💰 Πώς παίζονται Τα 24 Κουτιά',[['📦','Διαλέγεις ένα από τα 24 κουτιά: αυτό είναι δικό σου μέχρι το τέλος.'],['🔓','Ανοίγεις τα άλλα κουτιά ένα-ένα. Αν καούν τα μεγάλα ποσά, πέφτουν και οι προσφορές.'],['📞','Ο τραπεζίτης τηλεφωνεί με προσφορές. Πατάς «Δέχομαι» και παίρνεις τα λεφτά ή «Συνεχίζω» και ανοίγεις κι άλλα κουτιά. Οι φίλοι πατάνε το πρόσωπό τους για να πουν γνώμη.'],['🎁','Τα κουτιά-δώρα δίνουν πλεονεκτήματα, αν περάσεις μια ερώτηση ή μια αστεία δοκιμασία.']]],
  ntm:['📸 Πώς παίζεται η Πασαρέλα στο Σαλόνι',[['📸','Όλοι είστε μοντέλα και κριτές. Σε κάθε επεισόδιο κληρώνεται ένα κόνσεπτ και ο καθένας παίρνει τη δική του παραλλαγή.'],['🔢','Μετά από κάθε εμφάνιση οι κριτές βάζουν από 1 έως 10. Κανείς δεν βαθμολογεί τον εαυτό του.'],['🖼️','Δύο τελετές φωτογραφιών: μία στη μέση και μία πριν τον τελικό, όπου μένουν οι 3 καλύτεροι. Όσοι φεύγουν μένουν κριτές.'],['👑','Στον τελικό ψηφίζουν όλοι. Ο νικητής κερδίζει την Πασαρέλα στο Σαλόνι!']]],
  wl:['🔗 Πώς παίζεται ο Αδύναμος κρίκος',[['🔗','Απαντάτε με τη σειρά. Κάθε σωστή ανεβάζει την αλυσίδα ένα σκαλί, ένα λάθος τη μηδενίζει.'],['🏦','Λες «Τράπεζα!» πριν ακούσεις την ερώτησή σου, για να σώσεις τους πόντους της αλυσίδας.'],['🗳️','Στο τέλος κάθε γύρου ψηφίζετε κρυφά ποιος είναι ο πιο αδύναμος κρίκος και φεύγει.'],['🏁','Οι δύο τελευταίοι παίζουν τελικό. Ο νικητής τα παίρνει όλα.']]]};
-function showHow(g,go){const H=g==='drag'?["👑 Πώς παίζονται Οι Βασίλισσες της Παρέας",DRRULES]:g==='ntm'?['📸 Πώς παίζεται η Πασαρέλα στο Σαλόνι',NTRULES]:HOWTO[g];if(!H||window.__NOHOW||(S.htSkip||{})[g]){go();return}
+function showHow(g,go){if(S.phase==='setup'&&S.n===1&&HOWTO[g+'1'])g+='1';const H=g==='drag'?["👑 Πώς παίζονται Οι Βασίλισσες της Παρέας",DRRULES]:g==='ntm'?['📸 Πώς παίζεται η Πασαρέλα στο Σαλόνι',NTRULES]:HOWTO[g];if(!H||window.__NOHOW||(S.htSkip||{})[g]){go();return}
   open2(`<h2>${H[0]}</h2><div class="how">${H[1].map(([i,t])=>`<div><i>${i}</i><span>${g==='ntm'||g==='drag'||g==='agents'?t:esc(t)}</span></div>`).join('')}</div>
    <label class="howskip"><input type="checkbox" id="htNo"> Να μην ξαναεμφανιστεί</label>
    <div class="row"><button class="go" id="htGo" style="flex:1">Ξεκινάμε!</button></div>`);
@@ -5634,7 +5634,22 @@ Object.assign(HOWTO,{
     ['✅','Αν το βάλεις σωστά, το κρατάς. Αν κάνεις λάθος, οι άλλοι μπορούν να πατήσουν «Κλέβω!».'],
     ['🎴','Που και που βγαίνουν ειδικές κάρτες: Ανταλλαγή, Πάγωμα, Ακριβής χρονιά και Βόμβα.'],
     ['🔥','Συνεχόμενα: τραβάς κάρτες μία μετά την άλλη όσο τις βάζεις σωστά. Σταματάς για να τις κρατήσεις. Με ένα λάθος χάνεις όσες έβαλες σε αυτή τη σειρά.'],
-    ['🏁','Νικάει όποιος φτάσει πρώτος τον στόχο σε κάρτες.']]]});
+    ['🏁','Νικάει όποιος φτάσει πρώτος τον στόχο σε κάρτες.']]],
+  tvw1:['🎡 Ο Τροχός των Λέξεων για έναν',[
+    ['🎡','Γυρνάς τον τροχό. Όπου σταματήσει, τόσοι πόντοι για κάθε γράμμα που θα βρεις.'],
+    ['🔤','Λες ένα σύμφωνο. Αν δεν υπάρχει στη φράση, χάνεις μία προσπάθεια.'],
+    ['🅰️','Τα φωνήεντα τα αγοράζεις με 100 πόντους.'],
+    ['💀','Η Χρεοκοπία σού παίρνει τους πόντους του γύρου και μία προσπάθεια. Το ⏭️ μόνο μία προσπάθεια.'],
+    ['🎤','Το μικρόφωνο σου χαρίζει μία προσπάθεια.'],
+    ['💡','Όποτε θες, πες τη λύση. Αν τελειώσουν οι προσπάθειες, η φράση χάνεται.'],
+    ['👑','Μετά από 4 γύρους παίζεις τον τελικό και κυνηγάς το ρεκόρ σου.']]],
+  tvt1:['📅 Η Γραμμή του Χρόνου για έναν',[
+    ['📅','Ξεκινάς με ένα γεγονός στη γραμμή σου.'],
+    ['🃏','Βγαίνει ένα γεγονός χωρίς χρονιά και διαλέγεις πού μπαίνει.'],
+    ['✅','Αν το βάλεις σωστά, το κρατάς. Αν κάνεις λάθος, βλέπεις τη χρονιά και χάνεις μία ζωή.'],
+    ['❤️','Έχεις τρεις ζωές. Που και που βγαίνει κάρτα που σου δίνει μία πίσω.'],
+    ['🎯','Στην Ακριβή χρονιά, αν πεις και τη χρονιά, κερδίζεις κάρτα μπόνους.'],
+    ['🏁','Παίζεις για έναν στόχο σε κάρτες, ή όσο αντέξεις για το ρεκόρ σου.']]]});
 
 /* ---------- κοινά ---------- */
 let TVTM=null,TVRAF=null,TVSPIN=false;const TVTO=[];
@@ -5646,6 +5661,9 @@ const tvName=i=>esc(S.p[i]?S.p[i].n:'');
 const tvG=(t,i)=>gfx(t,S.p[i]?S.p[i].n:'').replace(/\{n\}/g,tvName(i));
 const tvSeen=k=>lsGet('tvgames-seen-'+k,[]);
 function tvMark(k,id,max){const a=tvSeen(k).filter(x=>x!==id);a.push(id);while(a.length>max)a.shift();lsSet('tvgames-seen-'+k,a)}
+/* παίζει ένας: ζωές και ρεκόρ στη θέση των αντιπάλων */
+const tv1=()=>!!(S.p&&S.p.length===1),tvHp=(n,m)=>'❤️'.repeat(Math.max(0,n))+'🤍'.repeat(Math.max(0,m-n));
+function tvRec(k,v,f){const R=lsGet('tvgames-enas',{})||{},old=R[k]||0;if(v>old){R[k]=v;lsSet('tvgames-enas',R)}return v>old?`<p class="tvhost good tvcen">${old?`Νέο ρεκόρ! Το παλιό ήταν ${f(old)}.`:'Το πρώτο σου ρεκόρ!'}</p>`:`<p class="tvsub tvcen">Το ρεκόρ σου: <b>${f(old)}</b></p>`}
 function tvEnd(key,title,rows,extra){const T=S[key];T.st='end';
   const ranked=[...S.p].sort((a,b)=>b.s-a.s),rr=rows||ranked.map(p=>({n:p.n,v:tvFmt(p.s)+' π.'}));
   return `<div class="tvcard"><h2 class="tvh">${title}</h2>${podiumHTML(rr)}${extra||''}${endExtras(rr)}
@@ -5659,8 +5677,8 @@ function tvCommonAct(a){if(a==='menu'){tvStop();S.resume=null;S.phase='menu';sho
   const mk=(id,cls,ic,t,s,tag,flow)=>{if($(id))return;const b=document.createElement('button');b.className='mbtn mcard '+cls;b.id=id;b.innerHTML=`<i class="mic">${ic}</i><b>${t}</b><small>${s}</small><em class="mtag">${tag}</em>`;
     ref.parentNode.insertBefore(b,ref);b.onclick=()=>{S.flow=flow;S.mode='players';S.phase='setup';show()}};
   mk('mTVL','tvlb','🔝','Η Μεγάλη Σκάλα','15 σκαλιά, 5 βοήθειες και ασφαλή σκαλιά. Σταματάς ή ρισκάρεις;','1–10 · ένας-ένας','tvl');
-  mk('mTVW','tvwb','🎡','Ο Τροχός των Λέξεων','Γυρνάς τον τροχό, λες γράμματα και λύνεις τη φράση πριν από τους άλλους.','2–4 παίκτες','tvw');
-  mk('mTVT','tvtb','📅','Η Γραμμή του Χρόνου','Βάλε κάθε γεγονός στη σωστή θέση της δικής σου γραμμής.','2–8 παίκτες','tvt');
+  mk('mTVW','tvwb','🎡','Ο Τροχός των Λέξεων','Γυρνάς τον τροχό, λες γράμματα και λύνεις τη φράση πριν από τους άλλους.','1–4 παίκτες','tvw');
+  mk('mTVT','tvtb','📅','Η Γραμμή του Χρόνου','Βάλε κάθε γεγονός στη σωστή θέση της δικής σου γραμμής.','1–8 παίκτες','tvt');
   let after=$('ntm')||$('wl');['tvl','tvw','tvt'].forEach(id=>{if($(id))return;const s=document.createElement('section');s.id=id;s.className='hide tvx';after.after(s);after=s;
     s.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;if(tvCommonAct(a))return;TVACT[id](a,b,e)})});
 })();
@@ -5682,12 +5700,12 @@ startGo=function(){if(!TVN[S.flow])return _startGo();
   S.resume=null;S.gu={};S.hist=[];S.turn=0;S.recId=Date.now().toString(36);S.recDone=null;profTouch(S.p.map(p=>p.n));
   TVINIT[S.flow]();S.phase=S.flow;show()};
 const _rs=renderSetup;
-renderSetup=function(){const f=S.flow,lim={tvl:[1,10],tvw:[2,4],tvt:[2,8]}[f];
+renderSetup=function(){const f=S.flow,lim={tvl:[1,10],tvw:[1,4],tvt:[1,8]}[f];
   if(lim){S.mode='players';S.n=Math.min(Math.max(S.n,lim[0]),lim[1])}
   _rs();if(!lim)return;
   $('modeBox').classList.add('hide');
   $('cntTitle').textContent='Πόσοι παίζετε;';
-  $('cntHelp').textContent=f==='tvl'?'Από 1 έως 10 παίκτες. Παίζει ένας-ένας με τη σειρά που θα γράψετε τα ονόματα.':f==='tvw'?'Από 2 έως 4 παίκτες. Δίνετε το κινητό από χέρι σε χέρι ή το βάζετε στη μέση.':'Από 2 έως 8 παίκτες. Ο καθένας χτίζει τη δική του γραμμή του χρόνου.';
+  $('cntHelp').textContent=f==='tvl'?'Από 1 έως 10 παίκτες. Παίζει ένας-ένας με τη σειρά που θα γράψετε τα ονόματα.':f==='tvw'?S.n===1?'Παίζεις για έναν: σε κάθε φράση έχεις λίγες προσπάθειες και κυνηγάς το ρεκόρ σου.':'Από 1 έως 4 παίκτες. Δίνετε το κινητό από χέρι σε χέρι ή το βάζετε στη μέση.':S.n===1?'Παίζεις για έναν: χτίζεις τη γραμμή σου με τρεις ζωές.':'Από 1 έως 8 παίκτες. Ο καθένας χτίζει τη δική του γραμμή του χρόνου.';
   $('startBtn').textContent=f==='tvl'?'Στη Σκάλα! 🔝':f==='tvw'?'Στον Τροχό! 🎡':'Στη Γραμμή! 📅';
   $('cnt').innerHTML=Array.from({length:lim[1]-lim[0]+1},(x,i)=>i+lim[0]).map(n=>`<button data-n="${n}" class="${n===S.n?'on':''}">${n}</button>`).join('')};
 const _db=doBack;
@@ -5900,7 +5918,7 @@ function tvwLetters(){return tvNorm(tvwCur()[1]).replace(/[^Α-Ω]/g,'')}
 function tvwLeft(set){const t=tvwLetters(),o=S.tvw.open;return set.filter(l=>t.includes(l)&&!o.includes(l))}
 function tvwNewRound(){const W=S.tvw;W.r++;const ids=TVW.map((x,i)=>i).filter(i=>W.cats.includes(TVW[i][0]));
   {let L=ids.length?ids:TVW.map((x,i)=>i);const f=L.filter(i=>!W.done.includes(i));W.ph=pick(kFresh('tvw',f.length?f:L,i=>TVW[i][1]))}W.done.push(W.ph);kMark('tvw',TVW[W.ph][1]);
-  W.open=[];W.used=[];W.rp=S.p.map(()=>0);W.dbl=false;W.seg=null;W.lock=[];W.mode=W.r===3?'flash':'spin';W.msg='';W.turn=(W.r-1)%S.p.length;W.st='round'}
+  W.open=[];W.used=[];W.rp=S.p.map(()=>0);W.dbl=false;W.seg=null;W.lock=[];W.mode=W.r===3?'flash':'spin';W.msg='';W.turn=(W.r-1)%S.p.length;W.tr=W.tries||5;W.out='';W.st='round'}
 function tvwBoard(){const W=S.tvw,txt=tvNorm(tvwCur()[1]),o=W.open,all=W.st==='rend'||W.showAll;
   const lines=[];let cur='';txt.split(' ').forEach(w=>{if(!cur)cur=w;else if(cur.length+1+w.length<=16)cur+=' '+w;else{lines.push(cur);cur=w}});lines.push(cur);
   while(lines.length<4)lines[lines.length%2?'push':'unshift']('');
@@ -5923,14 +5941,18 @@ function tvwSpin(power){const W=S.tvw;if(TVSPIN)return;TVSPIN=true;W.msg='';tvwM
     if(w>.06){TVRAF=requestAnimationFrame(step)}else{TVRAF=null;W.ang=W.ang%360;TVSPIN=false;tvwLand(s)}};
   TVRAF=requestAnimationFrame(step)}
 function tvwMsg(t){const e=$('tvwM');if(e)e.innerHTML=t?'🎙️ '+t:''}
-function tvwJ(k,o){let t=pick(TVW_JN[k]);Object.entries(o||{}).forEach(([a,b])=>t=t.split('{'+a+'}').join(b));return t}
-function tvwNext(msg){const W=S.tvw;W.turn=(W.turn+1)%S.p.length;W.mode='spin';W.dbl=false;W.seg=null;W.msg=msg||'';tvwRender()}
+const TVW_J1={miss:['Δεν υπάρχει {k}. Κρίμα!','Κανένα {k}… η Τζένη κοιτάει αλλού.','Όχι {k}.'],lt:['Ο τροχός έχει χιούμορ.','Άτυχη στροφή. Πιες λίγο νερό.'],no:['Όχι, δεν είναι αυτή η φράση.','Λάθος λύση. Καλή προσπάθεια όμως.']};
+function tvwJ(k,o){let t=pick(tv1()&&TVW_J1[k]||TVW_JN[k]);Object.entries(o||{}).forEach(([a,b])=>t=t.split('{'+a+'}').join(b));return t}
+function tvwNext(msg){const W=S.tvw;
+  if(tv1()){W.tr--;W.dbl=false;W.seg=null;if(W.tr<=0){W.win=null;W.st='rend';W.out=msg||'';snd('end');tvwRender();return}W.mode='spin';W.msg=(msg||'')+(W.tr===1?' Τελευταία προσπάθεια!':` Σου μένουν ${W.tr} προσπάθειες.`);tvwRender();return}
+  W.turn=(W.turn+1)%S.p.length;W.mode='spin';W.dbl=false;W.seg=null;W.msg=msg||'';tvwRender()}
 function tvwLand(i){const W=S.tvw,s=TVW_SEG[i];W.seg=s;
   if(s==='BK'){snd('tvboom');W.rp[W.turn]=0;return tvwNext(tvwJ('bk'))}
   if(s==='LT'){snd('tvbuzz');return tvwNext(tvwJ('lt'))}
   if(s==='DB'){snd('bonus');W.dbl=true;W.mode='act';W.msg='✖️2 Διπλό! Η επόμενη σωστή απάντηση μετράει διπλή. Γύρνα ξανά.';return tvwRender()}
   if(s==='FV'){snd('bonus');if(!tvwLeft(TVW_VOW).length){W.mode='act';W.msg='Δωρεάν φωνήεν… αλλά δεν έμεινε κανένα! Παίξε πάλι.';return tvwRender()}W.mode='vowfree';W.msg='🔮 Δωρεάν φωνήεν! Διάλεξε ένα.';return tvwRender()}
   if(s==='MY'){snd('drum');W.mode='mystery';return tvwRender()}
+  if(s==='SG'&&tv1()){snd('bonus');W.tr++;W.mode='act';W.msg='🎤 Τραγούδα δυνατά, δεν σε ακούει κανείς! Κερδίζεις μία προσπάθεια.';return tvwRender()}
   if(s==='SG'){snd('pop');W.mode='sing';return tvwRender()}
   if(!tvwLeft(TVW_CONS).length){W.mode='act';W.msg='Δεν έμειναν σύμφωνα! Αγόρασε φωνήεν ή πες τη λύση.';return tvwRender()}
   W.val=s;W.mode='cons';W.msg=`${tvFmt(s)} πόντοι το γράμμα${W.dbl?' (×2!)':''}. Πες ένα σύμφωνο.`;tvwRender()}
@@ -5947,6 +5969,7 @@ function tvwCfg(B){const W=S.tvw,cats=[...new Set(TVW.map(x=>x[0]))];
    <p class="tvsub">${S.p.map((p,i)=>tvName(i)).join(' · ')}</p>
    <div class="tvopt"><p>📚 Κατηγορίες φράσεων</p><div class="tvchips">${cats.map(c=>`<button data-a="cat" data-c="${esc(c)}" class="${W.cats.includes(c)?'on':''}">${esc(c)}</button>`).join('')}</div>
    <div class="row"><button class="soft" data-a="allcat">Όλες</button></div></div>
+   ${tv1()?`<div class="tvopt"><p>❤️ Προσπάθειες σε κάθε φράση</p><div class="tvseg">${[[7,'Άνετα'],[5,'Κανονικά'],[3,'Δύσκολα']].map(([n,l])=>`<button data-a="tries" data-v="${n}" class="${(W.tries||5)===n?'on':''}">${l} · ${n}</button>`).join('')}</div></div>`:''}
    <p class="tvsub">4 γύροι (ο 3ος είναι ⚡ Αστραπή) και ο μεγάλος τελικός.</p>
    <div class="row"><button class="go big" data-a="start" ${W.cats.length?'':'disabled'}>Γύρνα τον τροχό! 🎡</button></div></div>`}
 function tvwKeys(set,mode){const W=S.tvw;return `<div class="tvkeys ${mode}">${set.map(l=>`<button data-a="${mode}" data-l="${l}" ${W.used.includes(l)?'disabled':''}>${l}</button>`).join('')}</div>`}
@@ -5967,7 +5990,7 @@ function tvwRound(B,soft){const W=S.tvw,p=W.turn,cat=tvwCur()[0];
   B.innerHTML=`<div class="tvwwrap"><div class="tvwtop"><span class="tvchip big">📂 ${esc(cat)}</span><span class="tvchip">Γύρος ${W.r}/${W.R}</span></div>
    ${tvwBoard()}<div class="tvwmsg" id="tvwM">${W.msg?'🎙️ '+W.msg:''}</div>
    ${tvwScores()}
-   <div class="tvwplay"><p class="tvturn">Σειρά: <b>${tvName(p)}</b>${W.dbl?' <span class="tvchip hot">✖️2</span>':''}</p>
+   <div class="tvwplay"><p class="tvturn">${tv1()?'':`Σειρά: <b>${tvName(p)}</b>`}${W.dbl?' <span class="tvchip hot">✖️2</span>':''}</p>
    ${act}${['spin','act'].includes(W.mode)?tvwWheelHTML():''}</div></div>`;
   if($('tvwC')){tvwDraw();tvwSwipe()}
   const inp=$('tvwS');if(inp){inp.focus();inp.onkeydown=e=>{if(e.key==='Enter')tvwAct('solvego')}}}
@@ -5979,14 +6002,14 @@ function tvwSolveOK(txt){const a=tvNorm(tvwCur()[1]).replace(/[^Α-Ω]/g,''),b=t
 function tvwWin(p,bonusMin){const W=S.tvw;const pts=Math.max(W.rp[p]||0,bonusMin||300);S.p[p].s+=pts;W.win={p,pts};W.st='rend';snd('win');tvwRender()}
 function tvwREnd(B){const W=S.tvw,w=W.win;
   B.innerHTML=`<div class="tvwwrap"><div class="tvwtop"><span class="tvchip big">📂 ${esc(tvwCur()[0])}</span></div>${tvwBoard()}
-   <div class="tvcard tvcen">${w?`<h2 class="tvbig">🎉 <span>${tvName(w.p)}</span></h2><p class="tvsub">${tvwJ('ok')} +${tvFmt(w.pts)} πόντοι</p>`:`<h2 class="tvbig">Κανείς δεν τη βρήκε!</h2>`}
+   <div class="tvcard tvcen">${w?`<h2 class="tvbig">🎉 <span>${tvName(w.p)}</span></h2><p class="tvsub">${tvwJ('ok')} +${tvFmt(w.pts)} πόντοι</p>`:`<h2 class="tvbig">${tv1()?'Αυτή σου ξέφυγε!':'Κανείς δεν τη βρήκε!'}</h2>${W.out?`<p class="tvsub">${W.out}</p>`:''}`}
    <p class="tvsub">${S.p.map(p=>esc(p.n)+' '+tvFmt(p.s)).join(' · ')}</p>
    <div class="row"><button class="go big" data-a="nround">${W.r>=W.R?'Στον τελικό! 👑':'Επόμενος γύρος ▶'}</button></div></div></div>`}
 function tvwFlash(B){const W=S.tvw;
   B.innerHTML=`<div class="tvwwrap"><div class="tvwtop"><span class="tvchip big">📂 ${esc(tvwCur()[0])}</span><span class="tvchip hot">⚡ Αστραπή · 1.000</span></div>${tvwBoard()}
-   <div class="tvwmsg" id="tvwM">${W.msg?'🎙️ '+W.msg:'🎙️ Τα γράμματα ανοίγουν μόνα τους. Όποιος τη βρει, πατάει το όνομά του!'}</div>
+   <div class="tvwmsg" id="tvwM">${W.msg?'🎙️ '+W.msg:tv1()?'🎙️ Τα γράμματα ανοίγουν μόνα τους. Μόλις τη βρεις, πάτα! Έχεις μία ευκαιρία.':'🎙️ Τα γράμματα ανοίγουν μόνα τους. Όποιος τη βρει, πατάει το όνομά του!'}</div>
    ${W.buzz!=null?`<div class="tvbox">🔔 ${tvName(W.buzz)}, πες τη λύση!</div><div class="qring"><p class="qtimer" id="tvwFT">10</p></div><input id="tvwS" class="tvin" autocomplete="off" placeholder="Γράψε τη φράση"><div class="row"><button class="go" data-a="fsolve">Κλείδωσε</button></div>`
-     :`<div class="tvbuzz">${S.p.map((p,i)=>`<button data-a="buzz" data-p="${i}" ${W.lock.includes(i)?'disabled':''}>🔔 ${tvName(i)}</button>`).join('')}</div>`}</div>`;
+     :`<div class="tvbuzz">${S.p.map((p,i)=>`<button data-a="buzz" data-p="${i}" ${W.lock.includes(i)?'disabled':''}>🔔 ${tv1()?'Τη βρήκα!':tvName(i)}</button>`).join('')}</div>`}</div>`;
   if(W.buzz!=null){const inp=$('tvwS');inp.focus();inp.onkeydown=e=>{if(e.key==='Enter')tvwAct('fsolve')};countdown('tvwFT',10,()=>tvwAct('fsolve'));return}
   TVTM=setInterval(()=>{const left=tvwLeft(TVW_CONS.concat(TVW_VOW));if(left.length<=1){clearInterval(TVTM);TVTM=null;
       if(left.length===1)W.open.push(left[0]);W.win=null;W.st='rend';snd('tvbuzz');tvwRender();return}
@@ -6007,11 +6030,13 @@ function tvwFinal(B){const W=S.tvw,F=W.fin,p=F.p;
   if(F.st==='solve'){const inp=$('tvwS');inp.focus();inp.onkeydown=e=>{if(e.key==='Enter')tvwAct('fgo')};countdown('tvwFT',10,()=>tvwAct('fgo'))}}
 function tvwEndS(B){const W=S.tvw,F=W.fin;
   const extra=F&&F.ok?`<p class="tvsub">👑 ${gw(S.p[F.p].n,'Ο Κύριος','Η Κυρία')} του Τροχού: <b>${tvName(F.p)}</b></p>`:'';
-  B.innerHTML=tvEnd('tvw','🎡 Τέλος του Τροχού των Λέξεων',null,extra)}
+  if(tv1()&&W.rec==null)W.rec=S.p[0].s?tvRec('tvw'+(W.tries||5),S.p[0].s,n=>tvFmt(n)+' πόντοι'):'';
+  B.innerHTML=tvEnd('tvw','🎡 Τέλος του Τροχού των Λέξεων',null,extra+(tv1()?W.rec:''))}
 function tvwAct(a,b){const W=S.tvw,p=W.turn;
   if(a==='cat'){const c=b.dataset.c;W.cats=W.cats.includes(c)?W.cats.filter(x=>x!==c):W.cats.concat(c);tvwRender();return}
   if(a==='allcat'){W.cats=[...new Set(TVW.map(x=>x[0]))];tvwRender();return}
-  if(a==='start'){S.p.forEach(x=>x.s=0);W.r=0;W.done=[];tvwNewRound();tvwRender();return}
+  if(a==='tries'){W.tries=+b.dataset.v;tvwRender();return}
+  if(a==='start'){S.p.forEach(x=>x.s=0);W.r=0;W.done=[];W.rec=null;tvwNewRound();tvwRender();return}
   if(TVSPIN)return;
   if(a==='spin'){tvwSpin();return}
   if(a==='buy'){W.mode='vow';W.msg=tvwJ('vow');tvwRender();return}
@@ -6088,18 +6113,19 @@ function tvtBar(){const T=S.tvt;return `<div class="tvtsc">${S.p.map((p,i)=>`<di
 function tvtCfg(B){const T=S.tvt;
   B.innerHTML=`<div class="tvcard"><div class="tvlogo tvlogoT">📅<b>Η ΓΡΑΜΜΗ ΤΟΥ ΧΡΟΝΟΥ</b></div>
    <div class="tvopt"><p>🗂️ Θέμα</p><div class="tvchips">${TVT_TH.map(([k,l])=>`<button data-a="th" data-v="${k}" class="${T.th===k?'on':''}">${l}</button>`).join('')}</div></div>
-   <div class="tvopt"><p>🎮 Πώς παίζετε;</p><div class="tvseg"><button data-a="tmode" data-v="one" class="${(T.mode||'one')==='one'?'on':''}">🃏 Ένας-ένας</button><button data-a="tmode" data-v="run" class="${T.mode==='run'?'on':''}">🔥 Συνεχόμενα</button></div>
-   <small>${T.mode==='run'?'Τραβάς κάρτες συνέχεια όσο τις βάζεις σωστά. Σταματάς για να τις κρατήσεις. Με ένα λάθος χάνεις όσες έβαλες σε αυτή τη σειρά!':'Μία κάρτα τη φορά και μετά παίζει ο επόμενος.'}</small></div>
+   ${tv1()?`<div class="tvopt"><p>🎮 Πώς παίζεις;</p><div class="tvseg"><button data-a="smode" data-v="goal" class="${T.sm==='end'?'':'on'}">🎯 Για στόχο</button><button data-a="smode" data-v="end" class="${T.sm==='end'?'on':''}">🔥 Όσο αντέξεις</button></div>
+   <small>${T.sm==='end'?'Βάζεις κάρτες μέχρι να τελειώσουν οι τρεις ζωές σου. Μετράει το ρεκόρ.':'Φτάνεις τον στόχο πριν τελειώσουν οι τρεις ζωές σου.'}</small></div>`:`<div class="tvopt"><p>🎮 Πώς παίζετε;</p><div class="tvseg"><button data-a="tmode" data-v="one" class="${(T.mode||'one')==='one'?'on':''}">🃏 Ένας-ένας</button><button data-a="tmode" data-v="run" class="${T.mode==='run'?'on':''}">🔥 Συνεχόμενα</button></div>
+   <small>${T.mode==='run'?'Τραβάς κάρτες συνέχεια όσο τις βάζεις σωστά. Σταματάς για να τις κρατήσεις. Με ένα λάθος χάνεις όσες έβαλες σε αυτή τη σειρά!':'Μία κάρτα τη φορά και μετά παίζει ο επόμενος.'}</small></div>`}
    <div class="tvopt"><p>🕰️ Εποχή</p><div class="tvseg">${[['all','🌍 Όλα'],['modern','📱 1970–σήμερα'],['c20','📻 20ός αιώνας'],['old','🏛️ Παλιά χρόνια']].map(([k,l])=>`<button data-a="era" data-v="${k}" class="${(T.era||'all')===k?'on':''}">${l}</button>`).join('')}</div></div>
-   <div class="tvopt"><p>🎯 Στόχος</p><div class="tvseg">${[7,10,12].map(n=>`<button data-a="goal" data-v="${n}" class="${T.goal===n?'on':''}">${n} κάρτες</button>`).join('')}</div></div>
+   ${tv1()&&T.sm==='end'?'':`<div class="tvopt"><p>🎯 Στόχος</p><div class="tvseg">${[7,10,12].map(n=>`<button data-a="goal" data-v="${n}" class="${T.goal===n?'on':''}">${n} κάρτες</button>`).join('')}</div></div>`}
    <div class="tvopt"><p>🧠 Δυσκολία</p><div class="tvseg"><button data-a="diff" data-v="e" class="${T.diff==='e'?'on':''}">Εύκολη</button><button data-a="diff" data-v="h" class="${T.diff==='h'?'on':''}">Δύσκολη</button></div>
    <small>Εύκολη: τα γεγονότα απέχουν πολύ μεταξύ τους. Δύσκολη: έρχονται κοντά χρονικά.</small></div>
    <p class="tvsub">${tvtPool().length} γεγονότα σε αυτό το θέμα.</p>
    <div class="row"><button class="go big" data-a="start" ${tvtPool().length<S.p.length*T.goal?'disabled':''}>Ξεκινάμε! 📅</button></div></div>`}
 function tvtTurn(B){const T=S.tvt,p=T.turn;
-  B.innerHTML=`<div class="tvtwrap">${tvtBar()}<div class="tvcard tvcen"><h2 class="tvbig">${tvG('Σειρά {του|της}',p)} <span>${tvName(p)}</span></h2>
+  B.innerHTML=`<div class="tvtwrap">${tvtBar()}<div class="tvcard tvcen"><h2 class="tvbig">${tv1()?'Πάμε,':tvG('Σειρά {του|της}',p)} <span>${tvName(p)}</span></h2>
    ${T.msg?`<div class="tvhost">🎙️ ${T.msg}</div>`:''}${T.mode==='run'?'<p class="tvsub">🔥 Συνεχόμενα: τράβα όσες κάρτες τολμάς!</p>':''}
-   <p class="tvsub">Η γραμμή ${tvG('{του|της}',p)}:</p></div>${tvtLine(p,false)}
+   <p class="tvsub">Η γραμμή ${tv1()?'σου':tvG('{του|της}',p)}:</p></div>${tvtLine(p,false)}
    <div class="row"><button class="go big" data-a="draw">🃏 Τράβα κάρτα</button></div></div>`}
 function tvtPlace(B){const T=S.tvt,p=T.turn;
   B.innerHTML=`<div class="tvtwrap">${tvtBar()}<div class="tvcard tvcen"><p class="tvsub">${tvName(p)}, πότε έγινε;</p>${tvtCard(T.cur,false,'big')}
@@ -6111,7 +6137,7 @@ function tvtRes(B){const T=S.tvt,p=T.res.p;
   B.innerHTML=`<div class="tvtwrap">${tvtBar()}<div class="tvcard tvcen">${tvtCard(T.res.ci,true,'big drop')}
    <div class="tvhost ${T.res.ok?'good':'bad'}">🎙️ ${T.res.msg}</div></div>${tvtLine(p,false)}
    ${T.mode==='run'&&T.res.ok&&!T.res.win&&T.res.p===T.turn&&(T.run||[]).length?`<p class="tvsub tvcen">🔥 Σε αυτή τη σειρά: <b>${T.run.length}</b> ${T.run.length===1?'κάρτα':'κάρτες'}. Αν συνεχίσεις και κάνεις λάθος, τις χάνεις!</p><div class="row"><button class="go big" data-a="more">🃏 Άλλη κάρτα</button><button class="soft big" data-a="next">✋ Σταματάω & κρατάω</button></div>`
-   :`<div class="row"><button class="go big" data-a="next">${T.res.win?'Τα αποτελέσματα 🏆':'Συνέχεια ▶'}</button></div>`}</div>`}
+   :`<div class="row"><button class="go big" data-a="next">${T.res.win||T.res.over?'Τα αποτελέσματα 🏆':tv1()?'Επόμενη κάρτα 🃏':'Συνέχεια ▶'}</button></div>`}</div>`}
 function tvtSteal(B){const T=S.tvt,st=T.stl;
   if(st.who==null){B.innerHTML=`<div class="tvtwrap">${tvtBar()}<div class="tvcard tvcen">${tvtCard(T.cur,false,'big')}
      <div class="tvhost bad">🎙️ Λάθος θέση! Η χρονιά μένει κρυφή… Ποιος την κλέβει;</div>
@@ -6126,9 +6152,9 @@ function tvtSpecial(B){const T=S.tvt,p=T.turn,sp=T.sp;
   if(sp.k==='swap'){if(sp.from==null)body=`<p class="tvsub">Από ποιον κλέβεις κάρτα;</p><div class="tvbuzz">${others.map(i=>`<button data-a="spf" data-p="${i}" ${(T.lines[i]||[]).length<2?'disabled':''}>${tvName(i)}</button>`).join('')}</div>`;
     else body=`<p class="tvsub">Διάλεξε μία κάρτα ${tvG('{του|της}',sp.from)} ${tvName(sp.from)}:</p><div class="tvrope"><div class="tvrl">${tvtSorted(sp.from).map(ci=>`<button class="tvpinb" data-a="spc" data-c="${ci}">${tvtCard(ci,true)}</button>`).join('')}</div></div>`}
   if(sp.k==='freeze')body=`<p class="tvsub">Ποιος χάνει την επόμενη σειρά του;</p><div class="tvbuzz">${others.map(i=>`<button data-a="spz" data-p="${i}">🧊 ${tvName(i)}</button>`).join('')}</div>`;
-  const t={swap:['🔄','Ανταλλαγή!','Κλέβεις μία κάρτα από τη γραμμή κάποιου άλλου.'],freeze:['🧊','Πάγωμα!','Διάλεξε ποιος χάνει την επόμενη σειρά του.'],bomb:['💣','Βόμβα!','Όλοι οι άλλοι χάνουν την τελευταία κάρτα που κέρδισαν.'],exact:['🎯','Ακριβής χρονιά!','Τράβα γεγονός. Αν το βάλεις σωστά και πεις και τη χρονιά, κερδίζεις μπόνους κάρτα.']}[sp.k];
+  const t={swap:['🔄','Ανταλλαγή!','Κλέβεις μία κάρτα από τη γραμμή κάποιου άλλου.'],freeze:['🧊','Πάγωμα!','Διάλεξε ποιος χάνει την επόμενη σειρά του.'],bomb:['💣','Βόμβα!','Όλοι οι άλλοι χάνουν την τελευταία κάρτα που κέρδισαν.'],life:['❤️','Έξτρα ζωή!','Παίρνεις πίσω μία ζωή.'],exact:['🎯','Ακριβής χρονιά!','Τράβα γεγονός. Αν το βάλεις σωστά και πεις και τη χρονιά, κερδίζεις μπόνους κάρτα.']}[sp.k];
   B.innerHTML=`<div class="tvtwrap">${tvtBar()}<div class="tvcard tvcen"><div class="tvspec"><i>${t[0]}</i><b>${t[1]}</b><small>${t[2]}</small></div>${body}
-   ${sp.k==='bomb'||sp.k==='exact'?`<div class="row"><button class="go big" data-a="${sp.k==='bomb'?'spb':'spe'}">${sp.k==='bomb'?'💥 Μπουμ!':'Τράβα γεγονός 🃏'}</button></div>`:''}</div></div>`}
+   ${sp.k==='life'?'<div class="row"><button class="go big" data-a="spl">Ευχαριστώ! ❤️</button></div>':''}${sp.k==='bomb'||sp.k==='exact'?`<div class="row"><button class="go big" data-a="${sp.k==='bomb'?'spb':'spe'}">${sp.k==='bomb'?'💥 Μπουμ!':'Τράβα γεγονός 🃏'}</button></div>`:''}</div></div>`}
 function tvtExact(B){const T=S.tvt,p=T.turn;
   B.innerHTML=`<div class="tvtwrap">${tvtBar()}<div class="tvcard tvcen"><div class="tvhost good">🎙️ Σωστή θέση! Τώρα το μπόνους: ποια χρονιά;</div>${tvtCard(T.cur,false,'big')}
    <input id="tvtY" class="tvin" inputmode="numeric" placeholder="π.χ. 1997 (για π.Χ. βάλε μείον: -490)"><div class="row"><button class="go" data-a="exgo">Κλείδωσε</button><button class="soft" data-a="exno">Δεν ξέρω</button></div></div></div>`;
@@ -6137,21 +6163,28 @@ function tvtEndS(B){const T=S.tvt,C=tvtCards();
   S.p.forEach((p,i)=>p.s=(T.lines[i]||[]).length);
   const rows=[...S.p].map((p,i)=>({p,i})).sort((a,b)=>b.p.s-a.p.s).map(x=>({n:x.p.n,v:x.p.s+' κάρτες'}));
   const extra=`<div class="tvtall">${S.p.map((p,i)=>`<h3>${tvName(i)}</h3><div class="tvmini">${tvtSorted(i).map(ci=>`<span><b>${esc(C[ci].y)}</b> ${esc(C[ci].e)}</span>`).join('')}</div>`).join('')}</div>`;
+  if(tv1()){const n=S.p[0].s,won=tvtCheckWin(0),k=n===1?'1 κάρτα':n+' κάρτες';rows[0].v=k;if(T.rec==null)T.rec=T.sm==='end'?tvRec('tvt'+T.diff,n,x=>x===1?'1 κάρτα':x+' κάρτες'):`<p class="tvsub tvcen">${won?T.bad?`Έφτασες τον στόχο με ${T.bad===1?'ένα λάθος':T.bad+' λάθη'}.`:'Έφτασες τον στόχο χωρίς κανένα λάθος!':T.goal-n===1?'Μία κάρτα ακόμα και έφτανες τον στόχο!':`Ήθελες άλλες ${T.goal-n} κάρτες για τον στόχο.`}</p>`;
+    B.innerHTML=tvEnd('tvt',won?'📅 Έφτιαξες τη γραμμή σου!':'📅 Τέλος της Γραμμής',rows,T.rec+extra);return}
   B.innerHTML=tvEnd('tvt','📅 Τέλος της Γραμμής',rows,extra)}
 function tvtRunMsg(){const n=S.tvt.runLost;S.tvt.runLost=0;return n?` 💥 Χάθηκαν και ${n===1?'η 1 κάρτα':'οι '+n+' κάρτες'} αυτής της σειράς!`:''}
 function tvtNext(){const T=S.tvt;T.gap=null;T.cur=null;T.ex=false;T.run=[];let n=0;
   do{T.turn=(T.turn+1)%S.p.length;if(T.skip[T.turn]){T.skip[T.turn]=false;T.msg=tvName(T.turn)+' είναι παγωμένος/η 🧊 και χάνει τη σειρά του/της.';n++;continue}break}while(n<S.p.length);
   if(!T.msg)T.msg='';T.st='turn';tvtRender();T.msg=''}
-function tvtCheckWin(pi){return (S.tvt.lines[pi]||[]).length>=S.tvt.goal}
+function tvtCheckWin(pi){if(tv1()&&S.tvt.sm==='end')return false;return (S.tvt.lines[pi]||[]).length>=S.tvt.goal}
 function tvtAct(a,b){const T=S.tvt,p=T.turn,C=tvtCards();
   if(a==='th'){T.th=b.dataset.v;tvtRender();return}
   if(a==='goal'){T.goal=+b.dataset.v;tvtRender();return}
   if(a==='diff'){T.diff=b.dataset.v;tvtRender();return}
   if(a==='tmode'){T.mode=b.dataset.v;tvtRender();return}
+  if(a==='smode'){T.sm=b.dataset.v;tvtRender();return}
   if(a==='era'){T.era=b.dataset.v;tvtRender();return}
   if(a==='more'){T.res=null;a='draw'}
-  if(a==='start'){T.deck=shuffle(tvtPool());T.gone=[];T.run=[];T.lastTh=null;T.lines=S.p.map(()=>[]);T.skip=S.p.map(()=>false);T.streak=S.p.map(()=>0);T.order=S.p.map(()=>0);T.tk=0;
+  if(a==='start'){if(tv1())T.mode='one';T.hp=3;T.bad=0;T.rec=null;T.over=0;T.sp=null;T.deck=shuffle(tvtPool());T.gone=[];T.run=[];T.lastTh=null;T.lines=S.p.map(()=>[]);T.skip=S.p.map(()=>false);T.streak=S.p.map(()=>0);T.order=S.p.map(()=>0);T.tk=0;
     S.p.forEach((x,i)=>{const ci=tvtDraw(i);if(ci!=null){T.lines[i].push(ci);(T.added=T.added||{})[ci]=++T.tk}});T.turn=0;T.st='turn';snd('tvtape');tvtRender();return}
+  if(a==='draw'&&tv1()){T.ex=false;T.res=null;
+    if(!T.sp&&Math.random()<1/7&&T.lines[0].length>2){T.sp={k:T.hp<3&&Math.random()<.5?'life':'exact'};T.st='sp';snd('bonus');tvtRender();return}
+    T.sp=null;T.cur=tvtDraw(0);if(T.cur==null){T.st='end';tvtRender();return}T.gap=null;T.st='place';snd('pop');tvtRender();return}
+  if(a==='spl'){T.hp=Math.min(3,T.hp+1);snd('cash');tvtAct('draw');return}
   if(a==='draw'){const others=S.p.map((x,i)=>i).filter(i=>i!==p);
     if(Math.random()<1/8&&T.lines.flat().length>S.p.length*2){const ks=['swap','freeze','bomb','exact'].filter(k=>k!=='swap'||others.some(i=>(T.lines[i]||[]).length>=2));
       T.sp={k:pick(ks)};T.st='sp';snd('bonus');tvtRender();return}
@@ -6160,7 +6193,9 @@ function tvtAct(a,b){const T=S.tvt,p=T.turn,C=tvtCards();
     document.querySelectorAll('#tvt [data-a="lock"],#tvt [data-a="slock"]').forEach(x=>x.disabled=false);save();return}
   if(a==='lock'){const ok=tvtFits(p,T.gap,T.cur);snd('tvtape');
     if(ok){if(T.ex){T.st='exact';tvtRender();return}tvtKeep(p);return}
-    T.streak[p]=0;T.runLost=0;const d=tvtMiss(p,T.gap,T.cur);if(T.mode==='run'&&(T.run||[]).length){T.runLost=T.run.length;T.lines[p]=T.lines[p].filter(c=>!T.run.includes(c));T.gone.push(...T.run);T.run=[]}T.missd=d;T.stl={from:p,who:null};T.gap=null;T.st='steal';snd('no');tvtRender();return}
+    T.streak[p]=0;T.runLost=0;const d=tvtMiss(p,T.gap,T.cur);
+    if(tv1()){T.hp--;T.bad++;T.ex=false;T.gone.push(T.cur);T.over=T.hp<=0?1:0;T.res={p,ci:T.cur,ok:false,over:T.over,msg:tvtMissMsg(d,p)+(T.hp<=0?' Τελείωσαν οι ζωές σου.':T.hp===1?' Σου μένει μία ζωή!':` Σου μένουν ${T.hp} ζωές.`)};T.st='res';snd(T.hp<=0?'end':'no');tvtRender();return}
+    if(T.mode==='run'&&(T.run||[]).length){T.runLost=T.run.length;T.lines[p]=T.lines[p].filter(c=>!T.run.includes(c));T.gone.push(...T.run);T.run=[]}T.missd=d;T.stl={from:p,who:null};T.gap=null;T.st='steal';snd('no');tvtRender();return}
   if(a==='exgo'||a==='exno'){const v=a==='exgo'?parseInt((($('tvtY')||{}).value||'').trim(),10):NaN;const c=C[T.cur],hit=!isNaN(v)&&!/≈/.test(c.y)&&v===c.k;
     tvtKeep(p,hit);return}
   if(a==='steal'){stopTimer();T.stl.who=+b.dataset.p;T.gap=null;snd('ring');tvtRender();return}
@@ -6169,16 +6204,16 @@ function tvtAct(a,b){const T=S.tvt,p=T.turn,C=tvtCards();
     if(ok){T.lines[w].push(T.cur);T.added[T.cur]=++T.tk;T.res={p:w,ci:T.cur,ok:true,msg:tvtMissMsg(T.missd,p)+` Αλλά ${tvName(w)} την έκλεψε! ✋`+tvtRunMsg(),win:tvtCheckWin(w)};snd('cash')}
     else{T.gone.push(T.cur);T.skip[w]=true;T.res={p:w,ci:T.cur,ok:false,msg:`Ούτε ${tvName(w)} τη βρήκε και χάνει την επόμενη σειρά ${tvG('{του|της}',w)}! 🧊`+tvtRunMsg()}}
     T.st='res';tvtRender();return}
-  if(a==='next'){if(T.res&&T.res.win){T.st='end';tvtRender();return}tvtNext();return}
+  if(a==='next'){if(T.res&&(T.res.win||T.res.over)){T.st='end';tvtRender();return}if(tv1()){tvtAct('draw');return}tvtNext();return}
   if(a==='spf'){T.sp.from=+b.dataset.p;tvtRender();return}
   if(a==='spc'){const ci=+b.dataset.c,f=T.sp.from;T.lines[f]=T.lines[f].filter(x=>x!==ci);T.lines[p].push(ci);T.added[ci]=++T.tk;snd('cash');
     T.res={p,ci,ok:true,msg:`🔄 ${tvName(p)} πήρε μια κάρτα από ${tvG('{τον|την}',f)} ${tvName(f)}!`,win:tvtCheckWin(p)};T.st='res';tvtRender();return}
   if(a==='spz'){const z=+b.dataset.p;T.skip[z]=true;snd('tvbuzz');T.msg=`🧊 ${tvName(z)} χάνει την επόμενη σειρά!`;tvtNext();return}
   if(a==='spb'){snd('tvboom');const lost=[];S.p.forEach((x,i)=>{if(i===p||(T.lines[i]||[]).length<2)return;const last=T.lines[i].slice().sort((u,v)=>(T.added[v]||0)-(T.added[u]||0))[0];T.lines[i]=T.lines[i].filter(c=>c!==last);T.gone.push(last);lost.push(tvName(i))});
     T.msg=lost.length?'💣 Μπουμ! Έχασαν μία κάρτα: '+lost.join(', '):'💣 Μπουμ… αλλά κανείς δεν είχε κάρτα να χάσει!';tvtNext();return}
-  if(a==='spe'){T.ex=true;T.cur=tvtDraw(p);if(T.cur==null){T.st='end';tvtRender();return}T.gap=null;T.st='place';tvtRender();return}}
+  if(a==='spe'){T.sp=null;T.ex=true;T.cur=tvtDraw(p);if(T.cur==null){T.st='end';tvtRender();return}T.gap=null;T.st='place';tvtRender();return}}
 function tvtKeep(p,exact){const T=S.tvt,C=tvtCards();T.lines[p].push(T.cur);if(T.mode==='run')(T.run=T.run||[]).push(T.cur);T.added[T.cur]=++T.tk;T.streak[p]=(T.streak[p]||0)+1;let msg='Σωστή θέση! Την κρατάς. ✅';
-  if(T.streak[p]===3)msg+=' '+tvG('3 στη σειρά! {Ο ιστορικός|Η ιστορικός} της παρέας!',p);
+  if(T.streak[p]===3)msg+=tv1()?' 3 στη σειρά!':' '+tvG('3 στη σειρά! {Ο ιστορικός|Η ιστορικός} της παρέας!',p);
   if(exact!=null){if(exact){const b=tvtDraw(p);if(b!=null){T.lines[p].push(b);T.added[b]=++T.tk;msg+=` 🎯 Και η χρονιά ακριβώς! Μπόνους κάρτα: «${esc(C[b].e)}» (${esc(C[b].y)}).`}}else msg+=` Η χρονιά ήταν ${esc(C[T.cur].y)}.`}
   T.ex=false;T.res={p,ci:T.cur,ok:true,msg,win:tvtCheckWin(p)};T.st='res';snd('ok');tvtRender()}
 function tvtMissMsg(d,p){if(d<=3)return `Λάθος για ${d} ${d===1?'χρόνο':'χρόνια'}, σχεδόν!`;if(d<=20)return `Λάθος για ${d} χρόνια. Κοντά, αλλά όχι.`;
@@ -6473,7 +6508,7 @@ const NTTLP=c=>c.n.replace(/^[^\p{L}\p{N}]+/u,'');
 function nttHome(){const Z=S.ntt,D=DRS,solo=S.p.length===1,names=Z.cats.map(i=>NTTLP(D.cats[i])),lt=!names.length?'Όλες':names.length<=2&&names.join(', ').length<=24?names.join(', '):names.length+' λίστες';
   const few=Z.cats.length?[!nttEnough('artist',Z.cats)&&'το «Ποιος τραγουδάει;»',!nttEnough('chr',Z.cats)&&'το Χρονολόγιο'].filter(Boolean):[];
   const cd=(g,cl,svg)=>`<button class="rdc ${cl}" data-a="game" data-g="${g}">${svg}<span>${{song:'Βρες το<br>τραγούδι',artist:'Ποιος<br>τραγουδάει;',chr:'Χρονολόγιο',show:'Το Show'}[g]}</span></button>`;
-  return `<h1 class="big">Βάλε <br>μουσική</h1><p class="sub">Διάλεξε δίσκο για να ξεκινήσετε</p>
+  return `<h1 class="big">Βάλε <br>μουσική</h1><p class="sub">Διάλεξε δίσκο για να ${solo?'ξεκινήσεις':'ξεκινήσετε'}</p>
    <div class="rdcards${solo?' solo':''}">${cd('song','r','<svg class="a1" aria-hidden="true" viewBox="0 0 150 150"><circle cx="75" cy="75" r="73" fill="#1b0d08"/><circle cx="75" cy="75" r="58" fill="none" stroke="#5b3a2c" stroke-width="2"/><circle cx="75" cy="75" r="44" fill="none" stroke="#5b3a2c" stroke-width="2"/><circle cx="75" cy="75" r="26" fill="#f0ab26"/><circle cx="75" cy="75" r="4" fill="#1b0d08"/></svg>')}
     ${cd('artist','t','<svg class="a2" aria-hidden="true" viewBox="0 0 120 130"><g transform="rotate(28 60 60)"><rect x="50" y="52" width="20" height="90" rx="8" fill="#0b3330"/><circle cx="60" cy="36" r="32" fill="#ffd778"/><path d="M32 24H88M28 38H92M34 52H86M46 8V64M60 4V68M74 8V64" stroke="#8a5c0c" stroke-width="2.5"/></g></svg>')}
     ${cd('chr','c','<svg class="a3" aria-hidden="true" viewBox="0 0 156 126"><rect width="96" height="36" rx="4" fill="#a52f1d"/><text x="48" y="27" fill="#fff4d6">1987</text><rect x="28" y="44" width="96" height="36" rx="4" fill="#1b625e"/><text x="76" y="71" fill="#fff4d6">2004</text><rect x="56" y="88" width="96" height="36" rx="4" fill="#2b140c"/><text x="104" y="115" fill="#ffd778">2018</text></svg>')}
@@ -6493,8 +6528,8 @@ function nttEnd(){const Z=S.ntt,D=DRS,sh=Z.g==='show',f=Z.fin||[];let o=S.p.map(
   const rows=o.map(i=>({n:S.p[i].n,v:Z.g==='chr'?S.p[i].s+' από '+NTGOAL:nttPl(S.p[i].s)}));
   const list=Z.hist.map(h=>{const x=nttX(h.p);return `<li><a href="https://open.spotify.com/track/${encodeURIComponent(x[3])}" target="_blank" rel="noopener"><b>${esc(x[0])}</b> · ${esc(x[1])}</a>${h.w!=null?` (${tvName(h.w)})`:''}</li>`}).join('');
   const un=Z.hist.filter(h=>h.w==null&&h.k!=='chr').length;
-  return tvEnd('ntt',sh&&Z.win!=null?`${tvG('{Νικητής|Νικήτρια}',Z.win)} του Show: ${tvName(Z.win)}!`:Z.g==='chr'&&Z.win!=null?`${tvName(Z.win)}: ${NTGOAL} τραγούδια στη γραμμή!`:'Οι μουσικόφιλοι της βραδιάς',rows,
-    `${sh&&Z.wins?`<p class="rdsmall">Τελικός: ${f.map(i=>tvName(i)+' '+Z.wins[i]).join(' – ')}</p>`:''}${un?`<p class="rdsmall">Τραγούδια που δεν βρήκε κανείς: ${un}</p>`:''}${list?`<details class="nttlist"><summary>Τα τραγούδια της βραδιάς (${Z.hist.length})</summary><ol>${list}</ol></details>`:''}`)}
+  return tvEnd('ntt',sh&&Z.win!=null?`${tvG('{Νικητής|Νικήτρια}',Z.win)} του Show: ${tvName(Z.win)}!`:Z.g==='chr'&&Z.win!=null?`${tvName(Z.win)}: ${NTGOAL} τραγούδια στη γραμμή!`:tv1()?'Πώς τα πήγες':'Οι μουσικόφιλοι της βραδιάς',rows,
+    `${sh&&Z.wins?`<p class="rdsmall">Τελικός: ${f.map(i=>tvName(i)+' '+Z.wins[i]).join(' – ')}</p>`:''}${un?`<p class="rdsmall">${tv1()?'Τραγούδια που σου ξέφυγαν':'Τραγούδια που δεν βρήκε κανείς'}: ${un}</p>`:''}${list?`<details class="nttlist"><summary>Τα τραγούδια της βραδιάς (${Z.hist.length})</summary><ol>${list}</ol></details>`:''}`)}
 /* ---------- χρόνος, έλεγχος ήχου ---------- */
 function nttTick(){const Z=S.ntt;if(!Z||S.phase!=='ntt')return;const c=Z.cur;if(!c||c.st!=='play')return;
   const t=$('nttTime'),d=$('nttDisc');if(t){const v=Math.floor(nttEl()/1000)+'″';if(t.textContent!==v)t.textContent=v}
@@ -7801,7 +7836,7 @@ function tune(){
   open2(`<div class="hbintro tn"><i>🎵</i><h2>Βρες το τραγούδι</h2><p>Φορτώνει ο player…</p></div>`);next()}
 /* ===== κατηγορίες στο μενού ===== */
 const MGC=[['quiz','🧠','Κουίζ & γνώσεις','#ff9f1c',['mClassicG','mTVL','mWL','mFloor','mTVT','mTVW','mDeal']],['music','🎵','Μουσική','#1ed760',['mNTT','mLSB']],['party','💬','Για την παρέα','#36c5f0',['mUS','mNight']]];
-const MGP={mClassicG:[1,12],mTVL:[1,10],mWL:[4,12],mFloor:[1,12],mTVT:[2,8],mTVW:[2,4],mNTM:[3,20],mDRG:[3,20],mBB:[4,14],mSV:[6,16],mNTT:[1,12],mLSB:[2,16],mTRT:[6,20],mDeal:[1,12],mUS:[3,12],mNight:[1,12]};
+const MGP={mClassicG:[1,12],mTVL:[1,10],mWL:[4,12],mFloor:[1,12],mTVT:[1,8],mTVW:[1,4],mNTM:[3,20],mDRG:[3,20],mBB:[4,14],mSV:[6,16],mNTT:[1,12],mLSB:[2,16],mTRT:[6,20],mDeal:[1,12],mUS:[3,12],mNight:[1,12]};
 let MCAT=null;
 /* ---- Σαλόνι LIVE: 7 παιχνίδια ανοίγουν από τον χαρακτήρα τους (?g=…), με τον ίδιο κώδικα. Στο μενού μένουν 16 ---- */
 const SALG={bb:'mBB',sv:'mSV',bach:'mBACH',ntm:'mNTM',drag:'mDRG',trt:'mTRT',agents:'mAGENTS',kid:'mKID'},SALI=Object.values(SALG);
@@ -9590,10 +9625,10 @@ faceDeco=function(){if(!S.p||!S.p.length||S.phase==='setup'||S.phase==='menu')re
   FD.forEach(([sel,sz,cl])=>document.querySelectorAll(sel).forEach(e=>{if(e.dataset.fc)return;e.dataset.fc='1';if(e.querySelector('.fcw,.pfc'))return;const t=e.cloneNode(true);t.querySelectorAll('b,small,i,em').forEach(x=>{if(x.tagName!=='B'||/^[\d.\s]+$/.test(x.textContent))x.remove()});const u=faceTag(e.textContent,sz,cl)||faceTag(t.textContent,sz,cl);if(u)e.insertAdjacentHTML('afterbegin',u)}));
   document.querySelectorAll('.hbp>.av').forEach(e=>{if(e.dataset.fc)return;e.dataset.fc='1';const b=e.parentNode.querySelector('b'),u=b&&faceTag(b.textContent,44,'');if(u)e.innerHTML=u})};
 /* ---- Τροχός ---- */
-tvwScores=function(){const W=S.tvw;return `<div class="tvwsc">${S.p.map((p,i)=>`<div class="${i===W.turn&&W.mode!=='flash'?'on':''} ${W.lock.includes(i)?'out':''}">${faceAny(p.n,i,40)}<p><b>${tvName(i)}</b><span>${tvFmt(W.rp[i]||0)}<small>σύνολο ${tvFmt(p.s)}</small></span></p></div>`).join('')}</div>`};
+tvwScores=function(){const W=S.tvw;return `<div class="tvwsc">${S.p.map((p,i)=>`<div class="${i===W.turn&&W.mode!=='flash'?'on':''} ${W.lock.includes(i)?'out':''}">${faceAny(p.n,i,40)}<p><b>${tvName(i)}</b><span>${tvFmt(W.rp[i]||0)}<small>σύνολο ${tvFmt(p.s)}</small></span></p></div>`).join('')}${tv1()&&W.st==='round'&&W.mode!=='flash'?`<div class="tvhp" role="img" aria-label="${W.tr} προσπάθειες">${tvHp(W.tr,Math.max(W.tr,W.tries||5))}</div>`:''}</div>`};
 tvwWheelHTML=function(){const can=tvwLeft(TVW_CONS).length>0;return `<div class="tvwheel"><div class="tvwclip"><canvas id="tvwC" width="560" height="560" style="transform:rotate(${S.tvw.ang}deg)"></canvas></div><div class="tvptr">▼</div><button class="tvhub" data-a="spin" ${can?'':'disabled'}>Γύρνα!</button></div>`};
 /* ---- Γραμμή του Χρόνου ---- */
-tvtBar=function(){const T=S.tvt;return `<div class="tvtsc">${S.p.map((p,i)=>`<div class="${i===T.turn?'on':''}">${faceAny(p.n,i,38)}<p><b>${tvName(i)}</b><span>${(T.lines[i]||[]).length} από ${T.goal}</span></p>${T.skip[i]?'<i>🧊</i>':''}</div>`).join('')}</div>`};
+tvtBar=function(){const T=S.tvt;return `<div class="tvtsc">${S.p.map((p,i)=>`<div class="${i===T.turn?'on':''}">${faceAny(p.n,i,38)}<p><b>${tvName(i)}</b><span>${tv1()&&T.sm==='end'?`${(T.lines[i]||[]).length} ${(T.lines[i]||[]).length===1?'κάρτα':'κάρτες'}`:`${(T.lines[i]||[]).length} από ${T.goal}`}</span></p>${T.skip[i]?'<i>🧊</i>':''}</div>`).join('')}${tv1()?`<div class="tvhp" role="img" aria-label="${T.hp} ζωές">${tvHp(T.hp,3)}</div>`:''}</div>`};
 /* ---- Ένας Εναντίον Όλων: ο τοίχος σε αψίδα γύρω από τον παίκτη ---- */
 function ovArc(R){const n=R.wall.length,big=n<=40,rows=n<=9?[n]:big?[Math.floor(n*.4),n-Math.floor(n*.4)]:[.13,.17,.2,.23,.27].map(k=>Math.round(k*n));if(!big)rows[4]=n-rows[0]-rows[1]-rows[2]-rows[3];
   const rad=rows.length===1?[.84]:big?[.68,1]:[.52,.64,.76,.88,1];let j=0,h='';const COL=['#33bdf2','#ff5fa2','#ffd23f','#7ed184','#ff9a3d'];
