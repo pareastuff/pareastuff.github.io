@@ -20,6 +20,9 @@ window.SALONI_LEAD={pick(c,q){if(gone)return;cur=c;say=q==null?null:q;send()},
  /* έγινε άλλος αρχηγός */
  room.child('h').on('value',s=>{const h=s.val();if(h&&h.u!==uid&&h.on===1&&!gone){gone=1;location.replace('../tv/#'+C)}});
  try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}
- if(sessionStorage.tvHi!==C){sessionStorage.tvHi=C;if(!$('dg').open){SALONI.open('<h2>Είσαι ο αρχηγός</h2><ol><li>Περίμενε να μπουν όλοι. Τα ονόματά τους φαίνονται ψηλά.</li><li>Πάτα έναν χαρακτήρα ή ένα κουτί της βιβλιοθήκης και μετά «Πάμε!». Ανοίγει για όλους.</li><li>Για άλλο παιχνίδι, γύρνα στο Σαλόνι με το «Πίσω». Ο κωδικός μένει ο ίδιος.</li></ol>'+TVNet.oneH+'<button class="go" data-x style="margin-top:14px">Εντάξει</button>');TVNet.oneW($('dg'),C)}}
+ /* από πόσα κινητά παίζουν: ό,τι διάλεξαν πριν συνδεθούν, και αλλάζει όποτε θέλουν */
+ const oB=$('ldO'),oT=()=>{oB.textContent=TVNet.one(C)?'Παίζετε από ένα κινητό · Αλλαγή':'Παίζει ο καθένας από το δικό του · Αλλαγή'};try{const w=+localStorage.getItem('tv-one-w');if(w&&Date.now()-w<18e5)TVNet.one(C,true);localStorage.removeItem('tv-one-w')}catch(e){}
+ oT();oB.hidden=false;oB.onclick=()=>{SALONI.open(TVNet.oneH+'<p class="nt">Με ένα κινητό, γράφεις εσύ τα ονόματα όλων όταν ανοίξει το παιχνίδι.</p><button class="go" data-x style="margin-top:14px">Εντάξει</button>');TVNet.oneW($('dg'),C,oT)};
+ if(sessionStorage.tvHi!==C){sessionStorage.tvHi=C;if(!$('dg').open){SALONI.open('<h2>Είσαι ο αρχηγός</h2><ol><li>Περίμενε να μπουν όλοι. Τα ονόματά τους φαίνονται ψηλά.</li><li>Πάτα έναν χαρακτήρα ή ένα κουτί της βιβλιοθήκης και μετά «Πάμε!». Ανοίγει για όλους.</li><li>Για άλλο παιχνίδι, γύρνα στο Σαλόνι με το «Πίσω». Ο κωδικός μένει ο ίδιος.</li></ol>'+TVNet.oneH+'<button class="go" data-x style="margin-top:14px">Εντάξει</button>');TVNet.oneW($('dg'),C,oT)}}
 })().catch(e=>{console.error(e);st('Δεν συνδέθηκα. Πάτα εδώ για να ξαναπροσπαθήσω.');top.onclick=()=>location.reload()});
 })();
