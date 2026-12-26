@@ -4,7 +4,7 @@
    Κάθε σκηνή: {on: σε ποια ζωγραφιά (selector), if: πότε, do: walk | sit, και πώς: size (ύψος σαν μέρος της σκηνής), y (πού πατάει, 1 = κάτω άκρη), x, prop, face, back (πίσω από τι βγαίνει), p (πόσο συχνά), wait} */
 (function(){
 if(window.ZARIS)return;
-var here=location.pathname,g=(here.match(/^\/(masterchef|ploio|primetime|dragrace\/zoi|dragrace|ekpompi|vivliopoleio|giatinparea|tv)\//)||[])[1];
+var here=location.pathname,g=(here.match(/^\/(masterchef|ploio|primetime|dragrace\/zoi|dragrace|ekpompi|vivliopoleio|giatinparea|tv|koumpi|douze|blackout|rififi|souxe|soldout|trapezi|velonia|topmodel|rantevou|eisitirio|dailies)\//)||[])[1];
 var K='#1d1033',FISH='<g transform="translate(23 19) rotate(8)"><path d="M-3 0Q5-9 15-1L22-7V8L15 2Q5 9-3 0Z" fill="#7fd0f2" stroke="'+K+'" stroke-width="2.400" stroke-linejoin="round"/><circle cx="2.500" cy="-1" r="1.300" fill="'+K+'"/><path d="M8-3Q10 0 8 3" fill="none" stroke="'+K+'" stroke-width="1.400"/></g>';
 var WIG='<svg viewBox="0 0 120 104" class="zw"><path d="M60 8C28 0 8 22 14 44C-2 56 4 84 24 86C30 104 90 104 96 86C116 84 122 56 106 44C112 22 92 0 60 8Z" fill="#ff5fb0" stroke="'+K+'" stroke-width="5" stroke-linejoin="round"/><path d="M30 30Q44 18 58 26M24 58Q36 46 50 54M70 30Q84 22 94 34M72 58Q86 48 98 60M42 80Q58 68 76 80" fill="none" stroke="#ffb3dc" stroke-width="5" stroke-linecap="round"/></svg>';
 var S={
