@@ -11,7 +11,7 @@ const PRG={
  dragrace(){const M=J('drq2-meta'),G=J('drq2-save');if(!M||!(M.queens||[]).length)return;const S=G&&G.season,h=M.hof||[],w=h.filter(x=>x.place===1).length,T={allstars:'All Stars',qotw:'Queen of the World'};
   return{s:S?'Επεισόδιο '+S.ep:w?few(w,'κορώνα','κορώνες'):h.length?few(h.length,'σεζόν','σεζόν'):'Έτοιμη η queen',l:S?`${T[S.type]||'Season'} ${S.no}, επεισόδιο ${S.ep}`:w?`Έχεις ${few(w,'κορώνα','κορώνες')}`:'Η queen σου σε περιμένει',m:h.length*100+(S?S.ep:0)}},
  draglife(){const B=J('dragLife1');if(!B||!(B.lives||[]).length)return;const l=B.lives[B.cur]||B.lives[0];return{s:l.w?`Χρόνος ${l.y}, εβδ. ${l.w}`:'Μόλις ξεκίνησε',l:(l.dn?l.dn+', ':'')+(l.w?`χρόνος ${l.y}, εβδομάδα ${l.w}`:'μόλις ξεκινάει'),m:B.lives.reduce((a,x)=>a+x.y*30+x.w,0)}},
- topmodel(){const G=J('topmodel-save-v1');if(!G||!(G.models||[]).length)return;const c=G.cyc&&!G.cyc.done?G.cyc:null,n=G.models.reduce((a,m)=>a+(m.history||[]).length,0);return{s:c?'Εβδομάδα '+Math.max(1,c.week):n?few(n,'σεζόν','σεζόν'):'Έτοιμο το μοντέλο',l:c?`Cycle ${c.num}, εβδομάδα ${Math.max(1,c.week)}`:'Διάλεξε την επόμενη διοργάνωση',m:n*100+(c?c.week:0)}},
+ topmodel(){const G=J('topmodel-save-v1');if(!G||!(G.models||[]).length)return;if((G.v||1)>=3){const s=G.S,n=G.models.reduce((a,m)=>a+(m.seasons||[]).length,0),e=s?Math.max(0,s.ep||0):0,t=s?s.step==='aud'?'Οντισιόν':!e?'Boot camp':e>s.w?'Τελικός':'Επεισόδιο '+e:'';return{s:s?t:n?few(n,'σεζόν','σεζόν'):'Έτοιμο το μοντέλο',l:s?t+(e&&e<=s.w?` από ${s.w}`:''):'Ξεκίνα καινούρια σεζόν',m:n*100+(s?1+e:0)}}const c=G.cyc&&!G.cyc.done?G.cyc:null,n=G.models.reduce((a,m)=>a+(m.history||[]).length,0);return{s:c?'Εβδομάδα '+Math.max(1,c.week):n?few(n,'σεζόν','σεζόν'):'Έτοιμο το μοντέλο',l:c?`Cycle ${c.num}, εβδομάδα ${Math.max(1,c.week)}`:'Διάλεξε την επόμενη διοργάνωση',m:n*100+(c?c.week:0)}},
  masterchef(){const S=J('masterchef2-season'),h=J('masterchef-hall',[]);if(!S&&!h.length)return;const on=S&&S.sc!=='start'&&!['over','finres'].includes(S.sc);return{s:on?`Επεισόδιο ${S.ep} από ${S.NE}`:few(h.length||1,'σεζόν','σεζόν'),l:on?`Επεισόδιο ${S.ep} από ${S.NE}`:'Έτοιμη η επόμενη σεζόν',m:h.length*100+(on?S.ep:0)}},
  primetime(){const S=J('primetime.save');if(!S)return;return{s:'Σεζόν '+S.season,l:`${S.name}, σεζόν ${S.season}`+(S.week?`, εβδομάδα ${S.week}`:''),m:S.season*100+(S.week||0)}},
  ploio(){const W=J('to-teleftaio-ploio-10');if(!W)return;const n=Object.keys(W.done||{}).length;if(!n&&!W.G)return;return{s:n+' από 10 ιστορίες',l:W.G&&!W.G.end?`${n} από 10 ιστορίες, και μία στη μέση`:`Έλυσες ${n} από τις 10 ιστορίες`,m:n}},
@@ -25,6 +25,7 @@ const PRG={
  rantevou(){const L=[0,1,2,3].map(i=>J('ep7:s'+i)).filter(s=>s&&s.made),s=best(L,'t');if(!s)return;return{s:s.end?'Βρήκες τέλος':s.wk?`Ραντεβού ${s.wk} από 7`:'Στην αρχή',l:s.end?'Έφτασες σε τέλος':s.wk?`Ραντεβού ${s.wk} από τα 7`:'Μόλις έφτιαξες το προφίλ σου',m:L.reduce((a,x)=>a+(x.wk||0),0)}},
  blackout(){const S=J('blackout-save'),n=Object.keys(J('blackout-ends',{})||{}).length;if(!S&&!n)return;const c=S&&(S.ch||1);return{s:c?`Κεφάλαιο ${c} από 5`:`${n} από 4 τέλη`,l:c?`${['Πειραιάς','Πετράλωνα','Κέντρο','Αμπελόκηποι','Σχεδόν σπίτι'][c-1]}, κεφάλαιο ${c} από 5`:`Βρήκες ${n} από τα 4 τέλη`,m:n*40+(S&&S.pc||0)}}
 };
+const tmHas=f=>!!safe(()=>f(J('topmodel-save-v1',{})),0);
 const prog=id=>PRG[id]?safe(PRG[id],null):null,played=id=>!!(prog(id)||opens()[id]);
 /* ---------- τρόπαια ---------- */
 const hofP=()=>(J('drq2-meta',{}).hof||[]).map(h=>h.place),lives=()=>J('dragLife1',{lives:[]}).lives,sos=()=>(J('soldout_save_v1',{}).slots||[]).filter(Boolean),tps=()=>[0,1,2,3].map(i=>J('protoTrapezi.slot'+i)).filter(Boolean),eis=()=>(J('xoris-eisitirio',{}).slots||[]).filter(Boolean),kos=()=>(J('koumpi_save_v1',{}).slots||[]).filter(Boolean),plo=()=>Object.keys(J('to-teleftaio-ploio-10',{}).done||{}).length,rif=()=>J('to-rififi-1',{}),st=()=>J('seira-st',{rolls:0,days:0});
@@ -39,8 +40,8 @@ const TRO=[
  ['dragrace','dr1','Πρώτη κορώνα','Κέρδισε μια σεζόν',()=>hofP().includes(1)],
  ['draglife','dl1','Ένας χρόνος drag','Φτάσε στον δεύτερο χρόνο',()=>lives().some(l=>l.y>=2)],
  ['draglife','dl2','Βασίλισσα της πόλης','Μάζεψε όνομα 340',()=>lives().some(l=>l.nm>=340)],
- ['topmodel','tm1','Πρώτη φωτογράφιση','Κάνε την πρώτη σου φωτογράφιση',()=>!!J('topmodel-save-v1',{ach:{}}).ach.first_shoot],
- ['topmodel','tm2','Στην κορυφή','Κέρδισε μια διοργάνωση',()=>!!J('topmodel-save-v1',{ach:{}}).ach.winner],
+ ['topmodel','tm1','Πρώτη φωτογράφιση','Κάνε την πρώτη σου φωτογράφιση',()=>tmHas(G=>(G.ach||{}).first_shoot||(G.portfolio||[]).length)],
+ ['topmodel','tm2','Στην κορυφή','Κέρδισε μια διοργάνωση',()=>tmHas(G=>(G.ach||{}).winner||(G.models||[]).some(m=>[...(m.seasons||[]),...(m.history||[])].some(h=>h.place===1)))],
  ['masterchef','mc3','Στην τριάδα','Τερμάτισε στους τρεις πρώτους',()=>J('masterchef-hall',[]).some(p=>p>0&&p<=3)],
  ['masterchef','mc1','Πρώτος σεφ','Κέρδισε τη σεζόν',()=>J('masterchef-hall',[]).includes(1)],
  ['primetime','pt1','Στον αέρα','Τελείωσε την πρώτη σου σεζόν',()=>(J('primetime.save',{}).car||[]).length>0||J('primetime.records',[]).length>0],
