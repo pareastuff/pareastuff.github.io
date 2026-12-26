@@ -81,7 +81,7 @@ function wjWk(){wrtIni();for(const j of[...S.wj]){if(j.a&&!S.M[j.a]&&(j.k!=='com
 /* σταμάτα μια δουλειά. Ό,τι γράφτηκε μένει */
 function wjStop(j){S.wj=S.wj.filter(x=>x!==j);if(j.k==='com'){const b=rn2(j.co*.5*Math.max(0,1-j.d/j.w));if(b>0)pay('dem',b)}else if(S.M[j.a])rel(j.a,j.ids.length?-2:-4);if(j.k==='alb'){const r=rlo(j.r);if(r&&!r.ids.length)S.rl=S.rl.filter(x=>x!==r)}}
 /* ακύρωσε κυκλοφορία που δεν βγήκε: τα τραγούδια γυρίζουν έτοιμα, όσα βγήκαν ήδη μένουν έξω */
-function relStop(r){if(r.s!=='set')return 0;const b=rn2(PROM[r.pro||0][1]*.4);pay('pro',b,r.a);r.ids.forEach(i=>{const s=sgo(i);if(!s)return;if(s.s==='set'){s.s='ok';s.r=0;s.at=0;s.sg=0;s.cl=0;s.pw=0}else if(s.al===r.id)s.al=0;else if(s.r===r.id&&s.s==='out'){s.r=0;s.sg=1}});S.rl=S.rl.filter(x=>x!==r);rel(r.a,-5);note(r.a,`Ακυρώθηκε «${r.n}»`);return b}
+function relStop(r){if(r.s!=='set')return 0;const b=rn2(PROM[r.pro||0][1]*.4);pay('pro',b,r.a);r.ids.forEach(i=>{const s=sgo(i);if(!s)return;const al=s.al&&rlo(s.al);if(s.s==='set'&&s.al===r.id)s.al=0;else if(s.s==='set'&&al){s.r=al.id;s.al=0;s.sg=0;s.at=Math.max(S.t+1,al.t);s.cl=0}else if(s.s==='set'){s.s='ok';s.r=0;s.at=0;s.sg=0;s.cl=0;s.pw=0}else if(s.al===r.id)s.al=0;else if(s.r===r.id&&s.s==='out'){s.r=0;s.sg=1}});S.rl=S.rl.filter(x=>x!==r);rel(r.a,-5);note(r.a,`Ακυρώθηκε «${r.n}»`);return b}
 function recStop(s){if(s.s!=='rec')return;s.s='demo';s.fr=s.a;s.a=0;s.ft=0;s.rd=0}
 /* λιγότερες μικρές αποφάσεις: πόσες το πολύ την εβδομάδα, οι σοβαρές έρχονται πάντα */
 const EVQ=[1,2,99],EVS=new Set('add2 seat radio plist ext brand ft offer rmx judg press cred other jeal duo album own demo'.split(' '));
