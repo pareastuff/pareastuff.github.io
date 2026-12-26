@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="el">
 <head>
-<meta charset="utf-8"><script src="/assets/share.js"></script><script src="/assets/ixos.js"></script>
+<meta charset="utf-8"><script src="/assets/share.js"></script><script src="/assets/ixos.js"></script><script src="/assets/ihoi.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>*{touch-action:manipulation}</style><script>/* διπλό πάτημα: όχι ζουμ */document.addEventListener("dblclick",function(e){e.preventDefault()},{passive:false});/* το δεύτερο γρήγορο πάτημα από την προηγούμενη σελίδα δεν μετράει, και η επιστροφή στο μενού δεν αφήνει το παιχνίδι πίσω της */(function(){var t=performance.now()+500;addEventListener("pageshow",function(){t=performance.now()+500});document.addEventListener("click",function(e){if(e.isTrusted&&performance.now()<t){e.preventDefault();e.stopPropagation()}},true);document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a&&!e.defaultPrevented&&a.origin===location.origin&&a.pathname==="/"){e.preventDefault();location.replace(a.href)}})})()</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#8e1a14">
@@ -2329,7 +2329,7 @@ document.addEventListener('input',e=>{if(e.target&&/^nm\d+$/.test(e.target.id||'
 
 /* κάρτα αποτελεσμάτων: εικόνα 1080×1350 για να τη στείλετε στο group */
 let RCROWS=null,RCURL=null,RCBLOB=null;
-function endExtras(rows){RCROWS=(rows||[]).map(r=>({n:r.n,v:r.v}));profRecord(rows);return RCROWS.length?`<div class="row"><button class="soft" data-rcard>🖼️ Κάρτα αποτελεσμάτων</button></div>`:''}
+function endExtras(rows){RCROWS=(rows||[]).map(r=>({n:r.n,v:r.v}));profRecord(rows);if(RCROWS.length)sndEnd();return RCROWS.length?`<div class="row"><button class="soft" data-rcard>🖼️ Κάρτα αποτελεσμάτων</button></div>`:''}
 function rcDraw(){const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),fl=curFlow(),[ac,bg]=FLOWC[fl]||FLOWC.classic,rows=RCROWS||[];
   const SANS='"Helvetica Neue", Arial, "DejaVu Sans", sans-serif',SER='Georgia, "Times New Roman", serif';
   let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,bg);g.addColorStop(1,'#000');x.fillStyle=g;x.fillRect(0,0,W,H);
@@ -3954,7 +3954,7 @@ function dlReveal(i,cb){const G=dlG(),x=G.b[i];
   open2(`<div class="dlrv" id="dlrv"><p class="dlamt" id="dlamt">&nbsp;</p><p class="dlfx" id="dlfx">Ανοίγει…</p>${dlCase(i+1)}<div id="dlrf"></div><div class="row" id="dlrr"></div></div>`);
   P.classList.add('dlp');dlFull(1);$('dlcs').classList.add('shk');snd('roll');
   setTimeout(()=>{const a=$('dlamt');if(!a||!$('dlcs'))return;$('dlcs').classList.remove('shk');$('dlcs').classList.add('open');$('dlrv').classList.add(k);
-    a.innerHTML=x.bn?'ΔΩΡΟ!':eur(x.v);a.className='dlamt yay';snd(x.bn?'bonus':big?'ouch':small?'yay':'click');
+    a.innerHTML=x.bn?'ΔΩΡΟ!':eur(x.v);a.className='dlamt yay';snd(x.bn?'dgift':x.v>=1e6?'dmil':x.v>=25e4?'dhuge':big?'dbig':small?'dlow':'dmid');
     $('dlfx').innerHTML=x.bn?'Ένα μικρό παιχνίδι για να κερδίσεις πλεονέκτημα!':big?'Ωχ! Κάηκε ένα μεγάλο ποσό…':small?(dlMoneyLeft().includes(1000000)?'Τέλεια! Το εκατομμύριο είναι ακόμα μέσα':'Τέλεια! Έφυγε ένα μικρό ποσό'):'Ούτε κρύο ούτε ζέστη.';
     if(small||x.bn)P.insertAdjacentHTML('afterbegin',dlConf());
     if(big)quip('big');else if(small)quip('small');
@@ -4008,7 +4008,7 @@ function dlFinal(){const G=dlG(),el=$('deal'),o=dlMoneyOthers()[0];
   if(G.won!=null){el.innerHTML=`${dlLogo('28px')}<div class="dlcard dlc"><p class="dlst">${esc(S.p[G.pi].n)} κέρδισε ${eur(G.won)}</p><div class="row"><button class="dlgo" id="dlgr">Στο Χρυσό Κουτί 🏆</button></div></div>`;$('dlgr').onclick=dlGold;return}
   const go=sw=>{const mine=sw?o:G.own,other=sw?G.own:o;G.sw2=sw;G.ownV=G.b[mine].v;G.won=G.b[mine].v;G.dr=null;save();
     open2(`<div class="dlrv" id="dlrv"><p class="dlamt" id="dlamt">&nbsp;</p><p class="dlfx" id="dlfx">Το κουτί σου ανοίγει…</p>${dlCase(mine+1)}<div class="row" id="dlrr"></div></div>`);P.classList.add('dlp');dlFull(1);$('dlcs').classList.add('shk');snd('roll');
-    setTimeout(()=>{const a=$('dlamt');if(!a||!$('dlcs'))return;$('dlcs').classList.remove('shk');$('dlcs').classList.add('open');$('dlrv').classList.add('win');if(G.won>G.b[other].v)P.insertAdjacentHTML('afterbegin',dlConf());a.textContent=eur(G.won);a.className='dlamt yay';snd('win');
+    setTimeout(()=>{const a=$('dlamt');if(!a||!$('dlcs'))return;$('dlcs').classList.remove('shk');$('dlcs').classList.add('open');$('dlrv').classList.add('win');if(G.won>G.b[other].v)P.insertAdjacentHTML('afterbegin',dlConf());a.textContent=eur(G.won);a.className='dlamt yay';if(G.won>G.b[other].v){cheer(14);snd('grand')}else snd(G.won>=25e4?'win':'aww');
       $('dlfx').innerHTML=`Το άλλο κουτί (#${other+1}) είχε ${eur(G.b[other].v)}. ${G.won>G.b[other].v?'Ατσάλινα νεύρα! 💪':'Αχ… 😅'}`;
       $('dlrr').innerHTML='<button class="dlgo" id="dlgg">Στο Χρυσό Κουτί 🏆</button>';$('dlgg').onclick=dlGold},1100)};
   $('dlk').onclick=()=>go(false);$('dls').onclick=()=>go(true)}
@@ -4207,11 +4207,16 @@ const SFXV=k=>(k==='tak'||k==='click'?.035:k==='tick'?.18:.28)*(window.TVH?1.9:1
 const songOn=()=>{try{return (S.phase==='ntt'&&S.ntt&&S.ntt.st==='play')||[...document.querySelectorAll('iframe')].some(f=>/spotify/.test(f.src)&&!f.closest('#ntt')&&f.getClientRects().length>0)}catch(e){return false}};
 if(window.IXOS)IXOS.ask=()=>songOn()?'playback':document.querySelector('.drspot')&&document.querySelector('.drspot').getClientRects().length?'ambient':null;
 function sndUnlock(){if(window.IXOS)IXOS.mode();
-  try{ACX=ACX||new (window.AudioContext||window.webkitAudioContext)();if(ACX.state!=='running')ACX.resume();const b=ACX.createBuffer(1,1,22050),q=ACX.createBufferSource();q.buffer=b;q.connect(ACX.destination);q.start(0)}catch(e){}}
+  try{ACX=ACX||(window.IHOI&&IHOI.ctx())||new (window.AudioContext||window.webkitAudioContext)();if(ACX.state!=='running')ACX.resume();const b=ACX.createBuffer(1,1,22050),q=ACX.createBufferSource();q.buffer=b;q.connect(ACX.destination);q.start(0)}catch(e){}}
 ['pointerdown','touchstart','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,sndUnlock,{capture:true,passive:true}));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ACX&&ACX.state!=='running'){try{ACX.resume()}catch(e){}}});
+/* ποιος ήχος της κοινής τράπεζας (/assets/ihoi.js) παίζει για κάθε όνομα. Ό,τι δεν είναι εδώ παίζει από την τράπεζα με το ίδιο όνομα, αλλιώς από το SFX. */
+const SNDB={click:'tap',tak:'tap',ouch:'aww',svconch:'conch',svtorch:'torch',bbding:'ding',bbdrum:'drum',trtdoom:'doom',trtbell:'ding3',nttbuzz:'buzz',lsbhorn:'horn',usstamp:'stamp',usrev:'reveal',uswho:'stab',ovbeat:'heart',brdrum:'drum',brtype:'type',agok:'okb',agmeh:'pass',agboom:'boom',chbeat:'heart',chtick:'tick',chcatch:'catch_',chbank:'bank',pzdice:'dice',pzstep:'step',pzwin:'win',lfding:'ding',lffall:'fall',lfroll:'roll',bcrose:'rose',bcdrama:'stab',tvhb:'heart',tvtape:'tape',tvding:'ding',tvbuzz:'buzz',tvboom:'boom',tvup:'up',tvdim:'dim'};
+const sndB=k=>{const n=SNDB[k]||k;return window.IHOI&&IHOI.has(n)?n:''};
+/* τελική κατάταξη: μία φορά σε κάθε παιχνίδι οι τρομπέτες του νικητή, και ποτέ πάνω από έναν ήχο νίκης που μόλις έπαιξε */
+let SNDW=0,SNDE='';function sndEnd(){const id=String(S.recId||'')+RCROWS.map(r=>r.n+r.v).join();if(id===SNDE)return;SNDE=id;setTimeout(()=>{if(Date.now()-SNDW>2500)snd('grand')},60)}
 let CHEERT=0;function cheer(n){const now=Date.now();if(now-CHEERT<1200)return;CHEERT=now;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;const E=['👏','🎉','✨','👏','🥳','⭐'];for(let i=0;i<(n||7);i++)setTimeout(()=>{const e=document.createElement('div');e.className='cheer';e.textContent=E[Math.floor(Math.random()*E.length)];e.style.left=(8+Math.random()*84)+'vw';e.style.setProperty('--dx',(Math.random()*80-40)+'px');e.style.setProperty('--rt',(Math.random()*60-30)+'deg');document.body.appendChild(e);setTimeout(()=>e.remove(),1700)},i*70)}
-function snd(k){if(k==='ok'&&S&&S.phase!=='ntm')cheer(6);else if(k==='win')cheer(14);try{if(window.__NOSND||(typeof S!=='undefined'&&S&&S.snd===false))return;const seq=SFX[k];if(!seq)return;
+function snd(k){if(k==='ok'&&S&&S.phase!=='ntm')cheer(6);else if(k==='win')cheer(14);if(k==='win'||k==='grand'){if(Date.now()-SNDW<1500)return;SNDW=Date.now()}try{if(window.__NOSND||(typeof S!=='undefined'&&S&&S.snd===false))return;const bk=sndB(k);if(bk){IHOI.play(bk);return}const seq=SFX[k];if(!seq)return;
   ACX=ACX||new (window.AudioContext||window.webkitAudioContext)();const ac=ACX;if(ac.state!=='running'){const t0=Date.now(),p=ac.resume();if(p&&p.then)p.then(()=>{if(ac.state==='running'&&Date.now()-t0<400)sndPlay(ac,seq,k)}).catch(()=>{});return}sndPlay(ac,seq,k)}catch(e){}}
 function sndPlay(ac,seq,k){try{let t=ac.currentTime+.01;
   seq.forEach(([f,d,type])=>{if(f){const o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(SFXV(k),t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d+.02)}t+=d})}catch(e){}}
@@ -9861,5 +9866,5 @@ body.pcm :is(.tvcard,.ntcard,.uscard):has(.pod)>:is(h2,.row:last-child),body.pcm
 <style>.sndh{background:rgba(120,120,160,.14);border-radius:14px;padding:10px 12px}.sndh .soft{display:block;width:100%;margin:8px 0 4px;min-height:44px}.sndh small{font-size:14px;opacity:.8}</style>
 <script defer src="pc.js"></script>
 <script defer src="/assets/tvbtn.js"></script>
-</body>
+<script defer src="/assets/zaris.js"></script></body>
 </html>

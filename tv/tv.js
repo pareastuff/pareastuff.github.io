@@ -43,12 +43,11 @@ function gone_(h,p,end){let e=document.getElementById('gon');if(!h){if(e)e.remov
 /* η τηλεόραση λέει κάθε λεπτό ότι είναι ανοιχτή, για να μη βγαίνει στα κινητά «Γύρνα στην παρέα» όταν έχει κλείσει */
 let sndS=null;const alive=()=>room.child('t').set(sndS==null?{u:TVNet.uid(),t:firebase.database.ServerValue.TIMESTAMP}:{u:TVNet.uid(),t:firebase.database.ServerValue.TIMESTAMP,s:sndS}).catch(()=>{});
 /* οι ήχοι του παιχνιδιού βγαίνουν από τη μεγάλη οθόνη. Οι browsers θέλουν ένα πάτημα πρώτα */
-function sound(){let ac=null,last=null,told=null;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const b=E('button','','🔊 Πάτα OK για ήχο');b.id='tvSnd';b.type='button';document.body.append(b);
-  const tell=()=>{const r=ac&&ac.state==='running'?1:0;b.hidden=!!r;if(r!==told){told=sndS=r;room.child('t').set({u:TVNet.uid(),t:firebase.database.ServerValue.TIMESTAMP,s:r}).catch(()=>{})}};
-  const un=()=>{try{if(!ac){ac=new AC();ac.onstatechange=tell}if(ac.state!=='running'){const p=ac.resume();if(p&&p.then)p.then(tell,()=>{})}}catch(e){}tell()};
-  const play=(q,v)=>{let t=ac.currentTime+.01;q.forEach(x=>{const f=x[0],d=x[1];if(f){const o=ac.createOscillator(),g=ac.createGain();o.type=x[2]||'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.min(.6,v*1.1),t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d+.02)}t+=d})};
-  b.onclick=()=>{un();setTimeout(()=>{if(ac&&ac.state==='running')play([[784,.08],[1047,.18]],.28)},150)};['pointerdown','keydown','click','touchend'].forEach(t=>document.addEventListener(t,un,true));un();if(small||!TVU)b.textContent='🔊 Κάνε ένα κλικ για ήχο';if(TVU)try{b.focus()}catch(e){}
-  room.child('im/_s').on('value',s=>{const x=s.val();if(!x)return;if(last===null&&!sound.r){sound.r=1;last=x.n;return}if(x.n===last)return;last=x.n;if(ac&&ac.state==='running')try{play(JSON.parse(x.q),+x.v||.28)}catch(e){}});sound.r=1}
+function sound(){if(!window.IHOI)return;let last=null,first=1;
+  IHOI.ask(r=>{sndS=r;room.child('t').set({u:TVNet.uid(),t:firebase.database.ServerValue.TIMESTAMP,s:r}).catch(()=>{})});
+  /* ο αρχηγός στέλνει νότες, και σαν τελευταία «νότα» το όνομα του ήχου στην κοινή τράπεζα: '@dbig' */
+  const play=(q,v)=>{const l=q[q.length-1];if(l&&typeof l[2]==='string'&&l[2][0]==='@'&&IHOI.has(l[2].slice(1))){IHOI.play(l[2].slice(1),1.25);return}const ac=IHOI.ctx();let t=ac.currentTime+.01;q.forEach(x=>{const f=x[0],d=x[1];if(f){const o=ac.createOscillator(),g=ac.createGain();o.type=x[2]||'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.min(.6,v*1.1),t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d+.02)}t+=d})};
+  room.child('im/_s').on('value',s=>{const x=s.val();if(!x){first=0;return}if(first){first=0;last=x.n;return}if(x.n===last)return;last=x.n;if(IHOI.on())try{play(JSON.parse(x.q),+x.v||.28)}catch(e){}})}
 /* αργή τηλεόραση: το σαλόνι μένει ακίνητο για να μην κολλάει */
 let still=0;function lite(){let n=0,t0=performance.now(),bad=0;const f=t=>{n++;if(t-t0>2000){const k=n*1000/(t-t0);n=0;t0=t;const e=document.getElementById('salF');if(e&&!document.hidden&&!still){if(k<40)bad++;else bad=0;if(bad>1){still=1;try{e.contentDocument.body.classList.add('still')}catch(x){}}}}if(!still)requestAnimationFrame(f)};requestAnimationFrame(f)}
 /* αρχική οθόνη: νυχτερινή πόλη, η μεγάλη τηλεόραση στην ταράτσα και τα πιόνια όσων μπήκαν */

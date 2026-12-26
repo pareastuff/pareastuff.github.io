@@ -24,9 +24,9 @@ function dress_(){
  if(h&&!E.querySelector('.shT')){noem_(h);const w=el_('div','shT',host_(SHOW.host[2]));h.before(w);w.append(h)}
  if(SHOW.dress)SHOW.dress(E)}
 {const _s=show;show=function(){const r=_s.apply(this,arguments);dress_();return r}}
-SHOW.wrap(_r=>function(){const r=_r.apply(this,arguments),k=on_()?SHOW.scene():null;if(lst_&&k&&k!==lst_&&S.phase===SHOW.sec)blink_();lst_=k;dress_();return r});
+SHOW.wrap(_r=>function(){const r=_r.apply(this,arguments),k=on_()?SHOW.scene():null;if(lst_&&k&&k!==lst_&&S.phase===SHOW.sec){blink_();snd('whoosh')}lst_=k;dress_();return r});
 function open_(){const o=el_('div','',`<div class="shBgI">${frame_('ext',SHOW.sc.ext())}</div><button class="shBk" aria-label="Πίσω στο σαλόνι">${ico_.back}</button><div class="shLo">${LOGO_}</div><div class="shOl"><p class="shSay">${pick(SHOW.say)}</p>${host_(SHOW.host[3])}</div><div class="shGo"><button id="shGo">Πάμε!</button><button id="shHow">Πώς παίζεται</button></div>`);o.id='shIn';o.setAttribute('role','dialog');o.setAttribute('aria-label',SHOW.name);document.body.append(o);
- o.querySelector('.shBk').onclick=()=>toSalon();$('shGo').onclick=()=>{o.classList.add('out');blink_();setTimeout(()=>o.remove(),calm_?0:200)};$('shHow').onclick=()=>showHow(SHOW.id==='drag'?'drag':SHOW.id,()=>{})}
+ o.querySelector('.shBk').onclick=()=>toSalon();$('shGo').onclick=()=>{o.classList.add('out');blink_();snd('reveal');setTimeout(()=>o.remove(),calm_?0:200)};$('shHow').onclick=()=>showHow(SHOW.id==='drag'?'drag':SHOW.id,()=>{})}
 (async()=>{if(!window.ART){await js_('../saloni/art.js');await js_('../saloni/art2.js');await js_('../saloni/retire.js')}
  try{await document.fonts.load('40px Zen','Αδελφή')}catch(e){}
  const t=setInterval(()=>{if(!document.documentElement.classList.contains('ok'))return;clearInterval(t);dress_();if(S.phase==='setup')open_()},50)})();

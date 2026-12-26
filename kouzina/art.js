@@ -49,7 +49,8 @@ star:P('M32 5L40 24L60 26L45 39L50 59L32 48L14 59L19 39L4 26L24 24Z','#ffd23c'),
 bolt:P('M36 3L10 36H28L24 61L54 24H35Z','#ffd23c'),bus:P('M4 14H56Q61 16 60 28V48H4Z','#ff7a1a')+P('M10 20H24V31H10ZM29 20H43V31H29ZM48 20H57V34H48Z','#bfe6ff',2.5)+C(17,49,7,'#3a3152')+C(46,49,7,'#3a3152'),oil:P('M26 4H38V14L46 26V56H18V26L26 14Z','#c9c23a')+P('M18 34H46V48H18Z','#fff',2.5),swap:P('M4 22L20 8V16H46V28H20V36Z','#ff7a1a')+P('M60 44L44 30V38H18V50H44V58Z','#1f7fd1'),clip:P('M12 10H52V60H12Z','#fff')+P('M22 5H42V16H22Z','#9aa7b8')+L('M20 27H44M20 37H44M20 47H34','#5aa9e6',4),pot:'<g>'+O.b+'</g>',
 sofa:P('M10 34Q10 12 32 12Q54 12 54 34V48H10Z','#d92b2b')+P('M4 32H16V52H4ZM48 32H60V52H48Z','#f0675a'),lock:P('M18 30V20Q18 6 32 6Q46 6 46 20V30H38V21Q38 14 32 14Q26 14 26 21V30Z','#9aa7b8')+P('M10 28H54V58H10Z','#f2b01e')+C(32,42,5,K,0),raki:P('M26 4H38V18Q46 24 46 32V58H18V32Q18 24 26 18Z','#dff3ff')+P('M18 36H46V50H18Z','#fff',2.5)+L('M24 43H40','#1f7fd1',4),bouz:P('M30 34L52 4L58 9L38 40Z','#8a4a22')+C(24,44,16,'#d9924a')+C(24,44,6,K,0)};
 var TRI={revma:'bolt',bus:'bus',gata:'cat',fotia:'fire',pethera:'pot',ladi:'oil',tilefono:'phone',ygeio:'clip',kapnos:'smoke',bouzouki:'bouz',vardia:'swap',vrysi:'valve'},UPI={fournos:'f',maxairi:'k',tigani:'t',koutala:'b',kleidaria:'lock',pagos:'plate',karekles:'sofa',gennitria:'bolt',pyrosvestiras:'fire',kerasma:'raki'};
-var cat=function(c){return svg(KCAT,'-86 -180 196 184',c||'')};
+/* ο Ζάρης με ό,τι φοράει. Ώσπου να φορτώσει, η παλιά γάτα */
+var cat=function(c){if(R.KZAR)return R.KZAR.replace('<svg ','<svg data-z="1" ').replace('class="kat"','class="kat '+(c||'')+'"');return svg(KCAT,'-86 -180 196 184',c||'')};
 var ic=function(k,c){return k==='cat'?cat(c):svg(X[k]||O[k]||'','-2 -2 68 68',c||'')};
 /* πιάτα, 120x80 */
 var pl='<ellipse cx="60" cy="52" rx="56" ry="25" fill="#fff" stroke="'+K+'" stroke-width="4"/><ellipse cx="60" cy="49" rx="41" ry="15" fill="#e9eef5"/>';

@@ -5,7 +5,7 @@ const shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=R()*i--|0;[a[i],a[j]]=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const KEY='masterchef2-season',HALL='masterchef-hall',load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},save=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}};
 let S,timer,ac,snd=false;
-const beep=(f,d=.12,t='square',v=.05)=>{if(!snd||!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.setValueAtTime(f,ac.currentTime);if(t==='sine')o.frequency.exponentialRampToValueAtTime(40,ac.currentTime+d);g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)};
+const beep=(f,d=.12,t='square',v=.05)=>{if(!snd||!ac)return;if(window.IHOI){IHOI.play(t==='sine'?'open':f>=880?'tick':f===780?'okb':f===90?'grand':f<200?'no':'ding');return}const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.setValueAtTime(f,ac.currentTime);if(t==='sine')o.frequency.exponentialRampToValueAtTime(40,ac.currentTime+d);g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)};
 const boom=()=>beep(150,.6,'sine',.35);
 const NP=[0,1,2,3,4,5,6,7,8,9,10];
 const fresh=(o={})=>({v:4,sc:'start',ep:1,name:o.name||'',av:o.av||0,cz:o.cz||null,ed:0,mt:0,mr:'',df:1,mg:1,fo:0,js:[],pi6:0,pl6:'',pt:{},tt:{},bs:{taste:0,tech:0,look:0,calm:0},wkk:'taste',lk:[0,0,0],ty:null,pal:null,ob:null,ou:0,up:{taste:0,tech:0,look:0,calm:0},tastes:shuf([0,1,2,3,4,5]).slice(0,3),know:[0,0,0],riv:shuf(NP),sk:{},np:12,fs:0,NE:10,mrg:5,rt:0,el:[],nm:[],outs:[],alive:[-1],side:{},tr:{},gr:{},gold:0,ret:0,book:[],hs:{},tab:0,sv:R()*SERV.length|0,cp4:COURSE.map(c=>shuf(c[1].map((_,i)=>i)).slice(0,2)),mo:[...shuf(Object.keys(TESTS)),...shuf(Object.keys(TESTS))],plan:[0,'box','vil','box','box','box','box','box','box','box','fin'],bx:boxes(),cris:shuf(CRISIS.map((_,i)=>i)),ci:0});
@@ -468,7 +468,7 @@ ad:i=>{if(S.ed!==1)return ad(i);S.ad=S.as[i];const d=AUD[S.ad],k=topk();S.up[k]+
 {const k0=setKey,key=()=>{const k=kind();if(k==='fin')return 'gold';if(k==='vil')return ['vil','sea','studio','fine','studio','roof'][(S.sve||{})[S.ep]??S.sv]||'studio';if(S.ed===2){const [a,b]=S.bx[S.ep];return a===17?'sweet':a===13?['fine','sea','studio','vil','fine','gold','studio','roof','fine'][b]:'fine'}return k0()};setKey=key}
 {const a0=apc;apc=i=>{const c=a0(i);return S.ed===2&&c===W1?'#14524a':c}}
 /* ---------- μενού και ρυθμίσεις ---------- */
-{const PK='masterchef-set',P=Object.assign({snd:0,tm:0},load(PK)||{}),dlg=$('menu'),ask={v:'main'};window.XT=P.tm?6:0;
+{const PK='masterchef-set',P=Object.assign({snd:1,tm:0},load(PK)||{}),dlg=$('menu'),ask={v:'main'};window.XT=P.tm?6:0;
 const sndOn=y=>{snd=y;if(snd){try{ac=ac||new AudioContext();ac.resume();boom()}catch{snd=false}}};
 /* Ο browser αφήνει ήχο μόνο μετά από άγγιγμα */
 if(P.snd)addEventListener('pointerdown',()=>{if(P.snd&&!snd)sndOn(true)},{once:true});

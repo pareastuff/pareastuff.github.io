@@ -15,7 +15,7 @@ function events(S){if(evL<0||S.en<evL){evL=S.en;return}S.ev.forEach(function(e){
   if(k==='serve'){KSnd.play('bell');shout(line('serve',a));boom={h:'<b>Τραπέζι '+a+'</b> ΝΤΙΝ!',u:Date.now()+1500}}
   if(k==='lost'){KSnd.play('lost');shout(line('lost',a),3600,1)}
   if(k==='burnt'){KSnd.play('burnt');shout(line('burnt'))}if(k==='wrong')shout(line('wrong',a));
-  if(k==='tr'){KSnd.play('alarm');shout(pick(D.TR[a].s),5000,1)}
+  if(k==='tr'){KSnd.play('alarm');if(a==='gata'&&window.IHOI)setTimeout(function(){if(KSnd.on)IHOI.play('meow2')},500);shout(pick(D.TR[a].s),5000,1)}
   if(k==='trok'||k==='trno'){KSnd.play(k==='trok'?'ok':'no');var t=k==='trok'?D.TR[a].ok:D.TR[a].no||D.TR[a].ok;if(t)shout(t,4200,1)}
   if(k==='gone'&&S.P[a])shout('Έφυγε '+S.P[a].n+'! Οι σταθμοί μοιράστηκαν!',4500,1);if(k==='back'&&S.P[a])shout('Γύρισε '+S.P[a].n+'! Πάρε πίσω το πόστο σου!',4200,1)});evL=S.en}
 /* ---------- βραδιά ---------- */
@@ -51,7 +51,7 @@ function paint(){if(!root||!App)return;var S=App.S,np=S?S.ph:'lob';if(np!==ph){p
  else if(ph==='end'){var ok=E.total(S)>=E.WIN;show('end',back+tho+'<div class="ttl"><h1>'+(ok?'Η ταβέρνα σώθηκε!':'Λουκέτο στην ταβέρνα')+'</h1><p class="ss">'+S.stars.map(function(s,i){return'<span>'+(i+1)+'η '+[0,1,2].map(function(j){return A.star(j<s)}).join('')+'</span>'}).join('')+'</p></div><div class="aws a'+S.P.length+'">'+S.P.map(function(p,i){var a=S.aw[i],w=(a[0]==='a'?D.AW:D.AW2)[a[1]];return'<div class="awc" style="animation-delay:'+(.5+i*.5)+'s">'+chip(i)+'<div>'+A.ic(w.i)+'<span><h3>'+w.n+'</h3><p>'+w.d.replace('#',a[2])+'</p></span></div></div>'}).join('')+'</div>')}
  var B=$('bb');if(B){var h=bub.u>Date.now()?H(bub.t):'';if(cache.bb!==h){cache.bb=h;B.innerHTML=h;B.className=h?'on':''}}
  var o='';if(App.lost())o='<b>Χάσαμε τον αρχηγό</b><p>Ας ανοίξει το κινητό του, ή ας πατήσει κάποιος «Συνεχίζω εγώ».</p>';else if(S&&S.pau&&ph==='night')o='<b>Παύση</b><p>'+(S.pau==='few'?'Έμεινε ένας στην κουζίνα. Περιμένουμε παρέα.':S.pau==='lead'?'Κλείδωσε το κινητό του αρχηγού. Ξεκλείδωσέ το και συνεχίζουμε.':'Όποιος πεινάει, ας περιμένει.')+'</p>';set('po',o);$('po').className=o?'on':'';
- var f=$('ft'),x='Κωδικός '+App.code;if(f.textContent!==x)f.textContent=x;$('sb').innerHTML=!KSnd.ready?'Πάτα για ήχο':KSnd.on?'Ήχος: ναι':'Ήχος: όχι'}
-function init(r){App=KApp;H=App.H;root=r;root.innerHTML='<div id="st"><div id="sc"></div><div id="po"></div><span id="ft"></span><button id="sb">Πάτα για ήχο</button></div>';fit();addEventListener('resize',fit);$('sb').onclick=function(){if(KSnd.ready)KSnd.toggle();else KSnd.unlock();setTimeout(paint,200)};setInterval(function(){if(ph==='night')paint()},200)}
+ var f=$('ft'),x='Κωδικός '+App.code;if(f.textContent!==x)f.textContent=x;$('sb').style.visibility=KSnd.ready?'':'hidden';$('sb').innerHTML=!KSnd.ready?'':KSnd.on?'Ήχος: ναι':'Ήχος: όχι'}
+function init(r){App=KApp;H=App.H;root=r;root.innerHTML='<div id="st"><div id="sc"></div><div id="po"></div><span id="ft"></span><button id="sb">Πάτα για ήχο</button></div>';fit();addEventListener('resize',fit);if(window.IHOI)IHOI.ask(function(r){if(r)KSnd.unlock();setTimeout(paint,200)});$('sb').onclick=function(){if(KSnd.ready)KSnd.toggle();else KSnd.unlock();setTimeout(paint,200)};setInterval(function(){if(ph==='night')paint()},200)}
 R.KTV={init:init,paint:paint};
 })(this);
