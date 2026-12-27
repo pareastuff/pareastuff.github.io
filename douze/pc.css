@@ -1,0 +1,72 @@
+/* From Demo to Douze στον υπολογιστή. Όλα κάτω από το html.dzp, που το βάζει το js/pc.js μόνο σε φαρδύ παράθυρο με ποντίκι.
+   Κινητά και tablet δεν παίρνουν ποτέ την κλάση, άρα για αυτά δεν αλλάζει τίποτα.
+   dzn = καρτέλες στο πλάι, dzr = χωράει και η δεξιά στήλη, dzv = παράσταση ή ψηφοφορία, dzs = πριν αρχίσει η καριέρα */
+#dzl,#dzk{display:none}
+html.dzp{--sl:220px;--rr:0px;--px:max(32px,calc((100vw - var(--sl) - var(--rr) - 940px)/2))}
+html.dzp.dzr{--rr:300px}
+html.dzp :is(button:not(:disabled),a,summary,label){cursor:pointer}
+html.dzp :is(button,a,input,select,textarea):focus-visible{outline:3px solid var(--y);outline-offset:2px}
+
+/* ---- αριστερά: το ίδιο #nav, όρθιο ---- */
+html.dzp.dzn #nav{inset:0 auto 0 0!important;width:var(--sl);height:auto;flex-direction:column;justify-content:flex-start;gap:3px!important;padding:104px 10px 12px!important;overflow-y:auto;scrollbar-width:none}
+html.dzp.dzn #nav button{flex:none!important;display:flex;align-items:center;gap:10px;min-height:46px;padding:0 14px!important;font-size:22px!important;text-align:left;transition:background .12s}
+html.dzp.dzn #nav button[hidden]{display:none}
+html.dzp.dzn #nav button:not([aria-current=true]):hover{background:#ffffff1f}
+html.dzp #nav kbd{margin-left:auto;font:600 12px/18px 'Sofia Sans',sans-serif;min-width:20px;padding:0 5px;border:1px solid currentColor;border-radius:4px;text-align:center;opacity:.55}
+html.dzp.dzn #dzl{display:flex;flex-direction:column;justify-content:space-between;position:fixed;left:0;top:0;bottom:0;width:var(--sl);z-index:6;pointer-events:none;color:#fff;padding:18px 14px 16px}
+#dzl .zme{display:flex;gap:11px;align-items:center}#dzl .zme i{font:normal 40px/1 system-ui,sans-serif}#dzl .zme b{font:900 26px/.95 var(--big);display:block;overflow-wrap:anywhere}#dzl .zme small{font-size:14px}
+#dzl ol{list-style:none;margin:0;padding:12px 4px 0;border-top:1px solid #ffffff2e;display:grid;gap:5px}#dzl li{display:flex;align-items:center;gap:9px;font-size:15px;line-height:1.3;color:#ffffffb8}#dzl li:before{content:"";width:9px;height:9px;flex:none;background:#ffffff3d}#dzl li.ok:before{background:var(--y)}#dzl li.on{color:#fff;font-weight:800}#dzl li.on:before{background:var(--p);width:13px;height:13px;margin:0 -2px}
+@media(max-height:660px){html.dzp #dzl ol{display:none}}
+
+/* ---- το κέντρο ---- */
+html.dzp.dzn main#app{max-width:none;margin:0 var(--rr) 0 var(--sl);padding-left:var(--px);padding-right:var(--px)}
+html.dzp.dzn #app>:is(.tb,.hero,.tick,.cta){margin-left:calc(-1*var(--px));margin-right:calc(-1*var(--px));padding-left:var(--px);padding-right:var(--px)}
+html.dzp.dzn #app>.tick{padding:0}
+html.dzp.dzn #app>.hero :is(h1,.sub){margin-left:calc(-1*var(--px));padding-left:var(--px)}
+html.dzp.dzn #app>.cta{bottom:0!important;padding-top:12px;padding-bottom:14px;margin-bottom:0}
+html.dzp.dzn #app{padding-bottom:24px;min-height:100vh;align-content:start}
+html.dzp.dzn #app:has(>.cta){padding-bottom:0}
+/* κυκλάκια βοηθού και τραγουδιού: πάνω στο κέντρο, όχι στη δεξιά στήλη */
+html.dzp.dzn :is(#aso,body>#sup):not([style*="right"]):not([style*="left"]){right:calc(var(--rr) + 18px)}
+
+/* ---- δεξιά στήλη ---- */
+html.dzp.dzn.dzr #dzk{display:flex;flex-direction:column;gap:12px;position:fixed;right:0;top:0;bottom:0;width:var(--rr);z-index:5;padding:16px 14px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#ffffff40 transparent;color:#fff;background:#0003}
+#dzk section{background:#fff;color:#10153a;padding:13px 14px;flex:none}
+#dzk h2{font:900 23px/1 var(--big);margin:0 0 9px;color:#10153a}
+#dzk .zmon{background:var(--k);color:#fff}#dzk .zmon h2{color:#fff}#dzk .zmon strong{font:900 44px/.95 var(--big);display:block;color:var(--y)}#dzk .zmon strong.neg{color:#ff9d8a}#dzk small{font-size:14px;line-height:1.35;display:block}
+#dzk button{border:0;background:none;color:inherit;font:inherit;text-align:left;padding:0;width:100%}
+#dzk .zsg{display:flex;gap:11px;align-items:center}#dzk .zsg>:first-child{width:64px;height:64px;flex:none}#dzk .zsg b{font:900 24px/1 var(--big);display:block;overflow-wrap:anywhere}
+#dzk dl{margin:11px 0 0;display:grid;gap:7px}#dzk dl div{display:grid;grid-template-columns:88px 1fr 26px;align-items:center;gap:8px;font-size:14px}#dzk dt,#dzk dd{margin:0}#dzk dd:last-child{text-align:right;font-weight:800}#dzk .zbr{height:7px;background:#d9dfff}#dzk .zbr i{display:block;height:100%;background:#1b3be0}
+#dzk ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}#dzk .zhs li{display:grid;grid-template-columns:42px 1fr auto;gap:8px;align-items:center;font-size:14px;line-height:1.25}#dzk .zhs b{font:900 21px/1 var(--big)}#dzk .zhs em{font:900 23px/1 var(--big);background:var(--y);padding:3px 7px 5px}#dzk .zhs em.x{background:#edf0ff}#dzk .zhs span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#dzk .znw li{font-size:14.5px;line-height:1.35;border-left:4px solid var(--p);padding-left:9px}
+
+/* ---- πριν αρχίσει η καριέρα: πιο φαρδιά, οι χώρες σε τρεις στήλες ---- */
+html.dzp.dzs body.start main:not(:has(.hm)){max-width:1000px}
+html.dzp.dzs .ctl{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+/* ---- παράσταση, ψηφοφορία, νίκη ---- */
+html.dzp.dzv body:not(.s3pg) main{max-width:960px}
+
+/* ---- παράθυρα και ποντίκι ---- */
+html.dzp dialog{width:min(620px,calc(100vw - 24px))}
+@media(prefers-reduced-motion:no-preference){html.dzp main :is(.opts button,.ctl button,.b,.list>li>button,.pr1){transition:filter .12s,transform .12s}html.dzp main :is(.opts button,.ctl button):not(:disabled):hover{transform:translateY(-2px)}}
+html.dzp :is(main,dialog) :is(.opts button,.ctl button,.b):not(:disabled):hover{filter:brightness(1.06) drop-shadow(0 3px 7px #0004)}
+
+/* μενού: η φωτογραφία πιάνει όλο το πλάτος */
+html.dzp.dzn #app>.mh9{margin-left:calc(-1*var(--px));margin-right:calc(-1*var(--px));height:250px}html.dzp.dzn #app>.mh9 h1{margin-left:calc(var(--px) - 16px)}html.dzp.dzn #app>.mt9{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* η νίκη: η σκηνή αριστερά ολόκληρη, τα αποτελέσματα δεξιά. Πριν φαίνονταν μόνο τα πόδια του νικητή */
+html.dzp.dzv body main:has(>.live.win){max-width:1200px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px;grid-template-rows:auto;align-content:start}
+html.dzp.dzv main:has(>.live.win)>*{grid-column:2}
+html.dzp.dzv main:has(>.live.win)>:is(.tb,.cta){grid-column:1/-1}
+html.dzp.dzv main:has(>.live.win)>.live.win{grid-column:1;grid-row:2/span 12;position:sticky;top:56px;height:calc(100vh - 146px);margin:0 0 0 -16px;align-self:start}
+html.dzp.dzv main:has(>.live.win)>.live.win .stage{height:100%;width:100%}
+html.dzp.dzv main:has(>.live.win)>.huge{margin-top:18px}
+/* η εμφάνιση στον διαγωνισμό: η σκηνή αριστερά ολόκληρη και σταθερή, σχόλια και βαθμοί δεξιά */
+html.dzp.dzv body main:has(>.act>.live){max-width:1200px}
+html.dzp.dzv main>.act:has(>.live){grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px;align-content:start}
+html.dzp.dzv main>.act:has(>.live)>*{grid-column:2}
+html.dzp.dzv main>.act>.live{grid-column:1;grid-row:1/span 30;position:sticky;top:56px;height:calc(100vh - 146px);margin:-16px 0 0 -16px;align-self:start}
+html.dzp.dzv main>.act>.live .stage{height:100%;width:100%}
+html.dzp.dzv main>.act>.live~.cap{margin-top:0;padding-top:4px;background:none}
+html.dzp.dzv main>.act>.live~.kick{grid-column:1;grid-row:1;top:-16px;z-index:2}
+html.dzp.dzv main>.act>.live~.cap::before{display:none}
