@@ -1,0 +1,19 @@
+/* Υπολογιστής: αρχική σε όλο το παράθυρο και τα πλήκτρα γραμμένα πάνω στα κουμπιά. Ισχύει μόνο με html.pcp */
+.pcp #home{max-width:none}
+.pcp #home>svg{width:56%;height:auto;aspect-ratio:390/844;inset:auto auto auto 0;top:calc(56vw*-.69)}
+.pcp #is{width:min(56vw,900px)!important;height:auto!important;aspect-ratio:390/844;inset:auto auto auto 50%!important;top:calc(min(56vw,900px)*-.4)!important;translate:-50% 0}
+.pcp #intro p,.pcp #intro button{max-width:640px}
+.pcp #intro p{background:#04060dd9;padding:16px 20px;min-height:0;border-radius:4px}
+.pcp #home h1{left:calc(56% + 5vw);top:12vh;font-size:min(170px,24vh,12vw)}
+.pcp #home .dn{left:calc(56% + 5vw);right:auto;width:min(480px,36vw);top:calc(12vh + min(170px,24vh,12vw)*1.64 + 30px);bottom:0;padding:0 0 20px;background:none;overflow-y:auto;gap:12px}
+.pcp #home::after{content:"";position:absolute;left:36%;top:0;bottom:0;width:20.1%;background:linear-gradient(90deg,transparent,var(--bg));pointer-events:none}
+.pcp #hud,.pcp #ctl{max-width:900px}
+.pcp #ctl{grid-template-columns:120px 120px minmax(0,1fr)}
+.pcp #ctl button::after{font:600 13px/1.2 Sofia,sans-serif;opacity:.75;content:var(--key)}
+.pcp #lamp{--key:"πλήκτρο F"}.pcp #run{--key:"Shift"}.pcp #act{--key:"  ·  E"}
+.pcp #hid b::after{content:"  ·  κράτα το κενό";font-weight:600;font-size:14px;opacity:.75}
+.pcp #hid::after{content:none!important}
+.pcp #ov>div{max-width:560px}
+.pcp #ov .main,.pcp .sec{cursor:pointer}
+@media (hover:hover){.pcp .main:hover,.pcp .sec:hover,.pcp #ctl button:hover{filter:brightness(1.15)}}
+@media (min-width:1700px) and (min-height:900px){.pcp #home p{font-size:23px;line-height:31px}.pcp #home .dn{width:min(600px,34vw)}.pcp #home .main{height:74px;font-size:27px;flex:none}.pcp #home .sec{min-height:60px;font-size:21px}.pcp #ctl,.pcp #hud,.pcp #tip,.pcp #ov>div{zoom:1.25}}

@@ -1,0 +1,41 @@
+/* Έκδοση για υπολογιστή: η ζωγραφιά αριστερά, το κείμενο δεξιά, σαν ανοιχτό βιβλίο. Ισχύει μόνο με html.pcp */
+html.pcp{--fs:18.5px;--w:58%}
+html.pcp body.big{--fs:21.5px}
+.pcp #app{max-width:none;perspective:2600px}
+.pcp .page:not(.title){display:grid;grid-template-columns:var(--w) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+.pcp .page>.scene{grid-area:1/1/3/2;height:100%;border-bottom:0;border-right:3px solid var(--deep)}
+.pcp .page>.main{grid-area:1/2;padding:34px clamp(28px,3.6vw,60px) 14px;gap:14px}
+.pcp .page>.foot{grid-area:2/2;padding:14px clamp(28px,3.6vw,60px) 28px;justify-items:center}
+.pcp .page .cta{max-width:460px}
+.pcp .main h2{font-size:2em}
+.pcp .tag{left:20px;top:20px;font-size:1.3em}
+.pcp .scene .tools{right:20px;top:20px}
+.pcp .ic{width:48px;height:48px}
+.pcp .spot{width:64px;height:64px;margin:-32px}.pcp .spot i{width:44px;height:44px;border-width:4px}
+.pcp .choose{gap:20px}.pcp .choose .bk{max-width:132px}
+.pcp .bk{--pkr:-9px;--pkt:-9px;--pkb:#1d3a2e}
+.pcp .btn{padding:11px 42px 11px 18px}
+.pcp .sheet .btn{padding:8px 16px}
+.pcp .dec button{padding:4px 34px 4px 14px}
+/* ράφι: τα βιβλία αριστερά, το βιβλίο που διάλεξες δεξιά */
+.pcp .page.shelfp{grid-template-rows:auto minmax(0,1fr)}
+.pcp .shelfp>.hd{grid-area:1/1;padding:26px 28px 6px 40px}.pcp .shelfp .hd h2{font-size:2.1em}
+.pcp .shelfp>.main{grid-area:2/1;padding:10px 40px 30px}
+.pcp .shelfp .row{gap:30px;padding:30px 10px 0;margin-bottom:16px}.pcp .shelfp .row.k{padding-top:74px}
+.pcp .shelfp .bk{flex-basis:clamp(120px,20dvh,176px)}
+.pcp .shelfp>.det{grid-area:1/2/3/3;max-height:none;border-top:0;border-left:3px solid var(--deep);padding:40px clamp(28px,3.4vw,56px);align-content:center;gap:18px;font-size:1.06em}
+.pcp .det h3{font-size:2em}
+.pcp .det .cta{position:static;margin-top:10px}
+/* αρχική */
+.pcp .page.title{display:block}
+.pcp .title .bg{inset:0 auto 0 0;width:50%;height:100%!important;border-right:3px solid var(--deep)}
+.pcp .title #trn{left:var(--rx)!important;top:var(--ry)!important;width:var(--rw)!important;height:var(--rh)!important}
+.pcp .title h1{left:50%;right:0;top:20dvh!important;color:var(--deep);text-shadow:none}
+.pcp .title h1 span:nth-child(1){font-size:38px;line-height:44px}
+.pcp .title h1 span:nth-child(2){font-size:min(84px,6vw)}
+.pcp .title h1 span:nth-child(3){font-size:min(46px,3.3vw)}
+.pcp .title .foot{position:absolute;left:50%;right:0;bottom:0;top:calc(20dvh + min(84px,6vw)*1.15 + min(46px,3.3vw)*1.3 + 60px);padding:0 clamp(40px,6vw,110px) 30px;align-content:start;justify-items:center;gap:20px;text-align:center;font-size:1.08em;background:none}
+.pcp .title .cta{max-width:380px}
+.pcp dialog{width:min(640px,90vw);margin:auto;border-radius:18px 22px 17px 24px}
+.pcp .sheet{padding:26px 30px 28px}
+@media (hover:hover){.pcp .bk:hover{transform:translateY(-6px)}.pcp .btn:hover,.pcp .dec button:hover{background:#ffeebf}.pcp .cta:hover:not(:disabled){background:#3b6d58}.pcp .txt:hover{text-decoration:underline}.pcp .spot:hover i{border-color:var(--honey)}}

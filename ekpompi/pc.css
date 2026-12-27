@@ -1,0 +1,39 @@
+/* Έκδοση για υπολογιστή: το στούντιο αριστερά, η κουβέντα δεξιά. Ισχύει μόνο με html.pcp */
+html.pcp{--fs:20px}
+html.pcp body.big{--fs:23px}
+.pcp #app{max-width:none;display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr);grid-template-rows:auto minmax(0,1fr) auto}
+.pcp #app>.stage,.pcp #app.talk>.stage{grid-area:1/1/4/2;height:100%;border-bottom:0;border-right:4px solid var(--line)}
+.pcp #app.talk>.stage{border-right-color:var(--emo);box-shadow:6px 0 40px -6px var(--emo)}
+.pcp #app.dark>.stage{border-color:#1a1330;box-shadow:none}
+.pcp #app>.main{grid-area:1/2/4/3;padding:34px clamp(28px,4vw,64px);gap:18px}
+.pcp #app>.main:not(.play)::before,.pcp #app>.main:not(.play)::after{content:"";margin:auto 0;flex:none}
+.pcp #app>.who{grid-area:1/2;padding:20px clamp(24px,3vw,46px) 16px;font-size:1.1em}
+.pcp #app>.log{grid-area:2/2;padding:18px clamp(24px,3vw,46px) 14px;gap:12px}
+.pcp #app>.opts{grid-area:3/2;padding:16px clamp(24px,3vw,46px) 24px;gap:10px}
+.pcp .main h2{font-size:1.9em}
+.pcp .bar{padding:20px 22px}
+.pcp .clock{font-size:38px;padding:10px 15px}
+.pcp .bar .air{width:150px;font-size:27px;line-height:36px}
+.pcp .ic{width:50px;height:50px}
+.pcp .sill{left:26px;right:26px;bottom:20px}.pcp .sill span{gap:12px}
+.pcp .stage .sill svg{width:52px;height:52px}
+.pcp .opt{min-height:58px;padding:9px 40px 11px 18px}
+.pcp .lineb{padding:18px 44px 18px 20px}
+.pcp .rec{padding:16px 44px 16px 18px;grid-template-columns:78px 1fr;gap:2px 20px}.pcp .rec .disc{width:78px;height:78px}
+.pcp .cta{max-width:460px;align-self:center;justify-self:center}
+.pcp .main>.btn{align-self:center;min-width:300px}
+.pcp .play .disc{width:min(320px,42dvh);height:min(320px,42dvh)}
+.pcp .endart{grid-area:1/1/4/2;height:100%;max-height:none;border-bottom:0;border-right:4px solid var(--line);background:#120b22}
+/* αρχική */
+.pcp #app>.title{grid-area:1/1/4/3;display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr);overflow:hidden}
+.pcp .title .scene{inset:0 auto 0 27%;width:auto;height:100%;aspect-ratio:390/600;transform:translateX(-50%);overflow:visible}
+.pcp .title .foot{grid-column:2;margin:0;z-index:2;border:0;border-left:4px solid var(--line);padding:calc(15dvh + 122px + min(92px,7vw)*2) clamp(36px,5vw,90px) 40px;justify-content:flex-start;align-items:center;gap:16px;text-align:center;font-size:1.1em}
+.pcp .title .foot p{max-width:30em}
+.pcp .title .air{z-index:3;left:77%;top:15dvh;width:150px;font-size:27px;line-height:36px}
+.pcp .title h1{z-index:3;left:54%;top:calc(15dvh + 66px);font-size:min(92px,7vw)}
+/* παράθυρα στη μέση, όχι κολλημένα κάτω */
+.pcp dialog{width:min(620px,90vw);margin:auto;border-radius:20px}
+.pcp .joinb{padding-left:0}
+.pcp .sheet{padding:26px 30px 28px}.pcp .joinb{margin-bottom:-28px}
+@media (hover:hover){.pcp .opt:hover,.pcp .lineb:hover,.pcp .rec:hover,.pcp button.nt:hover{filter:brightness(1.16)}.pcp .cta:hover,.pcp .btn:hover:not(:disabled){filter:brightness(1.14)}.pcp .txt:hover{text-decoration:underline}}
+@media (max-height:700px){.pcp #app>.opts{padding:10px 24px 14px}.pcp .opt{min-height:50px}.pcp #app>.who{padding:12px 24px 10px}}

@@ -1,0 +1,41 @@
+/* PC: the picture on the left, the choices on the right. Only with html.pcp */
+.pcp body{font-size:17px}
+.pcp #app{position:relative;max-width:min(1280px,96vw)}
+.pcp .top{min-height:72px;padding:12px 16px}.pcp .top b{font-size:22px}
+.pcp .scr{padding-left:24px;padding-right:24px;gap:14px;width:100%}
+/* plain lists: one readable column */
+.pcp .scr>*{width:100%;max-width:760px;margin-left:auto;margin-right:auto}
+.pcp .scr>.btn{max-width:460px}
+.pcp .scr>.g4,.pcp .scr>.gen{max-width:1120px}
+.pcp .scr>.g4{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
+.pcp .scr>.gen{max-width:900px}
+.pcp .scr>.chips.sc{margin-inline:auto}
+/* a picture and what goes with it */
+.pcp .scr:has(>.pcv){padding-left:calc(50% + 14px);justify-content:safe center}
+.pcp .scr:has(>.pcv)>*{max-width:620px;margin-left:0}
+.pcp .scr:has(>.pcv)>.btn{max-width:420px;margin-top:6px}
+.pcp .scr>.pcv{position:absolute!important;z-index:1;left:24px;top:72px;bottom:28px;width:calc(50% - 38px)!important;max-width:none!important;margin:0!important;height:auto!important;display:grid!important;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;overflow:visible}
+.pcp .pcv>.pic,.pcp .scr>.pic.pcv{width:auto!important;height:100%!important;max-width:100%!important;max-height:none!important;min-width:0}
+.pcp .pcv>.pic.tv{width:100%!important;height:auto!important;max-height:100%!important}
+.pcp .pcv>.ons,.pcp .pcv>.led{position:relative;width:100%;height:100%}
+.pcp .scr.fit:has(>.pcs){padding-left:calc(62% + 14px);justify-content:center}
+.pcp .scr.fit>.pcs{position:absolute;left:24px;top:72px;bottom:28px;width:calc(62% - 34px);max-width:none;margin:0}
+.pcp .scr.fit:has(>.pcs) .brief{flex-direction:column;align-items:flex-start;gap:8px}.pcp .scr.fit:has(>.pcs) .brief p{font-size:23px;line-height:1.3}.pcp .brief i{font-size:32px}
+.pcp .poz{grid-template-columns:1fr 1fr}
+/* the model maker */
+.pcp #app:has(>.pv){display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);grid-template-rows:auto auto minmax(0,1fr) auto}
+.pcp #app:has(>.pv)>.top{grid-column:1/-1}
+.pcp #app>.pv{grid-area:2/1/5/2;height:auto;margin:0 0 28px 24px;border-radius:14px}
+.pcp #app:has(>.pv)>:not(.top,.pv){grid-column:2}
+.pcp #app:has(>.pv)>.scr>*{max-width:none;margin-left:0}
+.pcp #app:has(>.pv) .chips.sc{flex-wrap:wrap;margin:0;padding:2px 0}
+.pcp #app:has(>.pv)>.chips.sc{padding:4px 24px 10px!important}
+/* first screen */
+.pcp #fr{display:grid;grid-template-columns:58% minmax(0,1fr);align-items:center}
+.pcp #fr .ph{height:100%}
+.pcp #fr .tx{width:100%;max-width:520px;margin:0 auto;gap:14px;padding:20px 40px}
+.pcp #fr p{font-size:18px;line-height:1.5}
+.pcp .modal>div{max-width:520px;padding:26px}
+.pcp .toast{top:16px}
+.pcp button.chip,.pcp .poz button{--pkr:-5px;--pkt:-7px;--pkb:#7d0540}
+@media (hover:hover){.pcp .btn:hover:not(:disabled),.pcp .chip:hover,.pcp .opt:hover:not(:disabled),.pcp .ans button:hover:not(:disabled),.pcp .gen button:hover,.pcp .cm:hover,.pcp .pl:hover{filter:brightness(1.16)}}

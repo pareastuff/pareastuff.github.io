@@ -1,0 +1,7 @@
+/* Υπολογιστής: μεγαλύτερη σκηνή, στη μέση του ύψους. Ισχύει μόνο με html.pcp */
+.pcp .wrap{max-width:1320px}
+.pcp .wrap:has(>.play){display:grid;align-content:safe center;padding:20px 28px 30px}
+.pcp .play:has(>.shot){grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px}
+.pcp .play>.shot svg.wide{max-height:none}
+.pcp .play .card{padding:24px}.pcp .play h2{font-size:1.7em}
+.pcp .opt,.pcp .act{--pkr:-5px;--pkt:-6px;--pkb:#2a0710}

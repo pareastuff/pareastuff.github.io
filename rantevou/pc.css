@@ -1,0 +1,7 @@
+/* Υπολογιστής: μεγαλύτερη σκηνή δίπλα στην κουβέντα. Ισχύει μόνο με html.pcp */
+.pcp #app:not(:has(>.hero)){max-width:1240px}
+.pcp .two:has(>.shot:first-child:not([style])){grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;min-height:calc(100dvh - 190px);align-content:safe center}
+.pcp .two>.card{padding:24px}
+.pcp .mk{grid-template-columns:360px 1fr}
+.pcp .chip{--pkr:-7px;--pkt:-9px;--pkb:#3a0f22}
+.pcp .ch{max-width:760px}

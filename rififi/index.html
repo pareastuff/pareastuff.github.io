@@ -74,7 +74,8 @@ button:focus-visible{outline:3px solid #ffd98a;outline-offset:2px}button:disable
 .cw svg{height:150px}#app:has(>div>.pan):has(>.w){display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);max-width:1280px;margin:auto}#app:has(>div>.pan):has(>.w)>.top{grid-column:1/-1}#app:has(>div>.pan):has(>.w)>div:has(>.pan){display:block;width:100%}#app:has(>div>.pan):has(>.w)>.w{margin:0;width:100%}
 #app:has(>.board){--B:min(56vw,calc((100vh - 96px)*.818));display:grid;grid-template-columns:var(--B) minmax(0,430px);gap:0 32px;justify-content:center;align-content:start;grid-auto-rows:min-content}#app:has(>.board)>.top{grid-column:1/-1;margin-bottom:16px}#app:has(>.board)>.board{grid-column:1;grid-row:2/12;width:100%;max-width:none;margin:0;border-radius:12px;overflow:hidden}#app:has(>.board)>:not(.top):not(.board){grid-column:2;max-width:none;width:100%;margin:0 0 10px;border-radius:10px;box-sizing:border-box}#app:has(>.board)>.ctl{padding:0}
 }
-</style></head><body>
+</style><link rel="stylesheet" href="pc.css"><script src="/assets/pcplay.js" data-opts=".dlg button:not(.go),.sets button:not(.go)" data-main=".go" data-pop="#ov>div"></script>
+</head><body>
 <div id="app"></div><div id="ov" hidden></div>
 <script>
 {

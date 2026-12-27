@@ -1,0 +1,3 @@
+/* Υπολογιστής: η σκηνή στη μέση του ύψους. Ισχύει μόνο με html.pcp */
+.pcp #app>div:has(>.pan){min-height:calc(100vh - 60px);align-content:safe center;box-sizing:border-box}
+.pcp .dlg button{--pkr:10px;--pkt:12px}

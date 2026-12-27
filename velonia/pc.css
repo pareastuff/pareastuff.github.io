@@ -1,0 +1,7 @@
+/* Υπολογιστής: όλες οι κατηγορίες φαίνονται χωρίς κύλισμα, φαρδύτερο προφίλ. Ισχύει μόνο με html.pcp */
+.pcp .dp .chips,.pcp .mw .chips{flex-wrap:wrap}
+.pcp .dp .strip{max-height:calc(100vh/var(--z) - 400px)}
+.pcp .dp .chips{padding-bottom:10px}
+.pcp .mw:has(.ph){max-width:820px}
+.pcp .mw nav.big button{transition:padding .15s}.pcp .mw nav.big button:hover{padding-left:14px}
+.pcp .strip button:hover{box-shadow:0 0 0 2px #fff}
