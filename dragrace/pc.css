@@ -1,0 +1,62 @@
+/* Drag Race · υπολογιστής. Όλα κάτω από html.drp: το βάζει το pc.js μόνο σε παράθυρο >=1000 με ποντίκι. Το κινητό δεν τα βλέπει ποτέ. */
+/* σεζόν και αρχική: η σκηνή αριστερά σε όλο το ύψος, οι επιλογές δεξιά */
+html.drp #app:has(>.st22){max-width:none;margin:0 0 0 56vw;width:44vw;min-height:100vh;padding:0 34px 26px 44px;box-sizing:border-box}
+html.drp #app>.st22{position:fixed!important;left:0;top:0;bottom:66px;width:56vw;height:auto!important;margin:0;z-index:1!important;animation:none!important;transform:none!important}
+html.drp #app>.st22 .fd22{height:120px}
+html.drp #app:has(>.st22)>.top{margin:0 -14px;z-index:8}
+html.drp #app>.st22 .sbar{top:14px;padding:0 20px}html.drp #app>.st22 .eprog{top:62px;padding:0 20px}
+html.drp #app>.st22 .eprog span{font-size:15px!important;padding-top:5px!important}
+html.drp #app:has(>.st22)>.tt22{margin:var(--drtop,8px) 0 16px -76px;z-index:9!important}
+html.drp #app>.st22.dl22 .duel{bottom:60px}html.drp #app>.st22.dl22 .duel .dq .qbox{height:46vh!important;width:22vw!important}
+html.drp #app>.st22.full .rwwalk>.qbox{height:100%!important;width:auto!important}
+html.drp #app:has(>.st22) .jt22{margin-inline:0}html.drp #app:has(>.st22) .card.nx22{margin-inline:0!important}
+html.drp #app:has(>.st22) .b.stick{bottom:18px}html.drp #app:has(>.st22) .stickpad{display:none}
+html.drp #app:has(>.st22) .narr{font-size:1.18rem;line-height:1.55}
+/* λωρίδα κάτω από τη σκηνή: πώς πας */
+#drstrip{display:none}
+html.drp #drstrip.on{position:fixed;left:0;bottom:0;width:56vw;height:66px;box-sizing:border-box;z-index:7;display:flex;align-items:center;gap:26px;padding:0 24px;background:var(--d);border-top:4px solid var(--p);color:#fff;font:600 15px/1.2 Com,sans-serif}
+#drstrip b{font:900 21px/1.05 Sof,sans-serif;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#drstrip small{font-size:13px;color:var(--l);display:block;white-space:nowrap}
+#drstrip>div{min-width:0;flex:0 1 auto}#drstrip .br{flex:1 1 90px}#drstrip .br span{display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px}#drstrip .br i{display:block;height:9px;background:rgba(255,255,255,.18)}#drstrip .br i u{display:block;height:100%;background:var(--p)}
+/* αριθμοί στα κουμπιά */
+html.drp [data-pk]{position:relative}
+html.drp #app [data-pk]::before{display:grid!important;place-items:center;content:attr(data-pk)!important;position:absolute!important;right:40px;left:auto!important;top:50%!important;bottom:auto;transform:translateY(-50%);width:24px;height:24px;border-radius:5px;background:rgba(0,0,0,.38);color:#fff;font:700 14px/1 Com,sans-serif;opacity:.85;z-index:2;animation:none;inset-inline-start:auto}
+html.drp #app .op22:not(.g2) .opt[data-pk]{padding-right:76px!important}
+html.drp #app .op22 .opt[data-pk]:has(>.rk)::before,html.drp #app .g2 .opt[data-pk]::before{top:8px!important;right:8px;transform:none;width:20px;height:20px;font-size:12px}
+html.drp #app .op22:not(.g2) .opt[data-pk]:has(>.rk){padding-right:76px!important}
+/* αρχική */
+html.drp body.menuview #app:has(>.rm22),html.drp body.menuview #app:has(>.hub){max-width:none;margin:0;width:auto;min-height:100vh;box-sizing:border-box;padding:18px 34px 30px calc(55vw + 44px)}
+html.drp #app>.rm22,html.drp body.menuview #app>.hub{position:fixed!important;left:104px;top:0;bottom:0;width:calc(55vw - 104px);height:auto!important;margin:0;border-radius:0;animation:none!important;transform:none!important}
+html.drp body.menuview #app>.hub .hubn{padding-bottom:34px}html.drp body.menuview #app>.hub .hubn b{font-size:2rem}html.drp body.menuview #app>.hub .hubn small{font-size:1.05rem}
+html.drp #app>.rm22 .hnav{top:auto;bottom:26px;height:56px;width:52px}html.drp #app>.rm22 .hnav.l{left:18px}html.drp #app>.rm22 .hnav.r{right:18px}
+html.drp body.menuview #app:has(>.rm22)>.tt22{margin:14px 0 12px -58px}
+html.drp #app:has(>.rm22) .tiles,html.drp #app:has(>.hub) .tiles{display:grid;width:auto;grid-template-columns:repeat(4,1fr);gap:12px;margin:12px 0 0}
+html.drp #app:has(>.rm22) .tile,html.drp #app:has(>.hub) .tile{padding:20px 6px!important}
+/* πίνακες */
+html.drp body:not(.menuview) #app:has(>table),html.drp body:not(.menuview) #app:has(>*>table),html.drp body:not(.menuview) #app:has(>*>*>table){max-width:1180px}
+/* σχεδιαστής: η queen αριστερά, τα ρούχα δεξιά */
+html.drp #app.dz22{max-width:none;margin:0;width:auto;padding:0}
+html.drp #app.dz22>.top{position:fixed;left:0;top:0;width:50vw;box-sizing:border-box;margin:0;z-index:9}
+html.drp #app.dz22 .d22{height:100vh;min-height:0;margin:0;padding:24px 40px 14px calc(50vw + 40px);box-sizing:border-box}
+html.drp #app.dz22 .ds22{position:fixed;left:0;top:0;bottom:0;width:50vw;margin:0;min-height:0!important}
+html.drp #app.dz22 .dt22{margin-top:0}html.drp #app.dz22 .dt22 h2{margin-left:-66px}
+html.drp #app.dz22 .gr22{flex:1;height:auto;min-height:0}
+html.drp #app.dz22 .gr22:not(.sw):not(.tx){grid-template-rows:repeat(2,minmax(0,1fr));align-content:stretch;gap:12px;margin:14px 0}html.drp #app.dz22 .gr22:not(.sw):not(.tx) .c22{display:flex;flex-direction:column;min-height:0}html.drp #app.dz22 .gr22:not(.sw):not(.tx) .pic22{flex:1;height:auto;min-height:0}html.drp #app.dz22 .c22 small{font-size:14px;line-height:17px;flex:none}
+/* παράθυρα στο κέντρο */
+html.drp .sh22{align-items:center}html.drp .sb22{max-width:640px}
+/* ποντίκι */
+html.drp button:not(:disabled),html.drp [onclick]{cursor:pointer}
+html.drp button:not(:disabled):hover{filter:brightness(1.13)}
+html.drp #app button:focus-visible,html.drp #bnav button:focus-visible{outline:3px solid var(--l,#ffd34d);outline-offset:2px}
+html.drp #bnav button{position:relative}html.drp #bnav button:hover{background:rgba(255,255,255,.1)!important}
+html.drp #bnav button[data-pk]::before{content:attr(data-pk);position:absolute;right:10px;top:6px;font:700 11px/16px Com,sans-serif;width:16px;border-radius:4px;background:rgba(255,255,255,.16);color:#fff;text-align:center}
+@media (prefers-reduced-motion:no-preference){html.drp .op22 .opt:not(:disabled),html.drp .tile,html.drp .bigcta,html.drp .qcard{transition:transform .13s,filter .13s}html.drp .op22:not(.g2) .opt:not(:disabled):hover{transform:translateX(5px)}html.drp .tile:hover,html.drp .bigcta:hover,html.drp .qcard:hover{transform:translateY(-3px)}}
+html.drp:has(#app>.st22) .toast{left:28vw!important;top:112px!important;max-width:44vw}
+/* μενού και σκηνή μαζί (τέλος σεζόν) */
+html.drp body.menuview:has(#app>.st22){padding-left:0}html.drp body.menuview #app:has(>.st22){max-width:none;padding:0 34px 26px 44px}
+html.drp body.menuview #app>.st22{left:104px;width:calc(56vw - 104px)}html.drp body.menuview #drstrip.on{left:104px;width:calc(56vw - 104px);gap:16px}
+html.drp #app .g2 .opt[data-pk]>b{padding-right:26px}
+html.drp:has(#app>.st22) #autoOv,html.drp:has(#app.dz22) #autoOv{left:28vw;bottom:84px}
+html.drp #app:has(>.st22) .chips{flex-wrap:wrap;overflow:visible}
+html.drp #app:has(>.rm22) .lgx img,html.drp #app:has(>.hub) .lgx img{width:112px}html.drp #app:has(>.rm22) .lgx{margin:0}
+/* «γρήγορο» παιχνίδι: καμία μετάβαση, αλλιώς φαίνεται για λίγο η παλιά διάταξη */
+html.drp body.fast #app,html.drp body.fast #app *{transition:none!important}
