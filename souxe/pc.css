@@ -1,6 +1,6 @@
 /* Το Σουξέ στον υπολογιστή. Όλα κάτω από το body.pc, που το βάζει το js/pc.js μόνο σε φαρδύ παράθυρο με ποντίκι.
    Κινητά και tablet δεν παίρνουν ποτέ την κλάση, άρα για αυτά δεν αλλάζει τίποτα.
-   pcn = καρτέλες στο πλάι, pcf = οθόνη χωρίς καρτέλες (απόφαση, βήματα), pcr = χωράει και η δεξιά στήλη, pcm = μενού, pcw = νέα εταιρεία */
+   pcn = καρτέλες στο πλάι, pcf = οθόνη χωρίς καρτέλες (απόφαση, βήματα), pcr = χωράει και η δεξιά στήλη, pcx = βραδιές Eurovision και τελετές, pcm = μενού, pcw = νέα εταιρεία */
 .pcs,.pcr_{display:none}
 body.pc{--sl:236px;--rr:0px}
 body.pc.pcr{--rr:318px}
@@ -89,3 +89,35 @@ body.pc.pcm .mt9{grid-template-columns:repeat(3,minmax(0,1fr))}body.pc.pcm .mt9>
 body.pc.pcw #app{max-width:760px}body.pc.pcw .foot{max-width:760px}
 /* ---- το γραφείο: δεν ψηλώνει με το πλάτος. Ο τοίχος και το πάτωμα συνεχίζουν ως τις άκρες ---- */
 body.pc.pcn[data-t=of][data-r="1"] #app>.top+div:not([class]){width:min(100%,540px);margin:0 auto;border-image:linear-gradient(var(--hc) 82.4%,var(--fl2) 82.4% 85.2%,var(--fl) 85.2%) 0 fill/0/0 100vw}
+
+/* ---- Eurovision και τελετές: η σκηνή αριστερά και σταθερή, τα υπόλοιπα δεξιά ---- */
+body.pc.pcx #app,body.pc.pcx .foot{max-width:1120px}
+body.pc.pcx #app>.st{max-width:760px;margin-left:auto;margin-right:auto;width:100%}
+body.pc.pcx #app>.st:has(>.eog,>div>.eub:nth-child(9)){max-width:none}
+body.pc:is(.pcx,.pcf,.pcn) #app:has(>:is(.eus,.eust,.s3top,.sm9,.grz)){display:grid;grid-template-columns:min(50%,calc((100vh - 180px)*.975)) minmax(0,1fr);align-content:start}
+body.pc:is(.pcx,.pcf,.pcn) #app:has(>:is(.eus,.eust,.s3top,.sm9,.grz))>*{grid-column:1/-1;min-width:0}
+body.pc:is(.pcx,.pcf,.pcn) #app>:is(.eus,.eust,.s3top,.sm9,.grz){grid-column:1;grid-row:span 6;align-self:start;position:sticky;top:calc(var(--bh,59px) + 14px);margin:14px 0 0;border-radius:0 12px 12px 0;overflow:hidden}
+body.pc.pcx #app>:is(.eus,.eust,.s3top,.sm9,.grz){border-radius:12px}
+body.pc:is(.pcx,.pcf,.pcn) #app:has(>:is(.eus,.eust,.s3top,.sm9,.grz))>:is(.st,.bdz){grid-column:2;max-width:none;margin:0;width:auto}
+body.pc.pcx #app>.bdz{padding-top:14px}
+/* ο πίνακας της ψηφοφορίας σε δύο στήλες, για να φαίνονται όλες οι χώρες */
+body.pc.pcx #app:not(:has(>:is(.eus,.grz)))>.st>div:has(>.eub:nth-child(9)){columns:2;column-gap:14px}
+body.pc.pcx .eub{break-inside:avoid;min-height:38px;padding-top:2px;padding-bottom:2px}
+/* όταν παίζει η Ελλάδα: το green room σε στενή στήλη, για να χωράνε δύο στήλες βαθμοί */
+body.pc.pcx #app:has(>.grz):has(.eub){grid-template-columns:34% minmax(0,1fr)}
+body.pc.pcx #app:has(>.grz):not(:has(>.eus))>.st>div:has(>.eub:nth-child(9)){columns:2;column-gap:12px}
+body.pc.pcx #app:not(:has(>:is(.eus,.eust)))>.st>.eog{grid-template-columns:repeat(4,minmax(0,1fr))}
+body.pc.pcf #app>.st:has(>.euin){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px;max-width:1100px;align-items:start}
+body.pc.pcf #app>.st:has(>.euin)>*{grid-column:2}
+body.pc.pcf #app>.st:has(>.euin)>.euin{grid-column:1;grid-row:1/span 40;margin:0;border-radius:12px;overflow:hidden;position:sticky;top:calc(var(--bh,59px) + 14px)}
+/* το δωδεκάρι και το σχόλιο δίπλα δίπλα, για να χωράει όλος ο πίνακας χωρίς κύλιση */
+body.pc.pcx #app:not(:has(>.eus))>.st:has(>.eu12):has(>div>.eub:nth-child(9)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;align-items:center}
+body.pc.pcx #app:not(:has(>.eus))>.st:has(>div>.eub:nth-child(9))>:not(.eu12,.cmz){grid-column:1/-1}
+body.pc.pcx #app:not(:has(>.eus))>.st>.eu12:not(:has(+.cmz)){grid-column:1/-1}
+body.pc.pcx #app:has(>.grz) .eub small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* τέλος της βραδιάς με εμάς μέσα: green room πάνω, νικητής από κάτω, βαθμοί δίπλα από την αρχή */
+body.pc.pcx #app:has(>.grz):has(>.eus)>.bar{grid-row:1}
+body.pc.pcx #app:has(>.grz):has(>.eus)>.grz{grid-row:2;position:relative;top:0}
+body.pc.pcx #app:has(>.grz):has(>.eus)>.eus{grid-row:3;z-index:2}
+body.pc.pcx #app:has(>.grz):has(>.eus)>.st{grid-row:2/span 8}
+body.pc.pcx #app:not(:has(>.eus))>.st>div:has(>.eub:nth-child(13))>.eub{height:36px;min-height:36px;line-height:1.15}

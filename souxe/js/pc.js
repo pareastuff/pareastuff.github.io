@@ -12,7 +12,7 @@ chart=()=>{const R=S.ch.g.map((r,i)=>[i+1,r,xT(r[0])]).filter(x=>x[2]),L=R.slice
  return`<section><h2>Ελλάδα, singles<button data-a="tab|ct">Όλο</button></h2>${L.map(([n,r,x])=>`<button class="q ${x.me?'me':''}" data-a="${x.me&&x.s?'go|song|'+x.s.id:x.a?'go|art|'+x.a:'tab|ct'}"><span class="p">${n}</span><span class="mn"><b>${esx(x.t)}</b><small>${esx(x.n||(AR[x.a]||{}).n||'')}</small></span><span class="n">${num(r[1])}</span></button>`).join('')}</section>`};
 const key=(e,k)=>{if(!e||e.querySelector('kbd'))return;const x=document.createElement('kbd');x.textContent=k;x.setAttribute('aria-hidden','true');e.append(x)};
 function pc(){const on=Q.matches,t=top_(),nav=!!S&&!!$('#app .foot nav'),l=B.classList;
- l.toggle('pc',on);l.toggle('pcn',on&&nav);l.toggle('pcf',on&&!!S&&!nav&&l.contains('l23'));l.toggle('pcr',on&&nav&&innerWidth>=1260);l.toggle('pcm',on&&!S&&(!t||t.v==='menu'));l.toggle('pcw',on&&!S&&!!t&&t.v!=='menu');
+ l.toggle('pc',on);l.toggle('pcn',on&&nav);l.toggle('pcf',on&&!!S&&!nav&&l.contains('l23'));l.toggle('pcx',on&&!!S&&!nav&&!l.contains('l23')&&!!t&&/^(eu|cer$)/.test(t.v));l.toggle('pcr',on&&nav&&innerWidth>=1260);l.toggle('pcm',on&&!S&&(!t||t.v==='menu'));l.toggle('pcw',on&&!S&&!!t&&t.v!=='menu');
  B.dataset.v=on&&t?t.v:'';
  if(on&&nav&&!t&&U.tab==='of'){const w=$('#app>.top+div>svg>path'),c=w&&w.getAttribute('fill');if(c){B.style.setProperty('--fl',c);B.style.setProperty('--fl2',mixc(c,'#000000',.2))}}
  if(!on||!S){side.innerHTML=rail.innerHTML='';return}

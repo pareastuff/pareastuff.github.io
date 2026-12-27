@@ -589,6 +589,7 @@ const poolItem=id=>{if(typeof id==='string'&&/^tk\\d\\+/.test(id))return tikJ(id
 ('test', 'window.__t={', 'window.__t={MY31,RR31,WG7,su31,W531,'),
 # 25/12, το Πίσω στον εθνικό
 ('πίσω στον εθνικό', "nfSp0();if(v!=='nfhost'){N.h=[];N.pro=null}go(v)}", "nfSp0();if(!['nfhost','nfopn','nfgst'].includes(v)){N.h=[];N.pro=null}go(v)}"),
+('πίνακας ψηφοφορίας σε μεγάλη οθόνη', 'return Math.max(18,Math.min(29,Math.floor((innerHeight-top-(c?c.offsetHeight:70)-6)/half)))', 'return Math.max(18,Math.min(29,Math.floor(((innerHeight-top)/(window.BIGZ||1)-(c?c.offsetHeight:70)-6)/half)))'),
 ]
 def fix(js):
     for name,a,b in L:
