@@ -1,0 +1,91 @@
+/* Το Σουξέ στον υπολογιστή. Όλα κάτω από το body.pc, που το βάζει το js/pc.js μόνο σε φαρδύ παράθυρο με ποντίκι.
+   Κινητά και tablet δεν παίρνουν ποτέ την κλάση, άρα για αυτά δεν αλλάζει τίποτα.
+   pcn = καρτέλες στο πλάι, pcf = οθόνη χωρίς καρτέλες (απόφαση, βήματα), pcr = χωράει και η δεξιά στήλη, pcm = μενού, pcw = νέα εταιρεία */
+.pcs,.pcr_{display:none}
+body.pc{--sl:236px;--rr:0px}
+body.pc.pcr{--rr:318px}
+body.pc button,body.pc a,body.pc [data-a]{cursor:pointer}
+body.pc button:disabled{cursor:default}
+body.pc :is(button,a,input,select):focus-visible{outline:3px solid #3f66b0;outline-offset:2px}
+
+/* ---- αριστερή στήλη: είναι το ίδιο .foot του κινητού, όρθιο ---- */
+body.pc:is(.pcn,.pcf) .pcs{display:flex;flex-direction:column;gap:12px;position:fixed;left:0;top:0;bottom:0;width:var(--sl);z-index:5;background:#fff;box-shadow:1px 0 0 var(--ln);padding:18px 16px}
+.pcs .bn{display:flex;align-items:center;gap:11px;min-width:0;text-align:left}.pcs .bn svg{flex:none}.pcs .bn b{font:700 21px/1.05 Fir,"Arial Narrow",sans-serif;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pcs p{font-size:14.5px;line-height:1.45;color:var(--mut)}
+body.pcn .pcs p{display:none}
+body.pc.pcn .foot{left:0;right:auto;top:88px;bottom:0;width:var(--sl);max-width:none;margin:0;display:flex;flex-direction:column;background:none;box-shadow:none;z-index:6;overflow-y:auto;scrollbar-width:thin}
+body.pc.pcn .foot nav{order:0;flex-direction:column;justify-content:flex-start;gap:3px;padding:4px 10px 12px;background:none;margin-bottom:auto}
+body.pc.pcn .foot nav button{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;height:44px;padding:0 12px;border-radius:12px;font-size:16px;font-weight:600;transition:background .12s}
+body.pc.pcn .foot nav button:hover{background:#eef0f8}
+body.pc.pcn .foot nav button.on{background:var(--hc);color:var(--hi)}
+body.pc.pcn .foot nav button.on svg{background:none;color:inherit;padding:0;width:22px;height:22px;margin:0}
+body.pc.pcn .foot nav i{position:static;order:2;min-width:20px;height:20px;border-radius:10px;font-size:12px;line-height:20px;flex:none}
+body.pc .foot nav kbd{order:3;margin-left:auto}
+body.pc.pcn .foot .dc9{order:1;margin:0 12px;width:auto;border-radius:14px;border:0;padding:9px 11px;flex:none;gap:9px}
+body.pc.pcn .foot .dc9 .fc{width:34px;height:34px}body.pc.pcn .foot .dc9 b{font-size:14.5px}body.pc.pcn .foot .dc9 small{white-space:normal;font-size:12.5px;line-height:1.25}
+body.pc.pcn .foot .go{order:2;flex-direction:column;gap:8px;padding:10px 12px 14px;flex:none}
+body.pc.pcn .foot .go .b{width:100%;flex:none;min-height:46px;gap:9px;font-size:16px;padding:8px 14px}
+body.pc.pcn .foot .go .b:first-child{min-height:54px}
+body.pc kbd{font:600 12px/18px Com,sans-serif;min-width:20px;padding:0 5px;border-radius:5px;text-align:center;border:1px solid currentColor;opacity:.5}
+@media(max-height:620px){body.pc.pcn .foot nav button{height:36px}body.pc.pcn .foot{top:76px}}
+
+/* ---- το κέντρο ---- */
+body.pc:is(.pcn,.pcf) #app{max-width:none;margin:0 var(--rr) 0 var(--sl);padding-bottom:40px}
+body.pc.pcf #app{padding-bottom:110px}
+body.pc.pcf .foot{left:var(--sl);right:var(--rr);max-width:none}body.pc.pcf .foot .go{max-width:700px;margin:0 auto}
+body.pc:is(.pcn,.pcf) #app :is(.top,.bar,.sl23){padding-left:24px;padding-right:24px}
+body.pc:is(.pcn,.pcf) #app>:is(.st,main){max-width:1100px;margin-left:auto;margin-right:auto;padding-left:24px;padding-right:24px}
+body.pc.pcf #app>:is(.st,main),body.pc.pcn[data-r=""] #app>:is(.st,main){max-width:760px}
+/* με ποντίκι δεν σέρνεις πλάγια: οι επιλογές αλλάζουν γραμμή */
+body.pc :is(.ch,.ers):not(.cl14 *){flex-wrap:wrap;overflow:visible}
+
+/* Γραφείο, Live, Εταιρεία: δύο στήλες. Οι κάρτες δεν κόβονται στη μέση */
+body.pc.pcn[data-r="1"]:is([data-t=of],[data-t=lv],[data-t=co]) #app>main.st{display:block;columns:2;column-gap:18px}
+body.pc.pcn[data-r="1"]:is([data-t=of],[data-t=lv],[data-t=co]) #app>main.st>*{margin-bottom:14px;break-inside:avoid}
+body.pc.pcn[data-r="1"]:is([data-t=of],[data-t=lv],[data-t=co]) #app>main.st>.st{break-inside:auto}
+body.pc.pcn[data-r="1"]:is([data-t=of],[data-t=lv],[data-t=co]) #app>main.st>.st>*{break-inside:avoid}
+body.pc.pcn[data-r="1"]:is([data-t=of],[data-t=lv],[data-t=co]) #app>main.st>h2{break-after:avoid}
+body.pc.pcn[data-r="1"]:is([data-t=lv],[data-t=co]) #app>main.st>:is(.seg,.hint){column-span:all}
+/* Καλλιτέχνες και μεγάλες λίστες: πλέγμα */
+body.pc.pcn #app>main.st:has(>.ac){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+body.pc.pcn #app>main.st:has(>.ac)>:not(.ac){grid-column:1/-1}
+body.pc:is(.pcn,.pcf)[data-r=""] #app>.st:has(.g8>.r:nth-child(6)){max-width:1100px}
+body.pc:is(.pcn,.pcf)[data-r=""] #app .st.g8:has(>.r:nth-child(6)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+body.pc:is(.pcn,.pcf)[data-r=""] #app .st.g8:has(>.r:nth-child(6))>:not(.r){grid-column:1/-1}
+body.pc[data-v=find] #app>.st{max-width:1100px!important}
+/* Charts */
+body.pc #app>.n1{height:200px}body.pc #app>.n1 img{width:210px;right:60px}body.pc #app>.n1 .big{left:28px;top:40px}body.pc #app>.n1 .t{left:112px;right:300px;top:52px}body.pc #app>.n1 b{font-size:26px}
+body.pc #app>.cr{padding-left:28px;padding-right:28px}
+
+/* ---- δεξιά στήλη ---- */
+body.pc.pcn.pcr .pcr_{display:flex;flex-direction:column;gap:12px;position:fixed;right:0;top:0;bottom:0;width:var(--rr);z-index:5;padding:16px;overflow-y:auto;scrollbar-width:thin;background:#e2e5f1;box-shadow:-1px 0 0 var(--ln)}
+body.pc.pcf{--rr:0px}
+.pcr_ section{background:#fff;border-radius:16px;padding:12px 8px 8px;flex:none}
+.pcr_ h2{font-size:20px;padding:0 8px 6px;display:flex;justify-content:space-between;align-items:baseline}.pcr_ h2 button{font:600 13px Com,sans-serif;color:var(--mut);text-decoration:underline;text-underline-offset:3px}
+.pcr_ .q{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:6px 8px;border-radius:11px;transition:background .12s}.pcr_ .q:hover{background:#eef0f8}
+.pcr_ .q.me{background:#fff3cd}
+.pcr_ .q .fc{width:38px;height:38px;border-radius:10px;flex:none}.pcr_ .q .mn{flex:1;min-width:0}.pcr_ .q :is(b,small){display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pcr_ .q b{font-size:14.5px;line-height:1.25}.pcr_ .q small{font-size:12.5px;line-height:1.3}
+.pcr_ .q .p{font:700 21px/1 Fir,sans-serif;width:20px;text-align:center;flex:none}.pcr_ .q .n{font-size:13px;font-weight:700;flex:none;text-align:right}
+.pcr_ .mny{display:block;width:100%;text-align:left;padding:2px 8px 6px}.pcr_ .mny .big{display:block;font-size:34px;line-height:1.1}.pcr_ .mny svg{display:block;width:100%;height:46px;margin-top:6px}
+
+/* ---- κίνηση στο ποντίκι ---- */
+@media(prefers-reduced-motion:no-preference){body.pc :is(.ac,.tl,.vcd,.r[data-a],.b,.qk14 button,.ct9){transition:transform .13s,box-shadow .13s,filter .13s}body.pc :is(.ac,.tl,.vcd,.r[data-a],.ct9):hover{transform:translateY(-2px)}}
+body.pc :is(.ac,.vcd,.r[data-a]):hover{box-shadow:0 5px 14px #14213d29}body.pc :is(.tl,.ct9,.b:not([disabled])):hover{filter:brightness(1.08)}
+
+/* ---- μηνύματα ---- */
+body.pc:is(.pcn,.pcf) .toast{left:calc(var(--sl) + 20px);right:calc(var(--rr) + 20px);bottom:28px}body.pc.pcf .toast{bottom:104px}
+body.pc:is(.pcn,.pcf) .msg9:not(.bl){left:var(--sl);right:var(--rr)}
+body.pc .nv25{max-width:460px;margin:0 auto}
+
+/* ---- μενού: η εταιρεία αριστερά, οι επιλογές δεξιά ---- */
+body.pc.pcm #app{max-width:none;padding:0}
+body.pc.pcm .menu{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(420px,1fr);height:100vh;min-height:0}
+body.pc.pcm .hm9{height:100vh;min-height:0}
+body.pc.pcm .hma img{max-width:230px}
+body.pc.pcm .menu>.st{overflow-y:auto;padding:32px 40px!important;max-width:620px;width:100%;margin:auto;max-height:100vh;scrollbar-width:thin}
+body.pc.pcm .menu .logo{font-size:104px}body.pc.pcm .menu .logo svg{max-width:340px;height:auto}
+body.pc.pcm .mt9{grid-template-columns:repeat(3,minmax(0,1fr))}body.pc.pcm .mt9>:last-child:nth-child(3n+2){grid-column:span 2}
+/* ---- νέα εταιρεία ---- */
+body.pc.pcw #app{max-width:760px}body.pc.pcw .foot{max-width:760px}
+/* ---- το γραφείο: δεν ψηλώνει με το πλάτος. Ο τοίχος και το πάτωμα συνεχίζουν ως τις άκρες ---- */
+body.pc.pcn[data-t=of][data-r="1"] #app>.top+div:not([class]){width:min(100%,540px);margin:0 auto;border-image:linear-gradient(var(--hc) 82.4%,var(--fl2) 82.4% 85.2%,var(--fl) 85.2%) 0 fill/0/0 100vw}
