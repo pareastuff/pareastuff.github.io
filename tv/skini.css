@@ -1,0 +1,25 @@
+/* Σκηνικά βιβλιοθήκης στην τηλεόραση (βλ. skini.js). Απλό CSS, για να το ξέρουν και οι παλιές τηλεοράσεις */
+#skW{position:fixed;left:0;right:0;top:0;bottom:0;z-index:0;overflow:hidden;display:none}.skx #skW{display:block}#skW svg{display:block;width:100%;height:100%}
+.ptv.skx{background:#1d1033!important}.ptv.skx::before,.ptv.skx::after{display:none!important}.ptv.skx #app{z-index:1}
+.ptv.skx #top{background:none;padding:0 1.6vw}.ptv.skx #top .g,.ptv.skx #top .c{background:#2b1d66;color:#fff;border:.45vh solid #1d1033;border-radius:2vh;padding:.7vh 1.8vh;box-shadow:inset 0 0 0 .3vh #8d7bff;font-size:2.7vh}.ptv.skx #top .c{margin-right:-.6vw;padding:.4vh .5vh .4vh 1.6vh}.ptv.skx #top .tqr{width:9.6vh;height:9.6vh}
+.skx .skc{background:#fff!important;border:6px solid #1d1033!important;border-radius:26px;box-shadow:0 9px 0 #1d1033!important}
+.skx .skb{background:#fff!important;border:6px solid #1d1033!important;border-radius:26px;box-shadow:0 8px 0 #1d1033!important}.skx .skb::after{content:'';position:absolute;right:120px;bottom:-21px;width:24px;height:24px;background:#fff;border:6px solid #1d1033;border-top:0;border-left:0;transform:rotate(45deg)}
+.skx .sknm{text-shadow:0 0 5px #1d1033,0 3px 0 #1d1033,0 -2px 0 #1d1033,3px 0 0 #1d1033,-3px 0 0 #1d1033}
+.skx .fcw{border:4px solid #1d1033!important;box-sizing:border-box}
+.skx .skl{text-align:center;font-weight:900;font-size:40px;line-height:1.3;color:#fff}.skx .skl span{display:inline-block;background:#1d1033;color:#ffd23c;border-radius:99px;padding:8px 36px}
+.ptv.skx .panel{border:6px solid #1d1033!important;box-shadow:0 10px 0 #1d1033!important}
+.ptv.skx #tvfit:not(.tvly) .panel{text-align:center}
+/* αφίσα */
+.skI .ti{position:absolute;left:54px;top:70px;width:190px;height:190px}.skI .lo{left:262px;top:60px;width:560px;height:210px}.skI .ho{left:850px;top:100px;width:400px;height:610px}.skI .sa{left:380px;top:330px;width:440px}
+.ptv.pst.skx #qrc{z-index:3}
+/* αναμονές */
+.ptv #tvfit .tvhd{padding:4vh 4vw 5vh}.skha{display:flex;align-items:center;justify-content:center}.skha .skf{margin-right:2vh}.ptv .skha .fcw{width:27vh!important;height:27vh!important;font-size:13vh!important;margin:0!important;border-width:.9vh!important}.ptv .skha .fcw img{width:100%!important;height:100%!important}.skha .skf+.skf .fcw{width:20vh!important;height:20vh!important}
+.skha .skp{width:22vh;height:30vh;animation:skw 1.1s ease-in-out infinite}@keyframes skw{0%,60%,100%{transform:rotate(0)}10%,30%,50%{transform:rotate(-9deg)}20%,40%{transform:rotate(9deg)}}
+.tvhd b{font-size:9vh!important}.ptv.skx #tvfit .tvmsg{background:#fff;color:#1d1033;border:.9vh solid #1d1033;box-shadow:0 1.4vh 0 #1d1033}.ptv.skx .tvmsg b{font-family:Zen,Commissioner,system-ui,sans-serif;font-weight:400}
+.skph{display:flex;flex-wrap:wrap;justify-content:center}.skph svg{width:8vh;height:14vh;margin:0 .7vh;opacity:.75}.skph svg.on{opacity:1;animation:skp .5s cubic-bezier(.3,1.5,.5,1)}@keyframes skp{from{transform:scale(.6)}}
+/* ο συνδετήρας ήταν emoji μέσα στο CSS και δεν φαινόταν */
+.ptv .usquote::before{content:''!important;width:26px;height:58px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 58'%3E%3Cpath d='M7 16v28a6 6 0 0 0 12 0V12a8 8 0 0 0-16 0v30' fill='none' stroke='%238796ad' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+/* «Πάτα OK για ήχο»: μέσα στο παιχνίδι μένει στη γωνία, δεν κρύβει την οθόνη */
+body.ptv:not(.wlc) #okSnd{left:auto;right:37vh;top:2.4vh;bottom:auto;transform:none;animation:none;font-size:2.5vh;padding:1vh 2vh;border-width:.5vh;border-radius:2vh;box-shadow:0 .5vh 0 #1d1033}body.ptv:not(.wlc) #okSnd svg{width:3.2vh;height:3.2vh;margin-right:.8vh}body.ptv.pst #okSnd{right:auto;left:2.4vh}
+@media(prefers-reduced-motion:reduce){.skp,.skph svg{animation:none!important}}
+.ptv .tvpin::before{content:''!important;width:20px;height:20px;top:-12px!important;background:#ff4f6d;border:4px solid #1d1033;border-radius:50%;box-sizing:border-box}
