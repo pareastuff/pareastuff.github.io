@@ -29,4 +29,4 @@ body.calm .hq .tr,body.calm .lt circle{animation:none}@media(prefers-reduced-mot
 .mgr button>img{display:block;width:38px;height:38px;margin:0 auto 7px;border-radius:9px}
 .dvl b small{display:block;font-weight:500;font-size:15px;line-height:1.3;margin-top:3px}
 /* υπολογιστής: ο τροχός αριστερά, στο κενό ανάμεσα στις ταμπέλες. Στο κινητό μένει στη μέση */
-@media(min-width:1000px){.drd-fl{left:18%}}@media(min-width:1200px){.drd-fl{left:27%}}
+@media(min-width:1000px){.drd-fl{left:18%}}@media(min-width:1200px){.drd-fl{left:30.5%}}
