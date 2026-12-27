@@ -9768,6 +9768,7 @@ if(/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&
 /* όσα έχουν ήδη τη νέα εμφάνιση παντού (κινητό και τηλεόραση) */
 if(['ntm','bb','sv','drag','bach','trt','agents'].includes(SALON))Promise.all(['kit',SALON,'run'].map(f=>fetch('shows/'+f+'.js').then(r=>{if(!r.ok)throw f;return r.text()}))).then(t=>eval('{'+t.join('\n')+'\n}\n//# sourceURL=show-'+SALON+'.js')).catch(e=>console.error(e));
 /* στην τηλεόραση: φορτώνει μόνο όταν ο αρχηγός έρχεται από το /tv, και βλέπει ό,τι βλέπει και το παιχνίδι */
+fetch('skini.js').then(r=>r.ok?r.text():'').then(t=>eval(t+'\n//# sourceURL=skini.js')).catch(e=>console.error(e));
 if(/[?&]tv=/.test(location.search))(async()=>{await new Promise((ok,no)=>{const e=document.createElement('script');e.src='../tv/net.js';e.onload=ok;e.onerror=no;document.body.append(e)});const t=await(await fetch('../tv/host.js')).text();eval(t+'\n//# sourceURL=host.js')})().catch(e=>console.error(e));
 }
 </script>
@@ -9864,6 +9865,7 @@ body.pcm :is(.tvcard,.ntcard,.uscard):has(.pod)>*,body.pcm #ntm .ntcard:has(.ntt
 body.pcm :is(.tvcard,.ntcard,.uscard):has(.pod)>:is(h2,.row:last-child),body.pcm #ntm .ntcard:has(.nttimer):has(.ntcam)>:is(.ntkick,#ntDone){column-span:all}
 </style>
 <style>.sndh{background:rgba(120,120,160,.14);border-radius:14px;padding:10px 12px}.sndh .soft{display:block;width:100%;margin:8px 0 4px;min-height:44px}.sndh small{font-size:14px;opacity:.8}</style>
+<link rel="stylesheet" href="skini.css">
 <script defer src="pc.js"></script>
 <script defer src="/assets/tvbtn.js"></script>
 <script defer src="/assets/zaris.js"></script></body>

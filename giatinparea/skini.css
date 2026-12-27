@@ -1,0 +1,62 @@
+/* Η εμφάνιση της τηλεόρασης και στο κινητό. Δείγμα: μόνο ο Αδύναμος Κρίκος. */
+#kxW,#kxP{display:none}
+body.kx{--kk:#1d1033;--ky:#ffd23c;background:#101a45!important}body.kx::before,body.kx::after{display:none!important}
+body.kx #kxW{display:block;position:fixed;inset:0;z-index:0;pointer-events:none}#kxW svg{display:block;width:100%;height:100%}
+body.kx[data-kx=play] #kxW,body.kx[data-kx=final] #kxW,body.kx[data-kx=vote] #kxW{opacity:.45}
+body.kx .turn{background:#2a1a5e!important;color:#fff!important;border:2.5px solid var(--kk)!important;box-shadow:0 0 0 2px #7d6bff}
+/* αφίσα */
+body.kx[data-kx=setup] #kxP,body.kx[data-kx=cfg] #kxP{display:block;position:relative;z-index:1;height:146px;max-width:560px;margin:0 auto -14px;pointer-events:none}
+#kxP .kxi{position:absolute;left:14px;top:0;width:56px;height:56px}#kxP .kxi svg{width:100%;height:100%;overflow:visible}
+#kxP b{position:absolute;left:14px;top:64px;font:400 clamp(24px,7.2vw,34px)/1.04 Zen,serif;color:var(--ky);-webkit-text-stroke:9px var(--kk);paint-order:stroke fill;text-shadow:0 4px 0 var(--kk);white-space:nowrap}
+#kxP .kxh{position:absolute;right:-4px;bottom:0;width:122px;height:152px}#kxP .kxh svg{width:100%;height:100%;display:block;overflow:hidden}
+body.kx #wl .wllogo{display:none}
+/* κάρτες */
+body.kx #setup .box,body.kx #wl .wlcard{background:#fff;color:var(--kk);border:4px solid var(--kk);border-radius:26px;box-shadow:0 7px 0 var(--kk);position:relative}
+body.kx #setup .box h2,body.kx #wl .wlh{color:var(--kk)!important;font:400 28px/1.1 Zen,serif;-webkit-text-stroke:.6px}
+body.kx #setup .box p{color:#4a3f66!important}body.kx #wl .wlcard .wlst{color:#4a3f66}body.kx #wl .wlcard .wlst b{color:var(--kk)}
+body.kx #setup input:not([type=range]){background:#f1edfa;color:var(--kk);border:2.5px solid var(--kk);border-radius:12px}body.kx #setup input::placeholder{color:#75698f}
+body.kx #setup .pchips button{background:#f1edfa;color:var(--kk);box-shadow:inset 0 0 0 2px var(--kk)}body.kx #setup .pchips button.on{background:var(--ky)}
+body.kx #setup .start,body.kx #wl .wlgo,body.kx .kxhow~.row .go{background:var(--ky)!important;color:var(--kk)!important;border:4px solid var(--kk)!important;border-radius:20px!important;box-shadow:0 6px 0 var(--kk)!important;font:400 25px/1.1 Zen,serif!important;-webkit-text-stroke:.6px;min-height:62px}
+body.kx #setup .start:active,body.kx #wl .wlgo:active,body.kx .kxhow~.row .go:active{transform:translateY(5px);box-shadow:0 1px 0 var(--kk)!important}
+/* παρέα */
+.kxf{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;margin:4px 0 12px}.kxf>span{display:flex;flex-direction:column;align-items:center;gap:3px;width:58px}.kxf .fcw{box-shadow:0 0 0 3px var(--kk)}.kxf u{text-decoration:none;font-size:14px;font-weight:800;color:var(--kk);max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* ρυθμίσεις ως πλακάκια */
+body.kx[data-kx=cfg] #wl .wlcard{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}body.kx[data-kx=cfg] #wl .wlcard>:not(.wlopt){grid-column:1/-1;margin-top:0;margin-bottom:0}
+body.kx[data-kx=cfg] #wl .wlh{display:none}
+body.kx #wl .wlopt{margin:0;display:grid}body.kx #wl .orow{border:3px solid var(--kk);border-radius:18px;background:#f1edfa;overflow:hidden}
+body.kx #wl .orh{flex-direction:column;justify-content:flex-start;gap:3px;min-height:112px;height:100%;padding:9px 5px;text-align:center}body.kx #wl .orh::after{display:none}
+body.kx #wl .orh span{display:contents;color:var(--kk)}body.kx #wl .orh i{order:0;font-style:normal;font-size:30px;line-height:1.1}body.kx #wl .orh b{order:1;max-width:100%;text-align:center;font-size:clamp(15px,4.6vw,20px);letter-spacing:-.02em;color:var(--kk)!important}body.kx #wl .orh em{order:2;font-style:normal;font-weight:700;font-size:clamp(12px,3.3vw,14px);letter-spacing:-.02em;line-height:1.15;color:#5b4f78}
+body.kx #wl .wlopt:has(.orow.open){grid-column:1/-1;order:-1}body.kx #wl .wlcard>.kxf{order:-2}body.kx #wl .wlopt .orow.open{background:var(--ky)}
+body.kx #wl .orow.open .orh{flex-direction:row;height:auto;min-height:54px;padding:6px 12px;gap:10px}body.kx #wl .orow.open .orh em{order:1;flex:1;text-align:left;font-size:17px;color:var(--kk)}body.kx #wl .orow.open .orh b{order:2}
+body.kx #wl .orb{padding:0 12px 12px}body.kx #wl .orb .wlst{color:var(--kk)}
+body.kx #wl .wlseg button{background:#fff;color:var(--kk);border:2.5px solid var(--kk)}body.kx #wl .wlseg button.on{background:var(--kk);color:#fff}
+body.kx #wl .wlcard>.wlopt:nth-last-child(2):nth-child(odd){grid-column:1/-1}
+body.kx #wl .wlcard>.wlopt:nth-last-child(2):nth-child(odd) .orh:not([aria-expanded=true]){flex-direction:row;justify-content:center;align-items:center;gap:12px;min-height:56px}
+/* αρχή γύρου */
+body.kx[data-kx=rintro] #wl .wlcard{background:none;border:0;box-shadow:none;color:#fff;padding:8px 0}body.kx[data-kx=rintro] #wl .wlcard .wlst{display:none}
+body.kx[data-kx=rintro] #wl .wlh,body.kx[data-kx=rintro] #wl .wlname{font-family:Zen,serif;font-weight:400;-webkit-text-stroke:10px var(--kk);paint-order:stroke fill;text-shadow:0 5px 0 var(--kk)}
+body.kx[data-kx=rintro] #wl .wlh{color:#fff!important;font-size:34px;margin:0 0 18px}body.kx[data-kx=rintro] #wl .wlname{color:var(--ky);font-size:clamp(44px,14vw,60px);line-height:1.15;margin:0 0 22px}
+body.kx[data-kx=rintro] #wl .wlname .fcw{-webkit-text-stroke:0;text-shadow:none;box-shadow:0 0 0 5px var(--kk),0 0 0 12px var(--ky),0 0 0 17px var(--kk)!important;margin:16px auto 26px;zoom:1.45}
+.kxr{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.kxr span{background:#fff;color:#5b4f78;border:4px solid var(--kk);border-radius:20px;box-shadow:0 5px 0 var(--kk);padding:9px 4px;font-size:14.5px;font-weight:700}.kxr i{font-style:normal;font-size:28px;line-height:1.1;display:block}.kxr b{display:block;font-size:23px;line-height:1.2;color:var(--kk)}
+.kxt{display:flex;align-items:center;justify-content:center;gap:10px;background:#2a1a5e;border:3px solid var(--kk);border-radius:18px;padding:9px 12px;font-size:16px;font-weight:700;margin-bottom:16px}.kxt i{font-style:normal;font-size:26px}
+body.kx #wl .wlgold:not(.wldark *){color:var(--kk)}
+/* οδηγίες */
+body.kx .panel:has(.kxhow){background:#fff!important;color:var(--kk);border:4px solid var(--kk);border-radius:28px;box-shadow:0 8px 0 var(--kk)}body.kx .panel:has(.kxhow) :is(h2,b,span,summary,label){color:var(--kk)!important}body.kx .panel:has(.kxhow) h2{font:400 31px/1.1 Zen,serif!important;-webkit-text-stroke:.6px;text-align:center;margin:4px 0 14px}
+.kxhow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kxhow div{background:#f1edfa;border:3px solid #1d1033;border-radius:20px;padding:12px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}.kxhow i{font-style:normal;font-size:46px;line-height:1.1}.kxhow b{font-size:18.5px;line-height:1.15}.kxhow span{font-size:15px;line-height:1.25;font-weight:600}
+.kxhow+details{margin:12px 2px 0}.kxhow+details summary{font-weight:700;font-size:15.5px;min-height:44px;display:flex;align-items:center;justify-content:center;text-decoration:underline;cursor:pointer}
+body.kx #ov2 .panel:not(:has(.kxhow)){border:4px solid var(--kk)!important;border-radius:28px;box-shadow:0 8px 0 var(--kk)}
+/* μέσα στο παιχνίδι: ίδια θέση για όλα, πιο γεμάτα σχήματα */
+body.kx #wl .wlplay .wlq{background:#fff;color:var(--kk);border:4px solid var(--kk);border-radius:24px;box-shadow:0 6px 0 var(--kk)}body.kx #wl .wlq p{color:var(--kk);font-weight:900}
+body.kx #wl .wlq .ans{background:#1d1033;border:0;border-radius:16px;color:var(--ky);padding:10px}body.kx #wl .wlq .ans.hid{border:0}body.kx #wl .wlplay .wlq .ans small{color:#cdc3ea}
+body.kx #wl .wlbtns button:not(.wlbank){clip-path:none;border:4px solid var(--kk);border-radius:20px;box-shadow:0 5px 0 var(--kk)}body.kx #wl .wlok{background:#27b36a;color:var(--kk)}body.kx #wl .wlno{background:#ff6b6b;color:var(--kk)}
+body.kx #wl .wlbtns .wlbank{clip-path:none;border:4px solid var(--kk)!important;border-radius:20px;box-shadow:0 5px 0 var(--kk);background:var(--ky);color:var(--kk)}body.kx #wl .wlbtns .wlbank:disabled{opacity:1;background:#3a4270;color:#c9d1f2}
+body.kx #wl .wlfin>div{background:#f1edfa;color:var(--kk);border:3px solid var(--kk)}body.kx #wl .wlfin>div.on{background:var(--ky);box-shadow:none}
+body.kx:not([data-kx=rintro]) #wl .wlcard .wlname{color:var(--kk);text-shadow:none}body.kx #wl .wlcard .wlq{background:#f1edfa;color:var(--kk)}body.kx #wl .wlcard .wlq .ans{color:var(--ky)}body.kx #wl .wlcard .wlmeta,body.kx #wl .wlcard .wltruth{color:#4a3f66}body.kx #wl .wlcard .wltruth b{color:var(--kk)}
+body.kx[data-kx=champ] #wl .wlcard :is(.wlbye,.wlbye em),body.kx[data-kx=rank] #wl .wlcard :is(.wlmeta,.wltruth,.wlst,.wlgold,.wlaw,p,p b){color:var(--kk)!important}body.kx[data-kx=rank] #wl .wlgo{font-size:19px!important;padding:6px}
+body.kx #wl .wltab{border:3px solid var(--kk);color:var(--kk)}body.kx #wl .wltab div:nth-child(odd){background:#f1edfa}body.kx #wl .wltab div.h{background:var(--kk);color:#fff}
+body.kx #wl .wldark{background:#160d33;border:4px solid var(--kk);border-radius:28px;box-shadow:0 7px 0 var(--kk)}body.kx #wl .wldark .wlgold{border:0;background:none;box-shadow:none;font:400 clamp(38px,12vw,52px)/1.15 Zen,serif;color:var(--ky)}
+body.kx #wl .wlvote{grid-template-columns:1fr 1fr}body.kx #wl .wlvote button{background:#fff;color:var(--kk);border:4px solid var(--kk);border-radius:20px;min-height:72px}body.kx #wl .wlvote button:active{background:var(--ky)}
+body.kx #wl .wldark .wlgo{font-size:21px!important;padding:8px 10px}
+@media(max-width:375px){.kxf{gap:8px 4px}.kxf>span{width:52px}body.kx #wl .orh b{font-size:14.5px}body.kx #wl .orh{padding:9px 2px}}
+@media(max-height:720px){body.kx[data-kx=rintro] #wl .wlname .fcw{zoom:1;margin:12px auto 20px}body.kx[data-kx=rintro] #wl .wlname{font-size:40px;margin-bottom:14px}body.kx[data-kx=rintro] #wl .wlh{font-size:28px;margin-bottom:10px}.kxr,.kxt{margin-bottom:10px}}
+@media(prefers-reduced-motion:no-preference){body.kx[data-kx=rintro] #wl .wlname{animation:kxpop .45s cubic-bezier(.3,1.5,.5,1)}@keyframes kxpop{from{transform:scale(.6);opacity:0}}}
