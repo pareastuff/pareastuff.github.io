@@ -840,8 +840,8 @@ body:not(.mfv) #menuMain .mgrid .mbtn.mcard.slg.slg{display:none!important}
   <button class="mbtn mcard clsb" id="mClassicG"><i class="mic">🎯</i><b>Ποιος Τα Ξέρει Όλα;</b><small>Ο πίνακας με τις κατηγορίες, τα κρυφά παιχνίδια, ο γύρος έκπληξη και ο μεγάλος τελικός.</small><em class="mtag">1–12 · ατομικό ή ομάδες</em></button>
   <button class="mbtn mcard ntb" id="mNTM"><i class="mic">📸</i><b>Πασαρέλα στο Σαλόνι</b><small>Οντισιόν, πασαρέλα, κόνσεπτ και τελετή φωτογραφιών. Όλοι μοντέλα, όλοι κριτές.</small><em class="mtag">3–20 παίκτες · νέο!</em></button>
   <button class="mbtn mcard drgb" id="mDRG"><i class="mic">👑</i><b>Οι Βασίλισσες της Παρέας</b><small>Mini & Maxi challenges, πασαρέλα, Snatch Game και Lip Sync for your Life σε χιλιάδες τραγούδια.</small><em class="mtag">3–20 βασίλισσες · νέο!</em></button>
-  <button class="mbtn mcard floorb" id="mFloor"><i class="mic">⚔️</i><b>The Floor</b><small>Μονομαχίες με ρολόι σκακιού και κάρτες κατηγορίας. Πάτωμα, Βασιλιάς του λόφου, Τουρνουά και άλλα.</small><em class="mtag">1–12 παίκτες</em></button>
-  <button class="mbtn mcard wlb" id="mWL"><i class="mic">🔗</i><b>Ο πιο αδύναμος κρίκος</b><small>Αλυσίδα, τράπεζα και κρυφή ψηφοφορία για το ποιος φεύγει. Με ή χωρίς παρουσιαστή.</small><em class="mtag">4–12 παίκτες</em></button>
+  <button class="mbtn mcard floorb" id="mFloor"><i class="mic">⚔️</i><b>Το Πάτωμα</b><small>Μονομαχίες με ρολόι σκακιού και κάρτες κατηγορίας. Πάτωμα, Βασιλιάς του λόφου, Τουρνουά και άλλα.</small><em class="mtag">1–12 παίκτες</em></button>
+  <button class="mbtn mcard wlb" id="mWL"><i class="mic">🔗</i><b>Σπάσε την Αλυσίδα</b><small>Αλυσίδα, τράπεζα και κρυφή ψηφοφορία για το ποιος φεύγει. Με ή χωρίς παρουσιαστή.</small><em class="mtag">4–12 παίκτες</em></button>
   <button class="mbtn mcard dealb" id="mDeal"><i class="mic">💰</i><b>Τα 24 Κουτιά</b><small>Ένα εκατομμύριο και ένας τραπεζίτης που τηλεφωνεί. Συμφωνία ή όχι;</small><em class="mtag">1–12 παίκτες</em></button>
   <button class="mbtn mcard nightb" id="mNight"><i class="mic">🎉</i><b>Game night</b><small>Παντομίμα, Ταμπού, Τροχός, Χρονολόγιο και άλλα, ένα-ένα ή σε δική σας βραδιά.</small><em class="mtag">20 παιχνίδια</em></button>
   </div>
@@ -2305,7 +2305,7 @@ function snap(){S.hist.push(JSON.stringify({p:S.p,used:S.used,turn:S.turn,off:S.
 const PKEY='tvshow-prof',SKEY='tvshow-seen',FKEY='tvshow-flags';
 const lsGet=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const FLOWN={classic:'Ποιος Τα Ξέρει Όλα;',teams:'Ποιος Τα Ξέρει Όλα; · ομάδες',hub:'Παιχνίδια ένα-ένα',custom:'Custom game night',floor:'The Floor',quick:'Γρήγορη μονομαχία',deal:'Τα 24 Κουτιά',wl:'Ο πιο αδύναμος κρίκος',ntm:'Πασαρέλα στο Σαλόνι',drag:"Οι Βασίλισσες της Παρέας"};
+const FLOWN={classic:'Ποιος Τα Ξέρει Όλα;',teams:'Ποιος Τα Ξέρει Όλα; · ομάδες',hub:'Παιχνίδια ένα-ένα',custom:'Custom game night',floor:'Το Πάτωμα',quick:'Γρήγορη μονομαχία',deal:'Τα 24 Κουτιά',wl:'Σπάσε την Αλυσίδα',ntm:'Πασαρέλα στο Σαλόνι',drag:"Οι Βασίλισσες της Παρέας"};
 const FLOWC={drag:['#ff1f8f','#1a0010'],classic:['#ffd23f','#2a1a00'],teams:['#ffd23f','#2a1a00'],hub:['#4fd1ff','#001f2e'],custom:['#b388ff','#1a0b33'],floor:['#00e5ff','#05031a'],quick:['#00e5ff','#05031a'],deal:['#ffd23f','#2b0b38'],wl:['#ff3b3b','#1a0606'],ntm:['#ff4fa3','#1a0010']};
 const curFlow=()=>S.phase==='quick'?'quick':S.flow==='classic'&&isT()?'teams':(S.flow||'classic');
 const pkey=n=>String(n||'').trim().toLocaleLowerCase('el').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -2472,10 +2472,10 @@ const HOWTO={
  classic:['🎯 Πώς παίζεται το «Ποιος Τα Ξέρει Όλα;»',[['🎯','Διαλέγεις κάρτα από τον πίνακα: όσο πιο πολλοί οι πόντοι, τόσο πιο δύσκολη η ερώτηση.'],['⏱️','Έχεις 60\'\' να απαντήσεις. Αν κάνεις λάθος, ο επόμενος στη σειρά μπορεί να το κλέψει για τους μισούς πόντους.'],['🎁','Κάποιες κάρτες κρύβουν παιχνίδια και κουτιά-έκπληξη.'],['🏆','Όταν τελειώσει ο πίνακας, έρχεται ο μεγάλος τελικός και το βάθρο.']]],
  hub:['🎉 Πώς παίζεται το «Παιχνίδια ένα-ένα»',[['🕹️','Διαλέγετε όποιο παιχνίδι θέλετε, «ένας-ένας» ή «όλοι μαζί», όσες φορές θέλετε.'],['🔁','Κάθε παιχνίδι έχει μερικούς γύρους και παίζουν όλοι με τη σειρά.'],['📊','Οι πόντοι μαζεύονται σε κοινό σκορ για όλη τη βραδιά.'],['🏆','Στο τέλος κάθε παιχνιδιού βγαίνει βάθρο και κατάταξη.']]],
  custom:['🛠️ Πώς παίζεται το Custom game night',[['🛠️','Φτιάχνετε τη βραδιά σας: 5 έως 10 γύροι και διαλέγετε τι θα είναι ο καθένας.'],['▶️','Οι γύροι παίζονται με τη σειρά που τους βάλατε.'],['📊','Οι πόντοι μαζεύονται σε κοινό σκορ.'],['🏆','Στο τέλος βγαίνει ο νικητής της βραδιάς.']]],
- floor:['⚔️ Πώς παίζεται το The Floor',[['⚔️','Μονομαχίες ένας-με-έναν με ρολόι σκακιού: ο καθένας έχει τον δικό του χρόνο.'],['🃏','Πριν από κάθε μονομαχία βγαίνουν 2 κατηγορίες να διαλέξετε. Έχετε κι από 1 joker.'],['✅','Βρίσκεις την απάντηση: σταματάει το δικό σου ρολόι και τρέχει του αντιπάλου.'],['💀','«Πάσο» φέρνει νέα εικόνα, αλλά ο χρόνος σου τρέχει. Όποιος μείνει από χρόνο χάνει.']]],
+ floor:['⚔️ Πώς παίζεται το Πάτωμα',[['⚔️','Μονομαχίες ένας-με-έναν με ρολόι σκακιού: ο καθένας έχει τον δικό του χρόνο.'],['🃏','Πριν από κάθε μονομαχία βγαίνουν 2 κατηγορίες να διαλέξετε. Έχετε κι από 1 joker.'],['✅','Βρίσκεις την απάντηση: σταματάει το δικό σου ρολόι και τρέχει του αντιπάλου.'],['💀','«Πάσο» φέρνει νέα εικόνα, αλλά ο χρόνος σου τρέχει. Όποιος μείνει από χρόνο χάνει.']]],
  deal:['💰 Πώς παίζονται Τα 24 Κουτιά',[['📦','Διαλέγεις ένα από τα 24 κουτιά: αυτό είναι δικό σου μέχρι το τέλος.'],['🔓','Ανοίγεις τα άλλα κουτιά ένα-ένα. Αν καούν τα μεγάλα ποσά, πέφτουν και οι προσφορές.'],['📞','Ο τραπεζίτης τηλεφωνεί με προσφορές. Πατάς «Δέχομαι» και παίρνεις τα λεφτά ή «Συνεχίζω» και ανοίγεις κι άλλα κουτιά. Οι φίλοι πατάνε το πρόσωπό τους για να πουν γνώμη.'],['🎁','Τα κουτιά-δώρα δίνουν πλεονεκτήματα, αν περάσεις μια ερώτηση ή μια αστεία δοκιμασία.']]],
  ntm:['📸 Πώς παίζεται η Πασαρέλα στο Σαλόνι',[['📸','Όλοι είστε μοντέλα και κριτές. Σε κάθε επεισόδιο κληρώνεται ένα κόνσεπτ και ο καθένας παίρνει τη δική του παραλλαγή.'],['🔢','Μετά από κάθε εμφάνιση οι κριτές βάζουν από 1 έως 10. Κανείς δεν βαθμολογεί τον εαυτό του.'],['🖼️','Δύο τελετές φωτογραφιών: μία στη μέση και μία πριν τον τελικό, όπου μένουν οι 3 καλύτεροι. Όσοι φεύγουν μένουν κριτές.'],['👑','Στον τελικό ψηφίζουν όλοι. Ο νικητής κερδίζει την Πασαρέλα στο Σαλόνι!']]],
- wl:['🔗 Πώς παίζεται ο Αδύναμος κρίκος',[['🔗','Απαντάτε με τη σειρά. Κάθε σωστή ανεβάζει την αλυσίδα ένα σκαλί, ένα λάθος τη μηδενίζει.'],['🏦','Λες «Τράπεζα!» πριν ακούσεις την ερώτησή σου, για να σώσεις τους πόντους της αλυσίδας.'],['🗳️','Στο τέλος κάθε γύρου ψηφίζετε κρυφά ποιος είναι ο πιο αδύναμος κρίκος και φεύγει.'],['🏁','Οι δύο τελευταίοι παίζουν τελικό. Ο νικητής τα παίρνει όλα.']]]};
+ wl:['🔗 Πώς παίζεται το «Σπάσε την Αλυσίδα»',[['🔗','Απαντάτε με τη σειρά. Κάθε σωστή ανεβάζει την αλυσίδα ένα σκαλί, ένα λάθος τη μηδενίζει.'],['🏦','Λες «Τράπεζα!» πριν ακούσεις την ερώτησή σου, για να σώσεις τους πόντους της αλυσίδας.'],['🗳️','Στο τέλος κάθε γύρου ψηφίζετε κρυφά ποιος είναι ο πιο αδύναμος κρίκος και φεύγει.'],['🏁','Οι δύο τελευταίοι παίζουν τελικό. Ο νικητής τα παίρνει όλα.']]]};
 function showHow(g,go){if(S.phase==='setup'&&S.n===1&&HOWTO[g+'1'])g+='1';const H=g==='drag'?["👑 Πώς παίζονται Οι Βασίλισσες της Παρέας",DRRULES]:g==='ntm'?['📸 Πώς παίζεται η Πασαρέλα στο Σαλόνι',NTRULES]:HOWTO[g];if(!H||window.__NOHOW||(S.htSkip||{})[g]){go();return}
   open2(`<h2>${H[0]}</h2><div class="how">${H[1].map(([i,t])=>`<div><i>${i}</i><span>${g==='ntm'||g==='drag'||g==='agents'?t:esc(t)}</span></div>`).join('')}</div>
    <label class="howskip"><input type="checkbox" id="htNo"> Να μην ξαναεμφανιστεί</label>
@@ -2865,7 +2865,7 @@ function bonusIntro(k){
     <button data-b="bWager"><b>Ποντάρισμα</b><small>Ποντάρεις πριν δεις την ερώτηση. Σωστό: κερδίζεις όσα πόνταρες. Λάθος: τα χάνεις.</small></button>
     <button data-b="bTF"><b>Σ/Λ αστραπή</b><small>Δύο δηλώσεις, 10 δευτερόλεπτα η καθεμία: σωστό ή λάθος; +200 για κάθε σωστή.</small></button>
     <button data-b="bClosest"><b>Πιο κοντά</b><small>Ερώτηση με αριθμό. Μέσα στο ±10%: +300. Ακριβώς: +600.</small></button>
-    <button data-b="floorB"><b>The Floor</b><small>Μονομαχία με ρολόι σκακιού με όποιον διαλέξεις, 45'' ο καθένας. Ο νικητής +400.</small></button>
+    <button data-b="floorB"><b>Το Πάτωμα</b><small>Μονομαχία με ρολόι σκακιού με όποιον διαλέξεις, 45'' ο καθένας. Ο νικητής +400.</small></button>
    </div>`);
   if(solo())P.querySelectorAll('[data-b]').forEach(b=>{if(NOSOLO.includes(b.dataset.b))b.remove()});
   P.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>({mime,taboo,who,wheel,truth,fast,bLadder,bWager,bClosest,bRapid,bDuel,bTF,floorB})[b.dataset.b]());
@@ -3277,7 +3277,7 @@ const GAMES=[
  {id:'bWager',n:'Ποντάρισμα',t:'b',d:'Ποντάρεις πριν δεις την ερώτηση'},
  {id:'bTF',n:'Σ/Λ αστραπή (ατομικό)',t:'b',d:'Δύο δηλώσεις, 10\'\' η καθεμία'},
  {id:'bClosest',n:'Πιο κοντά',t:'b',d:'Εκτίμηση με αριθμό'},
- {id:'floorB',n:'The Floor (μονομαχία)',t:'b',d:'Ρολόι σκακιού, 45\'\' ο καθένας'},
+ {id:'floorB',n:'Το Πάτωμα (μονομαχία)',t:'b',d:'Ρολόι σκακιού, 45\'\' ο καθένας'},
  {id:'rapid',n:'Γρήγορος γύρος',t:'g',d:'45\'\' ο καθένας'},
  {id:'tfMid',n:'Σ/Λ αστραπή (όλοι)',t:'g',d:'5 δηλώσεις για όλους'},
  {id:'hiLo',n:'Πάνω ή κάτω',t:'g',d:'Λάθος = αποκλεισμός'},
@@ -3445,7 +3445,7 @@ function renderMenu(){
   const r=S.resume&&S.p&&S.p.length?S.resume:null;
   $('mResume').classList.toggle('hide',!r);
   menuSub(null);
-  if(r)$('mResumeTxt').textContent=(r==='game'?'Ποιος Τα Ξέρει Όλα;':r==='hub'?'Παιχνίδια ένα-ένα':r==='floor'?'The Floor':r==='quick'?'Γρήγορη μονομαχία':r==='deal'?'Τα 24 Κουτιά':r==='wl'?'Αδύναμος κρίκος':r==='ntm'?(S.nt&&S.nt.dr?'Οι Βασίλισσες της Παρέας':'Πασαρέλα στο Σαλόνι'):'Custom game night')+' · '+(r==='ntm'&&S.nt?ntEpLabel(S.nt.r)+', '+S.nt.alive.length+' μοντέλα':r==='wl'&&S.wl?'γύρος '+S.wl.r+', '+S.wl.alive.length+' παίκτες, ταμείο '+S.wl.tot:r==='floor'&&S.fl?flSum():r==='quick'&&S.qd?S.p[0].n+' '+S.qd.w[0]+'–'+S.qd.w[1]+' '+S.p[1].n:S.p.map(p=>p.n+' · '+p.s).join(', '));
+  if(r)$('mResumeTxt').textContent=(r==='game'?'Ποιος Τα Ξέρει Όλα;':r==='hub'?'Παιχνίδια ένα-ένα':r==='floor'?'Το Πάτωμα':r==='quick'?'Γρήγορη μονομαχία':r==='deal'?'Τα 24 Κουτιά':r==='wl'?'Σπάσε την Αλυσίδα':r==='ntm'?(S.nt&&S.nt.dr?'Οι Βασίλισσες της Παρέας':'Πασαρέλα στο Σαλόνι'):'Custom game night')+' · '+(r==='ntm'&&S.nt?ntEpLabel(S.nt.r)+', '+S.nt.alive.length+' μοντέλα':r==='wl'&&S.wl?'γύρος '+S.wl.r+', '+S.wl.alive.length+' παίκτες, ταμείο '+S.wl.tot:r==='floor'&&S.fl?flSum():r==='quick'&&S.qd?S.p[0].n+' '+S.qd.w[0]+'–'+S.qd.w[1]+' '+S.p[1].n:S.p.map(p=>p.n+' · '+p.s).join(', '));
 }
 $('mRec').onclick=recScreen;$('introSet').onclick=recScreen;$('menuSet').onclick=recScreen;$('introDl').onclick=openInstall;$('menuDl').onclick=openInstall;$('flagBtn').onclick=flagOpen;
 $('mClassicG').onclick=()=>menuSub('classic');$('mNight').onclick=()=>menuSub('night');
@@ -3467,12 +3467,12 @@ function guide(){
   const ul=a=>`<ul style="margin:4px 0;padding-left:20px">${a.map(x=>`<li style="margin:3px 0">${x}</li>`).join('')}</ul>`;
   info2(`<h2>Οδηγίες</h2><p class="who">Πατήστε σε κάθε ενότητα για να ανοίξει.</p>
   ${sec('Το μενού',ul([
-   '<b>🎯 Ποιος Τα Ξέρει Όλα;</b> Διαλέγετε Ατομικό ή Ομάδες. <b>🎉 Game night:</b> Παιχνίδια ένα-ένα ή Custom game night. <b>The Floor:</b> οι μονομαχίες.',
+   '<b>🎯 Ποιος Τα Ξέρει Όλα;</b> Διαλέγετε Ατομικό ή Ομάδες. <b>🎉 Game night:</b> Παιχνίδια ένα-ένα ή Custom game night. <b>Το Πάτωμα:</b> οι μονομαχίες.',
    '<b>Ποιος Τα Ξέρει Όλα; · Ατομικό:</b> πίνακας με κατηγορίες, κρυφά παιχνίδια, γύρος έκπληξη και μεγάλος τελικός. 2 έως 12 παίκτες.',
    '<b>Ποιος Τα Ξέρει Όλα; · Ομάδες:</b> το ίδιο παιχνίδι για 2 έως 4 ομάδες. Η ομάδα συσκέπτεται και απαντάει μαζί. Στην Παντομίμα και στο Ταμπού μαντεύει η ομάδα αυτού που παίζει.',
    '<b>Παιχνίδια ένα-ένα:</b> όλα τα παιχνίδια ξεχωριστά. Κάθε παιχνίδι παίζεται 10 γύρους (στα «ένας-ένας» στρογγυλεύεται ώστε να παίξουν όλοι ίσες φορές) και μπορείτε να σταματήσετε όποτε θέλετε με «Τέλος εδώ». Το σκορ μαζεύεται.',
    '<b>Custom game night:</b> 5 έως 10 γύροι, διαλέγετε τι θα είναι ο καθένας (ή «Τυχαίο»), και μπορείτε να το αποθηκεύσετε με όνομα. Στο τέλος βγαίνει νικητής.',
-   '<b>The Floor:</b> μονομαχίες με ρολόι σκακιού, σε 4 τρόπους παιχνιδιού, και η Γρήγορη μονομαχία για δύο.',
+   '<b>Το Πάτωμα:</b> μονομαχίες με ρολόι σκακιού, σε 4 τρόπους παιχνιδιού, και η Γρήγορη μονομαχία για δύο.',
    'Πάνω δεξιά: <b>Μενού</b> για να αλλάξετε τρόπο (με «Συνέχεια» επιστρέφετε εκεί που ήσασταν) και <b>Οδηγίες</b>.',
    '<b>← Πίσω</b> (πάνω αριστερά, ή το «πίσω» του κινητού): πηγαίνει στην προηγούμενη οθόνη. Αν είστε στη μέση παιχνιδιού, ρωτάει πρώτα· η πρόοδος σώζεται.',
    '<b>✕</b> σε κάθε κάρτα και παράθυρο: σε κάρτα που δεν έχει φανεί η απάντηση, η κάρτα γυρίζει στον πίνακα. Αν έχει φανεί, μετράει ως παιγμένη με 0. Σε παιχνίδια και μονομαχίες ζητάει δεύτερο πάτημα για επιβεβαίωση.']),true)}
@@ -3498,7 +3498,7 @@ function guide(){
    '<b>Ποντάρισμα:</b> ποντάρεις πριν δεις μια δύσκολη ερώτηση (έως όσους πόντους έχεις, ή 200 πίστωση). Σωστό: κερδίζεις το ποντάρισμα. Λάθος: το χάνεις.',
    '<b>Σ/Λ αστραπή:</b> δύο δηλώσεις, 10\'\' η καθεμία για Σωστό ή Λάθος. +200 για κάθε σωστή.',
    '<b>Πιο κοντά:</b> ερώτηση με αριθμό. Μέσα στο ±10%: +300. Ακριβώς: +600.',
-   '<b>The Floor:</b> μονομαχία με ρολόι σκακιού με όποιον διαλέξεις, 45\'\' ο καθένας. Ο νικητής +400.'
+   '<b>Το Πάτωμα:</b> μονομαχία με ρολόι σκακιού με όποιον διαλέξεις, 45\'\' ο καθένας. Ο νικητής +400.'
   ]))}
   ${sec('Γύρος έκπληξη (4 επιλογές)',ul([
    '<b>Γρήγορος γύρος:</b> ο καθένας απαντάει όσες γρήγορες ερωτήσεις προλάβει (30\'\' στον γύρο έκπληξη, 45\'\' στα ένα-ένα και στο custom). +100 η καθεμία.',
@@ -3513,10 +3513,10 @@ function guide(){
    '<b>Η Λίστα:</b> ο καθένας παίρνει δική του κατηγορία με 10 απαντήσεις και έχει ένα λεπτό (χωρίς έξτρα χρόνο) να πει όσες βρίσκει. Κάθε απάντηση αξίζει 100 έως 500. Οι λάθος απαντήσεις απλώς δεν μετράνε.'
   ]))}
   ${sec('Πόντοι ανά θέση (Επιβίωση, Πάνω ή κάτω)',`<p>Όλοι παίρνουν πόντους ανάλογα με το πότε αποκλείστηκαν:</p>${ul(['1ος: 1000','2ος: 600','3ος: 400','4ος: 300','5ος: 200','6ος: 100','7ος έως 12ος: 50'])}<p>Όσοι αποκλείονται μαζί μοιράζονται τον μέσο όρο των θέσεών τους.</p>`)}
-  ${sec('The Floor',ul([
+  ${sec('Το Πάτωμα',ul([
    '<b>Ολόκληρο παιχνίδι (από το μενού):</b> διαλέγετε τρόπο και ξεκινάτε. Κανείς δεν έχει σταθερή κατηγορία: πριν από κάθε μονομαχία βγαίνουν 2 κάρτες κατηγορίας και διαλέγει αυτός που δέχεται την πρόκληση.',
    '<b>Joker «🔄 Άλλη κατηγορία»:</b> μία φορά σε κάθε παιχνίδι ο καθένας μπορεί να ζητήσει 2 νέες κάρτες.',
-   '<b>Γρήγορη μονομαχία (από το The Floor):</b> 2 παίκτες, κατηγορία από τη λίστα, στην τύχη ή από 2 κάρτες, χρόνος 30/45/60\'\'. Μία μονομαχία ή στα 2 από 3 (σε κάθε γύρο ο χαμένος διαλέγει νέα κατηγορία). Στο τέλος «Ρεβάνς».',
+   '<b>Γρήγορη μονομαχία (από το Πάτωμα):</b> 2 παίκτες, κατηγορία από τη λίστα, στην τύχη ή από 2 κάρτες, χρόνος 30/45/60\'\'. Μία μονομαχία ή στα 2 από 3 (σε κάθε γύρο ο χαμένος διαλέγει νέα κατηγορία). Στο τέλος «Ρεβάνς».',
    '<b>Το πάτωμα:</b> η κληρωτίδα διαλέγει ποιος προκαλεί κι αυτός διαλέγει έναν γείτονα. Ο νικητής παίρνει τα τετράγωνα του χαμένου. Κερδίζει όποιος κατακτήσει όλο το πάτωμα.',
    '<b>Βασιλιάς του λόφου:</b> ένας ξεκινά στον θρόνο και προκαλεί όποιον θέλει. Ο χαμένος αποκλείεται, ο νικητής κάθεται στον θρόνο. Κερδίζει όποιος μείνει τελευταίος.',
    '<b>Τουρνουά:</b> νοκ-άουτ σε ζευγάρια μέχρι τον τελικό. Με μονό αριθμό παικτών, κάποιος περνάει χωρίς αγώνα.',
@@ -3564,11 +3564,11 @@ function floorDuel(a,b,ci,dur,done){
   const c=FLOOR.cats[ci],t=[dur,dur],who=[a,b];let cur=0,it=null,paused=false,judging=false,last=Date.now(),over=false;
   const fmt=x=>Math.max(0,x).toFixed(1);
   const TF=()=>window.TVFLO?TVFLO(a,b):null;
-  const intro=()=>{const tf=TF();if(tf){open2(`<h2>The Floor</h2><p class="big2">${nm(a)} εναντίον ${nm(b)}</p><p>Κατηγορία: <b>${esc(c.n)}</b>. ${dur}'' ο καθένας. Ξεκινάει ${nm(a)}.</p>
+  const intro=()=>{const tf=TF();if(tf){open2(`<h2>Το Πάτωμα</h2><p class="big2">${nm(a)} εναντίον ${nm(b)}</p><p>Κατηγορία: <b>${esc(c.n)}</b>. ${dur}'' ο καθένας. Ξεκινάει ${nm(a)}.</p>
    <ul><li>Κοίτα την τηλεόραση και πες δυνατά τι βλέπεις. Δεν το ξέρεις; Πάτα «Πάσο» στο κινητό σου.</li><li>${tf.j==null?'Κρίνει ο αντίπαλος: βλέπει τη σωστή απάντηση στο κινητό του και πατάει «Σωστό». Μετά αλλάζετε, με καινούρια εικόνα.':`Κρίνει ${nm(tf.j)}: βλέπει τις σωστές απαντήσεις και πατάει «Σωστό». Οι δύο που παίζουν βλέπουν μόνο την τηλεόραση.`}</li><li>Λάθος απάντηση: −3''. Όποιος μείνει από χρόνο χάνει.</li></ul>
    <div class="row"><button class="go" id="fstart">Ξεκίνα!</button></div>`);$('fstart').onclick=play;return}
   const H=S.flHost!==false;
-  open2(`<h2>The Floor</h2><p class="big2">${nm(a)} εναντίον ${nm(b)}</p><p>Κατηγορία: <b>${esc(c.n)}</b>. ${dur}'' ο καθένας. Ξεκινάει ${nm(a)}.</p>
+  open2(`<h2>Το Πάτωμα</h2><p class="big2">${nm(a)} εναντίον ${nm(b)}</p><p>Κατηγορία: <b>${esc(c.n)}</b>. ${dur}'' ο καθένας. Ξεκινάει ${nm(a)}.</p>
    <div class="modes" style="grid-template-columns:1fr 1fr"><button data-fh="1" class="${H?'on':''}"><b>Με παρουσιαστή</b><small>Βλέπει την απάντηση όποτε θέλει και πατάει «Σωστό» ή «Πάσο».</small></button><button data-fh="0" class="${H?'':'on'}"><b>Χωρίς παρουσιαστή</b><small>Λες την απάντηση, πατάς «Απάντησα» και βγαίνει η σωστή.</small></button></div>
    <ul>${H?`<li>Σωστή απάντηση: ο παρουσιαστής πατάει «Σωστό», σταματάει το ρολόι σου και τρέχει του αντιπάλου.</li><li>«Δες απάντηση»: ο παρουσιαστής ρίχνει μια ματιά στην απάντηση, χωρίς να σταματήσει ο χρόνος.</li><li>«Σταμάτα χρόνο»: το ρολόι παγώνει και βγαίνει η απάντηση. Μετά πατάει «Σωστό» ή «Λάθος» (−3'').</li>`
      :`<li>Λες την απάντηση φωναχτά και πατάς «Απάντησα»: το ρολόι σταματάει και βγαίνει η σωστή.</li><li>Αν την είπες σωστά, πατάς «Το βρήκα» και τρέχει ο χρόνος του αντιπάλου. Αν όχι, «Λάθος»: χάνεις 3'' και συνεχίζεις με νέα εικόνα.</li>`}
@@ -3586,7 +3586,7 @@ function floorDuel(a,b,ci,dur,done){
     const draw=()=>{for(const k of [0,1]){$('ft'+k).textContent=fmt(t[k]);$('fc'+k).classList.toggle('on',k===cur);$('fc'+k).classList.toggle('low',t[k]<=10)}};
     const next=()=>{it=flItem(ci);$('fit').innerHTML=flShow(ci,it);if($('fhost')){$('fhost').textContent=it.a;$('fhostp').classList.add('hide');$('fpeek').textContent='👁 Δες απάντηση'}};
     const end=()=>{if(over)return;over=true;P.classList.remove('flfull');snd('end');setTimeout(()=>snd('win'),700);clearInterval(FLT);FLT=null;const l=t[0]<=0?0:1,W=who[1-l],L=who[l];
-      P.innerHTML=`<h2>The Floor</h2><p class="podium big2">Νικητής: ${nm(W)}!</p><p>${nm(L)} έμεινε από χρόνο. Η τελευταία απάντηση ήταν: <b>${esc(it.a)}</b></p><div class="row"><button class="go" id="fend">Συνέχεια</button></div>`;
+      P.innerHTML=`<h2>Το Πάτωμα</h2><p class="podium big2">Νικητής: ${nm(W)}!</p><p>${nm(L)} έμεινε από χρόνο. Η τελευταία απάντηση ήταν: <b>${esc(it.a)}</b></p><div class="row"><button class="go" id="fend">Συνέχεια</button></div>`;
       $('fend').onclick=()=>done(W,L)};
     const tick=()=>{if(!$('ft0')){clearInterval(FLT);FLT=null;return}const n=Date.now(),dt=(n-last)/1000;last=n;if(paused||over||judging)return;const before=Math.ceil(t[cur]);t[cur]-=dt;const now=Math.ceil(t[cur]);if(now<before&&now>0&&now<=5)snd('tick');draw();if(t[cur]<=0)end()};
     let lr=0;const right=()=>{if(Date.now()-lr<450)return;lr=Date.now();$('fans').innerHTML='✓ '+esc(it.a);cur=1-cur;last=Date.now();next();draw()};
@@ -3607,9 +3607,9 @@ function floorDuel(a,b,ci,dur,done){
   if(FLOOR.cats[ci].id==='flags')ensureFF(go);else go();
 }
 function floorB(){
-  if(!FLOOR){bonusEnd('Το The Floor δεν φόρτωσε. Ανανεώστε τη σελίδα.');return}
+  if(!FLOOR){bonusEnd('Το Πάτωμα δεν φόρτωσε. Ανανεώστε τη σελίδα.');return}
   const me=bpi;let ci=pick(flIdx()),opp=null;
-  const r=()=>{P.innerHTML=`<h2>The Floor · ${nm(me)}</h2><p>Διάλεξε αντίπαλο. Μονομαχία με ρολόι σκακιού, 45'' ο καθένας. Ο νικητής παίρνει +400.</p>
+  const r=()=>{P.innerHTML=`<h2>Το Πάτωμα · ${nm(me)}</h2><p>Διάλεξε αντίπαλο. Μονομαχία με ρολόι σκακιού, 45'' ο καθένας. Ο νικητής παίρνει +400.</p>
     <div class="modes">${S.p.map((p,i)=>i===me?'':`<button data-fo="${i}" class="${i===opp?'on':''}"><b>${esc(p.n)}</b></button>`).join('')}</div>
     <p>Κατηγορία:</p><div class="modes">${FLOOR.cats.map((c,i)=>`<button data-fci="${i}" class="${i===ci?'on':''}"><b>${esc(c.n)}</b></button>`).join('')}</div>
     <div class="row"><button class="go" id="fbGo" ${opp===null?'disabled':''}>Ξεκινάμε</button></div>`;
@@ -3670,7 +3670,7 @@ function flSolo(){const F=S.fl;S.flrec=S.flrec||{};
 
 function renderFloor(){
   const F=S.fl;if(!FLOOR)return;if(!F.m&&F.st!=='mode')F.m='board';
-  $('turn').textContent='The Floor';$('flDur').value=String(F.dur);const G=$('flGrid'),ctl=$('flCtl');G.style.gridTemplateColumns='';
+  $('turn').textContent='Το Πάτωμα';$('flDur').value=String(F.dur);const G=$('flGrid'),ctl=$('flCtl');G.style.gridTemplateColumns='';
   if(F.st==='mode'&&solo()){$('flInfo').innerHTML=gfx('Παίζεις {μόνος|μόνη} σου',S.p[0].n);$('flScore').innerHTML='';G.style.gridTemplateColumns='1fr';
     G.innerHTML=`<div class="modes"><button data-fls="1"><b>⏱️ Solo με το ρολόι</b><small>Διαλέγεις κατηγορία και έχεις ${F.dur}'' για να βρεις όσα περισσότερα μπορείς. Πάσο χωρίς ποινή. Κάθε κατηγορία κρατάει το ρεκόρ σου.</small></button></div>`;
     G.querySelector('[data-fls]').onclick=()=>{comWelcome('floor');const ok=$('comok');if(ok&&$('ov2').classList.contains('show'))ok.onclick=()=>{close2();flSolo()};else flSolo()};ctl.innerHTML='';save();return}
@@ -3814,7 +3814,7 @@ const DLSKIP=['Βρες το τραγούδι','Βρες τη σημαία'];
 const NICHE=new Set(['ACOTAR','Άρχοντας των Δαχτυλιδιών','Game of Thrones','Βιβλία φαντασίας',"RuPaul's Drag Race",'Πανελλήνιες']);const NICHERX=/ACOTAR|Feyre|Rhysand|Prythian|Velaris|Tolkien|Τόλκιν|Frodo|Φρόντο|Gandalf|Γκάνταλφ|Westeros|Γουέστερος|Lannister|Λάνιστερ|Targaryen|Τάργκαριεν|RuPaul|Drag Race|Πανελλ|Χόμπιτ|Hobbit|Μόρντορ|Mordor|Σάουρον|Sauron|Άραγκορν|Aragorn/i;
 /* κατηγορίες ανά παιχνίδι: από τις ρυθμίσεις κόβεις κατηγορίες από κάθε παιχνίδι (μένει στη συσκευή, μπαίνει και στο αντίγραφο ασφαλείας) */
 const CGK='tvgames-catoff';
-const CGAMES=[['wl','🔗','Ο πιο αδύναμος κρίκος',''],['deal','💼','Τα 24 Κουτιά',''],['mix','🪜','Σκάλα, Στοίχημα & Ρίσκο','Γύροι γνώσεων στο Show και στο Game night'],['cat','🎲','«5 ερωτήσεις» στο Game night','Όταν η κατηγορία μπαίνει τυχαία'],['trt','🕵️','Κάποιος Λέει Ψέματα',''],['bb','👁️','Η Μεγάλη Αδελφή',''],['floor','🟦','The Floor','Έχει δικές του κατηγορίες']];
+const CGAMES=[['wl','🔗','Σπάσε την Αλυσίδα',''],['deal','💼','Τα 24 Κουτιά',''],['mix','🪜','Σκάλα, Στοίχημα & Ρίσκο','Γύροι γνώσεων στο Show και στο Game night'],['cat','🎲','«5 ερωτήσεις» στο Game night','Όταν η κατηγορία μπαίνει τυχαία'],['trt','🕵️','Κάποιος Λέει Ψέματα',''],['bb','👁️','Η Μεγάλη Αδελφή',''],['floor','🟦','Το Πάτωμα','Έχει δικές του κατηγορίες']];
 const CGLANG='Ελληνική γλώσσα';
 const WLKC={geo:'Γεωγραφία',his:'Ιστορία',sci:'Επιστήμη',nat:'Ζώα',spo:'Αθλητισμός',food:'Φαγητό',lang:CGLANG,mus:'Μουσική',scr:'Ταινίες'};
 const WLCM={'Γενικές (Claude)':'Γενικές γνώσεις','Ψυχαγωγία & ποπ κουλτούρα':'Pop κουλτούρα','Κινηματογράφος & τηλεόραση':'Ταινίες','Επιστήμη & τεχνολογία':'Επιστήμη','Ιστορία & πολιτισμός':'Ιστορία','Καθημερινή ζωή & πολιτισμός':'Γενικές γνώσεις','Φύση & ζώα':'Ζώα','Πολιτική & κοινωνία':'Πολιτική','Λογοτεχνία & φαντασία':'Βιβλία φαντασίας'};
@@ -3848,7 +3848,7 @@ function cgScreen(g){const f=n=>n.toLocaleString('el-GR');
     document.querySelectorAll('[data-cg]').forEach(b=>b.onclick=()=>cgScreen(b.dataset.cg));$('cgBack').onclick=recScreen;return}
   const isAll=g==='all',G=CGAMES.find(x=>x[0]===g)||['all','🚫','Σε όλα τα παιχνίδια',''],L=cgList(g),own=new Set(isAll?(lsGet(CGK,{}).all||[]):cgOwn(g)),glob=new Set(isAll||g==='floor'?[]:(lsGet(CGK,{}).all||[]));
   const offNow=new Set([...own,...glob]),left=L.filter(n=>!offNow.has(n)).length,cnt=isAll?0:cgCount(g,offNow),min=CGMIN[g]||1;
-  open2(`<h2>${G[1]} ${esc(G[2])}</h2><p>${isAll?'Ό,τι κόψεις εδώ φεύγει από όλα τα παιχνίδια (εκτός από το The Floor, που έχει δικές του κατηγορίες).':'Πάτα μια κατηγορία για να την κόψεις ή να τη βάλεις ξανά.'}</p>
+  open2(`<h2>${G[1]} ${esc(G[2])}</h2><p>${isAll?'Ό,τι κόψεις εδώ φεύγει από όλα τα παιχνίδια (εκτός από το Πάτωμα, που έχει δικές του κατηγορίες).':'Πάτα μια κατηγορία για να την κόψεις ή να τη βάλεις ξανά.'}</p>
    ${isAll?'':`<p class="cgn">Μένουν <b>${left}</b> από ${L.length} κατηγορίες · περίπου <b>${f(cnt)}</b> ${g==='floor'?'κάρτες':'ερωτήσεις'}</p>`}
    ${!isAll&&left<=min?`<p class="cgw">${min>1?'Πρέπει να μείνουν τουλάχιστον '+min+' κατηγορίες.':'Πρέπει να μείνει τουλάχιστον μία κατηγορία.'}</p>`:''}
    <div class="tvchips cgc">${L.map(n=>{const gl=glob.has(n),on=!own.has(n)&&!gl;return `<button data-cn="${esc(n)}" class="${on?'on':''}" aria-pressed="${on}"${gl?' disabled title="Κομμένη σε όλα τα παιχνίδια"':''}>${on?'✓ ':''}${esc(n)}${gl?' 🚫':''}</button>`}).join('')}</div>
@@ -4144,7 +4144,7 @@ function comWelcome(kind){
   let extra='';
   if(kind==='classic'){const cs=S.cats.map(ci=>CATS[ci].n);const c=comPk(cs);
     extra=`<p>Κατηγορίες: ${cs.map(esc).join(', ')}.</p><p>${comPk([`Καλή τύχη με το «${esc(c)}». Θα τη χρειαστείτε.`,`Το «${esc(c)}» το διάλεξε κάποιος που ήθελε να υποφέρετε.`,`Βλέπω «${esc(c)}» στη λίστα. Ήδη γελάω.`])}</p>`}
-  if(kind==='floor')extra=`<p>${comPk(['Καλώς ήρθατε στο πάτωμα! Εδώ το ρολόι δεν συγχωρεί και η παρέα δεν ξεχνάει.','The Floor: ο μόνος χώρος όπου το πάτωμα είναι πιο έξυπνο από εσάς.','Ρολόι σκακιού, κάρτες και ψυχολογική βία. Ας ξεκινήσουμε.'])}</p>`;
+  if(kind==='floor')extra=`<p>${comPk(['Καλώς ήρθατε στο πάτωμα! Εδώ το ρολόι δεν συγχωρεί και η παρέα δεν ξεχνάει.','Το Πάτωμα: ο μόνος χώρος όπου το πάτωμα είναι πιο έξυπνο από εσάς.','Ρολόι σκακιού, κάρτες και ψυχολογική βία. Ας ξεκινήσουμε.'])}</p>`;
   if(kind==='deal')extra=`<p>${comPk(['Ο τραπεζίτης ήρθε με κοστούμι και κακές προθέσεις.','Ένα εκατομμύριο και πολλά κλάματα. Καλώς ήρθατε στα 24 Κουτιά!','Ο τραπεζίτης έχει ήδη υπολογίσει πόσα θα σας φάει. Εσείς όχι.'])}</p>`;
   showCom(kind==='deal'?'Ο τραπεζίτης σας χαιρετά':kind==='floor'?'Καλώς ήρθατε στο πάτωμα':'Καλησπέρα και καλώς ήρθατε!',
     `<p>${who}</p><p>${comCount(n,t)}</p>${n>1?`<p>${tease(comPk(names))}</p>`:''}${extra}`);
@@ -4228,7 +4228,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 let WLT=null,WLP=null;
 const WLV={8:[50,100,200,300,450,600,800,1000],9:[20,50,100,200,300,450,600,800,1000],10:[10,20,50,100,200,300,450,600,800,1000]};
 const wlStop=()=>{if(WLT){clearInterval(WLT);WLT=null}};
-const wlLogo=()=>`<div class="wllogo"><b>Ο ΠΙΟ <i>⛓</i> ΑΔΥΝΑΜΟΣ</b><span>— ΚΡΙΚΟΣ —</span></div>`;
+const wlLogo=()=>`<div class="wllogo"><b>ΣΠΑΣΕ <i>⛓</i> ΤΗΝ</b><b>ΑΛΥΣΙΔΑ</b></div>`;
 const wlN=i=>esc(S.p[i].n);
 const wlV=()=>WLV[S.wl.cfg.ch]||WLV[9];
 const wlTime=r=>Math.max(60,S.wl.cfg.t-10*(r-1));
@@ -4283,7 +4283,7 @@ function wlWeak(){const W=S.wl;return W.alive.slice().sort((a,b)=>{const A=wlRS(
 
 function renderWL(){let W=S.wl;const B=$('wl');if(!W){initWL();W=S.wl}
   if(W.st!=='play')wlStop();
-  $('turn').textContent='Αδύναμος κρίκος'+(W.st==='cfg'?' · ρυθμίσεις':W.st==='final'||W.st==='support'?' · τελικός':W.st==='rank'||W.st==='champ'?'':' · γύρος '+W.r);
+  $('turn').textContent='Σπάσε την Αλυσίδα'+(W.st==='cfg'?' · ρυθμίσεις':W.st==='final'||W.st==='support'?' · τελικός':W.st==='rank'||W.st==='champ'?'':' · γύρος '+W.r);
   const f=({cfg:wlCfg,rintro:wlIntro,play:wlPlay,rend:wlREnd,vote:wlVote,reveal:wlReveal,tie:wlTie,truth:wlTruth,bye:wlBye,support:wlSupport,final:wlFinal,champ:wlChamp,rank:wlRank})[W.st]||wlCfg;
   f(B);if(W.st!==renderWL.last){B.firstElementChild&&B.firstElementChild.classList.add('wlfade')}renderWL.last=W.st;save()}
 function wlGo(st){S.wl.st=st;renderWL();window.scrollTo&&window.scrollTo(0,0)}
@@ -6228,7 +6228,7 @@ function tvtMissMsg(d,p){if(d<=3)return `Λάθος για ${d} ${d===1?'χρό�
    PARTY GAMES: 🎵 Name That Tune · 🗡️ Κάποιος Λέει Ψέματα
    Χρησιμοποιεί τα κοινά των TV games (tvStop, tvFmt, tvName, tvG, tvSeen, tvMark).
    ================================================================ */
-const PGN={ntt:'Name That Tune',trt:'Κάποιος Λέει Ψέματα'};
+const PGN={ntt:'Το ’χω στη Γλώσσα μου',trt:'Κάποιος Λέει Ψέματα'};
 const PGB={ntt:'ntT',trt:'trT'};
 Object.assign(FLOWN,PGN);
 Object.assign(FLOWC,{ntt:['#a52f1d','#f0ab26'],trt:['#d4af37','#07110c']});
@@ -6237,7 +6237,7 @@ Object.assign(SFX,{
   trtdoom:[[110,.25,'triangle'],[82,.5,'triangle']],
   trtbell:[[659,.12,'sine'],[523,.12,'sine'],[392,.35,'sine']]});
 Object.assign(HOWTO,{
-  ntt:['🎵 Πώς παίζεται το Name That Tune',[
+  ntt:['🎵 Πώς παίζεται το «Το ’χω στη Γλώσσα μου»',[
     ['💿','Διαλέγεις δίσκο: «Βρες το τραγούδι», «Ποιος τραγουδάει;», «Χρονολόγιο» ή «Το Show». Από κάτω διαλέγεις λίστες και πόσα τραγούδια.'],
     ['▶️','Πατάς τον δίσκο και παίζει. Όποιος το ξέρει, πατάει το όνομά του: η μουσική σταματάει και το λέει φωναχτά. Μετά πατάτε «Δείξε».'],
     ['🎵','«Βρες το τραγούδι»: τίτλος 1 πόντος, τίτλος και καλλιτέχνης 2 πόντοι. Με λάθος απάντηση το τραγούδι χάνεται.'],
@@ -6259,7 +6259,7 @@ Object.assign(HOWTO,{
   const ref=$('mDeal');
   const mk=(id,cls,ic,t,s,tag,flow)=>{if($(id))return;const b=document.createElement('button');b.className='mbtn mcard '+cls;b.id=id;b.innerHTML=`<i class="mic">${ic}</i><b>${t}</b><small>${s}</small><em class="mtag">${tag}</em>`;
     ref.parentNode.insertBefore(b,ref);b.onclick=()=>{S.flow=flow;if(flow==='trt')S.mode='players';S.phase='setup';show()}};
-  mk('mNTT','nttb','🎵','Name That Tune','Βρες το τραγούδι, βρες τη φωνή, βρες τη χρονιά… ή παίξτε ολόκληρο Show!','παίκτες ή ομάδες','ntt');
+  mk('mNTT','nttb','🎵','Το ’χω στη Γλώσσα μου','Βρες το τραγούδι, βρες τη φωνή, βρες τη χρονιά… ή παίξτε ολόκληρο Show!','παίκτες ή ομάδες','ntt');
   mk('mTRT','trtb','🗡️','Κάποιος Λέει Ψέματα','Κρυφοί ρόλοι, νυχτερινοί φόνοι, Στρογγυλή Τράπεζα και ένα έπαθλο σε €. Ποιον εμπιστεύεσαι;','6–20 άτομα','trt');
   let after=$('tvt')||$('ntm');['ntt','trt'].forEach(id=>{if($(id))return;const s=document.createElement('section');s.id=id;s.className='hide tvx pgx';after.after(s);after=s;
     if(id==='ntt')s.innerHTML='<div id="nttPl" aria-hidden="true"><div id="nttFrame"></div><div class="nttcov"></div></div><div id="nttTop"></div><div id="nttMain" class="rd"></div>';
@@ -6573,7 +6573,7 @@ function nttAct(a,b){const Z=S.ntt;if(!Z)return;const c=Z.cur;
   if(a==='gap'&&c.st==='play'){c.gap=+b.dataset.g;nttRender();return}
   if(a==='lock'&&c.st==='play'&&c.gap!=null){nttLock();return}
   if(a==='more'&&c.st==='rev'){if(NTP.paused)ntpResume();else ntpPause();return}
-  if(a==='sflag'&&c.st==='rev'){const x=nttX(c.p),L=lsGet(FKEY,[]);L.push({q:'🎵 '+x[0]+' · '+x[1]+(x[2]?' · '+x[2]:'')+' (spotify:'+x[3]+')',n:'Λάθος στοιχεία τραγουδιού',g:'Name That Tune',d:new Date().toLocaleDateString('el-GR')});lsSet(FKEY,L);c.flag=1;nttRender();return}
+  if(a==='sflag'&&c.st==='rev'){const x=nttX(c.p),L=lsGet(FKEY,[]);L.push({q:'🎵 '+x[0]+' · '+x[1]+(x[2]?' · '+x[2]:'')+' (spotify:'+x[3]+')',n:'Λάθος στοιχεία τραγουδιού',g:'Το ’χω στη Γλώσσα μου',d:new Date().toLocaleDateString('el-GR')});lsSet(FKEY,L);c.flag=1;nttRender();return}
   if(a==='next'&&c.st==='rev'&&(c.k==='chr'||c.buzz==null||c.mark)){ntpPause();nttAdvance();nttRender();window.scrollTo(0,0)}}
 
 /* ================================================================
@@ -7233,20 +7233,20 @@ function svAfterMvp(){svStartTribal();snd('svconch')}
 /* ================================================================
    🎤 LIP SYNC BATTLE ΤΗΣ ΠΑΡΕΑΣ
    ================================================================ */
-Object.assign(PGN,{lsb:'Lip Sync Battle της Παρέας'});Object.assign(FLOWN,{lsb:'Lip Sync Battle της Παρέας'});
+Object.assign(PGN,{lsb:'Κουνάω Χείλια'});Object.assign(FLOWN,{lsb:'Κουνάω Χείλια'});
 Object.assign(PGB,{lsb:'lsT'});Object.assign(FLOWC,{lsb:['#ffc93c','#1a0306']});
 Object.assign(PGSET,{lsb:{min:2,max:16,help:'Από 2 έως 16 άτομα. Μονομαχία για 2, τουρνουά για πολλούς ή «Βασιλιάς του μικροφώνου». Όσοι δεν παίζουν, είναι το κοινό και οι κριτές!',btn:'Στη σκηνή! 🎤'}});
 Object.assign(PGINIT,{lsb:()=>lsbInit()});Object.assign(PGRND,{lsb:()=>lsbRender()});Object.assign(PGACT,{lsb:(a,b)=>lsbAct(a,b)});
 Object.assign(PGRES,{lsb:()=>S.lsb.mode==='tour'?'τουρνουά · '+S.p.map(p=>p.n+' · '+p.s).join(', '):S.p.map(p=>p.n+' · '+p.s).join(', ')});
 Object.assign(PGPAUSE,{lsb:()=>{lsbMicStop();const L=S.lsb;if(L.st==='perf')L.st='song'}});
 Object.assign(SFX,{lsbhorn:[[523,.12,'sawtooth'],[659,.12,'sawtooth'],[784,.3,'sawtooth']]});
-Object.assign(HOWTO,{lsb:['🎤 Πώς παίζεται το Lip Sync Battle',[
+Object.assign(HOWTO,{lsb:['🎤 Πώς παίζεται το «Κουνάω Χείλια»',[
   ['🆚','Δύο άτομα κάνουν lip sync στο ίδιο τραγούδι, μαζί ή με τη σειρά. Το τραγούδι ανοίγει στο Spotify και παίζει ολόκληρο.'],
   ['🎵','Το τραγούδι το διαλέγετε εσείς, βγαίνει από μια κατηγορία ή είναι εντελώς τυχαίο.'],
   ['🗳️','Ψηφοφορία: γρήγορη (όλοι μαζί), με κριτές 1–10 ή με χειροκροτόμετρο, όπου το κινητό ακούει ποιος πήρε το πιο δυνατό χειροκρότημα!'],
   ['🏆','Μονομαχία, Τουρνουά για πολλούς ή «Βασιλιάς του μικροφώνου»: ο νικητής μένει στη σκηνή μέχρι να τον ρίξει κάποιος.']]]});
 (function lsbMount(){const ref=$('mDeal');if(!$('mLSB')){const b=document.createElement('button');b.className='mbtn mcard lsbb';b.id='mLSB';
-    b.innerHTML='<i class="mic">🎤</i><b>Lip Sync Battle της Παρέας</b><small>Μονομαχίες σε playback με ολόκληρα τραγούδια από το Spotify. Μονομαχία, τουρνουά ή «Βασιλιάς του μικροφώνου».</small><em class="mtag">2–16 άτομα · νέο!</em>';
+    b.innerHTML='<i class="mic">🎤</i><b>Κουνάω Χείλια</b><small>Μονομαχίες σε playback με ολόκληρα τραγούδια από το Spotify. Μονομαχία, τουρνουά ή «Βασιλιάς του μικροφώνου».</small><em class="mtag">2–16 άτομα · νέο!</em>';
     ref.parentNode.insertBefore(b,ref);b.onclick=()=>{S.flow='lsb';S.mode='players';S.phase='setup';show()}}
   if(!$('lsb')){const s=document.createElement('section');s.id='lsb';s.className='hide tvx pgx';($('sv')||$('trt')||$('ntm')).after(s);
     s.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;if(tvCommonAct(a)){lsbMicStop();return}lsbAct(a,b,e)});
@@ -7263,9 +7263,9 @@ function lsbRender(){const L=S.lsb,E=$('lsb');if(!L){lsbInit();return lsbRender(
   if(!DRS&&L.st!=='cfg'){E.innerHTML=lsbLogo()+'<div class="tvcard tvcen"><p class="tvsub">🎵 Φορτώνουν τα τραγούδια…</p></div>';nttSongs(()=>{if(S.phase==='lsb')lsbRender()});return}
   if(!DRS)nttSongs(()=>{if(S.phase==='lsb'&&S.lsb.st==='cfg')lsbRender()});
   const f={cfg:lsbCfg,bracket:lsbBracket,vs:lsbVs,song:lsbSong,perf:lsbPerf,vote:lsbVote,mres:lsbMRes,champ:lsbChamp,end:lsbEnd}[L.st];
-  $('turn').textContent='Lip Sync Battle'+(L.st==='cfg'?' · ρυθμίσεις':'');
+  $('turn').textContent='Κουνάω Χείλια'+(L.st==='cfg'?' · ρυθμίσεις':'');
   E.innerHTML=lsbLogo()+'<div class="tvcard">'+(f?f():'')+'</div>';if(L.st==='song'&&L.pick==='own'&&!L.m.song)lsbResults();save()}
-function lsbLogo(){return `<div class="tvlogo lsblogo"><span>🎤</span><b>LIP SYNC BATTLE</b><small>της Παρέας</small></div>`}
+function lsbLogo(){return `<div class="tvlogo lsblogo"><span>🎤</span><b>ΚΟΥΝΑΩ ΧΕΙΛΙΑ</b><small>της Παρέας</small></div>`}
 function lsbCfg(){const L=S.lsb,n=S.p.length;const seg=(k,o)=>`<div class="tvseg">${o.map(([v,l])=>`<button data-a="set" data-k="${k}" data-v="${v}" class="${String(L[k])===String(v)?'on':''}">${l}</button>`).join('')}</div>`;
   return `<h2 class="tvh">Ρυθμίσεις</h2><p class="tvsub tvcen">${n} άτομα: ${S.p.map(p=>esc(p.n)).join(', ')}</p>
    <div class="tvopt"><p>🎮 Μορφή</p>${seg('mode',[['duel','🆚 Μονομαχία'],...(n>=3?[['tour','🏆 Τουρνουά'],['king','👑 Βασιλιάς του μικροφώνου']]:[])])}
@@ -7360,7 +7360,7 @@ async function lsbPhoto(inp){const f=inp.files&&inp.files[0];if(!f)return;const 
     if(L.phU)URL.revokeObjectURL(L.phU);L.phU=URL.createObjectURL(await new Promise(r=>cv.toBlob(r,'image/jpeg',.9)));snd('win');lsbRender()}catch(e){}inp.value=''}
 function lsbEnd(){const L=S.lsb,rows=[...S.p.map((p,i)=>({n:p.n,s:p.s}))].sort((a,b)=>b.s-a.s).map(r=>({n:r.n,v:r.s+' '+(r.s===1?'νίκη':'νίκες')}));
   const list=L.hist.map(h=>`<li><b>${lsbN(h.w)}</b> νίκησε ${lsbN(h.l)} · <i>${esc(h.t)}</i></li>`).join('');
-  return tvEnd('lsb','🏆 Lip Sync Battle · αποτελέσματα',rows,list?`<details class="nttlist"><summary>🎤 Οι μάχες της βραδιάς (${L.hist.length})</summary><ol>${list}</ol></details>`:'').replace(/^<div class="tvcard">/,'').replace(/<\/div>$/,'')}
+  return tvEnd('lsb','🏆 Κουνάω Χείλια · αποτελέσματα',rows,list?`<details class="nttlist"><summary>🎤 Οι μάχες της βραδιάς (${L.hist.length})</summary><ol>${list}</ol></details>`:'').replace(/^<div class="tvcard">/,'').replace(/<\/div>$/,'')}
 /* ---- τουρνουά ---- */
 function lsbBuildBracket(){const ids=shuffle(S.p.map((p,i)=>i));let size=2;while(size<ids.length)size*=2;
   const r0=[];for(let k=0;k<size/2;k++){const a=ids[k],b=ids[size-1-k]!==undefined&&size-1-k<ids.length?ids[size-1-k]:null;r0.push({a,b,w:b==null?a:null,bye:b==null})}

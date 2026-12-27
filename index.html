@@ -104,7 +104,7 @@ let BASE=null;function seen_(){const top=Math.max(0,...D.updates.map(u=>u.n));if
 function count(){const s=seen_(),n=D.updates.filter(u=>u.n>s).length;$('cnt').hidden=!n;$('cnt').textContent=n;if(self.drawBar&&$('mb').innerHTML)drawBar()}
 function newsBox(){if(!D)return;let day='',h='';
   for(const u of [...D.updates].sort((a,b)=>b.n-a.n)){if(u.date!==day)h+=`<p class="d">${day=u.date}</p>`;
-    h+=`<div class="e"><img src="${u.game?dir(byId(u.game)||{id:u.game}):''}icon-192.png?v=7" alt=""><div><b>${u.title}</b><ul>${u.items.map(i=>`<li>${i}</li>`).join('')}</ul></div></div>`}
+    h+=`<div class="e"><img src="${u.game?dir(byId(u.game)||{id:u.game}):''}icon-192.png?v=8" alt=""><div><b>${u.title}</b><ul>${u.items.map(i=>`<li>${i}</li>`).join('')}</ul></div></div>`}
   const so=D.games.filter(g=>g.soon);if(so.length)h+=`<p class="d">Έρχεται σύντομα</p><div class="e"><b>${so.map(g=>g.name).join(', ')}</b></div>`;
   open_('Τι νέο υπάρχει',h);set('seira-seen',Math.max(0,...D.updates.map(u=>u.n)));count()}
 $('news').onclick=newsBox;

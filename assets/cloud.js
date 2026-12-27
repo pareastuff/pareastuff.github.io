@@ -3,7 +3,7 @@
 const Cloud=(()=>{
 const SV={ekpompi:['ekpompi:'],vivliopoleio:['vivliopoleio:'],giatinparea:['tvshow-','tvgames-','ptxo-'],drag:['drq2-','dragLife','dl-'],topmodel:['topmodel-save'],masterchef:['masterchef'],primetime:['primetime.'],ploio:['to-teleftaio-ploio'],velonia:['velonia-'],rififi:['to-rififi'],trapezi:['protoTrapezi.'],soldout:['soldout_save'],koumpi:['koumpi_save'],douze:['dodeka-'],eisitirio:['xoris-eisitirio'],rantevou:['ep7:'],blackout:['blackout-'],souxe:['platina.'],dailies:['pareastuff_dailies_v1']};
 const NO=['tvgames-face:','pareastuff_dailies_v1_']; /* φωτογραφίες προσώπων δεν φεύγουν ποτέ από τη συσκευή */
-const NAME=id=>id==='drag'?'Drag Race και Drag Life':id==='dailies'?'Τα Dailies':(byId(id)||{name:id}).name,ICO=id=>dir(byId(id==='drag'?'dragrace':id)||{id})+'icon-192.png?v=7';
+const NAME=id=>id==='drag'?'Η Κούρσα του Στέμματος και Drag Life':id==='dailies'?'Τα Dailies':(byId(id)||{name:id}).name,ICO=id=>dir(byId(id==='drag'?'dragrace':id)||{id})+'icon-192.png?v=8';
 const pr=id=>{const f=i=>{const p=prog(i);return p?p.l:''};return id==='drag'?[f('dragrace'),f('draglife')].filter(Boolean).join(' · '):f(id)};
 let au,db,me=null,ready=null,run=null,last=0,note='',use=0;const rest=()=>{if(!run&&!use)db.goOffline()};
 /* κάτι δικό μου στη βάση, μόνο με προφίλ */
