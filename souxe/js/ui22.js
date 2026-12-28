@@ -84,18 +84,20 @@ A.ar23=(a,k)=>{const t=tp23();if(t&&t.v==='art'&&t.a[0]===a){t.tb=k||'now';draw(
 A.at23=k=>{const t=tp23();if(t){t.tb=k;t.sf='';draw();scrollTo(0,0)}};{const f=A.tb_;A.tb_=(v,k)=>v==='art'?A.at23(k):f(v,k)}
 A.nx23=()=>{const t=tp23(),M=mine();if(!t||M.length<2)return;t.a=[M[(M.indexOf(t.a[0])+1)%M.length]];t.sf='';draw();scrollTo(0,0)};A.sf23=k=>{const t=tp23();if(t){t.sf=k;draw(1)}};
 /* το ένα πράγμα που αξίζει τώρα */
-const nx23=(a,G)=>{const m=S.M[a],x=AR[a],P=vb(x,'Θέλει','Θέλουν'),e=evS().find(e=>e.a===a),of=ofL23(a),lw=of.find(o=>o.x<=S.t),la=S.t-Math.max(m.last||0,m.s||0),ok=G.ok.find(s=>s.s==='ok'),dm=G.wip.find(s=>s.s==='demo'),rec=G.wip.some(s=>s.s==='rec'),D=mWk(a,0).filter(d=>d.length).length;
+const /* «όχι τώρα» και ό,τι έγινε: S.nxh={καλλιτέχνης|δουλειά:ως πότε κρύβεται} */
+hx30=(a,k)=>((S.nxh||{})[a+'|'+k]||0)>S.t,
+nx23=(a,G)=>{const m=S.M[a],x=AR[a],P=vb(x,'Θέλει','Θέλουν'),e=evS().find(e=>e.a===a),of=ofL23(a),lw=of.find(o=>o.x<=S.t),la=S.t-Math.max(m.last||0,m.s||0),st30=S.rl.some(r=>r.a===a&&r.s==='set'),dr30=S.rl.find(r=>r.a===a&&r.s==='draft'&&r.k!=='single'&&r.ids.length),ok=st30?0:G.ok.find(s=>s.s==='ok'&&!hx30(a,'rl'+s.id)&&!(dr30&&dr30.ids.includes(s.id))),dm=G.wip.find(s=>s.s==='demo'&&!hx30(a,'rc'+s.id)),rec=G.wip.some(s=>s.s==='rec'),D=mWk(a,0).filter(d=>d.length).length;
  if(lw)return['Απάντησε στην πρόταση για live',`${esx(lw.n)}, ${eurS(lw.f)}. Χάνεται αυτή την εβδομάδα.`,'Δες την πρόταση','at23|liv'];
  if(e)return[esx(evT(e)),EV[e.k].keep?'Σε περιμένει, χωρίς βιασύνη.':e.dl<=S.t?'Τελευταία εβδομάδα.':`Έχεις ${wks(e.dl-S.t)} για να αποφασίσεις.`,'Αποφάσισε','dcg|'+e.id];
- if(m.en<30&&!crOff(a))return[`${P} ξεκούραση`,`Ενέργεια ${Math.round(m.en)}. Κάτω από 35 πέφτει η ποιότητα.`,'Δες τι μπορεί να γίνει','go|care|'+a];
+ if(m.en<30&&!crOff(a)&&!hx30(a,'rs'))return[`${P} ξεκούραση`,`Ενέργεια ${Math.round(m.en)}. Κάτω από 35 πέφτει η ποιότητα.`,'Δες τι μπορεί να γίνει','go|care|'+a];
  if(m.ct.e-S.t<=16&&m.ct.e>S.t)return['Το συμβόλαιο τελειώνει',`Σε ${wks(m.ct.e-S.t)}. Αν δεν το ανανεώσεις, ${vb(x,'φεύγει','φεύγουν')}.`,'Συζήτησε ανανέωση','go|con|'+a];
  if(of.length)return[of.length===1?'Μία πρόταση για live':`${of.length} προτάσεις για live`,`${esx(of[0].n)}, ${eurS(of[0].f)}.`,'Δες και απάντησε','at23|liv'];
  {const q=pq24(a)[0];if(q){const x=do24(a,q.z),w=sfP(rl24(q.z.k));return[w?`${w.g==='f'?'Η':'Ο'} ${esx(w.n)} προτείνει`:esx(TK[q.z.k][0]),esx(x.tx||q.z.y||'Είναι η ώρα του στο πλάνο.'),'Δες το πλάνο','go|pln|'+a]}}
  {const z=en23().find(x=>x.a===a);if(z)return[esx(enT23(z)),z.l.length?'Συνεχίζει: '+esx(z.l.join('. ')):'Μετά δεν υπάρχει τίποτα κλεισμένο.','Κλείσε το επόμενο','ec23|'+a]}
  if(ok)return[`Βγάλε το «${esx(ok.t)}»`,la>4?`Είναι έτοιμο, και ${vb(x,'έχει','έχουν')} ${wks(la)} να ${vb(x,'βγάλει','βγάλουν')} κάτι.`:'Είναι έτοιμο. Διάλεξε εσύ τη στιγμή.','Διάλεξε πότε βγαίνει','nr23|'+ok.id];
  if(dm&&!rec)return[`Ηχογραφήστε το «${esx(dm.t)}»`,'Υπάρχει ντέμο. Θέλει στούντιο για να γίνει τραγούδι.','Πάμε στούντιο','go|recs|'+dm.id];
- if(!G.wj.length&&!rec&&!G.ok.length)return['Χρειάζεται καινούριο τραγούδι','Δεν υπάρχει τίποτα έτοιμο ή στα σκαριά.','Φτιάξε τραγούδι','go|mks|'+a];
- if(!D&&!S.tv.some(t=>t.a===a&&t.st!=='done')&&m.en>45)return[`Δεν ${vb(x,'εμφανίζεται','εμφανίζονται')} πουθενά`,'Μια σταθερή βραδιά φέρνει λεφτά κάθε εβδομάδα.','Βρες μαγαζί','go|vens'];
+ if(!G.wj.length&&!rec&&!G.ok.length&&!hx30(a,'wr'))return['Χρειάζεται καινούριο τραγούδι','Δεν υπάρχει τίποτα έτοιμο ή στα σκαριά.','Φτιάξε τραγούδι','go|mks|'+a];
+ if(!D&&!S.tv.some(t=>t.a===a&&t.st!=='done')&&m.en>45&&!hx30(a,'vn')&&!rzA(a).some(r=>r.t1>S.t)&&!(S.bk||[]).some(b=>b.a===a&&b.t>S.t))return[`Δεν ${vb(x,'εμφανίζεται','εμφανίζονται')} πουθενά`,'Μια σταθερή βραδιά φέρνει λεφτά κάθε εβδομάδα.','Βρες μαγαζί','go|vens'];
  if(!m.pn)return['Φτιάξτε πλάνο για τη χρονιά',`Τραγούδια, live και στόχος, για να ${vb(x,'ξέρει','ξέρουν')} τι έρχεται.`,'Φτιάξε το πλάνο','go|pln|'+a];
  return['Όλα πάνε καλά','Δεν χρειάζεται κάτι τώρα.',G.wj.length||rec?'':'Φτιάξε τραγούδι','go|mks|'+a]},
 /* πόσα περιμένουν απάντηση στις Εμφανίσεις */

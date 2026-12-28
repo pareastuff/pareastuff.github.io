@@ -39,5 +39,10 @@ const euC30=()=>{const E=E30();if(!E)return'';const F=E.fn&&E.fn.find(x=>x.me&&S
  return X('Πρόβες, και σε λίγο η βραδιά',`Διαγωνισμός ${wkN(M.c.go)}`,'go|euro','Πήγαινε στις πρόβες',M.w.a)};
 {const f=V.of;V.of=()=>{const x=euC30(),h=f();return x?h.replace(/<div class="eucw">[\s\S]*?<\/button><\/div>/,'').replace('<main class="st">',m=>m+x):h};V.of.nav=f.nav;V.of.ft=f.ft}
 HX.eumt=['Στο τραπέζι με την τηλεόραση','Eurovision',['Λες ποιος στήνει τη σκηνή, τι άλλο θέλεις και τι δίνεις. Η μπάρα δείχνει πώς το βλέπουν πριν προτείνεις.','Έχεις τρεις προτάσεις. Μετά την τρίτη σου λένε την τελευταία τους λέξη, και τη δέχεσαι ή τα αφήνεις όλα σε εκείνους.','Όσο καλύτερη η σχέση σας από προηγούμενες χρονιές, τόσο περισσότερα δέχονται.']];HXS.eumt='eumt';
+/* ---------- το επόμενο βήμα φεύγει μόλις γίνει, και λέει τι έγινε ---------- */
+const nk30=k=>k?k[0]+(k[0]==='rl'||k[0]==='rc'?k[1]:''):'',nh30=(a,k,w)=>{const H=S.nxh=S.nxh||{};for(const i in H)if(H[i]<=S.t)delete H[i];H[a+'|'+k]=S.t+w};
+{const f=A.aay;A.aay=()=>{const o=U.aa&&{...U.aa};f();if(!o||U.aa||!S.M[o.id])return;nh30(o.id,nk30([o.k,o.s]),{wr:4,rc:6,rl:12,vn:8,rs:5}[o.k]||5);(S.nxd=S.nxd||{})[o.id]=[S.t,{wr:'Παραγγέλθηκε τραγούδι',rc:'Μπήκε στο στούντιο',rl:'Κλείστηκε η κυκλοφορία',vn:'Κλείστηκε το μαγαζί',rs:'Κανονίστηκε η ξεκούραση'}[o.k]];save();draw(1)}}
+A.nxh=(a,k)=>{nh30(a,k,6);save();draw(1);toast('Θα σου το ξαναπώ σε λίγες εβδομάδες.')};
+{const f=V.art;V.art=id=>{const h=f(id);if(!S.M[id]||!h.includes('<div class="nx23">'))return h;const N=nx23(id,sg23(id)),k=nk30(kd26(N[3])),d=(S.nxd||{})[id];return h.replace(/<div class="nx23">([\s\S]*?)<\/div>/,(m,x)=>`<div class="nx23">${d&&d[0]===S.t?`<p class="dn30">✓ ${d[1]}</p>`:''}${x}${k?`<button class="nn30" data-a="nxh|${id}|${k}">Όχι τώρα</button>`:''}</div>`)};V.art.nav=f.nav;V.art.ft=f.ft}
 /* τελευταίο αρχείο του παιχνιδιού: το πρώτο σχέδιο */
 draw();
