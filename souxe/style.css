@@ -371,3 +371,5 @@ html,body,#app{overflow-anchor:none}
 .mo26>summary{list-style:none;cursor:pointer;text-align:center;font-weight:700;padding:14px;border-radius:14px;box-shadow:inset 0 0 0 2px var(--ln)}.mo26>summary::-webkit-details-marker{display:none}.mo26>.st{padding:14px 0 0}
 .hd26{display:flex;gap:12px;align-items:center}.hd26 .mn b{display:block;font-size:19px;line-height:1.2}.ak26 h2{font-size:22px;line-height:1.2;margin:2px 0 8px}.rk26{margin-top:8px;padding:10px 12px;border-radius:12px;background:#fff1c9;color:#14213d;line-height:1.4}
 .nx23 .g26{background:none!important;color:#fff!important;box-shadow:inset 0 0 0 2px #ffffff66;margin-top:4px}
+/* δόση 26: μάνατζερ, μπάντες */
+.mg27 .h{display:flex;gap:12px;align-items:center}.mg27 .h .mn b{display:block;font-size:18px}.mg27 .h .mn small{display:block;line-height:1.35}.qt27{font-weight:700;font-size:17px;margin:10px 0 4px}.bn27[disabled]{opacity:.62}.bn27 .mn small{display:block;line-height:1.32}
