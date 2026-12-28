@@ -51,7 +51,7 @@ V.srch=()=>{const q=norm(U.sq||'').trim(),G=[],hit=t=>{const n=norm(t),i=n.index
   const sg=pk(S.my.filter(s=>s.a||s.s==='demo'),s=>s.t);G.push(['Τα τραγούδια σου',sg.map(s=>()=>sRow(s))]);
   G.push(['Οι δίσκοι σου',pk(S.rl.filter(r=>r.s!=='draft'&&r.k!=='single'),r=>r.n).map(r=>()=>srR('go|rel|'+r.id,`<span class="cw s">${cov(r.cov)}</span>`,r.n,AR[r.a].n+', '+KN[r.k]))]);
   const os=S.ch.g.concat(S.ch.w).filter(r=>r[0][0]==='x'),sn=new Set(),ol=[];for(const r of os){if(sn.has(r[0]))continue;sn.add(r[0]);const x=xT(r[0]);if(x.a&&hit(x.t))ol.push(x)}G.push(['Τραγούδια άλλων στα charts',ol.map(x=>()=>srR('go|art|'+x.a,fc(x.a),x.t,x.n))]);
-  G.push(['Μαγαζιά',pk(VEN,v=>v.n+' '+v.city).map(v=>()=>srR('go|ven|'+v.id,srI('lv'),v.n,`${v.city}, ${n0(v.cap)} άτομα`))]);
+  G.push(['Μαγαζιά',pk(VEN.filter(v=>!v.off),v=>v.n+' '+v.city).map(v=>()=>srR('go|ven|'+v.id,srI('lv'),v.n,`${v.city}, ${n0(v.cap)} άτομα`))]);
   G.push(['Εταιρείες',pk(RIVALS,r=>r.n).map(r=>()=>srR('go|rv|'+r.id,lgV(rvL(r.id),46),r.n,'Αντίπαλη εταιρεία'))]);
   G.push(['Σελίδες',pk(PGS,p=>p[0]).map(p=>()=>srR(p[1],srI('go'),p[0],'Άνοιξέ το'))]);
   G.push(['Εξηγήσεις',Object.entries(HX).map(([k,x])=>[k,x,hit(x[0])||(norm(x[2].join(' ')).includes(q)?.5:0)]).filter(x=>x[2]).sort((a,b)=>b[2]-a[2]).map(([k,x])=>()=>srR('hlp|'+k,'<span class="mk"><b>?</b></span>',x[0],x[2][0].length>72?x[2][0].slice(0,72).replace(/[\s,.;:]+\S*$/,'')+'…':x[2][0]))])}

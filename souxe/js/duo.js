@@ -12,7 +12,7 @@ duN=(a,b)=>{const L=S.du||[],p=L.some(d=>S.t-d.t<156&&[d.a,d.b].includes(a)&&[d.
 duAt=(v,k)=>(S.du||[]).find(d=>!d.x&&d.v===v.id&&d.k===k),
 /* [γέμισμα, αμοιβή] για μια δική μου συμφωνία */
 duB=(v,r)=>{const d=r.du&&(S.du||[]).find(x=>x.id===r.du);return!d||d.x?[0,0]:[d.n*Math.max(3,17-r.h.length*.5),0]},
-duF=(v,a,p,n)=>rn2(vFe(v,a,p,vDays(v))*(1+.18*n)),
+duF=(v,a,p,n)=>rn2(Math.min(VTOP[v.k],vFe(v,a,p,vDays(v))*(1+.18*n))),
 duV=k0=>VEN.filter(v=>v.k==='ken'&&v.cap>=1500&&(vWin(v)||vOpn(v)&&vEnd(v)-S.t>7)).map(v=>{const k=vWin(v)?vNk(v):vCurK(v);return{v,k,fr:vFr(v,k)}}),
 /* η εταιρεία του άλλου θέλει και αυτή κάτι */
 duL=b=>{const l=S.A[b].l;return S.M[b]||!l||l==='x'||!LBL[l]?0:l},duC=(v,b)=>duL(b)?rn2(vFe(v,b,1,vDays(v))*v.nn*2.2):0;

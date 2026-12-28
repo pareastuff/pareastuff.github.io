@@ -107,9 +107,9 @@ const VENL=`Ισόγειο|bar|Αθήνα|90|y|14|.8|indie alternative pop entec
 Basement|bar|Αθήνα|180|y|18|.85|trap rap hyperpop rnb|Χαμηλό ταβάνι, δυνατά μπάσα.|1|7||laiko entechno ballad|Εικοσάρηδες με τα κινητά ψηλά
 Λαδάς|bar|Θεσσαλονίκη|120|y|16|.85|rebetiko laiko entechno|Τσίπουρο, δύο όργανα και καμία βιασύνη.|1|7||trap techno pop|Όλες οι ηλικίες, όλοι τραγουδάνε
 Ακάλυπτος|bar|Αθήνα|110|y|14|.85|entechno ballad folk indie|Τραπέζια στην πίσω αυλή, και οι γείτονες ακούν από τα μπαλκόνια.|1|7||trap laikopop dance|Κόσμος που ακούει τους στίχους
-Σταθμός 8|live|Αθήνα|900|b|42|1.1|alternative indie rock electronic|Παλιό αμαξοστάσιο με σωστό ήχο.|2|4||laiko laikopop|Φανατικοί που έρχονται για το συγκρότημα, όχι για το ποτό
+Σταθμός 8|live|Αθήνα|900|b|42|1.1|alternative indie rock metal electronic|Παλιό αμαξοστάσιο με σωστό ήχο.|2|4||laiko laikopop|Φανατικοί που έρχονται για το συγκρότημα, όχι για το ποτό
 Αποθήκη 12|live|Θεσσαλονίκη|1100|b|40|1.05|rock rap alternative entechno|Εδώ δοκιμάζονται όσοι θέλουν να πάνε παραπάνω.|2|4||laikopop dance|Φοιτητές και παλιοί ροκάδες δίπλα δίπλα
-Backroom|live|Αθήνα|700|w|36|1|rap rnb trap hyperpop|Ουρά στο πεζοδρόμιο από τις έντεκα.|2|4||laiko entechno rebetiko|Νέοι που ξέρουν κάθε ρίμα
+Backroom|live|Αθήνα|700|w|36|1|rap rnb trap hyperpop|Ουρά στο πεζοδρόμιο από τις έντεκα.|2|4||laiko entechno rebetiko|Νέοι που ξέρουν κάθε ρίμα|off
 Φουαγιέ|live|Αθήνα|1300|w|50|1.2|entechno ballad ethno pop|Τραπεζάκια, ησυχία και μεγάλες φωνές.|2|4||trap techno hyperpop|Ζευγάρια και παρέες που θέλουν να ακούσουν
 Τελωνείο|live|Βόλος|450|b|28|.85|pop rock rap entechno|Η πόλη ολόκληρη χωράει σε ένα βράδυ.|2|4||techno|Όλη η πόλη, κάθε ηλικία
 Ταράτσα|live|Ηράκλειο|600|b|32|.95|folk entechno nisiotiko laikopop|Τελειώνει όταν φύγει ο τελευταίος.|2|4||hyperpop techno|Ντόπιοι που χορεύουν ως το πρωί
@@ -131,16 +131,16 @@ Velour|bar|Αθήνα|100|y|16|.9|jazz soul rnb ballad|Εδώ ακούν, δεν
 Side B|bar|Αθήνα|120|y|15|.8|rock alternative indie metal|Τούβλο, βινύλια και μια κιθάρα στη γωνία.|1|7||laikopop laiko dance|Ροκάδες που δεν έφυγαν ποτέ από τη γειτονιά
 Κάτω Σπίτι|bar|Αθήνα|140|y|18|.9|laiko laikopop ballad|Σαν γιορτή σε σαλόνι, με μπουζούκι.|1|7||techno metal hyperpop|Παρέες που θέλουν μπουζούκια χωρίς το τραπέζι
 Κουκουβάγια|bar|Ιωάννινα|110|y|13|.75|folk rock alternative rap|Το στέκι των φοιτητών, δίπλα στο κάστρο.|1|7||techno|Φοιτητές και δάσκαλοι παραδοσιακής μουσικής
-Arcade|live|Αθήνα|800|b|38|1|synthpop pop electronic indie|Νέον, καθρέφτες και συνθεσάιζερ.|2|4||laiko rebetiko metal|Κόσμος που ντύνεται για να έρθει
-Concrete|live|Αθήνα|1500|w|52|1.2|trap rap hyperpop|Μπαίνεις με μπουφάν, βγαίνεις χωρίς.|2|3||laiko entechno ballad|Οι πιο νέοι και οι πιο φασαριόζοι
+Arcade|live|Αθήνα|800|b|38|1|synthpop pop electronic indie|Νέον, καθρέφτες και συνθεσάιζερ.|2|4||laiko rebetiko metal|Κόσμος που ντύνεται για να έρθει|off
+Concrete|live|Αθήνα|1500|w|52|1.2|trap rap hyperpop rnb|Μπαίνεις με μπουφάν, βγαίνεις χωρίς.|2|3||laiko entechno ballad|Οι πιο νέοι και οι πιο φασαριόζοι
 Voltage|live|Αθήνα|600|b|32|.95|electronic techno house synthpop|Μέχρι το πρωί, χωρίς παράθυρα.|2|4||laiko laikopop rebetiko|Χορεύουν, δεν τραγουδάνε
 Mono|live|Αθήνα|500|w|34|1.05|jazz soul rnb ballad|Στρογγυλά τραπέζια και πιάνο με ουρά.|2|4||trap laikopop techno|Ακροατές με γνώμη
-Ντοκ|live|Πειραιάς|1000|b|42|1.05|rock rap metal entechno|Κοντέινερ, αλάτι και δυνατές κιθάρες.|2|3||laikopop dance|Μαύρα μπλουζάκια και βραχνές φωνές
-Καπνεργάτης|live|Θεσσαλονίκη|950|w|39|1.05|entechno ballad ethno folk|Μυρίζει ακόμα καπνό, σαράντα χρόνια μετά.|2|4||trap techno hyperpop|Κόσμος που έρχεται με τους γονείς του
+Ντοκ|live|Πειραιάς|1000|b|42|1.05|rock rap metal entechno|Κοντέινερ, αλάτι και δυνατές κιθάρες.|2|3||laikopop dance|Μαύρα μπλουζάκια και βραχνές φωνές|off
+Καπνεργάτης|live|Θεσσαλονίκη|950|w|39|1.05|entechno ballad ethno folk|Μυρίζει ακόμα καπνό, σαράντα χρόνια μετά.|2|4||trap techno hyperpop|Κόσμος που έρχεται με τους γονείς του|off
 Pier|live|Θεσσαλονίκη|1200|b|46|1.1|pop dance laikopop trap|Τζαμαρία πάνω από το νερό.|2|3||metal rebetiko|Η παραλία ολόκληρη
 Playback|live|Αθήνα|900|w|40|1.05|pop dance synthpop laikopop|Όλα τα λόγια περνάνε στην οθόνη. Κανείς δεν τα χρειάζεται.|2|3||metal rebetiko|Φαν ποπ με αφίσες στα χέρια
-Ωδείο|live|Θεσσαλονίκη|450|w|27|.9|jazz soul classical ballad|Ήταν ωδείο. Έμειναν τα πιάνα και η ησυχία.|2|3||trap laikopop techno|Μικρό κοινό που δεν χάνει βραδιά
-Low End|live|Θεσσαλονίκη|600|w|30|.95|rap trap rnb electronic|Τα ηχεία πιάνουν όλο τον έναν τοίχο.|2|3||laiko entechno rebetiko|Παρέες από κάθε γειτονιά της πόλης
+Ωδείο|live|Θεσσαλονίκη|450|w|27|.9|jazz soul classical ballad|Ήταν ωδείο. Έμειναν τα πιάνα και η ησυχία.|2|3||trap laikopop techno|Μικρό κοινό που δεν χάνει βραδιά|off
+Low End|live|Θεσσαλονίκη|600|w|30|.95|rap trap rnb electronic|Τα ηχεία πιάνουν όλο τον έναν τοίχο.|2|3||laiko entechno rebetiko|Παρέες από κάθε γειτονιά της πόλης|off
 Λεωφόρος|ken|Αθήνα|1500|w|64|1.3|laiko laikopop|Τρεις γενιές έχουν σταθεί σε αυτή την πίστα.|5|4|Μαΐστρος|pop dance trap techno|Πιστοί πελάτες με δικό τους τραπέζι
 Rouge|ken|Αθήνα|1300|w|58|1.2|laikopop trap pop dance|Μπουζούκι και μπάσο στην ίδια πίστα.|5|4||rebetiko folk metal|Νέος κόσμος με σαμπάνιες|mix
 Φιρμάνι|ken|Αθήνα|900|w|50|1.05|rebetiko laiko ballad|Δύο ονόματα, σωστή ορχήστρα, κανένα περιττό φως.|3|3||pop trap dance techno|Μερακλήδες κάθε ηλικίας
@@ -153,17 +153,17 @@ Costa|ken|Αθήνα|1500|s|62|1.25|pop dance laikopop|Πισίνα, άσπρα 
 Μαΐστρος|ken|Αθήνα|1700|s|62|1.25|laiko laikopop|Χαλίκι, λευκές καρέκλες και πίστα ως το πρωί.|5|4||trap techno dance|Οι ίδιοι με τον χειμώνα, χωρίς γραβάτα
 Χρυσαφί|ken|Θεσσαλονίκη|1000|b|48|1.05|laiko rebetiko|Χαμηλό φως και μεγάλα τραγούδια.|4|3||pop dance trap techno|Κόσμος που ζητάει παραγγελιά
 Δίφωνο|ken|Αθήνα|1000|w|54|1.1|ballad laiko entechno pop|Δύο φωνές, ένα πιάνο, και μετά η ορχήστρα.|4|3||trap techno dance|Ζευγάρια, και όσοι μόλις χώρισαν
-Μηχανουργείο|live|Αθήνα|1100|b|42|1.05|rock metal alternative|Σίδερο, γράσο και ενισχυτές.|2|4||laikopop laiko dance|Δερμάτινα και μακριά μαλλιά
+Μηχανουργείο|live|Αθήνα|1100|b|42|1.05|rock metal alternative|Σίδερο, γράσο και ενισχυτές.|2|4||laikopop laiko dance|Δερμάτινα και μακριά μαλλιά|off
 Ημιώροφος|bar|Θεσσαλονίκη|110|y|14|.85|entechno folk ballad|Μισή σκάλα πάνω από τον δρόμο, δέκα τραπέζια.|1|7||trap techno laikopop|Φοιτητές φιλολογίας και οι καθηγητές τους
 Nightcap|bar|Θεσσαλονίκη|130|y|17|.85|pop rnb synthpop dance|Το τελευταίο ποτό, που δεν είναι ποτέ το τελευταίο.|1|7||rebetiko metal|Παρέες πριν και μετά το κλαμπ
-Βαγόνι|live|Αθήνα|700|w|35|1|entechno rebetiko folk ballad|Στενόμακρο, με ξύλινα καθίσματα από τρένο.|2|4||trap techno hyperpop|Κόσμος που ξέρει και τη δεύτερη φωνή
+Βαγόνι|live|Αθήνα|700|w|35|1|entechno rebetiko folk ballad|Στενόμακρο, με ξύλινα καθίσματα από τρένο.|2|4||trap techno hyperpop|Κόσμος που ξέρει και τη δεύτερη φωνή|off
 Imperial|ken|Αθήνα|3500|w|82|1.8|laikopop pop laiko dance|Το πιο μεγάλο όνομα της νύχτας. Εδώ όλοι θέλουν να γραφτούν πρώτοι.|5|4|Riviera|metal jazz folk|Όποιος θέλει να πει ότι ήταν εκεί|mix big
 Κολοσσός|ken|Αθήνα|3200|w|80|1.75|laiko laikopop|Λαϊκό σε μέγεθος σταδίου.|5|4||trap techno rock|Τραπέζια από όλη την Ελλάδα|big
 Monarch|ken|Αθήνα|3000|w|79|1.7|pop laikopop dance trap|Σκηνή που ανεβοκατεβαίνει και μπαλέτο σαράντα ατόμων.|5|4||rebetiko metal folk|Κόσμος που ήρθε για το θέαμα|mix big
 Riviera|ken|Αθήνα|3500|s|81|1.8|laikopop pop dance laiko|Η θάλασσα πίσω από την πίστα, και σκάφη που σταματούν να ακούσουν.|5|4||metal jazz rebetiko|Όλο το καλοκαίρι της πόλης|mix big
 Μητρόπολη|ken|Θεσσαλονίκη|2800|w|74|1.6|laiko laikopop pop|Η πίστα που κατεβάζει τα μεγάλα ονόματα στη Θεσσαλονίκη.|5|3||techno metal jazz|Από την Καβάλα ως την Κοζάνη|big
-SKIN|live|Αθήνα|350|b|34|1|hyperpop pop electronic techno|Στην πόρτα σου κολλάνε αυτοκόλλητο στην κάμερα. Ό,τι γίνει μέσα, μένει μέσα.|1|2||laiko laikopop rebetiko|Κόσμος που ήρθε να δει κάτι που δεν έχει ξαναδεί|art nop
-Παρασκήνιο|live|Αθήνα|500|w|36|1|chanson ballad entechno alternative pop|Βελούδο, σκάλες και φώτα από κάτω. Κάθε βραδιά έχει ιστορία.|1|2||trap techno|Θεατρόφιλοι που μένουν και για ποτό|art
+SKIN|live|Αθήνα|1500|b|80|1|hyperpop pop electronic techno|Στην πόρτα σου κολλάνε αυτοκόλλητο στην κάμερα. Ό,τι γίνει μέσα, μένει μέσα.|1|2||laiko laikopop rebetiko|Κόσμος που ήρθε να δει κάτι που δεν έχει ξαναδεί|art nop m80
+Παρασκήνιο|live|Αθήνα|1000|w|45|1|chanson ballad entechno alternative pop|Βελούδο, σκάλες και φώτα από κάτω. Κάθε βραδιά έχει ιστορία.|1|2||trap techno|Θεατρόφιλοι που μένουν και για ποτό|art
 Θερμοκήπιο|live|Αθήνα|400|b|32|1|electronic alternative synthpop indie|Γυαλί, φυτά και προβολές ως το ταβάνι.|1|2||laiko laikopop|Εικαστικοί, αρχιτέκτονες και οι φίλοι τους|art
 Πλυντήριο|live|Θεσσαλονίκη|400|b|32|1|pop dance disco hyperpop|Πλυντήρια στον τοίχο, drag στη σκηνή και γκλίτερ παντού.|1|2||rebetiko metal|Η πιο ελεύθερη πίστα της πόλης|art
 Red Room|live|Θεσσαλονίκη|300|b|28|1|alternative rock metal electronic|Όλα κόκκινα, κι ένα μικρόφωνο που σφυρίζει επίτηδες.|1|2||laikopop laiko pop|Λίγοι, σκοτεινοί και πιστοί|art`;
