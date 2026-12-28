@@ -48,7 +48,7 @@ const PK=16e5;
 /* δύναμη ανά εβδομάδα στην κορυφή: ποιότητα, φήμη */
 const pkG=(q,f)=>PK*10**((f-92)/50)*10**((q-82)/40),pkW=(q,f)=>46e6*10**((f-95)/22)*10**((q-84)/34);
 const life=(a,q,lk,gr)=>{if(a<0)return 0;const hl=Math.max(.9,2.8+Math.max(0,q-54)*.165+lk*1.8);return .5*Math.exp(-a/1.5)+(1-Math.exp(-(a+1)/(1+gr*4)))*Math.exp(-a/hl)+.035*Math.exp(-a/85)};
-const sat=v=>v/(1+v/5e6),strG=(x,t)=>{const a=S.A[x[1]];return sat(pkG(x[4],a.fg)*trd(x[3])*Math.exp(x[6])*life(t-x[5],x[4],x[6],x[7])*seas(x[3],t)*(AR[x[1]].c==='GR'||AR[x[1]].c==='CY'?1:.18)*(x[8]?1.18:1))},strW=(x,t)=>{const a=S.A[x[1]];return pkW(x[4],a.fw)*Math.exp(x[6])*life(t-x[5],x[4],x[6],x[7])};
+const sat=v=>v/(1+v/5e6),strG=(x,t)=>{const a=S.A[x[1]];return sat(pkG(x[4],a.fg)*trd(x[3])*Math.exp(x[6])*life(t-x[5],x[4],x[6],x[7])*seas(x[3],t)*(AR[x[1]].c==='GR'||AR[x[1]].c==='CY'?1:.155)*(x[8]?1.18:1))},strW=(x,t)=>{const a=S.A[x[1]];return pkW(x[4],a.fw)*Math.exp(x[6])*life(t-x[5],x[4],x[6],x[7])};
 /* ---------- νέα καριέρα ---------- */
 function newGame(o){S={v:1,rs:(Date.now()^hsh(o.lab.n+o.me.n))|0,t:0,me:o.me,lab:o.lab,diff:o.diff,free:o.free?1:0,cash:o.cash,cash0:o.cash,rep:o.free&&o.cash>1e6?30:6,inv:[],loan:[],sf:{},auto:{},as:o.as||'as0',A:{},M:{},my:[],rl:[],er:[],X:[],XA:[],xn:1,sn:1,rn:1,en:1,vn:1,ev:[],tr:{...TR0},ut:{},us:{},led:{},lm:{},ch:{g:[],w:[],a:[]},rv:{},vs:{},dm:[],log:[],yh:[],news:[],stop:{big:1,con:1,small:0},neg:0,kw:{},pr:[],rh:{},hp:1};
  S.ow={};syncNu();syncSt();S.np=null;S.uf={f:0,m:0};RIVALS.forEach(r=>S.vs[r.id]={r:0,m:[]});
@@ -81,7 +81,7 @@ function charts(t){const G=[],W=[];
  G.sort((a,b)=>b[1]-a[1]);W.sort((a,b)=>b[1]-a[1]);
  const put=(L,o,old)=>{const O={};old.forEach((r,i)=>O[r[0]]=i+1);return L.slice(0,100).map(([x,v],i)=>{const my=!Array.isArray(x),k=my?'m'+x.id:'x'+x[0],p=i+1;let pk,wk;if(my){const q=o?'G':'W';x['p'+q]=x['p'+q]?Math.min(x['p'+q],p):p;x['n'+q]=(x['n'+q]||0)+1;pk=x['p'+q];wk=x['n'+q]}else{const j=o?9:12;x[j]=x[j]?Math.min(x[j],p):p;x[j+1]++;pk=x[j];wk=x[j+1];if(o&&p<=60)x[11]=1}return[k,Math.round(v),O[k]||0,pk,wk]})};
  S.ch.g=put(G,1,S.ch.g);S.ch.w=put(W,0,S.ch.w);
- const L=S.XA.map(x=>{const d=S.A[x[1]];return['y'+x[0],pkG(x[4],d.fg)*2.1*trd(x[3])**.6*Math.exp(x[6])*Math.exp(-(t-x[5])/13)*(1+.6*Math.exp(-(t-x[5])))*(AR[x[1]].c==='GR'?1:.17),x]});
+ const L=S.XA.map(x=>{const d=S.A[x[1]];return['y'+x[0],pkG(x[4],d.fg)*2.1*trd(x[3])**.6*Math.exp(x[6])*Math.exp(-(t-x[5])/13)*(1+.6*Math.exp(-(t-x[5])))*(AR[x[1]].c==='GR'?1:.125),x]});
  for(const r of S.rl)if(r.s==='out'&&r.k!=='single'){const v=r.ids.reduce((s,i)=>s+(sgo(i).G||0),0);L.push(['r'+r.id,v,r])}
  L.sort((a,b)=>b[1]-a[1]);const O={};S.ch.a.forEach((r,i)=>O[r[0]]=i+1);S.ch.a=L.slice(0,30).map(([k,v,x],i)=>{const p=i+1;if(Array.isArray(x)){x[7]=x[7]?Math.min(x[7],p):p;x[8]++;return[k,Math.round(v),O[k]||0,x[7],x[8]]}x.pk=x.pk?Math.min(x.pk,p):p;x.wk=(x.wk||0)+1;return[k,Math.round(v),O[k]||0,x.pk,x.wk]})}
 const sgo=id=>S.my.find(m=>m.id===id),rlo=id=>S.rl.find(r=>r.id===id),ero=id=>S.er.find(r=>r.id===id);
