@@ -26,5 +26,3 @@ const cd29=r=>{const L=[],tp=(r.top||[]).map(sgo).filter(s=>s&&S.M[s.a]).map(s=>
  return h.replace('@@29',`<div class="wk29${an?' an':''}" tabindex="0" aria-label="Η εβδομάδα σε κάρτες">${A.join('')}</div><div class="dt29" aria-hidden="true">${A.map((x,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`)};V.rep.nav=f.nav;V.rep.ft=f.ft}
 /* οι τελείες ακολουθούν το σύρσιμο */
 document.addEventListener('scroll',e=>{const w=e.target;if(!w.classList||!w.classList.contains('wk29'))return;const d=w.nextElementSibling,k=[...w.children],x=w.scrollLeft+w.scrollWidth*0+w.clientWidth/2,i=w.scrollLeft+w.clientWidth>=w.scrollWidth-4?k.length-1:k.findIndex(c=>c.offsetLeft-w.offsetLeft+c.offsetWidth>x);if(d)[...d.children].forEach((c,j)=>c.classList.toggle('on',j===i))},true);
-/* τελευταίο αρχείο του παιχνιδιού: το πρώτο σχέδιο */
-draw();
