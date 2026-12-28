@@ -45,7 +45,7 @@ body.pc.pcn[data-r="1"]:is([data-t=of],[data-t=lv],[data-t=co]) #app>main.st>*{m
 body.pc.pcn[data-r="1"]:is([data-t=of],[data-t=lv],[data-t=co]) #app>main.st>.st{break-inside:auto}
 body.pc.pcn[data-r="1"]:is([data-t=of],[data-t=lv],[data-t=co]) #app>main.st>.st>*{break-inside:avoid}
 body.pc.pcn[data-r="1"]:is([data-t=of],[data-t=lv],[data-t=co]) #app>main.st>h2{break-after:avoid}
-body.pc.pcn[data-r="1"]:is([data-t=lv],[data-t=co]) #app>main.st>:is(.seg,.hint){column-span:all}
+body.pc.pcn[data-r="1"]:is([data-t=lv],[data-t=co]) #app>main.st>:is(.seg,.hint,.hw29){column-span:all}
 /* Καλλιτέχνες και μεγάλες λίστες: πλέγμα */
 body.pc.pcn #app>main.st:has(>.ac){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 body.pc.pcn #app>main.st:has(>.ac)>:not(.ac){grid-column:1/-1}
