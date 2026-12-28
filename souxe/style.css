@@ -365,3 +365,9 @@ details.c:not([open]){padding-top:4px;padding-bottom:4px}
 .hx25{flex:none;width:34px;height:44px;margin:0 -8px 0 -4px;display:grid;place-items:center;color:var(--mut)}.hx25 svg{width:17px;height:17px}
 html,body,#app{overflow-anchor:none}
 .nv25{position:fixed;left:16px;right:16px;top:calc(40px + env(safe-area-inset-top));z-index:99;background:#ffd34d;color:#14213d;font-weight:700;border-radius:16px;min-height:52px;padding:10px 16px;text-align:center;box-shadow:0 6px 20px #0005}
+
+/* δόση 25: η εβδομάδα σε μία λίστα, Κάν’ το εσύ */
+.wk26{gap:0}.wk26 .sp{margin-bottom:4px}.wr26{padding:13px 0;border-top:1px solid var(--ln);display:flex;flex-direction:column;gap:10px}.wk26 .sp+.wr26{border-top:0;padding-top:6px}.wr26 .h{display:flex;gap:12px;align-items:center}.wr26 .h .mn b{display:block;line-height:1.22;overflow-wrap:anywhere}.wr26 .h .mn small{display:block;line-height:1.32;margin-top:2px}.wr26 .row{display:flex;gap:8px}.wr26 .row .b{flex:1 1 0;min-height:44px;padding:8px 10px;font-size:15.5px}.wr26 .row .b.e{flex:1.6 1 0}
+.mo26>summary{list-style:none;cursor:pointer;text-align:center;font-weight:700;padding:14px;border-radius:14px;box-shadow:inset 0 0 0 2px var(--ln)}.mo26>summary::-webkit-details-marker{display:none}.mo26>.st{padding:14px 0 0}
+.hd26{display:flex;gap:12px;align-items:center}.hd26 .mn b{display:block;font-size:19px;line-height:1.2}.ak26 h2{font-size:22px;line-height:1.2;margin:2px 0 8px}.rk26{margin-top:8px;padding:10px 12px;border-radius:12px;background:#fff1c9;color:#14213d;line-height:1.4}
+.nx23 .g26{background:none!important;color:#fff!important;box-shadow:inset 0 0 0 2px #ffffff66;margin-top:4px}
