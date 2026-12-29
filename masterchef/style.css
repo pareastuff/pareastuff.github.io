@@ -132,3 +132,17 @@ body:has(.stage[hidden]) main{grid-column:1/-1;max-width:860px;margin:0 auto;pad
 body.front h1{font-size:112px;text-align:left}body.front .abt{font-size:19px;line-height:1.55}body.front main{align-content:center;min-height:calc(100vh - 106px);padding-bottom:20px}body.front .mid{text-align:left}
 button:not(:disabled):hover{filter:brightness(1.12)}
 }
+.rounds{display:flex;gap:6px;justify-content:center}
+.rounds span{flex:1;text-align:center;font-size:13px;font-weight:700;line-height:1.2;padding:6px 4px;border-radius:8px;background:#322b40;color:#a99fbd}
+.rounds .on{background:var(--gold,#ffcf4a);color:#1a1122}
+.rounds .done{background:#2f7d50;color:#fff}
+.aim{display:flex;justify-content:space-between;gap:10px;font-size:15px;color:var(--soft)}
+.aim span{display:inline-flex;gap:8px;align-items:center}
+.aim i{width:38px;height:24px;border-radius:7px;border:2px solid #fff}
+.turn{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.turn .go{min-height:56px;touch-action:none}
+.mg.nope{animation:mgshk .35s}
+@keyframes mgshk{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@keyframes flipf{50%{transform:translateY(-46px) scaleY(-1)}}
+#fd{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:reduce){.mg.nope,#fd{animation:none!important}}
