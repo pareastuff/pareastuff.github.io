@@ -504,7 +504,7 @@ rnx:()=>{S.rr='';if(++S.rx<S.rn.length)return go('reun');const f=S.cast.filter(i
 al:i=>{S.ally=+i;S.ty=starType();S.as=audSel().slice(0,3);go('ad')},
 ad:i=>{if(S.ed!==1)return ad(i);S.ad=S.as[i];const d=AUD[S.ad],k=topk();S.up[k]++;S.book=[{...d,p:21,e:d.e||0,sig:1}];S.wm=`Η εμπειρία μετράει: ${STAT[k]} +1 για όλη τη σεζόν.`;go('white')}})}
 /* Σκηνικά ανά έκδοση */
-{const k0=setKey,key=()=>{const k=kind();if(k==='fin')return 'gold';if(k==='vil')return ['vil','sea','studio','fine','studio','roof'][(S.sve||{})[S.ep]??S.sv]||'studio';if(S.ed===2){const [a,b]=S.bx[S.ep];return a===17?'sweet':a===13?['fine','sea','studio','vil','fine','gold','studio','roof','fine'][b]:'fine'}return k0()};setKey=key}
+{const k0=setKey,key=()=>{const k=kind();if(k==='fin')return 'gold';if(k==='vil')return ['vil','sea','studio','fine','studio','roof'][(S.sve||{})[S.ep]??S.sv]||'studio';if(S.ed===2){const [a,b]=S.bx[S.ep];return a===17?'sweet':a===13?['fine','sea','studio','vil','fine','gold','studio','roof','fine','roof','fine','studio','sea','vil','studio','fine','vil','gold'][b]:'fine'}return k0()};setKey=key}
 {const a0=apc;apc=i=>{const c=a0(i);return S.ed===2&&c===W1?'#14524a':c}}
 /* ---------- μενού και ρυθμίσεις ---------- */
 {const PK='masterchef-set',P=Object.assign({snd:0,tm:0},load(PK)||{}),dlg=$('menu'),ask={v:'main'};window.XT=P.tm?6:0;
