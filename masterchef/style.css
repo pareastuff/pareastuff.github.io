@@ -154,3 +154,11 @@ button:not(:disabled):hover{filter:brightness(1.12)}
 .popl i{display:inline-block;width:18px;height:9px;border-radius:5px;background:#443b55;margin:0 1px}.popl i.y{background:var(--gold)}
 .jw{font-size:15px;color:#ffe9b0;margin-top:3px}
 .learn.lie{text-decoration:line-through;opacity:.6}
+.czs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.czs button{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:6px 8px;min-height:46px;font-weight:800;font-size:15px;display:flex;gap:7px;align-items:center;justify-content:center}
+.czs i{font-style:normal;width:22px;height:22px;border-radius:50%;background:#443b55;display:grid;place-items:center;font-size:13px}
+.czs [aria-pressed=true]{background:var(--sel);color:#04211e}.czs [aria-pressed=true] i{background:#04211e;color:#fff}
+.czt[hidden]{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{background:var(--card);border:2px solid var(--line);border-radius:99px;padding:7px 14px;min-height:42px;font-size:15px;text-align:start}.chips [aria-pressed=true]{background:#123236}
+.czb{grid-template-columns:1fr 1fr 1.4fr;gap:8px}.czb .go{min-height:50px;padding:6px;font-size:16px}
+.czs button{padding:4px;gap:5px;font-size:14px}.czs i{flex:none;width:19px;height:19px;font-size:12px}
