@@ -44,11 +44,13 @@ const PAR={
   if(TVV&&U.st==='play')return TVV}
 };
 let TVV=null;
+/* ό,τι δεν χωράει στο S: ποιοι έχουν ήδη ψηφίσει ή γράψει. Έρχεται από πριν αν ξαναφόρτωσε η σελίδα ή άλλαξε ο αρχηγός */
+let BK0=null;try{BK0=JSON.parse(localStorage.getItem('tv-vt'));if(!BK0||BK0.c!==CODE)BK0=null}catch(e){}
 /* ψηφοφορία «Ποιος της παρέας…»: όλοι μαζί, αντί για έναν έναν */
 {const _v=usVote;usVote=function(it){if(!on||live().filter(x=>x.i>=0).length<2)return _v(it);const A=S.p.map((p,i)=>i);
   TVV={key:'usv'+S.us.k,who:A,view(i,f){open2(`<h2>🗳️ Κρυφή ψήφος</h2><p><b>Ποιος της παρέας ${esc(it.t.replace(/^…/,''))}</b></p><div class="uswho">${S.p.map((p,j)=>j===i?'':`<button data-vp="${j}">${usN(j)}</button>`).join('')}</div>`);$('panel').querySelectorAll('[data-vp]').forEach(b=>b.onclick=()=>{VT.done[i]=+b.dataset.vp+1});f();close2()},
    isDone:i=>!!VT.done[i],end(){TVV=null;const v=S.p.map(()=>0),who=S.p.map((p,i)=>VT.done[i]-1);who.forEach(t=>v[t]++);it.votes=v;it.who=who;const m=Math.max(...v);it.win=A.filter(i=>v[i]===m);who.forEach((t,i)=>{if(it.win.includes(t))S.p[i].s+=50});S.us.titles.push({t:it.t,w:it.win});snd('usrev');usRender()}};kick()}}
-function par(){const f=S&&PAR[S.phase];let p=null;try{p=f&&f()}catch(e){}if(!p)return null;const v0=p.view;if(!p.w_){p.w_=1;p.view=(i,f)=>{const o=$('ov2'),h=p!==TVV&&o.classList.contains('show');if(h)o.classList.remove('show');try{v0(i,f)}finally{if(h)o.classList.add('show')}}}if(VT.key!==p.key){VT.key=p.key;VT.st={};VT.done={}}return p}
+function par(){const f=S&&PAR[S.phase];let p=null;try{p=f&&f()}catch(e){}if(!p)return null;const v0=p.view;if(!p.w_){p.w_=1;p.view=(i,f)=>{const o=$('ov2'),h=p!==TVV&&o.classList.contains('show');if(h)o.classList.remove('show');try{v0(i,f)}finally{if(h)o.classList.add('show')}}}if(VT.key!==p.key){const o=BK0&&BK0.vt&&BK0.vt.key===p.key?BK0.vt:{};VT.key=p.key;VT.st=o.st||{};VT.done=o.done||{}}return p}
 /* ---------- ποιος παίζει σε κάθε οθόνη ---------- */
 /* p: ποιοι έχουν τα κουμπιά · sec: κρυφό, δεν φαίνεται στην τηλεόραση · tv: τι λέει τότε η τηλεόραση · hide: τι κόβεται από την τηλεόραση
    judge: κάποιος που δεν παίζει βλέπει την απάντηση και κρίνει · mine: κουμπιά που ανήκουν σε έναν παίκτη */
@@ -133,7 +135,7 @@ function poll(){const sO=typeof cur!=='undefined'&&cur&&cur.open&&$('ov').classL
   else if(ph==='trt'){const T=S.trt;if(T.st==='mis'&&!T.ms.show)o={buzz:1,who:T.alive||S_()}}
   else if(ph==='bb'){const B=S.bb;if(B.st==='hoh'&&!B.hq.show)o={buzz:1,who:B.alive||S_()}}
   if(!o)return null;if(o.buzz&&!o.key)o.key=ph+hash((roots()[0]||{}).innerText?roots().map(e=>[...e.querySelectorAll('p,h2')].map(x=>x.textContent).join('|')).join():'');
-  if(PL.key!==o.key){const lv=PL.key==='lv'+o.key.slice(2)&&/^ls/.test(o.key)?PL.ans:{};PL.key=o.key;PL.ans=lv;PL.first=-1;PL.txt='';PL.fin=0}
+  if(PL.key!==o.key){const lv=PL.key==='lv'+o.key.slice(2)&&/^ls/.test(o.key)?PL.ans:{};PL.key=o.key;PL.ans=BK0&&BK0.pl&&BK0.pl.key===o.key?BK0.pl.ans:lv;PL.first=-1;PL.txt='';PL.fin=0}
   o.on=o.who.filter(has);o.n=o.on.filter(i=>PL.ans[i]!=null).length;return o}
 const pollFor=(o,i)=>o&&o.who.includes(i)&&(o.live?true:o.buzz?PL.first<0:PL.ans[i]==null);
 const pollH=(o,i)=>o.buzz?`<div class="tvmine"><button class="tvbz" data-poll="1">${o.lab||'✋ Το ξέρω!'}</button></div>`:`<div class="tvpoll"><h2>${tx(o.ask)}</h2>${o.opts?`<div class="tvmine">${o.opts.map(([v,l])=>`<button class="tvop${o.live&&PL.ans[i]===v?' on':''}" data-poll="${at(v)}">${tx(l)}</button>`).join('')}</div>`:'<input data-pin maxlength="60" autocomplete="off" placeholder="Η απάντησή μου"><button class="tvop" data-poll="">Κλείδωσε 🔒</button>'}</div>`;
@@ -249,7 +251,7 @@ function doOn(e,a){if(!e)return;if(a.k==='dn'||a.k==='up'){e.dispatchEvent(new P
   if(a.k==='cv'){const r=e.getBoundingClientRect(),pt=(t,q)=>{const v=new PointerEvent(t,{bubbles:true,cancelable:true,pointerId:1,clientX:r.left+q[0]*r.width,clientY:r.top+q[1]*r.height});Object.defineProperty(v,'getCoalescedEvents',{value:null});e.dispatchEvent(v)};a.x.forEach(q=>q[2]===0?pt('pointerdown',q):q[2]===2?pt('pointerup',q):pt('pointermove',q));return}
   if(e.disabled)return;e.click()}
 const seen={};
-function run(u,a){if(a.k==='mem'){if(window.FMEM)FMEM.merge(a.x);return}if(a.k==='poll'&&a.key==='who'){whoIn(u,a.x);return}if(a.k==='poll'){const x=live().find(x=>x.u===u);if(x&&x.i>=0)pollIn(x.i,a.x,a.key);return}const L=views[u];if(!L)return;const w=L.find(x=>x.v===a.v)||null;if(!w)return;if(a.id&&seen[u]===a.id)return;seen[u]=a.id;
+function run(u,a){if(a.k==='mem'){if(window.FMEM)FMEM.merge(a.x);return}if(a.k==='poll'&&a.key==='who'){whoIn(u,a.x);return}if(a.k==='poll'){const x=live().find(x=>x.u===u);if(x&&x.i>=0)pollIn(x.i,a.x,a.key);return}const L=views[u];if(!L)return;const w=L.find(x=>x.v===a.v)||null;/* πάτησε σε παλιά οθόνη: του ξαναστέλνουμε την τωρινή */if(!w){outs[u]&&outs[u].reset();kick();return}if(a.id&&seen[u]===a.id)return;seen[u]=a.id;
   const fl=a.f||{};
   if(w.kid!=null){kidTap(w.els[a.n],w.kid);return}
   if(w.par!=null){runPar(w.par,w.els[a.n],a,Object.entries(fl).map(([n,v])=>[w.els[n],v]));return}
@@ -269,7 +271,7 @@ PB.addEventListener('click',e=>{const b=e.target.closest('[data-poll]');if(b){co
 document.addEventListener('click',e=>{const b=on&&e.target.closest&&e.target.closest('.shBk,#backBtn');if(!b||!e.isTrusted&&!window.__TVTEST||!inGame()||S.resume)return;const G=S[{ntm:'nt',deal:'dl',floor:'fl'}[S.phase]||S.phase];if(G&&/^(cfg|end)$/.test(G.st))return;if(!confirm('Να σταματήσει το παιχνίδι για όλους;')){e.preventDefault();e.stopImmediatePropagation()}},true);
 let cEls=[],cPar=null,cSg='',cKey='';
 function paintCover(c){document.documentElement.classList.toggle('tvcov',!!c);if(!c){CV.classList.add('hide');cKey='';return}CV.classList.remove('hide');cEls=c.els||[];cPar=c.par!=null?c.par:null;cSg=c.sg||'';let h='';
-  if(c.ask!=null)h=card('📱','Για τον επόμενο χωρίς κινητό','Δώσε αυτό το κινητό σε: '+nm_(c.ask))+`<button class="tvgo" data-t="ask" data-i="${c.ask}">Είμαι ${tx(gArt(nm_(c.ask))+nm_(c.ask))}</button>`;
+  if(c.ask!=null)h=card('📱','Για τον επόμενο χωρίς κινητό','Δώσε αυτό το κινητό σε: '+nm_(c.ask))+`<button class="tvgo" data-t="ask" data-i="${c.ask}">Είμαι ${tx(gArt(nm_(c.ask))+nm_(c.ask))}</button>`+(S.phase==='us'&&!TVV?`<button class="tvlnk" data-t="nofill" data-i="${c.ask}">Λείπει, προχωράμε χωρίς απαντήσεις</button>`:'');
   else if(c.h)h=(c.for>=0?`<p class="tvfor">Παίζει: <b>${tx(nm_(c.for))}</b></p>`:'')+`<div class="tvbody">${c.h}</div>`;
   else if(c.why==='turn')h=card('📺','Παίζει: '+c.who,'Κοίτα την τηλεόραση. Στη σειρά σου θα ανάψει εδώ.');
   else if(c.why)h=card(c.why==='judge'?'🎙️':'🤫',c.why==='judge'?'Παίζεις! Κοίτα την τηλεόραση':'Κρυφό. Κοίτα την τηλεόραση',c.why==='judge'?`Τις απαντήσεις τις βλέπει ${c.who} και πατάει εκείνος`:`Τώρα παίζει από το κινητό του: ${c.who}`);
@@ -280,14 +282,21 @@ function paintCover(c){document.documentElement.classList.toggle('tvcov',!!c);if
 CV.addEventListener('input',e=>{e.target.dataset.me=1});
 const cHold=k=>e=>{const h=e.target.closest('.trthold,[data-id=agPeek]');if(!h)return;e.preventDefault();h.classList.toggle('on',k==='dn')};
 CV.addEventListener('pointerdown',cHold('dn'));['pointerup','pointercancel','pointerleave'].forEach(t=>CV.addEventListener(t,cHold('up'),true));CV.addEventListener('contextmenu',e=>e.preventDefault());
-CV.addEventListener('click',e=>{const wq=e.target.closest('[data-poll]');if(wq){whoIn(uidMe,wq.dataset.poll);return}const t=e.target.closest('[data-t]');if(t){if(t.dataset.t==='ask')VT.ask=+t.dataset.i;else take=cSg;kick(1);return}const b=e.target.closest('[data-tvn]');if(!b||/^(INPUT|TEXTAREA)$/.test(b.tagName)&&b.type!=='checkbox')return;e.preventDefault();e.stopPropagation();
-  const fl=[...CV.querySelectorAll('input[data-tvn],textarea[data-tvn]')].filter(x=>x.dataset.me).map(x=>[cEls[+x.dataset.tvn],x.type==='checkbox'?x.checked:x.value]);CV.querySelectorAll('[data-me]').forEach(x=>{if(!x.dataset.q)delete x.dataset.me});
+CV.addEventListener('click',e=>{const wq=e.target.closest('[data-poll]');if(wq){whoIn(uidMe,wq.dataset.poll);return}const t=e.target.closest('[data-t]');if(t){if(t.dataset.t==='ask')VT.ask=+t.dataset.i;else if(t.dataset.t==='nofill')VT.done[+t.dataset.i]=1;else take=cSg;kick(1);return}const b=e.target.closest('[data-tvn]');if(!b||/^(INPUT|TEXTAREA)$/.test(b.tagName)&&b.type!=='checkbox')return;e.preventDefault();e.stopPropagation();
+  const fl=[...CV.querySelectorAll('input[data-tvn],textarea[data-tvn]')].filter(x=>x.dataset.me||x.dataset.q).map(x=>[cEls[+x.dataset.tvn],x.type==='checkbox'?x.checked:x.value]);CV.querySelectorAll('[data-me]').forEach(x=>{if(!x.dataset.q)delete x.dataset.me});
   const el=cEls[+b.dataset.tvn];if(el&&el._kid){kidTap(el);return}if(cPar!=null){const i=cPar;runPar(i,el,{k:'ck'},fl);if(par()&&par().isDone(i))VT.ask=null;return}
   if(el){fl.forEach(([x,v])=>x&&x.isConnected&&put(x,v));doOn(el.isConnected?el:null,{k:'ck'});kick(1)}});
 let barN=0;const bar=()=>{const h=$('sndBtn'),up=vis(h)&&getComputedStyle(h).visibility!=='hidden';const t=(up?'📺':'📺 '+TVNet.show(CODE)+' · '+barN)+(on&&!tvS?' 🔇':'');if(up!==(BAR.parentNode===h.parentNode)){if(up)h.before(BAR);else document.body.append(BAR);BAR.classList.toggle('in',up)}if(BAR.textContent!==t)BAR.textContent=t};
+/* ---------- αντίγραφο του παιχνιδιού στο δωμάτιο, για να συνεχίσει άλλος αν φύγει ο αρχηγός ---------- */
+let bkS='',bkT=0,bkW=0,camT=0,awy=0;const others=()=>Object.entries(ppl).some(([k,p])=>k!==uidMe&&p&&p.n&&p.on===1);
+const bkMake=()=>{if(!inGame()||S.phase==='cbuild')return'';const us={},fc={};if(S.phase==='us'){const d=usDB();S.p.forEach(p=>{const k=pkey(p.n);if(d[k])us[k]=d[k]})}
+  S.p.forEach(p=>{const k=faceKey(p.n),v=k&&localStorage.getItem(FCP+k);if(v&&v.length<6e4)fc[k]=v});
+  return JSON.stringify({g:SALON?'g='+SALON:BOXM?'m='+BOXM:'',s:JSON.stringify({...S,hist:[]}),vt:{key:VT.key,st:VT.st,done:VT.done},pl:{key:PL.key,ans:PL.ans},b:bind,us:S.phase==='us'?us:null,fc,one:TVNet.one(CODE)?1:0})};
+const bkGo=()=>{clearTimeout(bkW);bkW=0;if(!on)return;bkT=Date.now();let j='';try{j=bkMake()}catch(e){console.error('bk',e);return}if(j===bkS)return;bkS=j;try{if(j)localStorage.setItem('tv-vt',JSON.stringify({c:CODE,vt:VT,pl:{key:PL.key,ans:PL.ans},b:bind}))}catch(e){}return room.child('im/_bk').set(j||null).catch(e=>{bkS='';console.warn('bk',e)})};
+const bkSoon=()=>{if(!bkW)bkW=setTimeout(bkGo,Math.max(300,3000-(Date.now()-bkT)))};
 /* ---------- ρυθμός ---------- */
 let MO=null;
-function kick(now){if(!on||mute)return;if(queued)return;queued=1;const w=now===1?0:Math.max(30,170-(performance.now()-lastSend));setTimeout(()=>{queued=0;lastSend=performance.now();try{bar();cmGo();build()}catch(e){console.error('tv',e)}},w)}
+function kick(now){if(!on||mute)return;if(queued)return;queued=1;const w=now===1?0:Math.max(30,170-(performance.now()-lastSend));setTimeout(()=>{queued=0;lastSend=performance.now();try{bar();cmGo();build();bkSoon()}catch(e){console.error('tv',e)}},w)}
 /* στη σελίδα των ρυθμίσεων μπαίνουν μόνα τους τα ονόματα όσων συνδέθηκαν */
 let fed='';function feed(){if(!S||S.phase!=='setup'||isT())return;const L=everyone().map(x=>x.n),k=L.join('|');if(!L.length||k===fed)return;const cur=(S.names||[]).filter(x=>x&&x.trim());if(cur.some(x=>!fed.split('|').includes(x)&&!L.includes(x)))return;fed=k;S.names=L.slice(0,20);S.n=Math.max(L.length,1);renderSetup();save()}
 {const _s=show;show=function(){const r=_s.apply(this,arguments);if(on){if(S.phase!=='setup')fed='';else setTimeout(feed,0);kick()}return r}}
@@ -317,11 +326,16 @@ let howG='';{const _h=showHow;showHow=function(g,go){howG=g;const k=S.htSkip;S.h
 async function begin(){{const s=document.createElement('script');s.src=new URL('../tv/qr.js',location.href).href;s.onload=()=>{window.TVQRF=tvQR};document.head.append(s)}document.body.append(CV,PB,BAR);BAR.textContent='📺 Σύνδεση…';
   uidMe=await TVNet.start();room=TVNet.ref('r/'+CODE);
   const h=(await room.child('h').once('value')).val();if(h&&h.u&&h.u!==uidMe&&(h.on===1||TVNet.ago(h)&&TVNet.ago(h)<18e4)&&!confirm('Αυτό το δωμάτιο έχει ήδη αρχηγό. Να γίνεις εσύ;')){BAR.remove();return}
-  await room.child('h').set({u:uidMe,on:1,t:firebase.database.ServerValue.TIMESTAMP});TVNet.bye(room.child('h/on'));TVNet.mark(CODE,location.href);try{if(NAME&&!localStorage.getItem('tv-name'))localStorage.setItem('tv-name',NAME)}catch(e){}setInterval(()=>TVNet.mark(CODE,location.href),30000);
-  const nm=NAME||'Αρχηγός',mr=room.child('p/'+uidMe);const hi=()=>{mr.update({n:nm,on:1});TVNet.bye(mr.child('on'));room.child('h/on').set(1);TVNet.bye(room.child('h/on'))};
+  await room.child('h').set({u:uidMe,on:1,t:firebase.database.ServerValue.TIMESTAMP});TVNet.bye(room.child('h/on'));TVNet.mark(CODE,location.href);const tkU=new URLSearchParams(location.search).get('tk');if(tkU&&tkU!==uidMe)skip[tkU]=1;if(BK0&&BK0.b)Object.assign(bind,BK0.b);try{if(NAME&&!localStorage.getItem('tv-name'))localStorage.setItem('tv-name',NAME)}catch(e){}setInterval(()=>TVNet.mark(CODE,location.href),30000);
+  const nm=NAME||'Αρχηγός',mr=room.child('p/'+uidMe);const hi=()=>{if(awy)return;mr.update({n:nm,on:1});TVNet.bye(mr.child('on'));room.child('h/on').set(1);TVNet.bye(room.child('h/on'))};
   TVNet.ref('.info/connected').on('value',s=>{if(s.val()){hi();if(on)kick()}BAR.classList.toggle('off',!s.val())});
   /* αν πήρε άλλος το παιχνίδι όσο έλειπα, μπαίνω σαν παίκτης */
-  room.child('h').on('value',s=>{const h=s.val();if(on&&h&&h.u!==uidMe&&h.on===1){on=false;TVNet.mark(CODE,'');location.replace('../tv/#'+CODE)}});
+  room.child('h').on('value',s=>{const h=s.val();if(on&&h&&h.u!==uidMe&&h.on===1){on=false;TVNet.mark(CODE,'');try{if(S.phase==='us'&&S.us&&S.us.tmp)usDropTmp(S.p.map(p=>p.n))}catch(e){}const w=()=>location.replace('../tv/#'+CODE);Promise.race([room.child('h/on').onDisconnect().cancel(),new Promise(r=>setTimeout(r,800))]).then(w,w)}
+    else if(on&&!awy&&h&&h.u===uidMe&&h.on!==1&&!document.hidden)hi()});
+  /* έκλεισε η οθόνη ή άνοιξε άλλη εφαρμογή: το κινητό παγώνει, άρα το λέμε αμέσως και αφήνουμε το πιο φρέσκο αντίγραφο. Όχι όταν βγάζει φωτογραφία για το παιχνίδι */
+  document.addEventListener('click',e=>{if(e.target.closest&&(e.target.matches('input[type=file]')||e.target.closest('label')&&e.target.closest('label').querySelector('input[type=file]')))camT=Date.now()},true);
+  document.addEventListener('visibilitychange',()=>{if(!on)return;if(document.hidden){if(!inGame()||TVNet.one(CODE)||Date.now()-camT<12e4||!others())return;awy=1;bkGo();const T=firebase.database.ServerValue.TIMESTAMP;room.child('h/on').set(T);mr.child('on').set(T)}
+    else if(awy){awy=0;room.child('h').once('value').then(s=>{const h=s.val();if(on&&(!h||h.u===uidMe))hi()})}});
   stage=new TVNet.Out(room.child('s'));
   room.child('p').on('value',s=>{ppl=s.val()||{};const n=everyone().length;barN=n;bar();feed();kick()});
   room.child('a').on('child_added',s=>{const a=s.val();s.ref.remove();if(a&&a.u)run(a.u,a)});

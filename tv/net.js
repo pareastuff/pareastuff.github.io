@@ -46,7 +46,7 @@ function tvMorph(a,b){
     if(x.nodeType!==y.nodeType||x.nodeName!==y.nodeName||(x.id||'')!==(y.id||'')||(x.nodeType===1&&(x.getAttribute('data-q')||'')!==(y.getAttribute('data-q')||''))||(x.nodeType===1&&x.className!==y.className&&x.firstElementChild&&/^(DIV|SECTION|IMG)$/.test(x.nodeName)&&(x.className.split?x.className.split(' ')[0]:'')!==(y.className.split?y.className.split(' ')[0]:''))){const f=x===document.activeElement&&/^(TEXTAREA|INPUT)$/.test(x.nodeName)&&y.nodeName===x.nodeName;a.replaceChild(y,x);if(f)try{y.focus()}catch(e){}continue}
     if(x.nodeType===3){if(x.data!==y.data)x.data=y.data;continue}
     if(x.nodeType!==1)continue;
-    for(const t of [...x.attributes])if(!y.hasAttribute(t.name))x.removeAttribute(t.name);
+    /* data-me: ο παίκτης έχει γράψει εδώ. Αν χαθεί, η απάντηση φεύγει άδεια */for(const t of [...x.attributes])if(t.name!=='data-me'&&!y.hasAttribute(t.name))x.removeAttribute(t.name);
     for(const t of [...y.attributes])if(x.getAttribute(t.name)!==t.value){if(t.name==='value'&&(x===document.activeElement||x.dataset.me))continue;x.setAttribute(t.name,t.value);if(t.name==='value')x.value=t.value}
     if(x.nodeName==='TEXTAREA'){if(x!==document.activeElement&&!x.dataset.me&&x.value!==y.value)x.value=y.value;continue}
     tvMorph(x,y)}
