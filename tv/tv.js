@@ -144,7 +144,7 @@ let ac=null;const beep=()=>{try{ac=ac||new (window.AudioContext||webkitAudioCont
 /* πατήματα προς τον αρχηγό */
 let seq=0;function send(u,a){if(!frame)return;room.child('a').push({u,v:frame.v,id:u.slice(0,5)+(++seq)+Date.now().toString(36),...a}).catch(()=>{})}
 function wire(u){const pad_=e=>e.target.closest&&e.target.closest('#pad');
-  const fields=()=>{const f={};document.querySelectorAll('#pad [data-me][data-tvn]').forEach(x=>{f[x.dataset.tvn]=x.type==='checkbox'?x.checked:x.value;delete x.dataset.me});return f};
+  const fields=()=>{const f={};document.querySelectorAll('#pad [data-me][data-tvn]').forEach(x=>{f[x.dataset.tvn]=x.type==='checkbox'?x.checked:x.value;/* με data-q μένει ώσπου να αλλάξει ερώτηση, αλλιώς το δεύτερο πάτημα φεύγει άδειο */if(!x.dataset.q)delete x.dataset.me});return f};
   A.addEventListener('input',e=>{if(pad_(e)&&e.target.type!=='file')e.target.dataset.me=1});
   A.addEventListener('change',async e=>{const i=e.target;if(!pad_(e)||i.type!=='file'||!i.files[0])return;try{const b=await createImageBitmap(i.files[0]),k=Math.min(1,1000/Math.max(b.width,b.height)),c=E('canvas');c.width=b.width*k;c.height=b.height*k;c.getContext('2d').drawImage(b,0,0,c.width,c.height);const l=i.closest('[data-tvn]')||i;send(u,{k:'file',n:+l.dataset.tvn,x:c.toDataURL('image/jpeg',.8)})}catch(x){}i.value=''});
   A.addEventListener('keydown',e=>{if(e.key==='Enter'&&pad_(e)&&e.target.tagName==='INPUT'){const b=document.querySelector('#pad [data-poll],#pad .row button.go,#pad .row button.ok');if(b){e.preventDefault();b.click()}}});

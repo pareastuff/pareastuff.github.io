@@ -7549,9 +7549,9 @@ function usFill(B){const U=S.us,i=U.fi,t=U.fq[U.fk],q=usQ(t);if(!q){U.fk++;retur
   B.innerHTML=usCard(`<div class="usprog"><i style="width:${Math.round(U.fk*100/U.fq.length)}%"></i></div>
    <p class="ussub">${usN(i)} · ερώτηση ${U.fk+1}/${U.fq.length} · ${USCAT[q[0]]} ${q[1]>1?USLV[q[1]].split(' ')[0]:''}</p>
    <h2 class="usq">${esc(q[2])}</h2>
-   ${q[3]?`<div class="usopts">${q[3].map(o=>`<button data-a="pickopt" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`
-     :`<textarea id="usIn" class="usin" rows="2" maxlength="120" placeholder="Γράψε σύντομα (π.χ. 2–8 λέξεις)"></textarea><div class="row"><button class="go big" data-a="okans">Επόμενη ▶</button></div>`}
-   <div class="row"><button class="soft" data-a="other">🔄 Άλλη ερώτηση</button></div>`,'fill');
+   ${q[3]?`<div class="usopts">${q[3].map(o=>`<button data-a="pickopt" data-q="${esc(t)}" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`
+     :`<textarea id="usIn" data-q="${esc(t)}" class="usin" rows="2" maxlength="120" placeholder="Γράψε σύντομα (π.χ. 2–8 λέξεις)"></textarea><div class="row"><button class="go big" data-a="okans" data-q="${esc(t)}">Επόμενη ▶</button></div>`}
+   <div class="row"><button class="soft" data-a="other" data-q="${esc(t)}">🔄 Άλλη ερώτηση</button></div>`,'fill');
   const ta=$('usIn');if(ta){ta.focus();ta.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();usAct('okans')}}}}
 function usFillNext(){const U=S.us;U.fk++;if(U.fk>=U.fq.length){snd('usstamp');U.fi++;usNextFiller();return}usRender()}
 function usSealed(B){const U=S.us;
@@ -7560,11 +7560,14 @@ function usSealed(B){const U=S.us;
    <div class="row"><button class="go big" data-a="build">Ξεκινάει η βραδιά! 🎤</button></div>`,'cen')}
 
 /* ---------- πλάνο βραδιάς ---------- */
-function usAns(i){const f=usFolder(S.p[i].n),lv=usLE(S.us.lvl);return Object.entries(f).map(([t,a])=>({t,v:a.v,q:usQ(t)})).filter(x=>x.q&&x.v&&x.q[1]<=lv)}
+function usAns(i){const f=usFolder(S.p[i].n),lv=usLE(S.us.lvl);return Object.entries(f).map(([t,a])=>({t,v:a.v,u:a.u||0,q:usQ(t)})).filter(x=>x.q&&x.v&&x.q[1]<=lv)}
 function usOthers(t,except){const out=[];S.p.forEach((p,j)=>{if(j===except)return;const a=usFolder(p.n)[t];if(a&&a.v)out.push({j,v:a.v})});return out}
+/* ό,τι βγήκε σε προηγούμενη βραδιά πάει τελευταίο, για να μην ακούτε τα ίδια */
+const usOld=l=>shuffle(l).sort((a,b)=>a.u-b.u);
+function usMark(plan){const d=usDB();plan.forEach(it=>{const p=it.x!=null?it.x:it.o,f=p!=null&&d[pkey(S.p[p].n)],a=f&&f.a[it.t];if(a)a.u=(a.u||0)+1});usSaveDB(d);const w=lsGet('ptxo-us-w',{});plan.forEach(it=>{if(it.r==='most')w[it.t]=(w[it.t]||0)+1});lsSet('ptxo-us-w',w)}
 function usBuildPlan(){const U=S.us,N=S.p.length,plan=[],usedT=new Set();
   const A=S.p.map((p,i)=>usAns(i));
-  const take=(i,f)=>{const c=shuffle(A[i].filter(x=>!usedT.has(i+'|'+x.t)&&f(x)));if(!c.length)return null;usedT.add(i+'|'+c[0].t);return c[0]};
+  const take=(i,f)=>{const c=usOld(A[i].filter(x=>!usedT.has(i+'|'+x.t)&&f(x)));if(!c.length)return null;usedT.add(i+'|'+c[0].t);return c[0]};
   if(U.on.who){let k=0;for(let r=0;r<Math.min(N+2,8);r++){const i=(r+k)%N;const a=take(i,x=>!x.q[3]);if(a)plan.push({r:'who',o:i,t:a.t,v:a.v})}}
   if(U.on.know){const ord=shuffle(S.p.map((p,i)=>i));ord.forEach((g,gi)=>{for(let s=1;s<N;s++){const x=ord[(gi+s)%N];
       const a=take(x,y=>y.q[3]||usOthers(y.t,x).filter(o=>usNorm(o.v)!==usNorm(y.v)).length>=1);
@@ -7574,12 +7577,12 @@ function usBuildPlan(){const U=S.us,N=S.p.length,plan=[],usedT=new Set();
       const oth=usOthers(a.t,x).filter(o=>usNorm(o.v)!==usNorm(a.v));const fake=oth.length&&Math.random()<.5;plan.push({r:'lie',x,t:a.t,v:a.v,show:fake?pick(oth).v:a.v,truth:!fake})}}
   if(U.on.hot){const seats=shuffle(S.p.map((p,i)=>i)).slice(0,N<=4?N:Math.min(3,N));seats.forEach(x=>{const qs=[];for(let n=0;n<3;n++){const a=take(x,y=>!!y.q[3]);if(a)qs.push(a)}
       qs.forEach((a,n)=>plan.push({r:'hot',x,t:a.t,v:a.v,opts:a.q[3],n,of:qs.length}))})}
-  if(U.on.most){shuffle(USQ.filter(q=>q[0]==='W'&&q[1]<=usLE(U.lvl))).slice(0,3).forEach(q=>plan.push({r:'most',t:q[2]}))}
+  if(U.on.most){const w=lsGet('ptxo-us-w',{});usOld(USQ.filter(q=>q[0]==='W'&&q[1]<=usLE(U.lvl)).map(q=>({t:q[2],u:w[q[2]]||0}))).slice(0,3).forEach(q=>plan.push({r:'most',t:q.t}))}
   if(U.on.pair)plan.push({r:'pair'});
   U.plan=plan;U.k=0;
   const needF=['who','know','lie','hot'].some(r=>U.on[r]),hasF=plan.some(x=>['who','know','lie','hot'].includes(x.r));
   if(!plan.length||(needF&&!hasF)){info2('<h2>📁 Λίγες απαντήσεις</h2><p class="big2">Οι φάκελοι είναι ακόμα άδειοι. Γεμίστε πρώτα μερικές ερωτήσεις (π.χ. 5 για τον καθένα).</p>');U.st='cfg';U.per=U.per||5;usRender();return}
-  U.st='rint';usRender()}
+  usMark(plan);U.st='rint';usRender()}
 const usRoundOf=it=>USR.find(r=>r[0]===it.r);
 function usFirstOfRound(){const U=S.us;return U.k===0||U.plan[U.k-1].r!==U.plan[U.k].r}
 function usRInt(B){const U=S.us,it=U.plan[U.k],R=usRoundOf(it),nr=[...new Set(U.plan.map(x=>x.r))],ri=nr.indexOf(it.r)+1;
@@ -7622,7 +7625,7 @@ function usPlay(B){const U=S.us,it=U.plan[U.k];if(!it){U.st='end';return usRende
 function usBars(v){const t=v.reduce((a,b)=>a+b,0)||1,m=Math.max(...v);return `<div class="usbars">${S.p.map((p,i)=>v[i]?`<div class="${v[i]===m?'top':''}"><b>${usN(i)}</b><i style="width:${Math.round(v[i]*100/t)}%"></i><span>${v[i]}</span></div>`:'').join('')}</div>`}
 function usInitPair(it){const U=S.us;it.init=1;const rk=S.p.map((p,i)=>i).sort((a,b)=>S.p[b].s-S.p[a].s);it.a=rk[0];it.b=rk[1];it.i=0;it.qs=[];
   const used=new Set(U.plan.filter(x=>x.t).map(x=>x.x+'|'+x.t));
-  const mk=(g,x)=>{const c=shuffle(usAns(x).filter(y=>!used.has(x+'|'+y.t)&&(y.q[3]||usOthers(y.t,x).some(o=>usNorm(o.v)!==usNorm(y.v)))));
+  const mk=(g,x)=>{const c=usOld(usAns(x).filter(y=>!used.has(x+'|'+y.t)&&(y.q[3]||usOthers(y.t,x).some(o=>usNorm(o.v)!==usNorm(y.v)))));
     for(const a of c.slice(0,1)){used.add(x+'|'+a.t);let opts=a.q[3]?a.q[3].slice():[a.v,...shuffle([...new Map(usOthers(a.t,x).filter(o=>usNorm(o.v)!==usNorm(a.v)).map(o=>[usNorm(o.v),o.v])).values()]).slice(0,3)];
       it.qs.push({g,x,t:a.t,v:a.v,opts:shuffle(opts)})}};
   for(let r=0;r<3;r++){mk(it.a,it.b);mk(it.b,it.a)}}
@@ -9768,7 +9771,7 @@ if(/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&
 /* όσα έχουν ήδη τη νέα εμφάνιση παντού (κινητό και τηλεόραση) */
 if(['ntm','bb','sv','drag','bach','trt','agents'].includes(SALON))Promise.all(['kit',SALON,'run'].map(f=>fetch('shows/'+f+'.js').then(r=>{if(!r.ok)throw f;return r.text()}))).then(t=>eval('{'+t.join('\n')+'\n}\n//# sourceURL=show-'+SALON+'.js')).catch(e=>console.error(e));
 /* στην τηλεόραση: φορτώνει μόνο όταν ο αρχηγός έρχεται από το /tv, και βλέπει ό,τι βλέπει και το παιχνίδι */
-if(/[?&]tv=/.test(location.search))(async()=>{await new Promise((ok,no)=>{const e=document.createElement('script');e.src='../tv/net.js';e.onload=ok;e.onerror=no;document.body.append(e)});const t=await(await fetch('../tv/host.js')).text();eval(t+'\n//# sourceURL=host.js')})().catch(e=>console.error(e));
+if(/[?&]tv=/.test(location.search))(async()=>{await new Promise((ok,no)=>{const e=document.createElement('script');e.src='../tv/net.js?v=3';e.onload=ok;e.onerror=no;document.body.append(e)});const t=await(await fetch('../tv/host.js?v=3',{cache:'no-cache'})).text();eval(t+'\n//# sourceURL=host.js')})().catch(e=>console.error(e));
 }
 </script>
 <style id="fatsesMenu">

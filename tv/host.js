@@ -232,7 +232,9 @@ function fin(base,tv,out,cover){if(TVNet.one(CODE))for(const x of everyone())if(
   for(const u in outs)if(!out[u]){outs[u].reset();delete outs[u];delete views[u]}
   paintCover(cover)}
 /* σιωπηλή αλλαγή: το παιχνίδι ζωγραφίζει για λίγο την οθόνη κάποιου άλλου, πίσω από το κάλυμμα */
-let mute=0;const hold=f=>{mute++;const y=scrollY;try{f()}finally{mute--;MO&&MO.takeRecords()}if(scrollY!==y)scrollTo(0,y)};
+let mute=0,quiet=0;const hold=f=>{mute++;const y=scrollY;try{f()}finally{mute--;MO&&MO.takeRecords();if(!mute&&!quiet){quiet=1;setTimeout(()=>{quiet=0},0)}}if(scrollY!==y)scrollTo(0,y)};
+/* όσο ζωγραφίζεται κρυφά η οθόνη κάποιου, ή όσο ο αρχηγός γράφει στο κάλυμμα, το παιχνίδι από πίσω δεν του παίρνει το πληκτρολόγιο */
+{const _f=HTMLElement.prototype.focus;HTMLElement.prototype.focus=function(){if(mute||on&&CV.firstChild&&!CV.classList.contains('hide')&&!CV.contains(this))return;return _f.apply(this,arguments)}}
 {const _s=snd;try{snd=function(...a){if(mute&&!acting)return;return _s.apply(this,a)}}catch(e){}}
 let acting=0;
 let tvS=false,sN=0;{const _s=snd;try{snd=function(k){if(!on||mute&&!acting||S.snd===false)return _s.apply(this,arguments);{const b=sndB(k);if(b||SFX[k])room.child('im/_s').set({n:Date.now().toString(36)+(++sN),q:JSON.stringify((SFX[k]||[]).concat(b?[[0,0,'@'+b]]:[])),v:SFXV(k)}).catch(()=>{})}if(!tvS)return _s.apply(this,arguments);const o=window.__NOSND;window.__NOSND=1;try{return _s.apply(this,arguments)}finally{window.__NOSND=o}}}catch(e){}}
@@ -279,7 +281,7 @@ CV.addEventListener('input',e=>{e.target.dataset.me=1});
 const cHold=k=>e=>{const h=e.target.closest('.trthold,[data-id=agPeek]');if(!h)return;e.preventDefault();h.classList.toggle('on',k==='dn')};
 CV.addEventListener('pointerdown',cHold('dn'));['pointerup','pointercancel','pointerleave'].forEach(t=>CV.addEventListener(t,cHold('up'),true));CV.addEventListener('contextmenu',e=>e.preventDefault());
 CV.addEventListener('click',e=>{const wq=e.target.closest('[data-poll]');if(wq){whoIn(uidMe,wq.dataset.poll);return}const t=e.target.closest('[data-t]');if(t){if(t.dataset.t==='ask')VT.ask=+t.dataset.i;else take=cSg;kick(1);return}const b=e.target.closest('[data-tvn]');if(!b||/^(INPUT|TEXTAREA)$/.test(b.tagName)&&b.type!=='checkbox')return;e.preventDefault();e.stopPropagation();
-  const fl=[...CV.querySelectorAll('input[data-tvn],textarea[data-tvn]')].filter(x=>x.dataset.me).map(x=>[cEls[+x.dataset.tvn],x.type==='checkbox'?x.checked:x.value]);CV.querySelectorAll('[data-me]').forEach(x=>delete x.dataset.me);
+  const fl=[...CV.querySelectorAll('input[data-tvn],textarea[data-tvn]')].filter(x=>x.dataset.me).map(x=>[cEls[+x.dataset.tvn],x.type==='checkbox'?x.checked:x.value]);CV.querySelectorAll('[data-me]').forEach(x=>{if(!x.dataset.q)delete x.dataset.me});
   const el=cEls[+b.dataset.tvn];if(el&&el._kid){kidTap(el);return}if(cPar!=null){const i=cPar;runPar(i,el,{k:'ck'},fl);if(par()&&par().isDone(i))VT.ask=null;return}
   if(el){fl.forEach(([x,v])=>x&&x.isConnected&&put(x,v));doOn(el.isConnected?el:null,{k:'ck'});kick(1)}});
 let barN=0;const bar=()=>{const h=$('sndBtn'),up=vis(h)&&getComputedStyle(h).visibility!=='hidden';const t=(up?'📺':'📺 '+TVNet.show(CODE)+' · '+barN)+(on&&!tvS?' 🔇':'');if(up!==(BAR.parentNode===h.parentNode)){if(up)h.before(BAR);else document.body.append(BAR);BAR.classList.toggle('in',up)}if(BAR.textContent!==t)BAR.textContent=t};
@@ -325,7 +327,7 @@ async function begin(){{const s=document.createElement('script');s.src=new URL('
   room.child('a').on('child_added',s=>{const a=s.val();s.ref.remove();if(a&&a.u)run(a.u,a)});
   if(sessionStorage.tvHi!==CODE)setTimeout(()=>{sessionStorage.tvHi=CODE;if(S.phase==='menu'&&!$('ov2').classList.contains('show')){open2(`<h2>👑 Είσαι ο αρχηγός</h2><div class="how"><div><i>1️⃣</i><span>Περίμενε να μπουν όλοι. Τα ονόματά τους φαίνονται στην τηλεόραση.</span></div><div><i>2️⃣</i><span>Διάλεξε παιχνίδι από εδώ. Τα ονόματα μπαίνουν μόνα τους.</span></div><div><i>3️⃣</i><span>Παίζεις κι εσύ κανονικά. Εσύ πατάς και το «Συνέχεια» για όλους.</span></div><div><i>⚠️</i><span>Αν δεις ένα μήνυμα ή κλειδώσει το κινητό, οι άλλοι περιμένουν. Γύρνα σε αυτή τη σελίδα και συνεχίζετε από εκεί που ήσασταν.</span></div></div>${TVNet.oneH}<div class="row"><button class="go" id="tvHi" style="flex:1">Κατάλαβα</button></div>`);TVNet.oneW($('panel'),CODE,()=>kick(1));const b=$('tvHi');if(b)b.onclick=close2}},1300);
   on=true;/* ήχοι από την τηλεόραση: όταν παίζει εκείνη, το κινητό σωπαίνει */
-  room.child('t/s').on('value',s=>{tvS=s.val()===1;bar()});MO=new MutationObserver(()=>kick());MO.observe(document.body,{subtree:true,childList:true,attributes:true,characterData:true,attributeFilter:['class','style','disabled','src','hidden']});
+  room.child('t/s').on('value',s=>{tvS=s.val()===1;bar()});/* quiet: οι αλλαγές που άφησε πίσω του το ίδιο το κρυφό ζωγράφισμα. Χωρίς αυτό ξαναζωγράφιζε ασταμάτητα */MO=new MutationObserver(()=>{if(!quiet)kick()});MO.observe(document.body,{subtree:true,childList:true,attributes:true,characterData:true,attributeFilter:['class','style','disabled','src','hidden']});
   setInterval(()=>{if($('pzCv')&&vis($('pzCv')))kick()},400);document.addEventListener('visibilitychange',()=>{if(!document.hidden){stage.reset();kick()}});
   try{const nv=performance.getEntriesByType('navigation')[0];if((sessionStorage.tvIn===CODE||/[?&]b=1/.test(location.search))&&nv&&(nv.type==='reload'||/[?&]b=1/.test(location.search))&&!SALON&&S&&S.phase==='menu'&&S.resume)setTimeout(()=>$('mResume').click(),900);sessionStorage.tvIn=CODE}catch(e){}
   {const g=$('introGo'),t=setInterval(()=>{if(g.disabled)return;clearInterval(t);if(!$('intro').classList.contains('hide'))g.click();kick()},120)}

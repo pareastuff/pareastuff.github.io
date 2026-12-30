@@ -43,7 +43,7 @@ return{one,oneH,oneW,here,ago,bye,mark,start,code,show,read,norm,Out,watch,ref:p
 function tvMorph(a,b){
   const A=[...a.childNodes],B=[...b.childNodes];let i=0;
   for(;i<B.length;i++){const x=A[i],y=B[i];if(!x){a.append(y);continue}
-    if(x.nodeType!==y.nodeType||x.nodeName!==y.nodeName||(x.id||'')!==(y.id||'')||(x.nodeType===1&&x.className!==y.className&&x.firstElementChild&&/^(DIV|SECTION|IMG)$/.test(x.nodeName)&&(x.className.split?x.className.split(' ')[0]:'')!==(y.className.split?y.className.split(' ')[0]:''))){a.replaceChild(y,x);continue}
+    if(x.nodeType!==y.nodeType||x.nodeName!==y.nodeName||(x.id||'')!==(y.id||'')||(x.nodeType===1&&(x.getAttribute('data-q')||'')!==(y.getAttribute('data-q')||''))||(x.nodeType===1&&x.className!==y.className&&x.firstElementChild&&/^(DIV|SECTION|IMG)$/.test(x.nodeName)&&(x.className.split?x.className.split(' ')[0]:'')!==(y.className.split?y.className.split(' ')[0]:''))){const f=x===document.activeElement&&/^(TEXTAREA|INPUT)$/.test(x.nodeName)&&y.nodeName===x.nodeName;a.replaceChild(y,x);if(f)try{y.focus()}catch(e){}continue}
     if(x.nodeType===3){if(x.data!==y.data)x.data=y.data;continue}
     if(x.nodeType!==1)continue;
     for(const t of [...x.attributes])if(!y.hasAttribute(t.name))x.removeAttribute(t.name);
