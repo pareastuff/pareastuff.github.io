@@ -93,3 +93,6 @@ body.slo .sw{display:none!important}
 body.wlc #okSnd:not(.sm){left:auto;right:3vw;bottom:13.5vh;transform:none;animation:none;font-size:4.4vh;padding:1.5vh 3.2vh}
 
 #nxt{position:absolute;left:50%;bottom:3vh;transform:translateX(-50%);z-index:40;background:#ffd23c;color:#1d1033;border:.6vh solid #1d1033;border-radius:3vh;padding:1.2vh 3vh;font:800 3.4vh/1.2 system-ui,sans-serif;white-space:nowrap}
+
+/* στο Σαλόνι το QR κάθεται κάτω δεξιά, κάτω από το πλαίσιο με το παιχνίδι */
+.slo #qrc{left:83.2%;right:auto;top:auto;bottom:3vh;transform:translateX(-50%);flex-direction:row;gap:2vh;padding:1.2vh;text-align:left;font-size:2.8vh;line-height:1.2}.slo #qrc::before{display:none}.slo #qrc .tqr{width:27vh;height:27vh}.slo #qrc span{padding:0}.slo #qrc b{margin:1.2vh 0 0;padding:.2vh 1.6vh .4vh;font-size:4.2vh}
