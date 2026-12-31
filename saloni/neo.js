@@ -124,6 +124,6 @@ document.fonts.ready.then(()=>fit());
 /* πού ανοίγει */
 {const c=Q.get('c')||'',m=Q.get('b')||(/^m[A-Z]/.test(c)?c:''),i=ALL.findIndex(x=>x&&x.id===c);let seen='1';try{seen=localStorage.getItem('seira-sal')}catch(e){}
  if(m)setTimeout(()=>{$('#lib').scrollIntoView();if(Q.get('b')&&!TV)how({n:(BOX.find(b=>b.id===m)||{}).n,pl:(BOX.find(b=>b.id===m)||{}).pl,m});else box(m)},350);else if(i>0)setTimeout(()=>{to(i);if(c==='paris')$('#lib').scrollIntoView()},600);else if(!TV&&!seen&&location.hash!=='#lib')setTimeout(guide,900)}
-if(TV){const e=document.createElement('script');e.src='../tv/net.js';e.onload=()=>{const x=document.createElement('script');x.src='lead.js';document.body.append(x)};document.body.append(e)}
+if(TV){const e=document.createElement('script');e.src='../tv/net.js?v=5';e.onload=()=>{const x=document.createElement('script');x.src='lead.js?v=5';document.body.append(x)};document.body.append(e)}
 if('serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('/sw.js').catch(()=>{});
 })();
