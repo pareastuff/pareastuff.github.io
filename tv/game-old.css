@@ -2207,3 +2207,5 @@ body.tvp{font-family:system-ui,sans-serif}
 #gon{position:fixed;left:50%;bottom:3vh;transform:translateX(-50%);z-index:70;display:flex;align-items:center;background:#fff;color:#1d1033;border:.8vh solid #1d1033;border-radius:3.4vh;padding:1.4vh 1.6vh 1.4vh 3vh;box-shadow:0 1vh 0 #1d1033;font:700 2.7vh/1.25 system-ui,sans-serif;white-space:nowrap}#gon b,#gon i{display:block;font-style:normal}#gon b{font-size:3.5vh;font-weight:800}#gon button{margin-left:3vh;border:.6vh solid #1d1033;border-radius:2.4vh;background:#ffd23c;color:#1d1033;font:800 3vh system-ui,sans-serif;padding:1.6vh 2.6vh;cursor:pointer}#gon button:focus{outline:.7vh solid #ff4f9a;outline-offset:.4vh}
 /* στην πρώτη οθόνη το «Πάτα OK για ήχο» πάει δεξιά, να φαίνονται όλα */
 body.wlc #okSnd:not(.sm){left:auto;right:3vw;bottom:13.5vh;transform:none;animation:none;font-size:4.4vh;padding:1.5vh 3.2vh}
+
+#nxt{position:absolute;left:50%;bottom:3vh;transform:translateX(-50%);z-index:40;background:#ffd23c;color:#1d1033;border:.6vh solid #1d1033;border-radius:3vh;padding:1.2vh 3vh;font:800 3.4vh/1.2 system-ui,sans-serif;white-space:nowrap}

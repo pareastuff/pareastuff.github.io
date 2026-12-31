@@ -2488,7 +2488,8 @@ $('cnt').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b
 $('chips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;keepNames();const i=+b.dataset.c;
   if(S.cats.includes(i))S.cats=S.cats.filter(x=>x!==i);else if(S.cats.length<MAXC)S.cats.push(i);renderSetup();save()});
 $('rnd').onclick=()=>{keepNames();S.cats=shuffle(CATS.map((c,i)=>i)).slice(0,Math.min(MAXC,Math.max(minCats(S.n,S.per),S.per<=4?6:5)));renderSetup();save()};
-$('startBtn').onclick=()=>{keepNames();showHow(S.flow,startGo)};
+/* οι οδηγίες βγαίνουν μόνες τους την πρώτη φορά κάθε παιχνιδιού (με τηλεόραση, μία φορά σε κάθε παρέα). Μετά από το «Πώς παίζεται» και τις «Οδηγίες» */
+$('startBtn').onclick=()=>{keepNames();const tv=(location.search.match(/[?&]tv=(\d+)/)||[])[1],k='sal-how'+(tv||''),st=tv?sessionStorage:localStorage;let o={};try{o=JSON.parse(st.getItem(k))||{}}catch(e){}if(o[S.flow])return startGo();const f=S.flow;showHow(f,()=>{o[f]=1;try{st.setItem(k,JSON.stringify(o))}catch(e){}startGo()})};
 function startGo(){
   keepNames();
   S.p=Array.from({length:S.n},(x,i)=>isT()?{n:(S.tnames[i]||'').trim()||'Ομάδα '+(i+1),m:(S.members[i]||'').trim(),s:0}:{n:(S.names[i]||'').trim()||'Παίκτης '+(i+1),s:0});
@@ -9772,7 +9773,7 @@ if(SALON){document.title=FLOWN[SALON]+' · Σαλόνι LIVE';const card=$(SALG[
   if((nv&&nv.type==='reload'||salP.get('b'))&&S.resume&&fl(S.resume)===SALON&&S.p&&S.p.length){S.phase=S.resume;S.resume=null;show()}
   else if(!['menu','setup','cbuild'].includes(ph)&&fl(ph)===SALON&&S.p&&S.p.length)show();
   else{if(!['menu','setup','cbuild'].includes(ph)&&S.p&&S.p.length){try{exitToMenu()}catch(e){S.phase='menu'}}
-   if(S.resume)S.resumeFlow=fl(S.resume);LASTPH='menu';card.click()}
+   if(S.resume)S.resumeFlow=fl(S.resume);LASTPH='menu';card.click();{const k=+salP.get('k');if(k>0&&S.phase==='setup'&&!SALTV){S.n=k;renderSetup();save()}}}
   up=1;window.scrollTo(0,0);document.documentElement.classList.add('ok');setTimeout(()=>$('salLd').remove(),400)},60)}
 
 if(!SALON&&!BOXM)document.documentElement.classList.remove('sal');
@@ -9785,7 +9786,7 @@ if(BOXM){const card=$(BOXM),fl=p=>p==='ntm'?(S.nt&&S.nt.dr?'drag':'ntm'):p,GEI=E
   if((nv&&nv.type==='reload'||salP.get('b'))&&S.resume&&S.p&&S.p.length){S.phase=S.resume;S.resume=null;show()}
   /* ξαναφόρτωσε ή άλλαξε αρχηγός στη μέση: συνεχίζει από την ίδια οθόνη */
   else if((nv&&nv.type==='reload'||salP.get('b'))&&!['menu','setup','cbuild'].includes(ph)&&S.p&&S.p.length)show();
-  else{if(!['menu','setup','cbuild'].includes(ph)&&S.p&&S.p.length){try{exitToMenu()}catch(e){S.phase='menu'}}if(S.resume)S.resumeFlow=fl(S.resume);if(ENAS){S.n=1;S.mode='players'}LASTPH='menu';card.click()}
+  else{if(!['menu','setup','cbuild'].includes(ph)&&S.p&&S.p.length){try{exitToMenu()}catch(e){S.phase='menu'}}if(S.resume)S.resumeFlow=fl(S.resume);if(ENAS){S.n=1;S.mode='players'}LASTPH='menu';card.click();{const k=+salP.get('k');if(k>0&&S.phase==='setup'&&!SALTV){S.n=k;renderSetup();save()}}}
   up=1;chk();window.scrollTo(0,0);document.documentElement.classList.add('ok');setTimeout(()=>$('salLd').remove(),400)},60)}
 
 /* iPhone: στο αθόρυβο δεν ακούγονται οι ήχοι, το λέμε πριν ξεκινήσει το παιχνίδι */
@@ -9794,7 +9795,7 @@ if(/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&
 /* όσα έχουν ήδη τη νέα εμφάνιση παντού (κινητό και τηλεόραση) */
 if(['ntm','bb','sv','drag','bach','trt','agents'].includes(SALON))Promise.all(['kit',SALON,'run'].map(f=>fetch('shows/'+f+'.js').then(r=>{if(!r.ok)throw f;return r.text()}))).then(t=>eval('{'+t.join('\n')+'\n}\n//# sourceURL=show-'+SALON+'.js')).catch(e=>console.error(e));
 /* στην τηλεόραση: φορτώνει μόνο όταν ο αρχηγός έρχεται από το /tv, και βλέπει ό,τι βλέπει και το παιχνίδι */
-if(/[?&]tv=/.test(location.search))(async()=>{await new Promise((ok,no)=>{const e=document.createElement('script');e.src='../tv/net.js?v=5';e.onload=ok;e.onerror=no;document.body.append(e)});const t=await(await fetch('../tv/host.js?v=5',{cache:'no-cache'})).text();eval(t+'\n//# sourceURL=host.js')})().catch(e=>console.error(e));
+if(/[?&]tv=/.test(location.search))(async()=>{await new Promise((ok,no)=>{const e=document.createElement('script');e.src='../tv/net.js?v=5';e.onload=ok;e.onerror=no;document.body.append(e)});const t=await(await fetch('../tv/host.js?v=6',{cache:'no-cache'})).text();eval(t+'\n//# sourceURL=host.js')})().catch(e=>console.error(e));
 }
 </script>
 <style id="fatsesMenu">
