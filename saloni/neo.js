@@ -99,7 +99,7 @@ dg.onclick=e=>{const q=s=>e.target.closest(s);if(e.target===dg||q('[data-x]'))re
  if(q('[data-go1]'))return go(cur)};
 /* ---------- μενού: όσα είναι της αρχικής ανοίγουν εκεί με #m=… ---------- */
 const dm=$('#dlg'),geit_=h=>()=>{location.href='../'+(h||'')};
-const ACT={game:()=>open_('<h2>Τα παιχνίδια</h2><div class="sgm">'+CH.map((c,i)=>`<button data-to="${i+1}"><img src="logo/${c.g}.svg" alt="" loading="lazy"><span><b>${c.n}</b><small>${c.who} · ${c.pl}</small></span></button>`).join('')+'<button data-to="lib"><img src="logo/lib.svg" alt=""><span><b>Η βιβλιοθήκη</b><small>Ο Πάρης · 16 παιχνίδια ακόμα</small></span></button></div>'),
+const ACT={game:()=>LS_.show(),
  code,tv:()=>conn(),how:about,home:geit_(),dai:geit_('#m=dai'),cat:geit_('#m=pawn'),tro:geit_('#m=tro'),neo:geit_('#m=neo'),say:geit_('#m=say'),set:geit_('#m=set'),send(){const u='https://pareastuff.gr/saloni/',end=t=>open_(`<h2>Στείλ’ το σε φίλο</h2><p style="margin:10px 0">${t}</p><p class="ad">pareastuff.gr/saloni</p>`);
   if(navigator.share)navigator.share({title:'Σαλόνι LIVE',text:'Παίζουμε παρέα; Ο καθένας από το κινητό του.',url:u}).catch(e=>{if(e&&e.name!=='AbortError')end('Δώσε του αυτή τη διεύθυνση:')});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>end('Αντιγράφηκε! Κάνε επικόλληση όπου θέλεις.'),()=>end('Δώσε του αυτή τη διεύθυνση:'));else end('Δώσε του αυτή τη διεύθυνση:')}};
 $('#smb').onclick=()=>{const X=TV?SALM.filter(x=>['game','how','home'].includes(x[1])):SALM;$('#dlgIn').innerHTML=`<div class="hd"><h2>Μενού</h2><button class="x">Κλείσιμο</button></div><div class="mgr">${X.map(([n,k,c,i])=>`<button data-sm="${k}" style="--c:${c}">${k==='cat'?MY():k==='dai'?'<img src="../dailies/icon-192.png" alt="">':i}<span>${k==='home'&&TV?'Έξοδος στη γειτονιά':n}</span></button>`).join('')}</div>`;dm.showModal();dm.scrollTop=0};
@@ -128,7 +128,9 @@ function about(){const D_=(t,h,o)=>`<details${o?' open':''}><summary>${t}</summa
 $('#shq').onclick=about;
 /* το «Πάμε!» μένει κολλημένο κάτω, μέχρι να κατέβεις στη βιβλιοθήκη */
 new IntersectionObserver(e=>document.body.classList.toggle('inlib',e[0].isIntersecting),{rootMargin:'0px 0px -45% 0px'}).observe($('#lib'));
-document.addEventListener('click',e=>{const q=s=>e.target.closest(s);if(q('dialog,#gd'))return;let b;if(q('[data-luck]'))return luck();if(b=q('[data-cn]'))return cntSet(b.dataset.cn==='+'?(cnt||1)+1:cnt<=2?0:cnt-1);if(b=q('[data-b]'))return box(b.dataset.b);if(q('[data-lib]'))return $('#lib').scrollIntoView();if(b=q('[data-d]'))return to(+b.dataset.d);if(b=q('[data-c]')){const x=ALL[b.dataset.c];how({n:x.n,pl:x.pl,g:x.g,id:x.id,u:x.u})}});
+document.addEventListener('click',e=>{const q=s=>e.target.closest(s);if(q('dialog,#gd'))return;let b;if(q('[data-luck]'))return luck();if(b=q('[data-cn]'))return step_(b.dataset.cn);if(b=q('[data-b]'))return box(b.dataset.b);if(q('[data-lib]'))return $('#lib').scrollIntoView();if(b=q('[data-d]'))return to(+b.dataset.d);if(b=q('[data-c]')){game_(+b.dataset.c)}});
+function step_(k){cntSet(k==='+'?(cnt||1)+1:cnt<=2?0:cnt-1)}function game_(i){const x=ALL[i];how({n:x.n,pl:x.pl,g:x.g,id:x.id,u:x.u,uw:x.uw})}
+const LS_=LISTA({CH,BOX,RNG,rngB,cnt:()=>cnt,step:step_,fits:g=>g.b?fits(g.b,g.r):fits(CH[g.i-1].id,g.r),box,game:game_});
 if(TV){$('#lall').hidden=true;$('#cod').hidden=true}
 window.SALONI={TV,NM,CH:D.ch.map(c=>({id:c.id,game:c.n})),count:cntSet,cur:()=>{const c=ALL[at];return c?[c.id,c.k||0]:['',null]},open:open_,to};
 document.fonts.ready.then(()=>fit());
