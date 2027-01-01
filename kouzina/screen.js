@@ -31,7 +31,7 @@ var recN=0,recL=function(){try{return JSON.parse(localStorage.getItem('kz-rec'))
 function recT(S){var r=recL()[recK(S)];return r?'Ρεκόρ: '+r.s+(r.s===1?' αστέρι':' αστέρια')+' και '+r.e+' €, '+H(r.n)+' ('+r.d+')':''}
 function recSave(S){var R_=recL(),k=recK(S),o=R_[k],s=E.total(S);recN=0;if(s&&(!o||s>o.s||s===o.s&&S.te>o.e)){recN=o?1:0;var d=new Date;R_[k]={s:s,e:S.te,n:S.P.map(function(p){return p.n}).join(', ').slice(0,60),d:d.getDate()+'/'+(d.getMonth()+1)};try{localStorage.setItem('kz-rec',JSON.stringify(R_))}catch(e){}}}
 /* ---------- βραδιά ---------- */
-function night(S,g){set('nn',S.reh===1?'<b>Πρόβα</b> Δεν μετράει':'<b>Βραδιά '+(S.n+1)+'</b> '+D.NIGHTS[S.n].t);$('chm').style.visibility=S.reh===1?'hidden':'';
+function night(S,g){set('nn',S.reh===1?'<b>Πρόβα</b> Δεν μετράει':'<b>Βραδιά '+(S.n+1)+'</b><i class="sgn" style="background:'+A.col(S.rs)+'">'+D.RS[S.rs].t+'</i>');$('chm').style.visibility=S.reh===1?'hidden':'';
  var s=Math.max(0,Math.ceil((E.len(S)-Math.max(0,g))/1000)),e=$('clk'),t=Math.floor(s/60)+':'+('0'+s%60).slice(-2);if(e.textContent!==t){e.textContent=t;e.className=s<=20?'hot':'';if(s<=10&&s>0&&!S.pau)KSnd.play('tap');if(s===30&&S.reh!==1)shout(D.SAY.last[0],3500,1)}
  set('gl','<b>'+S.ok+'</b> '+(S.ok===1?'πιάτο':'πιάτα')+(S.reh===1?[]:S.goal).map(function(x,i){return'<span class="'+(S.ok>=x?'on':'')+'">'+A.star(S.ok>=x)+x+'</span>'}).join('')+(S.reh===1?'':'<span class="on eur">'+S.ne+' €</span>'));
  $('chb').style.width=S.ch+'%';$('cht').textContent='Χάος '+Math.round(S.ch)+(S.run>1?' · Σερί '+S.run:'');$('st').className='s_night c'+(S.ch>=75?3:S.ch>=50?2:S.ch>=25?1:0);
