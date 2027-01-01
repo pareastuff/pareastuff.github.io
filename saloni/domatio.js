@@ -11,7 +11,8 @@ if(SALGM)SALCH.splice(1,0,{id:'takis',g:'gamos',u:'../gamos/',c:'tak',who:'Ο θ
 /* θέση: x, y, μέγεθος, στρώμα. POSW για μεγάλη οθόνη */
 const POS={alfa:[302,452,.54,'bk'],voula:[478,452,.57,'bk'],zizel:[78,560,.62,'bk'],thomas:[628,432,.55,'bk'],vasilo:[734,574,.55,'bk'],olga:[214,592,.64,''],paris:[390,592,.66,''],romaios:[566,592,.64,''],babis:[138,768,.6,'in'],twins:[640,768,.62,'in']},
  POSW={zizel:[-46,690,.76,'bk'],babis:[96,776,.68,'in'],alfa:[302,452,.54,'bk'],voula:[478,452,.57,'bk'],thomas:[668,470,.56,'bk'],vasilo:[846,680,.69,'bk'],twins:[692,776,.68,'in']};
-if(SALGM){POS.takis=[290,800,.5,'in'];POSW.takis=[262,800,.58,'in']}
+/* πρώτος στη σειρά: όρθιος πίσω από όλους, στη μέση */
+if(SALGM){const r={...POS};for(const k in POS)delete POS[k];Object.assign(POS,{takis:[390,428,.68,'bk']},r)}
 function P1(id){const c=D.ch.find(x=>x.id===id);return`<div class="ps ${POS[id][3]}" data-p="${id}"><svg viewBox="-300 -900 600 930" aria-hidden="true"><ellipse class="sh_" cx="0" cy="2" rx="${c.w*.4}" ry="13" fill="${K}" opacity=".35"/><g class="${c.c}">${A[id](true)}</g></svg></div>`}
 /* πόσοι παίζουν. Πράκτορες: με 3 ο ένας θα κοιτούσε, άρα δεν κάνει */
 const RNG={takis:[2,12],thomas:[2,12],zizel:[3,20],twins:[2,12],olga:[4,14],romaios:[4,12],babis:[6,16],alfa:[6,20],vasilo:[3,20],voula:[4,8]};
