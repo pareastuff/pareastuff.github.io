@@ -1,16 +1,4 @@
-<!DOCTYPE html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Ζητείται Προσωπικό</title><meta name="theme-color" content="#2b1a55"><link rel="icon" type="image/png" href="../favicon-96.png"><link rel="stylesheet" href="style.css?v=1"></head>
-<body><svg id="defs" aria-hidden="true" style="position:absolute;width:0;height:0"></svg>
-<main>
-<section class="w"><div class="pic" id="out"></div></section>
-<section><div class="top"><h2>Η σάλα</h2><div class="seg" data-for="sala"><button data-v="0" aria-pressed="true">1η βραδιά</button><button data-v="1" aria-pressed="false">10η βραδιά</button></div></div><div class="pic" id="sala"></div></section>
-<section><div class="top"><h2>Η κουζίνα</h2><div class="seg" data-for="kit"><button data-v="0" aria-pressed="true">Σέρβις</button><button data-v="2" aria-pressed="false">Πανικός</button></div></div><div class="pic" id="kit"></div></section>
-<section class="cv"><div class="ph" id="tasia"></div><h3>Κυρία Τασία, 71</h3><p>«Μαγείρευα για 200 παιδιά σε κατασκήνωση. Δεν μίλαγε κανένα.»</p><dl><dt>Καλό</dt><dd>Δεν έχει κάψει ποτέ τίποτα</dd><dt>Κακό</dt><dd>Δεν βιάζεται, και βάζει διπλές μερίδες</dd></dl><div class="seg" data-for="tasia"><button data-v="0" aria-pressed="true">Ήρεμη</button><button data-v="1" aria-pressed="false">Χαρούμενη</button><button data-v="2" aria-pressed="false">Σε πανικό</button></div></section>
-<section class="cv b"><div class="ph" id="babis"></div><h3>Μπάμπης ο ανιψιός, 19</h3><p>«Ξέρω να κάνω τοστ. Το ένα από τα δύο.»</p><dl><dt>Καλό</dt><dd>Δουλεύει τζάμπα, και μαθαίνει</dd><dt>Κακό</dt><dd>Καίει και το νερό</dd></dl><div class="seg" data-for="babis"><button data-v="0" aria-pressed="true">Ήρεμος</button><button data-v="1" aria-pressed="false">Χαρούμενος</button><button data-v="2" aria-pressed="false">Σε πανικό</button></div></section>
-</main>
-<script src="../kouzina/thomas.js"></script><script src="art.js?v=1"></script>
-<script>
-(function(){var $=function(i){return document.getElementById(i)},V='-260 -650 580 680';$('defs').innerHTML=ZP.DEFS;
-var D={out:function(){return ZP.svg(ZP.outside(),'','0 0 1000 1250','Η ταβέρνα απ’ έξω, σούρουπο')},sala:function(v){return ZP.svg(ZP.sala(+v),'','0 0 1000 1250',+v?'Η σάλα γεμάτη κόσμο':'Η σάλα άδεια και σκοτεινή')},kit:function(v){return ZP.svg(ZP.kitchen(+v),'','0 0 1000 1250','Η κουζίνα με την Τασία και τον Μπάμπη')},tasia:function(v){return ZP.svg(ZP.tasia(+v),'',V,'Η κυρία Τασία')},babis:function(v){return ZP.svg(ZP.babis(+v),'c2',V,'Ο Μπάμπης')}};
-Object.keys(D).forEach(function(k){$(k).innerHTML=D[k](0)});
-document.addEventListener('click',function(e){var b=e.target.closest('.seg button');if(!b)return;var s=b.parentNode;[].forEach.call(s.children,function(x){x.setAttribute('aria-pressed',x===b)});$(s.dataset.for).innerHTML=D[s.dataset.for](b.dataset.v)})})()
-</script></body></html>
+<!DOCTYPE html><html lang="el"><head><meta charset="utf-8"><script src="/assets/ixos.js"></script><script src="/assets/ihoi.js"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Ζητείται Προσωπικό</title><meta name="theme-color" content="#2b1a55"><link rel="icon" type="image/png" href="../favicon-96.png"><link rel="stylesheet" href="style.css?v=2"><link rel="stylesheet" href="game.css?v=1"></head>
+<body class="gm"><svg id="defs" aria-hidden="true" style="position:absolute;width:0;height:0"></svg><div id="app"></div><div id="toast" role="status" aria-live="polite"></div>
+<script src="../kouzina/data.js?v=6"></script><script src="../kouzina/thomas.js?v=6"></script><script src="../kouzina/ylika.js?v=6"></script><script src="../kouzina/art.js?v=6"></script><script src="../kouzina/sound.js?v=6"></script>
+<script src="art.js?v=2"></script><script src="engine.js?v=1"></script><script src="game.js?v=1"></script></body></html>
