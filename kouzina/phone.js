@@ -16,30 +16,32 @@ var DOT=[[22,24],[74,18],[50,48],[18,72],[80,70],[50,86]];
 var NDL=function(){var x=(performance.now()/1150)%2;return x>1?2-x:x};var gz=function(pr){return!pr&&App.S&&E.has(App.S,'skara')?[.3,.7]:[.38,.62]};
 var zone=function(pr){return!pr&&App.S&&E.has(App.S,'tigani')?[.5,.86]:[.6,.84]};
 var TM=['f','a','q'],OV=function(pr,op){var o=D.OPS[op||'f'].ov;return(op||'f')==='f'&&!pr&&App.S&&E.has(App.S,'fournos')?[4500,10500,13500]:o};
+/* δύο στρώσεις: το υλικό τώρα, και όπως θα βγει από τον σταθμό. Το morph δείχνει πόσο έγινε, σκούρο αν πάει για κάρβουνο */
+var two=function(w,op,id){return'<div class="bf" id="'+(id||'bf')+'"><span class="bef">'+A.it(w.t,w.s)+'</span><span class="aft">'+A.it(w.t,w.s+op)+'</span></div>'},morph=function(id,p,dark){var b=$(id);if(!b||!b.firstChild||!b.lastChild)return;p=Math.max(0,Math.min(1,p));b.lastChild.style.opacity=p;b.firstChild.style.opacity=p>.6?1-(p-.6)*2.5:1;b.style.filter=dark>0?'brightness('+(1-Math.min(.7,dark*.7)).toFixed(2)+')':''};
 function work(op,w,pr){var n=w&&D.ING[w.t].n;
- if(op==='k')return w?'<div class="kop" data-g="k"><div class="board"></div><div class="big_i">'+A.it(w.t,w.s)+'</div>'+A.ic('knife','kn')+'<div class="pb"><i id="wp"></i></div><p class="how">Πάτα γρήγορα!</p></div>':empty('k');
- if(op==='t'){var z=zone(pr);return w?'<div class="tig" data-g="t"><div class="pan"><div class="big_i">'+A.it(w.t,w.s)+'</div></div><div class="ga"><u style="left:'+z[0]*100+'%;width:'+(z[1]-z[0])*100+'%"></u><i id="wp"></i></div><p class="how">Κράτα πατημένο, άφησε στο πράσινο</p></div>':empty('t')}
- var bi=w&&'<div class="big_i">'+A.it(w.t,w.s)+'</div>',pb='<div class="pb"><i id="wp"></i></div>',hw='<p class="how">'+D.OPS[op].how+'</p>';
+ if(op==='k')return w?'<div class="kop" data-g="k"><div class="board"></div><div class="big_i">'+two(w,'k')+'</div>'+A.ic('knife','kn')+'<div class="pb"><i id="wp"></i></div><p class="how">Πάτα γρήγορα!</p></div>':empty('k');
+ if(op==='t'){var z=zone(pr);return w?'<div class="tig" data-g="t"><div class="pan"><div class="big_i">'+two(w,'t')+'</div></div><div class="ga"><u style="left:'+z[0]*100+'%;width:'+(z[1]-z[0])*100+'%"></u><i id="wp"></i></div><p class="how">Κράτα πατημένο, άφησε στο πράσινο</p></div>':empty('t')}
+ var bi=w&&'<div class="big_i">'+two(w,op)+'</div>',pb='<div class="pb"><i id="wp"></i></div>',hw='<p class="how">'+D.OPS[op].how+'</p>';
  if(op==='g'){var z=gz(pr);return w?'<div class="tig gri" data-g="g"><div class="pan">'+bi+'</div><div class="ga"><u style="left:'+z[0]*100+'%;width:'+(z[1]-z[0])*100+'%"></u><em id="ndl"></em></div><p class="how">'+(w.n?'Γύρισε! Άλλη μία στο πράσινο':'Πάτα όταν η βελόνα είναι στο πράσινο')+'</p></div>':empty('g')}
  if(op==='w')return w?'<div class="kop wra" data-g="w"><div class="board"></div>'+bi+'<div class="arr">⬆</div>'+pb+hw+'</div>':empty('w');
  if(op==='z')return w?'<div class="kop pla" data-g="z"><div class="board"></div>'+bi+'<div class="pin_" id="wsp">'+A.ic('z')+'</div>'+pb+hw+'</div>':empty('z');
  if(op==='o')return w?'<div class="tig wok" data-g="o"><div class="pan" id="wsp">'+bi+'</div>'+pb+hw+'</div>':empty('o');
  if(op==='m')return w?'<div class="mix" data-g="m"><span data-h="0" class="'+((w.n||0)%2?'':'nx')+'">◀</span><div>'+bi+pb+'</div><span data-h="1" class="'+((w.n||0)%2?'nx':'')+'">▶</span></div>':empty('m');
  if(op==='d')return w?'<div class="kop dec" data-g="d">'+bi+DOT.slice(0,need('d',pr)).map(function(d,i){return'<i class="dt'+(w.h&&w.h[i]?' on':'')+'" style="left:'+d[0]+'%;top:'+d[1]+'%"></i>'}).join('')+'</div>':empty('d');
- if(op==='b')return w?'<div class="kat" data-g="b"><div class="potr"><div class="big_i">'+A.it(w.t,w.s)+'</div><div class="spoon" id="wsp"></div></div><div class="pb"><i id="wp"></i></div><p class="how">Γύρνα το δάχτυλο γύρω γύρω</p></div>':empty('b')}
-function oven(op,L,pr){var o=OV(pr,op),m=o[2];return'<div class="fou o_'+op+'">'+L.map(function(w,i){return w?'<button class="ovs" data-ov="'+op+i+'">'+'<span class="big_i">'+A.it(w.t,w.s)+'</span><span class="ga"><u style="left:'+o[0]/m*100+'%;width:'+(o[1]-o[0])/m*100+'%"></u><i id="ov'+op+i+'"></i></span><b>Βγάλ’ το</b></button>':'<div class="ovs em" data-to="w"><span>'+A.ic(op)+'</span><b>Άδεια θέση</b></div>'}).join('')+'</div>'}
+ if(op==='b')return w?'<div class="kat" data-g="b"><div class="potr"><div class="big_i">'+two(w,'b')+'</div><div class="spoon" id="wsp"></div></div><div class="pb"><i id="wp"></i></div><p class="how">Γύρνα το δάχτυλο γύρω γύρω</p></div>':empty('b')}
+function oven(op,L,pr){var o=OV(pr,op),m=o[2];return'<div class="fou o_'+op+'">'+L.map(function(w,i){return w?'<button class="ovs" data-ov="'+op+i+'">'+'<span class="big_i">'+two(w,op,'bf'+op+i)+'</span><span class="ga"><u style="left:'+o[0]/m*100+'%;width:'+(o[1]-o[0])/m*100+'%"></u><i id="ov'+op+i+'"></i></span><b>Βγάλ’ το</b></button>':'<div class="ovs em" data-to="w"><span>'+A.ic(op)+'</span><b>Άδεια θέση</b></div>'}).join('')+'</div>'}
 var empty=function(op){return'<div class="emp">'+A.ic(op)+'<p>Σύρε εδώ ένα υλικό</p><small>'+D.OPS[op].how+'</small></div>'};
 /* gesture: κρατάει τη δουλειά που γίνεται με το δάχτυλο. done(ok) όταν τελειώσει */
 var hold=0,ang=null;
 function gDown(op,w,e,done,pr){if(op==='k'){w.n=(w.n||0)+1;snd('chop');buzz(12);var k=document.querySelector('.kn');if(k){k.classList.remove('hit');void k.getBoundingClientRect();k.classList.add('hit')}prog(w.n/need('k',pr));if(w.n>=need('k',pr))done(1)}
  if(op==='t'){hold={w:w,t:performance.now(),d:done,pr:pr,s:0};var g=document.querySelector('.tig');if(g)g.classList.add('on')}
  if(op==='b')ang={w:w,d:done,a:null,pr:pr,el:document.querySelector('.potr')};
- if(op==='g'){var x=NDL(),q=gz(pr);if(x>=q[0]&&x<=q[1]){w.n=(w.n||0)+1;snd('sizz');buzz(25);var gr=document.querySelector('.gri .big_i');if(gr)gr.style.transform='scaleY('+(w.n%2?-1:1)+')';if(w.n>=2)done(1);else{var hh=document.querySelector('.gri .how');if(hh)hh.textContent='Γύρισε! Άλλη μία στο πράσινο'}}else{w.m=(w.m||0)+1;snd('no');buzz([30,30,30]);if(w.m>=3)done(0);else toast(w.m===1?'Λάθος στιγμή! Περίμενε το πράσινο.':'Πρόσεχε, με άλλο ένα λάθος καίγεται!')}}
+ if(op==='g'){var x=NDL(),q=gz(pr);if(x>=q[0]&&x<=q[1]){w.n=(w.n||0)+1;snd('sizz');buzz(25);var gr=document.querySelector('.gri .big_i');if(gr)gr.style.transform='scaleY('+(w.n%2?-1:1)+')';morph('bf',w.n/2);if(w.n>=2)done(1);else{var hh=document.querySelector('.gri .how');if(hh)hh.textContent='Γύρισε! Άλλη μία στο πράσινο'}}else{w.m=(w.m||0)+1;snd('no');buzz([30,30,30]);if(w.m>=3)done(0);else toast(w.m===1?'Λάθος στιγμή! Περίμενε το πράσινο.':'Πρόσεχε, με άλλο ένα λάθος καίγεται!')}}
  if(op==='m'){var b=e.target.closest('[data-h]'),h=b?+b.dataset.h:e.clientX>innerWidth/2?1:0;if(h===(w.n||0)%2){w.n=(w.n||0)+1;snd('chop');buzz(10);prog(w.n/need('m',pr));[].forEach.call(document.querySelectorAll('.mix [data-h]'),function(s){s.className=+s.dataset.h===w.n%2?'nx':''});if(w.n>=need('m',pr))done(1)}}
  if(/^[wzod]$/.test(op)){ges={op:op,w:w,d:done,pr:pr,x:e.clientX,y:e.clientY,y0:e.clientY};if(op==='d')dots(e)}}
 /* σύρσιμο: τύλιγμα προς τα πάνω, πλάστης δεξιά αριστερά, γουόκ πάνω κάτω, στόλισμα από όλες τις βούλες */
 var ges=null;
-function dots(e){var w=ges.w;w.h=w.h||{};[].forEach.call(document.querySelectorAll('.dec .dt'),function(d,i){var r=d.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2;if(!w.h[i]&&dx*dx+dy*dy<1500){w.h[i]=1;d.classList.add('on');snd('tap');buzz(10)}});w.n=Object.keys(w.h).length;if(w.n>=need('d',ges.pr)){var f=ges.d;ges=null;f(1)}}
+function dots(e){var w=ges.w;w.h=w.h||{};[].forEach.call(document.querySelectorAll('.dec .dt'),function(d,i){var r=d.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2;if(!w.h[i]&&dx*dx+dy*dy<1500){w.h[i]=1;d.classList.add('on');snd('tap');buzz(10)}});w.n=Object.keys(w.h).length;prog(w.n/need('d',ges.pr));if(w.n>=need('d',ges.pr)){var f=ges.d;ges=null;f(1)}}
 function gesMove(e){var g=ges,w=g.w,n=need(g.op,g.pr),p=$('wsp');if(g.op==='d')return dots(e);
  if(g.op==='w'){if(e.clientY>g.y0)g.y0=e.clientY;if(g.y0-e.clientY>55){g.y0=e.clientY;w.n=(w.n||0)+1;snd('tap');buzz(12)}}
  if(g.op==='z'){w.n=(w.n||0)+Math.abs(e.clientX-g.x);if(p)p.style.transform='translateX('+Math.max(-60,Math.min(60,e.clientX-innerWidth/2))+'px)'}
@@ -47,14 +49,14 @@ function gesMove(e){var g=ges,w=g.w,n=need(g.op,g.pr),p=$('wsp');if(g.op==='d')r
  g.x=e.clientX;g.y=e.clientY;prog((w.n||0)/n);if((w.n||0)>=n){var f=g.d;ges=null;f(1)}}
 function gMove(e){if(!ang||!ang.el)return;var r=ang.el.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;if(Math.abs(x)+Math.abs(y)<16)return;var a=Math.atan2(y,x);if(ang.a!=null){var d=a-ang.a;if(d>Math.PI)d-=6.2832;if(d<-Math.PI)d+=6.2832;if(Math.abs(d)<1.4)ang.w.n=(ang.w.n||0)+Math.abs(d)/6.2832}ang.a=a;var s=$('wsp');if(s)s.style.transform='rotate('+(a*57.3)+'deg)';prog((ang.w.n||0)/need('b',ang.pr));if(ang.w.n>=need('b',ang.pr)){var f=ang.d;ang=null;f(1)}}
 function gUp(){ang=null;ges=null;if(hold){var h=hold,p=h.p||0,z=zone(h.pr);hold=0;var g=document.querySelector('.tig');if(g)g.classList.remove('on');if(p>=z[0]&&p<=z[1])h.d(1);else if(p>z[1])h.d(0);else{prog(0);toast('Νωρίς! Θέλει κι άλλο.')}}}
-var prog=function(p){var e=$('wp');if(e)e.style.width=Math.min(100,p*100)+'%'};
+var prog=function(p){var e=$('wp');if(e)e.style.width=Math.min(100,p*100)+'%';if(hold){var z=zone(hold.pr);morph('bf',p/z[0],(p-z[1])/(1-z[1]))}else morph('bf',p)};
 var frT=0;
 function frame(){raf=requestAnimationFrame(frame);var t=performance.now(),dt=t-frT;frT=t;
  /* στην παύση ο φούρνος δεν καίει */
  if(ph==='night'&&App.S&&App.S.pau)TM.forEach(function(k){if(W[k])W[k].forEach(function(w){if(w)w.t0+=dt})});
  var nd=$('ndl');if(nd)nd.style.left=NDL()*100+'%';
  if(hold){hold.p=(t-hold.t)/2600;prog(hold.p);if(t-hold.s>170){hold.s=t;snd('sizz')}if(hold.p>=1){var h=hold;hold=0;h.d(0)}}
- TM.forEach(function(op){var L=pr?pr.op===op?pr.L:null:W[op],o=OV(pr,op);if(L)L.forEach(function(w,i){if(!w)return;var p=(t-w.t0)/o[2],e=$('ov'+op+i);if(e)e.style.width=Math.min(100,p*100)+'%';if(!w.b&&t-w.t0>o[0]){w.b=1;snd('ok');buzz(40)}if(!w.b2&&t-w.t0>o[1]-900){w.b2=1;snd('alarm');buzz([60,40,60])}if(p>=1)ovenOut(op,i,1)})});
+ TM.forEach(function(op){var L=pr?pr.op===op?pr.L:null:W[op],o=OV(pr,op);if(L)L.forEach(function(w,i){if(!w)return;var p=(t-w.t0)/o[2],e=$('ov'+op+i);if(e)e.style.width=Math.min(100,p*100)+'%';morph('bf'+op+i,(t-w.t0)/o[0],(t-w.t0-o[1])/(o[2]-o[1]));if(!w.b&&t-w.t0>o[0]){w.b=1;snd('ok');buzz(40)}if(!w.b2&&t-w.t0>o[1]-900){w.b2=1;snd('alarm');buzz([60,40,60])}if(p>=1)ovenOut(op,i,1)})});
  clock()}
 function ovenOut(op,i,auto){var L=pr&&pr.op===op?pr.L:W[op],w=L&&L[i];if(!w)return;var o=OV(pr,op),d=performance.now()-w.t0;if(d<o[0])return toast('Ωμό ακόμα. Περίμενε το πράσινο.');var ok=d<=o[1]?1:0;if(auto)ok=0;L[i]=null;if(pr){prDone(ok);return}commit(op,w,ok)}
 function clock(){if(ph!=='night')return;var S=App.S,g=App.g(),e=$('kt');if(!e||!S)return;var s=Math.max(0,Math.ceil((E.len(S)-g)/1000)),t=Math.floor(s/60)+':'+('0'+s%60).slice(-2);if(e.textContent!==t){e.textContent=t;e.className=s<=20?'hot':''}
