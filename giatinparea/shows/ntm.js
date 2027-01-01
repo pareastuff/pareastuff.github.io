@@ -61,9 +61,12 @@ jud:()=>bg0('#8d2a86')+n_(12,i=>`<rect x="${i*76}" width="38" height="844" fill=
 ray:()=>RA0_('#ffd23c','#ffe78a')+`<path d="M0 560Q450 500 900 560V844H0Z" fill="#8d7bff" stroke="${K_}" stroke-width="9"/>`,
 stu:()=>bg0('url(#nN)')+`<path d="M320 0L150 844H480Z" fill="url(#nB)"/><path d="M580 0L750 844H420Z" fill="url(#nB)"/>`+BU0_()+floor_(720,'#ff6fb0','#ff9cc8'),
 cov:()=>RA0_('#ff4f9a','#ff7fb8')+BU0_()+conf_(['#ffd23c','#fff','#5ff0ea','#8d7bff'])}};
+/* οι ατάκες της Ζιζέλ στην είσοδο */
+const TAG_=[['Από τον καναπέ,','κατευθείαν στο Μιλάνο'],['Βγήκε για λίγο στο μπαλκόνι','και σταμάτησε η κίνηση',1],['Το χαλί το ζήτησε','προσωπικά'],['Η πρώτη σειρά κρατάει','την ανάσα της'],['Το ψυγείο ανάβει φως','μόνο για τέτοιες στιγμές'],['Το Παρίσι πήρε τηλέφωνο.','Δεν απάντησε κανείς'],['Με ρούχα από το σπίτι','και βλέμμα από αλλού'],['Η γειτόνισσα ήδη','κοιτάει από το ματάκι'],['Ούτε μία πρόβα.','Θα φανεί αμέσως'],['Δύο στροφές πριν','και καμία συγγνώμη μετά'],['Κρατηθείτε από κάπου.','Όχι από την κουρτίνα'],['Ο διάδρομος του σπιτιού','δεν θα είναι ποτέ ο ίδιος'],['Ήρθε για τα πατατάκια,','έμεινε για τη δόξα',1],['Ο καθρέφτης του μπάνιου','ζήτησε αυτόγραφο'],['Περπατάει σαν να','πληρώθηκε το νοίκι',1],['Το φλας πριν ανάψει','παίρνει άδεια']];
+let tag9_=[];const tag_=many=>{let k=-1;const f=()=>k=tag9_.findIndex(t=>!many||!t[2]);f();if(k<0){tag9_=TAG_.slice().sort(()=>Math.random()-.5);f()}return tag9_.splice(k,1)[0]};
 /* ===== Η εμφάνιση μέσα στο παιχνίδι. Μετακινεί και ντύνει ό,τι έχει ήδη φτιάξει το παιχνίδι: κανόνες, κουμπιά και πόντοι μένουν ίδια ===== */
 if(typeof renderNT!=='undefined'){
-const calmN_=matchMedia('(prefers-reduced-motion:reduce)').matches,onTV_=()=>{const b=document.getElementById('tvBar');return !!(b&&b.classList.contains('in'))};
+const calmN_=matchMedia('(prefers-reduced-motion:reduce)').matches,onTV_=()=>!!(window.TVH&&TVH.live&&TVH.live().length);
 /* ίδιο πρόσωπο όλο το βράδυ, άλλα ρούχα σε κάθε επεισόδιο */
 const code_=i=>{const N=S.nt,G=S.p.map(p=>{const g=gender(p.n);return g==='m'||g==='f'?g:'n'}),g=G[i],k=G.slice(0,i).filter(x=>x===g).length%HD_[g].length,sd=[...String(N&&N.gid||'a')].reduce((a,c)=>a+c.charCodeAt(0),0),r=N?N.r:0,P=g==='f'?[0,2,4,3,5,1]:[1,3,5,2,4];
  return g+k+'.'+P[(i+r*2+sd)%P.length]+'.'+(i*3+r+sd)%CO_.length};
@@ -71,9 +74,6 @@ const body_=i=>FSV_(code_(i),faceOf(S.p[i].n));
 const figs_=(m,c='')=>el_('div','shO nsF n'+Math.min(3,m.length)+' '+c,m.slice(0,3).map(body_).join(''));
 const IC_={cam:'<svg viewBox="-36 -34 72 60" aria-hidden="true"><rect x="-32" y="-20" width="64" height="42" rx="10" fill="#1d1033"/><rect x="-12" y="-30" width="24" height="14" rx="4" fill="#1d1033"/><circle cy="1" r="13" fill="#5ff0ea"/></svg>'};
 const star_='<svg viewBox="-110 -110 220 220" aria-hidden="true"><path d="M0-104L24-72L62-88L62-46L102-38L76-4L100 30L58 38L54 82L16 64L-10 102L-32 64L-74 74L-72 32L-108 14L-82-16L-102-52L-62-58L-56-98L-22-76Z" fill="#ff4f9a" stroke="#1d1033" stroke-width="9" stroke-linejoin="round"/></svg>';
-/* οι ατάκες της Ζιζέλ στην είσοδο */
-const TAG_=[['Από τον καναπέ,','κατευθείαν στο Μιλάνο'],['Βγήκε για λίγο στο μπαλκόνι','και σταμάτησε η κίνηση',1],['Το χαλί το ζήτησε','προσωπικά'],['Η πρώτη σειρά κρατάει','την ανάσα της'],['Το ψυγείο ανάβει φως','μόνο για τέτοιες στιγμές'],['Το Παρίσι πήρε τηλέφωνο.','Δεν απάντησε κανείς'],['Με ρούχα από το σπίτι','και βλέμμα από αλλού'],['Η γειτόνισσα ήδη','κοιτάει από το ματάκι'],['Ούτε μία πρόβα.','Θα φανεί αμέσως'],['Δύο στροφές πριν','και καμία συγγνώμη μετά'],['Κρατηθείτε από κάπου.','Όχι από την κουρτίνα'],['Ο διάδρομος του σπιτιού','δεν θα είναι ποτέ ο ίδιος'],['Ήρθε για τα πατατάκια,','έμεινε για τη δόξα',1],['Ο καθρέφτης του μπάνιου','ζήτησε αυτόγραφο'],['Περπατάει σαν να','πληρώθηκε το νοίκι',1],['Το φλας πριν ανάψει','παίρνει άδεια']];
-let tag9_=[];const tag_=many=>{let k=-1;const f=()=>k=tag9_.findIndex(t=>!many||!t[2]);f();if(k<0){tag9_=shuffle(TAG_);f()}return tag9_.splice(k,1)[0]};
 /* είσοδος: σκοτάδι, προβολείς, περπάτημα, όνομα, φλας. Ένα άγγιγμα την προσπερνάει */
 let ent_=null;
 function enter_(u){if(ent_)ent_(1);const nm=u.m.map(i=>S.p[i].n).join(' & '),t=tag_(u.m.length>1),L=Math.max(4,nm.length),o=el_('div','',`<div class="neB">${frame_('run',SHOW.sc.run())}</div><div class="neW">${figs_(u.m).outerHTML}</div><div class="neD"><b>Και τώρα…</b></div><h2 style="--l:${L}">${esc(nm)}</h2><p>${esc(t[0])}<b>${esc(t[1])}</b></p><div class="neX"></div>`);
@@ -83,7 +83,8 @@ function enter_(u){if(ent_)ent_(1);const nm=u.m.map(i=>S.p[i].n).join(' & '),t=t
  if(calmN_){at(1800,end);return}
  ntSfx('drumroll');[1850,2350,2750].forEach(x=>at(x,()=>ntSfx('shutter')));at(2000,()=>ntSfx('applause'));at(4700,end)}
 /* 3, 2, 1 και φλας, πριν ξεκινήσει ο χρόνος */
-function count_(cb){const o=el_('div');o.id='nsCnt';document.documentElement.append(o);let k=3;const f=()=>{if(k){o.innerHTML=`<b>${k}</b>`;snd('tak');k--;setTimeout(f,560)}else{o.innerHTML='<i></i>';ntSfx('shutter');cb();setTimeout(()=>o.remove(),380)}};f()}
+let cnt_=null;
+function count_(cb){if(onTV_()){let k=3;const f=()=>{if(k){snd('tak');k--;setTimeout(f,560)}else{snd('cam');cb()}};f();return}const o=el_('div');o.id='nsCnt';document.documentElement.append(o);let k=3;const f=()=>{if(k){o.innerHTML=`<b>${k}</b>`;snd('tak');k--;setTimeout(f,560)}else{o.innerHTML='<i></i>';ntSfx('shutter');cb();setTimeout(()=>o.remove(),380)}};f()}
 const mv_=(to,...L)=>L.flat().forEach(e=>e&&to.append(e));
 SHOW.dress=E=>{const N=S.nt;if(!N)return;const st=N.st,U=N.ep&&N.ep.units,card=E.querySelector('.ntcard,.ntdark');if(!card)return;if(card.dataset.ns)return;card.dataset.ns=1;
  E.className=E.className.replace(/\bns\S*/g,'').trim()+' ns ns-'+st;
@@ -102,7 +103,9 @@ SHOW.dress=E=>{const N=S.nt;if(!N)return;const st=N.st,U=N.ep&&N.ep.units,card=E
   const g=$('ntTgo'),d=$('ntDone');if(g){g.className='ntgo';g.textContent='Ξεκίνα';d.className='ntsoft nsSk';d.textContent='Τέλος'}mv_(a,sh&&!ps.length?sh:null,g,d);if(g)a.classList.add('w');
   mv_(x,$('ntRV'),$('ntRC'));[['ntRV','Άλλη παραλλαγή'],['ntRC','Άλλη δοκιμασία']].forEach(([i,l])=>{const e=x.querySelector('#'+i);if(e)e.textContent=l});const pg=qq(':scope>.ntsm').find(e=>/Φωτογράφος/.test(e.textContent)),tw=qq(':scope>.ntsm').filter(e=>e!==pg);mv_(t,tw);
   if(cam)cam.querySelectorAll('.ntsm').forEach(e=>{if(/κάδρο/.test(e.textContent))e.remove()});mv_(card,s,t,a,cam&&(ps.length||!sh)?cam:null,x,pg);if(cam&&sh&&!ps.length)cam.remove();qq(':scope>.ntrow').forEach(e=>e.remove());
-  if(g&&!onTV_()&&!calmN_){const go=g.onclick;let b=0;g.onclick=()=>{if(b)return;b=1;count_(()=>{if(S.phase==='ntm'&&S.nt===N&&N.st==='perf'&&N.ep.units[N.ep.k]===u&&u.st!=='crit'&&!N.tEnd)go()})}}
+  /* η τηλεόραση βλέπει από εδώ αν παίζει την είσοδο (fgin) ή το 3, 2, 1 (fgcnt) */
+  if(cnt_===u)q('.ntname').classList.add('fgcnt');else if(!run)q('.ntname').classList.add('fgin');
+  if(g&&!calmN_){const go=g.onclick;g.onclick=()=>{if(cnt_===u)return;cnt_=u;const e=document.querySelector('#ntm .ntname');if(e){e.classList.remove('fgin');e.classList.add('fgcnt')}count_(()=>{cnt_=null;if(S.phase==='ntm'&&S.nt===N&&N.st==='perf'&&N.ep.units[N.ep.k]===u&&u.st!=='crit'&&!N.tEnd)go()})}}
   if(!u.in&&!run){u.in=1;save();if(!onTV_())enter_(u)}return}
  if(st==='ov'&&U){const u=U[N.ov.k],s=el_('div','nsStage'),ph=q('.ntgal');q('.ntname').className='ntname '+codes(u.m);s.append(ph||figs_(u.m));mv_(s,q('.ntname'));card.prepend(s);const R=q('.ntovres');
   if(R){const a=R.querySelector('.ntovavg');a.insertAdjacentHTML('afterbegin','<div class="shO">'+star_+'</div>');s.append(a);const k=R.querySelector('.ntkick');if(k)k.remove();return}
