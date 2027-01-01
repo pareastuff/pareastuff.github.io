@@ -23,3 +23,5 @@
 .roll{animation:ro 7s ease-in-out infinite}@keyframes ro{0%,40%,100%{transform:translate(0,0)}48%{transform:translate(5px,-2px)}54%{transform:translate(0,-6px)}60%{transform:translate(-5px,-2px)}66%{transform:translate(0,4px)}}
 .smoke{animation:sm 4s ease-in-out infinite}.smoke.s2{animation-delay:-2s}@keyframes sm{0%,100%{transform:none;opacity:.95}50%{transform:translateY(-14px);opacity:.6}}
 }
+
+.tak.up .bod{transform:translateY(-26px)}@media (prefers-reduced-motion:no-preference){.tak .hed{transform-origin:0 -350px}.tak .chip2{transform-origin:50% 100%;animation-name:c3}}

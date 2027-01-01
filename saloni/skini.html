@@ -22,7 +22,7 @@
 .still *,.still *::after{animation:none!important;transition:none!important}.still .fc{opacity:0}.still .fc.f0{opacity:1}.still .lid,.still .wk1{opacity:0}.still #off b{opacity:1}.still #off.on{background:#070b22}
 </style></head><body><svg id="defs" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
 <div id="sc"><div id="flo"></div><div id="rm"></div><div id="hd"></div><div id="tt"></div><div id="pp"></div><div id="lg"></div><div id="sy"></div><div id="in"></div></div><div id="off"></div>
-<script src="art.js"></script><script src="art2.js"></script><script src="retire.js"></script><script src="domatio.js?v=3"></script>
+<script src="art.js"></script><script src="art2.js"></script><script src="takis.js"></script><script src="retire.js"></script><script src="domatio.js?v=4"></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},E=function(s){return String(s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt()+';'})};
@@ -38,7 +38,7 @@ window.SALONI={scene:function(o){var n=o.one?0:o.L.length>1?o.L.length:0,id=P[o.
  if(sel!==id){sel=id;line=-1;put(id);$('sc').className=id?'pk':'';if(id){var g=P[id].c.g;$('lg').innerHTML='<img alt="" src="logo/'+(g||'lib')+'.svg">'}}
  if(id&&line!==(o.say||0)){line=o.say||0;$('sy').innerHTML='<span>'+E(P[id].c.say[line]||P[id].c.say[0])+'</span>'}
  for(var k in P)P[k].e.classList.toggle('nof',!SALR.fits(k,n));
- var c=id&&P[id].c,lib=id==='paris',ok=!id||SALR.fits(id,n),h=c?'<h2'+((lib?'Η βιβλιοθήκη':c.n).length>18?' class="l"':'')+'>'+(lib?'Η βιβλιοθήκη':E(c.n))+'</h2><p class="w">'+(lib?'16 παιχνίδια':'<span'+(ok?'':' class="bad"')+'>'+E(c.pl)+(ok?'':', είστε '+n)+'</span>')+'</p><p>'+(lib?'Κουίζ, μουσική και χαβαλές, και τα πιο πολλά παίζονται και με λίγους.':E(c.t))+'</p>':'<h2>Η παρέα αράζει</h2><p>'+(n?'Είστε '+n+'. Φωτεινοί είναι όσοι σας κάνουν.':'Ο καθένας στον καναπέ έχει δικό του παιχνίδι.')+'</p><p class="w">Λείπει κάποιος; Ας σκανάρει το τετράγωνο.</p>';
+ var c=id&&P[id]&&P[id].c,lib=id==='paris',ok=!id||SALR.fits(id,n),h=c?'<h2'+((lib?'Η βιβλιοθήκη':c.n).length>18?' class="l"':'')+'>'+(lib?'Η βιβλιοθήκη':E(c.n))+'</h2><p class="w">'+(lib?'16 παιχνίδια':'<span'+(ok?'':' class="bad"')+'>'+E(c.pl)+(ok?'':', είστε '+n)+'</span>')+'</p><p>'+(lib?'Κουίζ, μουσική και χαβαλές, και τα πιο πολλά παίζονται και με λίγους.':E(c.t))+'</p>':'<h2>Η παρέα αράζει</h2><p>'+(n?'Είστε '+n+'. Φωτεινοί είναι όσοι σας κάνουν.':'Ο καθένας στον καναπέ έχει δικό του παιχνίδι.')+'</p><p class="w">Λείπει κάποιος; Ας σκανάρει το τετράγωνο.</p>';
  if($('in')._h!==h){$('in')._h=h;$('in').innerHTML=h}
  $('tt').textContent=o.txt;
  var l=o.L.map(function(p){return'<div><img alt="" src="'+E(p.src)+'"><b>'+E(p.n)+'</b></div>'}).join('');if(lh!==l){lh=l;$('pp').innerHTML=l;$('pp').className=o.L.length>7?'m':''}
