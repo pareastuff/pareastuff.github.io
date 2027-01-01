@@ -4,7 +4,7 @@ const $=i=>document.getElementById(i),C=SALONI.TV,NAME=SALONI.NM||'Αρχηγό�
 const top=$('ldB');top.hidden=false;
 const st=t=>{$('ldP').textContent=t},names=()=>Object.values(ppl).filter(p=>TVNet.here(p)).map(p=>p.n);
 const send=go=>out&&out.send({g:'saloni',c:cur,q:say,go:go||''});
-const paint=()=>{const n=names();st('Κωδικός '+C+' · '+(n.length===1?'μόνο εσύ':n.length+' μέσα: '+n.join(', ')));SALONI.count(window.TVNet&&TVNet.one(C)||n.length<2?0:n.length)};
+const paint=()=>{const n=names();st('Κωδικός '+C+' · '+(n.length===1?'μόνο εσύ':n.length+' μέσα: '+n.join(', ')));SALONI.count(typeof TVNet!=='undefined'&&TVNet.one(C)||n.length<2?0:n.length)};
 window.SALONI_LEAD={
  /* φεύγει: είτε κλείνει για όλους, είτε αφήνει τη θέση του αρχηγού σε άλλον */
  async end(all){gone=1;try{TVNet.mark('','');if(room&&uid){const w=(all?room.remove():room.child('h').remove()).then(()=>Promise.all([room.child('h/on').onDisconnect().cancel(),room.child('p/'+uid+'/on').onDisconnect().cancel()])).then(()=>all||room.child('p/'+uid).remove());await Promise.race([w,new Promise(r=>setTimeout(r,2000))])}}catch(e){}location.href='../'},pick(c,q){if(gone)return;cur=c;say=q==null?null:q;send()},
@@ -27,7 +27,7 @@ window.SALONI_LEAD={
  room.child('h').on('value',s=>{const h=s.val();if(h&&h.u!==uid&&h.on===1&&!gone){gone=1;location.replace('../tv/#'+C)}});
  try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}
  /* από πόσα κινητά παίζουν: ό,τι διάλεξαν πριν συνδεθούν, και αλλάζει όποτε θέλουν */
- const oB=$('ldO'),oT=()=>{oB.textContent=TVNet.one(C)?'📱 Από ένα κινητό':'📱 Ο καθένας το δικό του';paint()};try{const w=+localStorage.getItem('tv-one-w');if(w&&Date.now()-w<18e5)TVNet.one(C,true);localStorage.removeItem('tv-one-w')}catch(e){}
+ const oB=$('ldO'),oT=()=>{oB.textContent='Παίζετε: '+(TVNet.one(C)?'1 κινητό':'όλα τα κινητά')+' · Αλλαγή';paint();SALONI.way&&SALONI.way()};try{const w=+localStorage.getItem('tv-one-w');if(w&&Date.now()-w<18e5)TVNet.one(C,true);localStorage.removeItem('tv-one-w')}catch(e){}
  oT();oB.hidden=false;oB.onclick=()=>{SALONI.open(TVNet.oneH+'<p class="nt">Με ένα κινητό, γράφεις εσύ τα ονόματα όλων όταν ανοίξει το παιχνίδι.</p><button class="go" data-x style="margin-top:14px">Εντάξει</button>');TVNet.oneW($('dg'),C,oT)};
  if(sessionStorage.tvHi!==C){sessionStorage.tvHi=C;if(!$('dg').open){SALONI.open('<h2>Είσαι ο αρχηγός</h2><ol><li>Περίμενε να μπουν όλοι. Τα ονόματά τους φαίνονται ψηλά.</li><li>Πάτα έναν χαρακτήρα ή ένα κουτί της βιβλιοθήκης και μετά «Πάμε!». Ανοίγει για όλους.</li><li>Για άλλο παιχνίδι, γύρνα στο Σαλόνι με το «Πίσω». Ο κωδικός μένει ο ίδιος.</li></ol>'+TVNet.oneH+'<button class="go" data-x style="margin-top:14px">Εντάξει</button>');TVNet.oneW($('dg'),C,oT)}}
 })().catch(e=>{console.error(e);st('Δεν συνδέθηκα. Πάτα εδώ για να ξαναπροσπαθήσω.');top.onclick=()=>location.reload()});
