@@ -7,6 +7,8 @@ var ls={g:function(k){try{return localStorage.getItem(k)}catch(e){return null}},
 var H=function(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')};
 var room=null,code='',uid='',name='',tv=false,S=null,seen=false,gotS=false,ppl={},h=null,host=false,out=null,pend=[],seq=0,lastS=0,conn=true,offT={},loop=0,pubT=0,beat=0,V=null,Vk='',left=false,aRef=null,aFn=null,hostGone=0,waking=false,lat=[],sentAt={},dw=0;
 var T=function(){return TVNet.now()};
+/* NT: η εκδοχή χωρίς τηλεόραση. Το δωμάτιο το ανοίγει ένα κινητό, και κανείς δεν πάει στο Σαλόνι */
+var NT=window.KNT,HOME='kinita.html',mine_=0;
 /* S: ό,τι έχει το δωμάτιο. Με δύο κουζίνες (S.duo) κάθε κινητό δουλεύει με τη δική του, kit(uid) */
 var kits=function(){return!S?[]:S.duo?S.K:[S]},kit=function(u){var r=null;kits().forEach(function(K){if(K.P)K.P.forEach(function(p,i){if(p.u===u)r={K:K,m:i}})});return r},mineK=function(){if(!S||!S.duo||tv)return S;var k=kit(uid);return k?k.K:S.K[0]};
 /* στο site, on: 1 = εδώ, ώρα = πότε χάθηκε */
@@ -32,8 +34,8 @@ var App=window.KApp={H:H,ls:ls,$:$,
  pause:function(){if(!host||S.pau==='out')return;var on_=kits().some(function(K){return K.pau==='man'||K.pau==='lead'||K.pau==='few'});kits().forEach(function(K){if(K.pau==='out')return;if(on_)E.resume(K,T());else if(K.ph==='night')E.pause(K,'man',T())});changed()},
  take:function(){room.child('h').set({u:uid,on:1,t:firebase.database.ServerValue.TIMESTAMP,g:'kouzina'}).catch(function(){})},
  /* παίκτης που φεύγει μόνος του */
- bye:function(){if(host)return;left=true;TVNet.mark('','');Promise.race([room.child('p/'+uid+'/on').onDisconnect().cancel().then(function(){return room.child('p/'+uid).remove()}),new Promise(function(r){setTimeout(r,1500)})]).then(function(){location.href='../saloni/'},function(){location.href='../saloni/'})},
- quit:function(){if(!host)return;left=true;clearInterval(loop);clearTimeout(pubT);var go=function(){location.href='../saloni/?tv='+code+'&n='+encodeURIComponent(name)};Promise.race([Promise.all([room.child('h/g').remove(),room.child('h/on').onDisconnect().cancel(),room.child('p/'+uid+'/on').onDisconnect().cancel()]),new Promise(function(r){setTimeout(r,1500)})]).then(function(){out.send({g:'menu'});setTimeout(go,350)},go)}};
+ bye:function(){if(host)return;left=true;if(NT)return void Promise.race([room.child('p/'+uid).remove(),new Promise(function(r){setTimeout(r,1500)})]).then(function(){location.href=HOME},function(){location.href=HOME});TVNet.mark('','');Promise.race([room.child('p/'+uid+'/on').onDisconnect().cancel().then(function(){return room.child('p/'+uid).remove()}),new Promise(function(r){setTimeout(r,1500)})]).then(function(){location.href='../saloni/'},function(){location.href='../saloni/'})},
+ quit:function(){if(!host)return;left=true;clearInterval(loop);clearTimeout(pubT);var go=function(){if(NT)return void(location.href=HOME);location.href='../saloni/?tv='+code+'&n='+encodeURIComponent(name)};Promise.race([Promise.all([room.child('h/g').remove(),room.child('h/on').onDisconnect().cancel(),room.child('p/'+uid+'/on').onDisconnect().cancel()]),new Promise(function(r){setTimeout(r,1500)})]).then(function(){out.send({g:'menu'});setTimeout(go,350)},go)}};
 function push(a){var o={u:uid};for(var k in a)o[k]=a[k];room.child('a').push(o).catch(function(){})}
 function paint(){if(left)return;(tv?KTV:KPhone).paint()}
 /* ---------- αρχηγός ---------- */
@@ -71,7 +73,7 @@ function onState(f){gotS=true;if(host||left){return}
 var lastRx=0,lone=0;
 function roles(){if(tv||!h||!gotS)return;if(h.u===uid)beHost();else noHost()}
 function onLead(){if(h&&h.on!==1)hostGone=hostGone||Date.now();else if(h)hostGone=0;roles();paint()}
-function leave(){if(left)return;left=true;if(tv){ls.s('tv-role','tv');ls.s('tv-room',code);location.href='../tv/'}else{ls.s('tv-role','p');ls.s('tv-name',name);ls.s('tv-in',code);location.href='../tv/#'+code}}
+function leave(){if(left)return;left=true;if(NT)return void(location.href=HOME);if(tv){ls.s('tv-role','tv');ls.s('tv-room',code);location.href='../tv/'}else{ls.s('tv-role','p');ls.s('tv-name',name);ls.s('tv-in',code);location.href='../tv/#'+code}}
 setInterval(function(){if(!room||left)return;
  /* ήρθα από το Σαλόνι, αλλά ο αρχηγός δεν είναι πια στην κουζίνα */
  if(Q.get('tv')&&!host&&!seen&&gotS&&h&&h.on&&h.u!==uid&&h.g!=='kouzina'){if(++lone>8)return leave()}else lone=0;
@@ -92,17 +94,20 @@ async function screen_(){tv=true;document.body.className='tv';await TVNet.start(
  ls.s('tv-room',code);room.child('t').on('value',function(s){if(!s.val())room.child('t').set(stamp).catch(function(){})});KTV.init(root);common();paint();
  setInterval(function(){room.child('t').set(stamp).catch(function(){})},60000);
  setInterval(function(){if(left||!seen||!h||h.on===1||!conn)return;if(TVNet.ago(h)&&TVNet.ago(h)<18e4)return;left=true;Promise.race([Promise.all([room.child('h').remove(),room.child('s').remove()]),new Promise(function(r){setTimeout(r,1500)})]).then(function(){location.href='../tv/'},function(){location.href='../tv/'})},5000)}
-function join(err){document.body.className='ph';var c=code||TVNet.read(Q.get('tv'))||TVNet.read(decodeURIComponent(location.hash.slice(1)))||'';
+function join(err){document.body.className='ph'+(NT?' nt':'');if(NT)return NT.join(root,{err:err,code:code||TVNet.read(decodeURIComponent(location.hash.slice(1)))||'',name:name||ls.g('tv-name')||'',enter:enter,open:open_});var c=code||TVNet.read(Q.get('tv'))||TVNet.read(decodeURIComponent(location.hash.slice(1)))||'';
  root.className='';root.innerHTML='<form class="join"><h1>Πανικός στην Κουζίνα</h1><label>Οι 5 αριθμοί της οθόνης<input id="jc" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="12345" value="'+H(c)+'"></label><label>Πώς σε λένε;<input id="jn" maxlength="18" autocomplete="off" placeholder="π.χ. Μαρία" value="'+H(name||ls.g('tv-name')||'')+'"></label><p class="err" role="alert">'+H(err||'')+'</p><button class="big">Μπαίνω στην κουζίνα</button><button type="button" class="lk" id="jt">Αυτή είναι η μεγάλη οθόνη</button><a class="lk" href="../saloni/">Πίσω στο Σαλόνι</a></form>';
  $('jt').onclick=function(){location.href='./?r=tv'};root.querySelector('form').onsubmit=function(e){e.preventDefault();var c=TVNet.read($('jc').value),n=$('jn').value.trim().replace(/\s+/g,' ');if(c.length!==5)return root.querySelector('.err').textContent='Ο κωδικός είναι 5 αριθμοί.';if(!n)return root.querySelector('.err').textContent='Γράψε το όνομά σου.';enter(c,n)}}
-async function enter(c,n){code=c;name=n.slice(0,18);document.body.className='ph';msg('Φοράμε ποδιά…');
- try{await TVNet.start();uid=TVNet.uid();room=TVNet.ref('r/'+c);if(!(await room.child('t').once('value')).val()){room=null;return join('Δεν βρήκα οθόνη με αυτόν τον κωδικό.')}
+/* ένα κινητό ανοίγει δωμάτιο, όπως θα το άνοιγε η τηλεόραση */
+async function open_(n){document.body.className='ph nt';msg('Ανοίγουμε κουζίνα…');var c='';try{await TVNet.start();uid=TVNet.uid();for(var k=0;k<6&&!c;k++){var t=TVNet.code(),q=TVNet.ref('r/'+t),x=(await q.child('t').once('value')).val();if(x&&T()-x.t<12*36e5)continue;try{await q.remove().catch(function(){});await q.child('t').set({u:uid,t:firebase.database.ServerValue.TIMESTAMP});c=t}catch(e){}}}catch(e){c=''}if(!c)return join('Δεν άνοιξε κουζίνα. Δες το ίντερνετ και ξαναδοκίμασε.');mine_=1;enter(c,n)}
+async function enter(c,n){code=c;name=n.slice(0,18);document.body.className='ph'+(NT?' nt':'');msg('Φοράμε ποδιά…');
+ try{await TVNet.start();uid=TVNet.uid();room=TVNet.ref('r/'+c);if(!(await room.child('t').once('value')).val()){room=null;return join(NT?'Δεν βρήκα κουζίνα με αυτόν τον κωδικό.':'Δεν βρήκα οθόνη με αυτόν τον κωδικό.')}
   var all=(await room.child('p').once('value')).val()||{};for(var k in all)if(k!==uid&&On(all[k])&&TVNet.norm(all[k].n)===TVNet.norm(name)){room=null;return join('Υπάρχει ήδη «'+n+'». Γράψε κάτι λίγο διαφορετικό.')}}
  catch(e){room=null;return join('Δεν συνδέθηκα. Δες το ίντερνετ και ξαναδοκίμασε.')}
- ls.s('tv-name',name);ls.s('kz-in',c);if(!Q.get('tv'))history.replaceState(null,'','#'+c);KPhone.init(root);common();TVNet.mark(c);setInterval(function(){if(!left)TVNet.mark(c)},30000);
- room.child('t').on('value',function(s){if(!s.val()){clearTimeout(enter.t);enter.t=setTimeout(function(){room.child('t').once('value').then(function(x){if(!x.val()){left=true;msg('Η μεγάλη οθόνη έκλεισε το δωμάτιο','Ανοίξτε την ξανά και μπείτε με τον νέο κωδικό.','Νέος κωδικός',function(){location.href='./?r=p'})}})},4000)}});paint()}
+ ls.s('tv-name',name);ls.s('kz-in',c);if(!Q.get('tv'))history.replaceState(null,'','#'+c);KPhone.init(root);common();if(NT){if(mine_){App.take();setInterval(function(){if(!left)room.child('t').set({u:uid,t:firebase.database.ServerValue.TIMESTAMP}).catch(function(){})},60000)}}else{TVNet.mark(c);setInterval(function(){if(!left)TVNet.mark(c)},30000)}
+ room.child('t').on('value',function(s){if(!s.val()){clearTimeout(enter.t);enter.t=setTimeout(function(){room.child('t').once('value').then(function(x){if(!x.val()){left=true;if(NT)return msg('Η κουζίνα έκλεισε','Ανοίξτε μία καινούρια και μπείτε ξανά.','Καινούρια κουζίνα',function(){location.href=HOME});msg('Η μεγάλη οθόνη έκλεισε το δωμάτιο','Ανοίξτε την ξανά και μπείτε με τον νέο κωδικό.','Νέος κωδικός',function(){location.href='./?r=p'})}})},4000)}});paint()}
 var small=matchMedia('(pointer:coarse)').matches&&Math.min(innerWidth,innerHeight)<600,hc=TVNet.read(decodeURIComponent(location.hash.slice(1))),qc=TVNet.read(Q.get('tv')),r=Q.get('r');
 window.addEventListener('pageshow',function(e){if(e.persisted)location.reload()});
-if(r==='tv'||(!r&&!qc&&!hc&&!small))screen_().catch(function(e){console.error(e);msg('Δεν συνδέθηκε','Δες το ίντερνετ και ξαναφόρτωσε τη σελίδα.','Ξαναδοκίμασε',function(){location.reload()})});
+if(NT){if(hc.length===5&&ls.g('kz-in')===hc&&ls.g('tv-name'))enter(hc,ls.g('tv-name'));else join()}
+else if(r==='tv'||(!r&&!qc&&!hc&&!small))screen_().catch(function(e){console.error(e);msg('Δεν συνδέθηκε','Δες το ίντερνετ και ξαναφόρτωσε τη σελίδα.','Ξαναδοκίμασε',function(){location.reload()})});
 else{var c=qc||hc,n=Q.get('n')||(ls.g('kz-in')===c||qc?ls.g('tv-name'):'');if(c.length===5&&n)enter(c,n);else join()}
 })();
