@@ -20,9 +20,10 @@ var App=window.KApp={H:H,ls:ls,$:$,
  /* ό,τι βλέπω: η αλήθεια του αρχηγού συν όσα έκανα εγώ και δεν γύρισαν ακόμα */
  view:function(){if(!S||!pend.length||App.me<0)return S;var k=lastS+'|'+pend[pend.length-1].s+'|'+pend.length;if(k!==Vk){Vk=k;V=E.clone(S);var g=App.g(),m=App.me;pend.forEach(function(a){E.act(V,m,a,g)})}return V},
  send:function(a){var m=App.me;if(m<0||!S)return null;if(!pend.length)seq=S.q[m]||0;a.s=++seq;if(host){run(m,a);return a}pend.push(a);sentAt[a.s]=Date.now();push(a);paint();return a},
- start:function(){if(!host)return;var L=App.on().slice(0,6);if(L.length<2)return;S=E.season(S,L);changed()},
+ start:function(){if(!host)return;var L=App.on().slice(0,6);if(L.length<2)return;S=E.season(S,L);/* τι έχετε ήδη μαγειρέψει, για να βγαίνουν πρώτα τα άλλα */ls.s('kz-seen',JSON.stringify(S.seenD.concat(S.book.slice(0,5)).filter(function(x,i,a){return a.indexOf(x)===i}).slice(-40)));changed()},
  /* επίπεδο: το θυμάται για την επόμενη φορά */
  level:function(v){if(!host)return;ls.s('kz-lv',v);if(E.level(S,v))changed();else paint()},
+ resto:function(r){if(!host)return;ls.s('kz-rs',r);if(E.resto(S,r))changed();else paint()},
  reh:function(){if(host&&(S.ph==='ready'?E.rehearse(S,T()):E.rehEnd(S)))changed()},
  next:function(){if(host&&E.next(S,T()))changed()},
  pause:function(){if(!host||S.pau==='out')return;if(S.pau)E.resume(S,T());else E.pause(S,'man',T());changed()},
@@ -38,7 +39,7 @@ function changed(){lastS++;if(!pubT)pubT=setTimeout(publish,25);paint()}
 function publish(){pubT=0;if(!host||left)return;S.sv=S.ph==='night'?Math.round(E.now(S,T())):0;beat=Date.now();out.send(S)}
 function wake(){var f=function(){S.P.forEach(function(p){if(p.on===undefined)p.on=1});if(S.ph==='night'){S.ck={t0:0,p:S.sv};S.pau='';E.resume(S,T()+2500)}else if(S.pau)S.pau=''};f()}
 function beHost(){if(host||left||!gotS)return;host=true;hostGone=0;out=new TVNet.Out(room.child('s'));room.child('h/on').set(1).catch(function(){});TVNet.bye(room.child('h/on'));room.child('h/g').set('kouzina').catch(function(){});
- if(S&&S.g==='kouzina'){pend.slice().forEach(function(){});var keep=pend;pend=[];wake();if(App.me>=0){keep.forEach(function(a){run(App.me,a)});seq=S.q[App.me]||0}}else{S=E.lobby(null);var lv=ls.g('kz-lv');if(/^[012]$/.test(lv||''))S.lv=+lv}
+ if(S&&S.g==='kouzina'){pend.slice().forEach(function(){});var keep=pend;pend=[];wake();if(App.me>=0){keep.forEach(function(a){run(App.me,a)});seq=S.q[App.me]||0}}else{S=E.lobby(null);var lv=ls.g('kz-lv');if(/^[012]$/.test(lv||''))S.lv=+lv;if(KD.RS[ls.g('kz-rs')])S.rs=ls.g('kz-rs');try{S.seenD=JSON.parse(ls.g('kz-seen'))||[]}catch(e){S.seenD=[]}}
  seen=true;aRef=room.child('a');aFn=function(s){var a=s.val();s.ref.remove().catch(function(){});if(!host||!a||!a.u||!a.s||!S.P)return;var m=-1;S.P.forEach(function(p,i){if(p.u===a.u)m=i});if(m>=0)run(m,a)};aRef.on('child_added',aFn,function(){});
  clearInterval(loop);loop=setInterval(tick,200);people();changed()}
 function noHost(){if(!host)return;host=false;clearInterval(loop);clearTimeout(pubT);pubT=0;if(aRef)aRef.off('child_added',aFn);pend=[];paint()}
