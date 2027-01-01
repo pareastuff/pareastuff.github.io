@@ -1,0 +1,41 @@
+/* «Ποιος Τα Ξέρει Όλα;»: στούντιο τηλεπαιχνιδιού. Μόνο όταν η σελίδα έχει body.clT, σε κινητό, υπολογιστή και τηλεόραση */
+body.clT{--bg:#241266;--dim:#1a1050;--acc:#ffd23f;background:#241266 url(kat/studio-k.svg) 50% 0/cover no-repeat fixed!important}
+@media(min-width:700px){body.clT{background-image:url(kat/studio.svg)!important}}
+.kti{width:34px;height:34px;flex:none;display:block}
+/* παίκτες σε πόντιουμ */
+body.clT #game .players{padding-top:16px}
+body.clT .pl{position:relative;color:#fff!important;border:0!important;border-radius:16px 16px 7px 7px!important;background:var(--pc,#2b6cff) linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,0) 45%,rgba(20,5,40,.42))!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 6px 12px rgba(0,0,0,.45)!important}
+body.clT #game .pl.on{color:#fff!important;transform:translateY(-4px)!important}
+body.clT .pl.on{box-shadow:0 0 0 4px #ffd95a,0 0 26px rgba(255,217,90,.75),inset 0 2px 0 rgba(255,255,255,.5)!important}
+body.clT #game .pl.on:before{content:"ΠΑΙΖΕΙ";position:absolute;left:50%;top:-13px;transform:translateX(-50%);background:#ffd95a;color:#2a1620;border-radius:8px;padding:1px 9px;font-size:11px;font-weight:900;line-height:17px;z-index:2}
+body.clT #game .pl b{text-shadow:0 1px 2px rgba(0,0,0,.6)}body.clT #game .pl .fcw{box-shadow:0 0 0 2px #fff,0 3px 6px rgba(0,0,0,.4)!important}
+body.clT #game .pl .fcw~span,body.clT #game .pl>span:last-of-type{display:block;background:rgba(10,2,30,.62);color:#ffe27a;border-radius:8px;margin-top:4px;line-height:1.25;box-shadow:inset 0 2px 4px rgba(0,0,0,.6)}
+/* χρυσό πλαίσιο με λαμπάκια: πρώτα το μέσα, μετά τα λαμπάκια, μετά ο χρυσός */
+body.clT #game .board,.stfr,body.clT #ov .face{border:16px solid transparent!important;border-radius:24px!important;background-color:transparent!important;
+ background-image:linear-gradient(#0d1040,#1a1d63),radial-gradient(circle at 20px 8px,#fff 2px,#ffe9a0 4px,rgba(255,200,60,.5) 6px,transparent 8px),radial-gradient(circle at 20px 8px,#fff 2px,#ffe9a0 4px,rgba(255,200,60,.5) 6px,transparent 8px),radial-gradient(circle at 8px 20px,#fff 2px,#ffe9a0 4px,rgba(255,200,60,.5) 6px,transparent 8px),radial-gradient(circle at 8px 20px,#fff 2px,#ffe9a0 4px,rgba(255,200,60,.5) 6px,transparent 8px),linear-gradient(#f7d27a,#b9781c 48%,#f0bf55 76%,#8a5510)!important;
+ background-origin:padding-box,border-box,border-box,border-box,border-box,border-box!important;background-clip:padding-box,border-box,border-box,border-box,border-box,border-box!important;
+ background-size:auto,40px 16px,40px 16px,16px 40px,16px 40px,auto!important;background-repeat:no-repeat,repeat-x,repeat-x,repeat-y,repeat-y,no-repeat!important;background-position:0 0,0 0,0 100%,0 0,100% 0,0 0!important;box-shadow:0 16px 34px rgba(0,0,0,.55),0 0 44px rgba(125,92,255,.45)!important}
+body.clT #game .board{padding:8px!important;gap:6px;width:calc(100% - 20px)}
+.stfr.stl,body.clT #ov .face.stealing{box-shadow:0 0 0 5px #ff8c1a,0 0 50px rgba(255,140,26,.8)!important}
+body.clT #game .cat,.stct,body.clT .qtag span{background:var(--cc,#5747b5) linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,0) 46%,rgba(20,5,40,.38))!important;color:#fff;border-radius:11px;box-shadow:inset 0 2px 0 rgba(255,255,255,.45),0 4px 7px rgba(0,0,0,.45)}
+body.clT #game .cat{gap:6px;text-shadow:0 1px 2px rgba(0,0,0,.5)}body.clT #game .board.rows .cat{flex-direction:column;justify-content:center;text-align:center;gap:1px;padding:4px 3px!important;font-size:12px;line-height:1.1;min-height:66px}body.clT #game .board.rows .cat .kti{width:32px;height:32px}body.clT #game .board.many:not(.rows) .cat{flex-direction:column}
+body.clT #game .tile,.sttl{background:linear-gradient(#4355ea,#2733b0 55%,#1c248c)!important;color:#ffd95a!important;text-shadow:0 2px 0 #7a4a06;border:0!important;border-radius:11px;box-shadow:inset 0 2px 0 rgba(160,172,255,.65),inset 0 -5px 8px rgba(0,0,0,.28),0 4px 7px rgba(0,0,0,.5)!important}
+body.clT #game .tile.used,.sttl.used{background:rgba(8,8,40,.55)!important;box-shadow:inset 0 3px 9px rgba(0,0,0,.7)!important;color:transparent!important;text-shadow:none}
+body.clT #game .tile.sur:not(.used),.sttl.sur:not(.used){background:linear-gradient(#ff9ad0,#d6328a 55%,#98185c)!important}
+body.clT #game .tile i,.stpic,body.clT #game .note i{width:16px;height:12px;border-radius:3px;background:linear-gradient(#bff0ff 45%,#4fb36a 46%);box-shadow:0 0 0 1.5px #fff}body.clT #game .tile i{top:5px;right:5px}body.clT #game .note{justify-content:center;padding-top:10px}
+body.clT #game .bar .big{border-radius:16px;color:#2a1620!important;background:linear-gradient(#ffe27a,#ffb81f)!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 5px 0 #a86a08,0 9px 14px rgba(0,0,0,.4)}body.clT #game .bar #midBtn{background:linear-gradient(#fff,#e2d8f4)!important;box-shadow:inset 0 2px 0 #fff,0 5px 0 #8a78b5,0 9px 14px rgba(0,0,0,.4)}body.clT #game #barMore,body.clT #game #moreBtn{background:#1a1050!important}body.clT #game #barMore button{background:#3a2a9a}
+/* κάρτα ερώτησης */
+body.clT #ov{background:#241266 url(kat/studio-k.svg) 50% 0/cover no-repeat!important}
+@media(min-width:700px){body.clT #ov{background-image:url(kat/studio.svg)!important}}
+body.clT #ov .face{padding:12px!important;color:#fff;gap:10px}
+body.clT #ov .face .tag{color:#ffd95a;font-size:18px}body.clT #ov .qtag{display:flex;align-items:center;justify-content:space-between;order:-1}body.clT .qtag span{display:flex;align-items:center;gap:8px;padding:5px 12px 5px 8px;font-size:17px;font-weight:900;text-transform:none;letter-spacing:0}.qtag b{font-size:34px;line-height:1;color:#ffd95a;text-shadow:0 3px 0 #7a4a06}
+body.clT #ov .qmid,.stq,body.clT #ov #back .a{background:linear-gradient(#fffef8,#fbeed2);color:#2a1620!important;border-radius:18px;box-shadow:inset 0 0 0 2px #e2c98f,0 8px 16px rgba(0,0,0,.45)}body.clT #ov .qmid{padding:14px}body.clT #ov .qmid *{color:#2a1620}body.clT #ov #back .a{padding:22px 14px;flex:1 0 auto;display:flex;align-items:center;justify-content:center;text-align:center;margin:0}
+body.clT #ov .qmid .go{color:#fff}body.clT #ov .who{color:#e9e2ff;text-align:center}body.clT #ov .who b{color:#ffd95a}
+body.clT .pbar{background:var(--pc) linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,0) 46%,rgba(20,5,40,.38))!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 4px 8px rgba(0,0,0,.5);padding:8px 14px;font-size:23px}body.clT .sbar{background:#ffb35c;border:0;box-shadow:0 3px 7px rgba(0,0,0,.45)}body.clT .sbar,body.clT .sbar b{color:#2a1620}
+body.clT .qring:before{background:#1b2488!important}body.clT .qring .qtimer,body.clT .qring span{color:#fff}body.clT .qring{box-shadow:0 5px 14px rgba(0,0,0,.5),0 0 20px rgba(80,224,138,.4)}
+body.clT #ov #front #frow{position:sticky;bottom:-12px;z-index:2;margin:auto 0 -12px;padding:10px 0 14px;background:linear-gradient(rgba(26,29,99,0),#1a1d63 28%)}body.clT #ov .row .go{background:linear-gradient(#ffe27a,#ffb81f);color:#2a1620;box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 4px 0 #a86a08}body.clT #ov .row .soft{background:linear-gradient(#fff,#e2d8f4);color:#2a1620;box-shadow:inset 0 2px 0 #fff,0 4px 0 #8a78b5}
+/* επιλογή κατηγοριών */
+body.clT #chips button .kti{display:inline-block;width:26px;height:26px;vertical-align:-8px;margin-right:7px}
+body.clT #game .players.n5{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}body.clT #game .players.n5 .pl{padding:8px 3px}body.clT #game .players.n5 .pl b{font-size:13px}
+body.clT #game .board.rows .tile i{width:13px;height:9px;top:3px;right:3px}body.clT #ov #back .a{font-size:clamp(28px,8vw,46px)}
+body.clT #game .players.n1{grid-template-columns:minmax(0,1fr)}body.clT #game .players.n2{grid-template-columns:repeat(2,minmax(0,1fr))}body.clT #game .players.n3{grid-template-columns:repeat(3,minmax(0,1fr))}

@@ -702,7 +702,7 @@ body.dl header h1{font-size:clamp(20px,6vw,28px)}body.dl header h1 small{font-si
 <section id="game" class="hide">
   <div class="players" id="players"></div>
   <main class="board" id="board"></main>
-  <p class="note"><i></i> Η τελεία στη γωνία σημαίνει κάρτα με εικόνα.</p>
+  <p class="note"><i></i> Κάρτα με εικόνα</p>
   <div class="bar">
     <button class="big" id="finalBtn">Μεγάλος τελικός</button>
     <button class="big" id="midBtn" style="background:#fff;color:#c9261c">Γύρος έκπληξη</button>
@@ -2461,7 +2461,7 @@ function renderSetup(){
   S.tnames=S.tnames||[];S.members=S.members||[];
   $('names').innerHTML=T?Array.from({length:S.n},(x,i)=>`<div style="display:grid;gap:6px"><input id="nm${i}" placeholder="Ομάδα ${i+1}" maxlength="18" value="${esc(S.tnames[i]||'')}" aria-label="Όνομα ομάδας ${i+1}"><input id="mb${i}" placeholder="Μέλη, π.χ. Στέλλα, Γιάννης" maxlength="60" value="${esc(S.members[i]||'')}" aria-label="Μέλη ομάδας ${i+1}"></div>`).join('')
     :Array.from({length:S.n},(x,i)=>`<input id="nm${i}" placeholder="Παίκτης ${i+1}" maxlength="18" value="${esc(S.names[i]||'')}" aria-label="Όνομα παίκτη ${i+1}">`).join('');
-  $('chips').innerHTML=CATS.map((c,i)=>`<button data-c="${i}" class="${S.cats.includes(i)?'on':''}" aria-pressed="${S.cats.includes(i)}">${esc(c.n)}<small>${esc(c.d)} · ${c.sp&&!(c.spq||[]).length?'φορτώνει…':spAll(c).length+' ερωτήσεις'}</small></button>`).join('');
+  $('chips').innerHTML=CATS.map((c,i)=>`<button data-c="${i}" class="${S.cats.includes(i)?'on':''}" aria-pressed="${S.cats.includes(i)}">${katI(c.n)}${esc(c.n)}<small>${esc(c.d)} · ${c.sp&&!(c.spq||[]).length?'φορτώνει…':spAll(c).length+' ερωτήσεις'}</small></button>`).join('');
   const N=S.n,per=S.per,C=S.cats.length,minC=minCats(N,per),base=C*per,TT=Math.ceil(base/N)*N,extra=TT-base;
   $('catInfo').innerHTML=`Για <b>${N} ${T?'ομάδες':'παίκτες'}</b> με ${per} ερωτήσεις ανά κατηγορία χρειάζονται από <b>${minC}</b> έως ${MAXC} κατηγορίες, ώστε ο καθένας να απαντήσει τουλάχιστον 3 ερωτήσεις.<br>`+
     (C<minC?`Επιλεγμένες: ${C}. Διαλέξτε ${minC-C===1?'άλλη 1':'άλλες '+(minC-C)}.`
@@ -2537,22 +2537,25 @@ function show(){
 
 function render(){
   $('turn').innerHTML='Σειρά: <span class="tdot" style="background:'+FLCOL[S.turn%FLCOL.length]+'"></span>'+esc(S.p[S.turn].n)+esc(S.endRound?' · τελικός σε '+(S.p.length-S.used.length%S.p.length)+' '+((S.p.length-S.used.length%S.p.length)===1?'κάρτα':'κάρτες'):'');
-  $('players').className='players'+(editing?' edit':'')+(S.p.length>6?' many':'');
+  $('players').className='players'+(editing?' edit':'')+(S.p.length>6?' many':'')+(S.p.length<6?' n'+S.p.length:'');
   $('players').innerHTML=S.p.map((p,i)=>`<div class="pl${i===S.turn?' on':''}" style="--pc:${FLCOL[i%FLCOL.length]}">${isT()?'':faceAny(p.n,i,S.p.length>6?30:42)}<b>${esc(p.n)}</b>${memb(i)}<span>${p.s}</span><div class="adj"><button data-adj="${i}" data-v="-50">−50</button><button data-adj="${i}" data-v="50">+50</button></div></div>`).join('');
   const C=S.cats.length,maxR=Math.max(...S.cats.map(ci=>rowsOf(ci).length));
-  const CCO=['#c9431f','#17775a','#b52f7d','#a66a08','#5747b5','#1f6fb0','#a3262a','#4d7a1d','#7d3f9c','#0d7a86','#8f4a1c','#3f56c4'],cst=ci=>` style="--cc:${CCO[S.cats.indexOf(ci)%12]}"`;
+  const CCO=KCO,cst=ci=>` style="--cc:${CCO[S.cats.indexOf(ci)%12]}"`;
   const tileH=(ci,r)=>{if(r>=rowsOf(ci).length)return '<div></div>';const k=ci+'-'+r,o=S.off.includes(k),u=o||S.used.includes(k),q=getQ(ci,r),pic=q.img||q.emo;const sr=isSurC(ci,r);return `<button${cst(ci)} class="tile${u?' used':''}${sr&&!u?' sur':''}" data-k="${k}" ${u?`disabled aria-label="${o?'Εκτός παιχνιδιού':'Χρησιμοποιήθηκε'}"`:sr?'aria-label="Έκπληξη"':''}>${o?'✕':sr?'🎁':cellV(ci,r)}${pic&&!o&&!sr?'<i></i>':''}</button>`};
   const RW=(window.innerWidth||1000)/C<95;
   $('board').className='board'+(RW?' rows':C>5?' many':'');
   if(RW){$('board').style.gridTemplateColumns=`minmax(96px,1.5fr) repeat(${maxR},minmax(0,1fr))`;$('board').style.maxWidth='';
-    $('board').innerHTML=S.cats.map(ci=>`<div class="cat"${cst(ci)}>${esc(CATS[ci].n)}</div>`+Array.from({length:maxR},(x,r)=>tileH(ci,r)).join('')).join('')}
+    $('board').innerHTML=S.cats.map(ci=>`<div class="cat"${cst(ci)}>${katI(CATS[ci].n)}<span>${esc(CATS[ci].n)}</span></div>`+Array.from({length:maxR},(x,r)=>tileH(ci,r)).join('')).join('')}
   else{$('board').style.gridTemplateColumns=`repeat(${C},minmax(0,1fr))`;$('board').style.maxWidth=Math.min(1100,C*(C>5?150:230)+32)+'px';
-  $('board').innerHTML=S.cats.map(ci=>`<div class="cat"${cst(ci)}>${esc(CATS[ci].n)}</div>`).join('')+
+  $('board').innerHTML=S.cats.map(ci=>`<div class="cat"${cst(ci)}>${katI(CATS[ci].n)}<span>${esc(CATS[ci].n)}</span></div>`).join('')+
     Array.from({length:maxR},(x,r)=>r).map(r=>S.cats.map(ci=>tileH(ci,r)).join('')).join('')}
   $('editBtn').textContent=editing?'Τέλος διόρθωσης':'Διόρθωση σκορ';
   save();
 }
 
+/* σχέδιο για κάθε κατηγορία, από το φάκελο kat */
+const KATP={'Ελληνικές σειρές':'seires','Μουσική':'mousiki','Ελληνική pop':'pop_gr','Γεωγραφία':'geo','Ιστορία':'istoria','Αστεία':'asteia','Βρες τη σημαία':'simaia','Ταινίες':'tainies','Φαγητό':'fagito','Επιστήμη':'epistimi','Ζώα':'zoa','Αθλητισμός':'sport','Τεχνολογία':'tech','Μυθολογία':'mytho','Βρες το τραγούδι':'vres','Άκου και βρες':'akou','Eurovision':'eurovision','ACOTAR':'acotar','Άρχοντας των Δαχτυλιδιών':'lotr','Βιβλία φαντασίας':'biblia','Game of Thrones':'got','Μόδα':'moda','Pop κουλτούρα':'popk',"RuPaul's Drag Race":'drag','Video games':'games','Πανελλήνιες':'panel','Γενικές γνώσεις':'genikes','Πολιτική':'politiki','Fantasy κόσμοι':'fantasy','Ελληνική pop κουλτούρα':'elpop','Διεθνής pop κουλτούρα':'diepop'};
+const katI=n=>`<img class="kti" src="/giatinparea/kat/${KATP[n]||'allo'}.svg" alt="">`,KCO=['#c9431f','#17775a','#b52f7d','#a66a08','#5747b5','#1f6fb0','#a3262a','#4d7a1d','#7d3f9c','#0d7a86','#8f4a1c','#3f56c4'];
 /* card flow */
 let cur=null;
 function openQ(k,skip){snd('open');
@@ -2564,7 +2567,7 @@ function openQ(k,skip){snd('open');
   $('flip').classList.remove('r');$('front').classList.remove('stealing');
   const pcol=i=>FLCOL[i%FLCOL.length],canSteal=!solo();
   $('front').innerHTML=`<div class="qhead"><div class="pbar" id="pbar" style="--pc:${pcol(pi)}">🎤 <b>${esc(S.p[pi].n)}</b><small>παίζει</small></div>${canSteal?`<div class="sbar" id="sbar">⚡ Κλέβει: <b>${esc(S.p[ni].n)}</b></div>`:''}</div>
-   <div class="tag">${esc(CATS[ci].n)} · ${v} πόντοι</div>
+   <div class="tag qtag" style="--cc:${KCO[S.cats.indexOf(ci)%12]||KCO[0]}"><span>${katI(CATS[ci].n)}${esc(CATS[ci].n)}</span><b>${v}</b></div>
    <div class="qmid"><p class="q big">${esc(q.q)}</p>
    ${q.lyr?`<p class="lyr">${esc(q.lyr)}</p>`:''}
    ${q.img&&SVG[q.img]?`<div class="pic">${SVG[q.img]}</div>`:''}
@@ -7764,7 +7767,9 @@ const kSeen=(key,t)=>fLast(fMem(),'f',kInfo(key,t).g)>=0;
 window.FMEM={dump:()=>{const M=fMem();return JSON.stringify({f:M.f,m:M.m})},merge:t=>{try{const o=JSON.parse(t);for(const k of ['f','m'])for(const x in o[k]||{})if(!(FOV[k][x]>=o[k][x]))FOV[k][x]=+o[k][x]}catch(e){}},news:()=>FNEW};
 /* ===== Τραγούδια Spotify στο «Ποιος Τα Ξέρει Όλα;» ===== */
 const spAll=c=>c.spq&&c.spq.length?c.q.concat(c.spq):c.q;
-const SPMAP={all:['Pop Divas','Ελληνική Disco','Λαϊκά','Ελληνική ποπ','Eurovision','Ελληνικά Hits','2000s Pop','Girly Pop'],
+/* «Άκου και βρες»: ολόκληρες λίστες, και από τρεις άλλες μόνο τα διαλεγμένα */
+const SPX={"Ποιοτικά":["0ohIBrrwk4skl2vcbbHnJw","6hwFdGrQc2zSUpT2TG5Chd","4SA9xtSWzQwuVNgH3lHmvt","4DIph4ddR65wrvqOxd6MDj","7qoZopsIZaE86znWwRZOfx","2cCSJXvfUAtBC3eLA1lBZR","4b2Rff5SMTUhFJIqnSkbIs","2uurVIp2d6PlXkPvgXSjSX","39gZBHLILuTEyqort5Xi0g","1lNOfwJbu8fAAYHRrzw9iD","27BjXEdaClTSndU6YhKXNO","5EaMEczDijEH2kA4gXYimA","6Hwif22a9kokAI7V7Zwmxj","2WgFFxnyC60Sl1u5Iw9cSp","6GVOXjKoXX7ci8r0XAtjfG","77GbPikUdvFSQuaXWRf6gk","37wpH8D4sy8pDzCASxvbiH","3AZHN4oVGoP81uBBP5QRpN","5DHeeBUtMfAaMJBICSAj5i","2XxohUpuoS8uVAsGQnmAME","48llfpeFZgaKWT8T35g5qc","3pzxgy3JYRymSEGHHNw7F0","7Hi7XLH5X4uw1jHw6RyEMs","2kjeHOSKALfnDzj3HQoebN","4PFrbnUOgb2cRxI7HEhsGx","38c5TO9ScCF5X0AO3dtru4","0uH3j5tIKF2UazSxbqK4zs","2WQqfs6FzNFkBd2qhPYv6y","4AX9SBmDYUhQgCf93Ny9Li","1U0v8Skcs83D3KoNmQ4X8g","3ztYi1EQmeNOKSyiUJglNL","5ZlHFVBHIqeItpYtItAhOG","5iq46N6lKkfqKT1HYi4T5I","49luqQXYwAOPWxUOozt1kI","3kiyROrtJcimfPBobqmt57","7wRHm079yg8HP9NrBKuser","3uajrywZOjsvBuWG76yFAo","7JxlCU8YVh3iDf2vMpWlJP","642UXylCty09bvvr5kmOJg","4cInwqOHS98QvUHPULGNrN","5M5oCOGCma0RKkt4PviJZ9","3OjsDOyN5xBuUtb1BLAKmH","6e33bDunG8hUbbmmiIjVyJ","6ECBKSGhLYqLc2rafhN6VE","6NlMWd9uI2YeDTaFX9px3q","5bvxm7rQvBxw93uBXrZUVE","29YCcgMrazOmsWmLrjp4Rs","10ynytzcmTvB6aXOg6AJ4w","6tahkfkVr1SV1680bibsWK","0laKoGG7lB1k4jnIgHvVE1"],"Taylor Swift":["4R2kfaDFhslZEMJqAFNpdd","3hUxzQpSfdDqwM3ZTFQY0K","5uPaqMMt59KGrdKIitDRqa","1dGr1c8CrMLDpV6mPbImSI","5enxwA8aAbwZbf5qCHORXi","3gyJbNBTRVRdZDA1yO3clm","2j7wI9QWrP8cjKDdOLVQTU","1R0a2iXumgCiFb7HEZ7gUE","4pvb0WLRcMtbPGmtejJJ6y","0V3wPSX9ygBnCm8psDIegu","1fzAuUVbzlhZ1lJAx9PtY6","6oVxXO5oQ4pTpO8RSnkzvv","7uxkx8HPBYkJKcimOyggUM","1MgV7FIyNxIG7WzMRJV5HC","3sW3oSbzsfecv9XoUdGs7h","2yLa0QULdQr0qAIvVwN6B5","1P17dC1amhFzptugyAO7Il","0VE4kBnHJUgtMf0dy6DRmW","3zwMVvkBe2qIKDObWgXw4N","4D7BCuvgdJlYvlX5WlN54t","4y5bvROuBDPr5fuwXbIBZR","1GwMQaZz6Au3QLDbjbMdme","0Jlcvv8IykzHaSmj49uNW8","03bTIHJElXZ0O0jqOQvAbY","2TEQvxxQabwLQMqWMg1qGu","5eXgqtg3T8Av0m1FUaGHex","6RRNNciQGZEXnqk8SQ9yv5","0sY6ZUTh4yoctD8VIXz339","2NmsngXHeC1GQ9wWrzhOMf","1K39ty6o1sHwwlZwO6a7wK","3pHkh7d0lzM2AldUtz2x37","7kt9e9LFSpN1zQtYEl19o1","4OAuvHryIVv4kMDNSLuPt6","22bPsP2jCgbLUvh82U0Z3M","3rWDp9tBPQR9z6U5YyRSK4","12M5uqx0ZuwkpLp5rJim1a","0ZNU020wNYvgW84iljPkPP","3CWq0pAKKTWb0K4yiglDc4","18WFFUIsewmA8g31KAeo3e","62V2ZHslgQV98gH4AuVXnr","2x3mwb96B6TquRqMtbxUE1","214nt20w5wOxJnY462klLw","77sMIMlNaSURUAXq5coCxE","0lx2cLdOt3piJbcaXIV74f","7Mts0OfPorF4iwOomvfqn1","045ZeOHPIzhxxsm8bq5kyE","71BqAINEnezjQfxE4VuJfq","1Iq8oo9XkmmvCQiGOfORiz","5hQSXkFgbxjZo9uCwd11so","1SymEzIT3H8UZfibCs3TYi"],"Hip hop":["1zi7xx7UVEFkmKfv06H8x0","5TRPicyLGbAF2LGBFbHGvO","4EWCNWgDS8707fNSZ1oaA5","2dHHgzDwk4BJdRwy9uXhTO","7KXjTSCq5nL1LoYtL7XAwS","6REbwUNlppTfcnV4d4ZoZi","22L7bfCiAkJo5xGSQgmiIO","5A6OHHy73AR5tLxgTc98zz","7ycWLEP1GsNjVvcjawXz3z","3LtpKP5abr2qqjunvjlX5i","0wHFktze2PHC5jDt3B17DC","69bHJ9qs5FrUJbKP8xU8uZ","0Fs9cdPDhptWEDJmiCbkEW","6KBYefIoo7KydImq1uUQlL","1bDbXMyjaUIooNwFE9wn0N","5NEKjqTQPKiqOiOG8YxLdS","67awxiNHNyjMXhVgsHuIrs","5b3XJ1pjrHO5JtY2PcTjnI","6UN73IYd0hZxLi8wFPMQij","2yjlYDiNiQkdxVqTlaSrlX"]};
+const SPMAP={all:['Ελληνική Disco','Λαϊκά','Ελληνική ποπ','2000s Pop','Girly Pop'],
   'Μουσική':['Pop Divas','2000s Pop','Girly Pop','Λαϊκά'],'Ελληνική pop':['Ελληνική ποπ','Ελληνικά Hits','Ελληνική Disco'],
   'Eurovision':['Eurovision'],'Βρες το τραγούδι':['Pop Divas','Ελληνική Disco','Λαϊκά','Ελληνική ποπ','Eurovision','Ελληνικά Hits','2000s Pop','Girly Pop']};
 /* μουσική μόνο για το κουίζ (drag.json → qcats): απάντηση = η ταινία/σειρά/παιχνίδι (x[6]) */
@@ -7773,15 +7778,15 @@ const SPQT={disney:'🎧 Από ποια ταινία της Disney είναι �
 function spQSongs(kinds,bad){const out=[];(DRS.qcats||[]).forEach(c=>{if(!kinds.includes(c.k))return;const srt=c.s.filter(x=>x[3]&&x[6]&&!bad.has(x[3])).sort((a,b)=>b[4]-a[4]);
     srt.forEach((x,i)=>out.push({x,k:c.k,l:Math.min(5,1+Math.floor(5*i/Math.max(1,srt.length)))}))});return out}
 const spClean=t=>String(t).replace(/\s+-\s+(Remaster(ed)?|Radio Edit|Live|Single|Original|Mono|Stereo|From|Edit|Version|Bonus|Extended|Re-?recorded)\b.*$/i,'').replace(/\s*\((feat|with)\.?[^)]*\)/i,'').trim();
-function spSongs(keys){const D=DRS,out=[],seen=new Set();D.cats.forEach(c=>{if(!keys.some(k=>c.n.includes(k)))return;
-    const ok=c.s.filter(x=>x[3]&&(x[4]||0)>0&&!seen.has(x[3]));const srt=ok.slice().sort((a,b)=>b[4]-a[4]);
+function spSongs(keys,ex){const D=DRS,out=[],seen=new Set();D.cats.forEach(c=>{const xk=ex&&Object.keys(ex).find(k=>c.n.includes(k));if(!xk&&!keys.some(k=>c.n.includes(k)))return;
+    const ok=c.s.filter(x=>(!xk||ex[xk].includes(x[3]))&&x[3]&&(x[4]||0)>0&&!seen.has(x[3]));const srt=ok.slice().sort((a,b)=>b[4]-a[4]);
     srt.forEach((x,i)=>{seen.add(x[3]);out.push({x,l:Math.min(5,1+Math.floor(5*i/Math.max(1,srt.length))),ev:/Eurovision/.test(c.n)})})});return out}
 function spQ(o){const x=o.x;return {l:o.l,q:o.ev?'🎧 Ποιο τραγούδι της Eurovision ακούγεται;':'🎧 Ποιο τραγούδι ακούγεται;',a:`«${spClean(x[0])}» – ${x[1]}${o.ev&&x[2]?' ('+x[2]+')':''}`,sp:x[3]}}
 function spInject(){if(!DRS||spInject.done)return;spInject.done=1;const bad=new Set((typeof nttBad==='function'?nttBad():[]));
   CATS.forEach(c=>{if(SPQC[c.n]&&!c.virt){const L=shuffle(spQSongs(SPQC[c.n],bad)),want=Math.round(c.q.length*0.2),per=Math.ceil(want/5),got=[],ans=new Set();
       for(let l=1;l<=5;l++){let n=0;for(const o of L){if(n>=per)break;if(o.l!==l||ans.has(o.x[6]))continue;ans.add(o.x[6]);got.push(o);n++}}
       c.spq=got.slice(0,want).map(o=>({l:o.l,q:SPQT[o.k],a:o.x[6],sp:o.x[3]}));return}// μία φορά κάθε ταινία/παιχνίδι ανά παιχνίδι
-    const keys=c.sp?SPMAP.all:SPMAP[c.n];if(!keys)return;let L=spSongs(keys).filter(o=>!bad.has(o.x[3]));
+    const keys=c.sp?SPMAP.all:SPMAP[c.n];if(!keys)return;let L=spSongs(keys,c.sp?SPX:null).filter(o=>!bad.has(o.x[3]));
     if(!c.sp){const want=Math.round(c.q.length*0.2),per=Math.ceil(want/5),pick5=[];for(let l=1;l<=5;l++)pick5.push(...shuffle(L.filter(o=>o.l===l)).slice(0,per));L=pick5.slice(0,want)}
     c.spq=L.map(spQ)})}
 function spBlock(){return `<div class="spq"><button class="go" id="spPlay" disabled>⏳ Φορτώνει…</button><small id="spSt">Ακούτε 20″ από το τραγούδι.</small></div>`}
@@ -9893,5 +9898,5 @@ body.pcm :is(.tvcard,.ntcard,.uscard):has(.pod)>:is(h2,.row:last-child),body.pcm
 <style>.sndh{background:rgba(120,120,160,.14);border-radius:14px;padding:10px 12px}.sndh .soft{display:block;width:100%;margin:8px 0 4px;min-height:44px}.sndh small{font-size:14px;opacity:.8}</style>
 <script defer src="pc.js"></script>
 <script defer src="/assets/tvbtn.js"></script>
-<script defer src="/assets/zaris.js"></script></body>
+<script defer src="/assets/zaris.js"></script><link rel="stylesheet" href="studio.css?v=1"></body>
 </html>

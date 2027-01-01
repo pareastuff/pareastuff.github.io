@@ -39,7 +39,7 @@ function opts(list,x,y,w,h,cols,c,nw,g){g=g||12;var n=list.length,r=Math.ceil(n/
 /* ---------- τα παιχνίδια ---------- */
 var L1=[
 /* 1. Ποιος Τα Ξέρει Όλα: κάρτα και σκορ κάτω */
-['#ov #flip',function(){var bk=q('#flip').classList.contains('r'),sc=PLS.length>1&&PLS[0].s!=null,h=sc?480:638;
+['#ov #flip',function(){if(document.body.classList.contains('clT'))return stQ();var bk=q('#flip').classList.contains('r'),sc=PLS.length>1&&PLS[0].s!=null,h=sc?480:638;
   if(bk){bg(24,16,1232,h,'face back','border-radius:34px;transform:none;display:block');var a=q('#back');txt(a.querySelector('.tag'),80,36,1120,60,{max:44});txt(need(a.querySelector('.a')),80,100,1120,h-120,{max:104,st:'font-weight:900;color:#22102e'})}
   else{bg(24,16,1232,h,'face','border-radius:34px;background:#fff');var im=q('.qmid .pic,.qmid .spq,.qmid img'),st=q('.stealbar');
     put(q('#pbar'),50,34,460,74,{nw:300,l:1});if(st)put(st,540,38,540,66);else if(q('#sbar'))put('#sbar',540,40,380,60);if(q('#qr'))put('#qr',1100,30,120,120);
@@ -142,7 +142,7 @@ var L1=[
 ['#lsb .lsbvs',function(){if(q('.lsbstage')||q('.tvcard .fcw'))throw 0;var A=need(q('.lsbvs .a')).textContent.trim(),B=need(q('.lsbvs .b')).textContent.trim(),c=q('.tvcard'),v=q('.lsbvs');v.remove();c.querySelectorAll('.row,button').forEach(function(e){e.remove()});bg(24,14,1232,642,'tvcard');var ln=c.textContent.replace(/\s+/g,'').length,tx=ln>2,big9=ln>110;
   [A,B].forEach(function(n,i){var x=i?870:160;faceP(n,x+(big9?45:0),tx?(big9?26:40):110,big9?160:250);T(n,x-90,tx?(big9?190:300):380,430,big9?74:110,{max:big9?60:80,col:i?'#7ad0ff':'#ff7a93'})});T('VS',560,tx?110:180,160,120,{max:96,col:'#ffd23f'});if(tx){c.style.cssText+=';background:none!important;box-shadow:none!important;border:0!important;padding:0!important';put(c,80,big9?276:420,1120,big9?372:220,{nw:big9?620:560})}}],
 /* ο πίνακας με τις κατηγορίες, και το σκορ κάτω */
-['#game #board',function(){var B=q('#board'),R=(B.style.gridTemplateColumns.match(/repeat\((\d+)/)||[0,5])[1]*1+1,c=kids(B),ro=Math.ceil(c.length/R),h=(486-8*(ro-1))/ro,w0=290,w=(1232-w0-8*(R-1))/(R-1);c.forEach(function(e,i){var k=i%R;put(e,k?24+w0+8+(k-1)*(w+8):24,14+Math.floor(i/R)*(h+8),k?w:w0,h,{nw:k?Math.min(110,w*.62):170,c:'board rows',sx:1})});strip()}],
+['#game #board',function(){if(document.body.classList.contains('clT'))return stB();var B=q('#board'),R=(B.style.gridTemplateColumns.match(/repeat\((\d+)/)||[0,5])[1]*1+1,c=kids(B),ro=Math.ceil(c.length/R),h=(486-8*(ro-1))/ro,w0=290,w=(1232-w0-8*(R-1))/(R-1);c.forEach(function(e,i){var k=i%R;put(e,k?24+w0+8+(k-1)*(w+8):24,14+Math.floor(i/R)*(h+8),k?w:w0,h,{nw:k?Math.min(110,w*.62):170,c:'board rows',sx:1})});strip()}],
 /* οδηγίες: δύο στήλες με μεγάλα γράμματα */
 ['.panel .how',function(){var ink=getComputedStyle(q('.how')).color,hc=getComputedStyle(q('.panel h2')).color,h=need(q('.panel h2')),I=kids('.how').filter(function(e){return!e.classList.contains('tvhw')}),tip=q('.tvhw');I=I.filter(function(e){var s=e.querySelector('span')||e;s.innerHTML=s.innerHTML.replace(/(<b>[^<]*<\/b>\s*)?[^.;!]*(κρατάει το κινητό|κινητό (ξανα)?περνάει|χρειάζεστε ένα κινητό|Παίζεις μόνος)[^.;!]*[.;!]\s*/gi,'$1');return s.textContent.replace(/^[^:]*:\s*/,'').trim().length>3});
   bg(16,10,1248,650,'panel','border-radius:30px;display:block;opacity:1;transform:none');txt(h,50,20,1180,70,{max:50,st:'color:'+hc+'!important'});var n=I.length,co=n>8?3:n>3?2:1,ro=Math.ceil(n/co),y0=98,H1=(tip?544:640)-y0,g=12,cw=(1200-g*(co-1))/co,ch=(H1-g*(ro-1))/ro;
@@ -222,6 +222,26 @@ var L1=[
   P.forEach(function(e,i){put(e,X(i),Y(i),cw,ch,{nw:64,c:'pzboard',st:'height:52px'})});css('.pzboard .pzcell::before,.pzboard .pzcell::after{display:none!important}');bg(24,476,1232,180,'tvcard');var h=q('.tvhost'),d=q('.pzdie,.pzland'),m=c.querySelector('.tvsub');if(h)txt(h,50,488,d?820:1180,m?90:156,{max:54,st:'background:none'});if(m)txt(m,50,582,d?820:1180,66,{max:34});if(d)put(d,890,490,340,152)}]
 ];
 /* το σκορ της παρέας σε μία γραμμή κάτω */
+/* ---- στούντιο: ο πίνακας και η κάρτα του «Ποιος Τα Ξέρει Όλα;» σε χρυσό πλαίσιο ---- */
+function kat(src,x,y,s){if(!src)return;var i=document.createElement('img');i.alt='';i.setAttribute('src',src);i.style.cssText='position:absolute;left:'+x+'px;top:'+y+'px;width:'+s+'px;height:'+s+'px;z-index:2';H.appendChild(i)}
+function stB(){var B=q('#board'),c=kids(B),rows=B.classList.contains('rows'),n=c.filter(function(e){return e.classList.contains('cat')}).length,R=c.length/n-1,C=[],i,j;need(n,'κατηγορίες');
+  for(i=0;i<n;i++){C[i]=[];for(j=0;j<=R;j++)C[i][j]=rows?c[i*(R+1)+j]:c[j*n+i]}
+  /* ως 7 κατηγορίες όρθια, όπως στα τηλεπαιχνίδια. Πιο πολλές, σε σειρές */
+  var up=n<=7,W=up?Math.min(1200,n*206+40):1200,X=640-W/2,fx=X+16,fy=24,fw=W-32,fh=462;bg(X,6,W,498,'stfr');
+  var cs=function(e){return e.getAttribute('style')||''},cell=function(e,x,y,w,h){if(!e||!e.classList.contains('tile'))return;var u=e.classList.contains('used'),t=e.textContent.trim();bg(x,y,w,h,'sttl'+(u?' used':'')+(e.classList.contains('sur')?' sur':''));if(!u&&e.classList.contains('sur')){var z=Math.min(h-4,54);kat('/giatinparea/kat/doro.svg',x+(w-z)/2,y+(h-z)/2,z)}else if(!u){T(t,x,y,w,h,{max:Math.min(60,h*.8),z:2,col:'#ffd95a;text-shadow:0 3px 0 #7a4a06'});if(e.querySelector('i'))bg(x+w-34,y+8,24,18,'stpic','z-index:3')}};
+  C.forEach(function(K,i){var nm=K[0].textContent.trim(),im=K[0].querySelector('img'),sr=im&&im.getAttribute('src'),w,h,x,y,g=8;
+    if(up){w=(fw-g*(n+1))/n;x=fx+g+i*(w+g);h=(fh-88-g*(R+1))/R;bg(x,fy+4,w,80,'stct',cs(K[0]));kat(sr,x+8,fy+18,52);T(nm,x+64,fy+6,w-72,76,{max:25,z:2});for(j=1;j<=R;j++)cell(K[j],x,fy+84+g+(j-1)*(h+g),w,h)}
+    else{h=(fh-6*(n+1))/n;y=fy+6+i*(h+6);w=(fw-300-g*(R+2))/R;bg(fx+g,y,300,h,'stct',cs(K[0]));var z=Math.min(h-6,46);kat(sr,fx+g+8,y+(h-z)/2,z);T(nm,fx+g+z+18,y,300-z-26,h,{max:26,l:1,z:2});for(j=1;j<=R;j++)cell(K[j],fx+300+g*2+(j-1)*(w+g),y,w,h)}});
+  strip()}
+function stQ(){var bk=q('#flip').classList.contains('r'),sc=PLS.length>1&&PLS[0].s!=null,h=sc?496:650,st=q('.stealbar'),tg=q('#front .qtag');bg(70,6,1140,h,'stfr'+(st&&!bk?' stl':''));
+  if(bk){T('Η σωστή απάντηση',100,34,1080,60,{max:42,col:'#ffd95a'});bg(104,108,1072,h-144,'stq');txt(need(q('#back .a')),140,122,1000,h-172,{max:100,z:2,st:'font-weight:900;color:#2a1620;background:none;padding:0;box-shadow:none'})}
+  else{var im=tg&&tg.querySelector('img'),sp=tg&&tg.querySelector('span'),b=tg&&tg.querySelector('b'),B=h-118;
+    if(sp){bg(104,30,520,62,'stct',tg.getAttribute('style')||'');kat(im&&im.getAttribute('src'),116,36,50);T(sp.textContent.trim(),178,30,432,62,{max:34,l:1,z:2})}if(b)T(b.textContent,920,24,256,72,{max:62,r:1,z:2,col:'#ffd95a;text-shadow:0 4px 0 #7a4a06'});
+    bg(104,104,1072,B-104+6,'stq');var pc=q('.qmid .pic,.qmid .spq,.qmid img'),spq=q('.qmid .spq');if(spq)pc=null;var Q=need(q('.qmid .q'));
+    if(pc){txt(Q,130,110,1020,62,{max:48,z:2,st:'color:#2a1620;font-weight:900'});put(pc,130,176,1020,B-176,{z:2})}else txt(Q,140,112,1000,B-118,{max:84,z:2,st:'color:#2a1620;font-weight:900'});
+    if(st)put(st,108,B+22,466,66,{z:2});else{var pb=q('#pbar');if(pb)put(pb,110,B+22,440,66,{nw:300,l:1,z:2});if(q('#sbar'))put('#sbar',740,B+26,430,58,{z:2})}
+    if(q('#qr'))put('#qr',584,B+2,112,112,{z:4})}
+  if(sc)strip()}
 function strip(){var n=PLS.length;if(!n)return;var w=Math.min(300,(1232-(n-1)*10)/n),x0=640-(n*w+(n-1)*10)/2;PLS.forEach(function(p,i){var x=x0+i*(w+10),B9=bg(x,514,w,140,'pl'+(p.t?' on':''),'--pc:'+esc(p.pc||'#2b6cff')+';border-radius:18px;display:block'+(q('#game')||document.body.classList.contains('clT')?'':';background:#22102e'));var m9=(getComputedStyle(B9).backgroundColor.match(/[\d.]+/g)||[0,0,0]).map(Number),k9=(m9[3]==null||m9[3]>.5)&&m9[0]+m9[1]+m9[2]>430?'#22102e':'#fff',s=Math.min(74,w*.36);faceP(p,x+12,528,s);T(p.n,x+s+20,522,w-s-28,54,{max:32,l:1,col:k9});T(p.s==null?'':p.s,x+s+20,580,w-s-28,68,{max:58,l:1,col:k9})})}
 function tiles(B,x,y,w,h,co,ink,pl0){var g=10,n=B.length,ro=Math.ceil(n/co),cw=(w-g*(co-1))/co,ch=(h-g*(ro-1))/ro;B.forEach(function(b,i){var r=Math.floor(i/co),lw=r===ro-1&&n%co?(w-g*(n%co-1))/(n%co):cw,X=x+(i%co)*(lw+g),Y=y+r*(ch+g),t=b.querySelector('b'),s=b.querySelector('small'),on=b.classList.contains('on')||b.classList.contains('sel'),f=t&&t.querySelector('.fcw'),nm=t&&!pl0?(f?t.lastChild.textContent.trim():t.textContent):b.textContent;bg(X,Y,lw,ch,'','background:'+(on?'#ffd23c':'rgba(128,128,128,.17)')+';border-radius:18px');var c=on?'#1d1033':ink,x0=X+18;if(f){var z=Math.min(ch-16,90);faceP(nm,X+14,Y+(ch-z)/2,z);x0=X+z+28}var W=X+lw-x0-14;if(pl0||!s)T(nm,x0,Y+4,W,ch-8,{max:pl0?28:n>12?30:Math.max(46,Math.min(80,ch*.3)),l:pl0||f?1:0,col:c+(pl0?';font-weight:600':'')});else{var a=ch>240?ch*.5:Math.min(ch*.42,64);T(nm,x0,Y+6,W,a,{max:ch>240?68:40,l:1,col:c});T(s.textContent,x0,Y+6+a,W,ch-a-14,{max:ch>240?44:28,l:1,t:1,col:c+';font-weight:500'})}})}
 /* χρωματιστή λωρίδα με το δικό της φόντο */
