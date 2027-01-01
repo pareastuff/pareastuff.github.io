@@ -2187,7 +2187,7 @@ body.tvT .tvlogo{text-align:center}body.tvT .tvlogo b{font-family:inherit;letter
 .flc .fcw.in{display:grid!important;margin:0 auto 5px!important}
 #panel.flfull .fans b.freveal{color:#22102e!important;text-shadow:none!important;border:0;box-shadow:none}
 /* ---- δική μας κάμερα ---- */
-#camx{position:fixed;inset:0;z-index:99999;background:#000;display:flex;flex-direction:column}#camx video{flex:1;min-height:0;width:100%;object-fit:contain;background:#000}#camx .cmsg{position:absolute;left:20px;right:20px;top:38%;margin:0;text-align:center;color:#fff;font-size:19px;font-weight:800}#camx .cmsg.hide{display:none}
+#camx{position:fixed;inset:0;z-index:99999;background:#000;display:flex;flex-direction:column}#camx video{flex:1;min-height:0;width:100%;object-fit:contain;background:#000}#camx,#camx *,.bbvid,.bbvid *{touch-action:none}#camx .cbar{position:relative;z-index:1;background:#000}#camx .czm{position:absolute;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);padding:5px 14px;border-radius:20px;background:#000a;color:#ffd23f;font-size:18px;font-weight:800;pointer-events:none}#camx .czm.hide{display:none}#camx .cmsg{position:absolute;left:20px;right:20px;top:38%;margin:0;text-align:center;color:#fff;font-size:19px;font-weight:800}#camx .cmsg.hide{display:none}
 #camx .cbar{display:grid;grid-template-columns:1fr 84px 1fr;gap:12px;align-items:center;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px))}#camx button{min-height:52px;border:0;border-radius:26px;background:#3a3142;color:#fff;font:inherit;font-size:16px;font-weight:800;padding:6px 14px;box-shadow:none}#camx .cmsg button{margin-top:16px;background:#ffd23f;color:#22102e}#camx [data-c=shot]{width:80px;height:80px;border-radius:50%;background:#fff;border:7px solid #ffd23f;padding:0}#camx [data-c=shot]:disabled{opacity:.35}
 </style>
 <div class="quip" id="quip" role="status" aria-live="polite"></div>
@@ -6915,7 +6915,7 @@ function bbConf(){const B=S.bb,i=B.ci,q=B.cq;
    <div class="row"><button class="go big" data-a="cdone">🚪 Βγαίνω από το δωμάτιο</button></div></div>`}
 function bbRecWire(){}
 async function bbCamOn(){const v=$('bbLive');if(!v)return;try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:true});
-    BBREC={st,rec:null,ch:[]};v.srcObject=st;await v.play().catch(()=>{});
+    BBREC={st,rec:null,ch:[]};v.srcObject=st;camZoom(v.parentNode,()=>{},true).track(st.getVideoTracks()[0]);await v.play().catch(()=>{});
     $('bbVidBtns').innerHTML='<button class="go big" data-a="vrec">⏺️ Ξεκίνα (30″)</button>'}
   catch(e){info2('<h2>📷 Δεν άνοιξε η κάμερα</h2><p>Επιτρέψτε την κάμερα και το μικρόφωνο στον browser ή πατήστε «Με την κάμερα του κινητού».</p>')}}
 function bbRecGo(){const R=BBREC;if(!R||!R.st)return;const mt=['video/mp4','video/webm;codecs=vp8,opus','video/webm'].find(t=>{try{return MediaRecorder.isTypeSupported(t)}catch(e){return false}})||'';
@@ -9711,16 +9711,27 @@ mgRender();try{renderMenu()}catch(e){}
    📷 δική μας κάμερα: δείχνει και κρατάει την εικόνα κανονικά, όχι σαν καθρέφτη
    ================================================================ */
 let CAMNAT=false,CAMOFF=null;
+/* τσίμπημα με δύο δάχτυλα (ή ροδέλα με Ctrl): ζουμάρει η κάμερα, όχι η σελίδα. Όσο δεν φτάνει ο φακός το κάνει η εικόνα: το on(z,d) λέει πόσο ακόμα να μεγαλώσει */
+function camZoom(el,on,only){let z=1,d0=0,z0=1,tr=null,cap=null,base=1,busy=false,want=0;const P=(t,f)=>el.addEventListener(t,f,{passive:false}),dist=e=>Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+  const hmax=()=>cap?Math.max(1,cap.max/base):1,push=async()=>{if(busy||!tr)return;busy=true;while(want&&tr){const w=want,t=tr;want=0;try{await t.applyConstraints({advanced:[{zoom:w}]})}catch(e){if(t===tr){cap=null;want=0;draw()}}}busy=false},
+  draw=()=>{const h=Math.min(z,hmax());if(cap){want=h*base;push()}on(z,z/h)},set=n=>{z=Math.min(only?hmax():Math.max(5,hmax()),Math.max(1,n));if(z>10)z=10;draw()};
+  P('touchstart',e=>{if(e.touches.length===2){e.preventDefault();d0=dist(e);z0=z}});P('touchmove',e=>{if(e.touches.length<2)return;e.preventDefault();if(d0&&e.touches.length===2)set(z0*dist(e)/d0)});P('touchend',e=>{if(e.touches.length<2)d0=0});
+  for(const g of['gesturestart','gesturechange','gestureend'])P(g,e=>e.preventDefault());P('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();set(z*Math.exp(-e.deltaY/200))});
+  return{track(t){tr=t;cap=null;want=0;z=1;d0=0;try{const c=t.getCapabilities&&t.getCapabilities().zoom;if(c&&c.max>c.min){cap=c;base=Math.max(1,c.min)}}catch(e){}on(1,1)}}}
 function camOpen(inp){if(CAMOFF)CAMOFF();const el=document.createElement('div');el.id='camx';let st=null,face='user',dead=false,busy=false;
-  el.innerHTML='<video playsinline muted autoplay></video><p class="cmsg">Ανοίγει η κάμερα…</p><div class="cbar"><button data-c="x">Άκυρο</button><button data-c="shot" aria-label="Τράβα φωτογραφία" disabled></button><button data-c="sw">Πίσω κάμερα</button></div>';
-  document.body.appendChild(el);const v=el.querySelector('video'),m=el.querySelector('.cmsg'),shot=el.querySelector('[data-c=shot]'),sw=el.querySelector('[data-c=sw]');
-  const stop=()=>{if(st)st.getTracks().forEach(t=>t.stop());st=null;v.srcObject=null},close=()=>{dead=true;stop();el.remove();CAMOFF=null;document.removeEventListener('visibilitychange',vis)},vis=()=>{if(document.hidden)close()};CAMOFF=close;document.addEventListener('visibilitychange',vis);
-  const go=async()=>{stop();shot.disabled=true;busy=true;m.textContent='Ανοίγει η κάμερα…';m.classList.remove('hide');try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:face,width:{ideal:1280},height:{ideal:960}},audio:false});if(dead){s.getTracks().forEach(t=>t.stop());return}st=s;v.srcObject=s;await v.play().catch(()=>{});m.classList.add('hide');shot.disabled=false}
+  el.innerHTML='<video playsinline muted autoplay></video><span class="czm hide"></span><p class="cmsg">Ανοίγει η κάμερα…</p><div class="cbar"><button data-c="x">Άκυρο</button><button data-c="shot" aria-label="Τράβα φωτογραφία" disabled></button><button data-c="sw">Πίσω κάμερα</button></div>';
+  document.body.appendChild(el);const v=el.querySelector('video'),m=el.querySelector('.cmsg'),shot=el.querySelector('[data-c=shot]'),sw=el.querySelector('[data-c=sw]'),zl=el.querySelector('.czm');let dz=1;
+  const zm=camZoom(el,(z,d)=>{dz=d;zl.textContent=z.toFixed(1).replace('.',',')+'×';zl.classList.toggle('hide',z<1.05);if(d<1.001||!v.videoWidth){v.style.transform=v.style.clipPath='';return}
+    const W=v.clientWidth,H=v.clientHeight,k=Math.min(W/v.videoWidth,H/v.videoHeight)/d;v.style.transform=`scale(${d})`;v.style.clipPath=`inset(${(H-v.videoHeight*k)/2}px ${(W-v.videoWidth*k)/2}px)`});
+  /* αν η σελίδα ήταν ήδη ζουμαρισμένη, η κάμερα κάθεται ακριβώς σε ό,τι φαίνεται, για να πατιέται πάντα το κουμπί */
+  const vv=window.visualViewport,fit=()=>{const q=vv&&vv.scale>1.01;el.style.cssText=q?`inset:auto;left:${vv.offsetLeft}px;top:${vv.offsetTop}px;width:${vv.width*vv.scale}px;height:${vv.height*vv.scale}px;transform-origin:0 0;transform:scale(${1/vv.scale})`:''};if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);fit()}
+  const stop=()=>{if(st)st.getTracks().forEach(t=>t.stop());st=null;v.srcObject=null},close=()=>{dead=true;stop();if(vv){vv.removeEventListener('resize',fit);vv.removeEventListener('scroll',fit)}el.remove();CAMOFF=null;document.removeEventListener('visibilitychange',vis)},vis=()=>{if(document.hidden)close()};CAMOFF=close;document.addEventListener('visibilitychange',vis);
+  const go=async()=>{stop();shot.disabled=true;busy=true;m.textContent='Ανοίγει η κάμερα…';m.classList.remove('hide');try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:face,width:{ideal:1280},height:{ideal:960}},audio:false});if(dead){s.getTracks().forEach(t=>t.stop());return}st=s;v.srcObject=s;zm.track(s.getVideoTracks()[0]);await v.play().catch(()=>{});m.classList.add('hide');shot.disabled=false}
     catch(e){if(dead)return;m.innerHTML='Δεν άνοιξε η κάμερα εδώ.<br><button data-c="nat">Άνοιξε την κάμερα του κινητού</button>'}busy=false};
   el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;
     if(c==='x')close();else if(c==='sw'){if(busy)return;face=face==='user'?'environment':'user';sw.textContent=face==='user'?'Πίσω κάμερα':'Μπροστινή';go()}
     else if(c==='nat'){close();CAMNAT=true;try{inp.click()}finally{CAMNAT=false}}
-    else if(c==='shot'&&v.videoWidth){const cv=document.createElement('canvas');cv.width=v.videoWidth;cv.height=v.videoHeight;cv.getContext('2d').drawImage(v,0,0);shot.disabled=true;
+    else if(c==='shot'&&v.videoWidth){const cv=document.createElement('canvas');const cw=v.videoWidth/dz,ch=v.videoHeight/dz;cv.width=Math.round(cw);cv.height=Math.round(ch);cv.getContext('2d').drawImage(v,(v.videoWidth-cw)/2,(v.videoHeight-ch)/2,cw,ch,0,0,cv.width,cv.height);shot.disabled=true;
       cv.toBlob(bl=>{close();if(!bl)return;const d=new DataTransfer();d.items.add(new File([bl],'photo.jpg',{type:'image/jpeg'}));inp.files=d.files;inp.dispatchEvent(new Event('change',{bubbles:true}))},'image/jpeg',.92)}});
   go()}
 document.addEventListener('click',e=>{if(CAMNAT||!e.target.closest)return;const l=e.target.closest('label'),inp=e.target.matches('input[type=file]')?e.target:l&&l.querySelector('input[type=file]');
