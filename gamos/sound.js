@@ -18,6 +18,7 @@ window.GSnd={laugh:function(){if(!ok())return;for(var p=0;p<7;p++){var f=p%2?210
  ooo:function(){if(!ok())return;for(var p=0;p<8;p++){var f=p%2?250+Math.random()*70:140+Math.random()*40;voice(f,A.currentTime+Math.random()*.15,1.1,.07,f*1.35)}},
  clap:function(){if(!ok())return;for(var i=0;i<90;i++){var x=Math.random();hiss(A.currentTime+x*2.2,.035,1100+Math.random()*1500,1.2,.13*(1-x*.75))}},
  thunder:function(k){if(!ok())return;k=k||1;var t=A.currentTime;hiss(t,.25,900,.6,.16*k);hiss(t+.08,2.6,120,.5,.9*k,'lowpass');hiss(t+.7,1.8,90,.5,.6*k,'lowpass')},
+ wind:function(){if(!ok())return;var t=A.currentTime;hiss(t,3,420,2.5,.2);hiss(t+.9,2.6,700,4,.12)},
  bell:function(){if(!ok())return;[0,.9,1.8].forEach(function(d){[523,1046,1318,1568*1.01].forEach(function(f,i){pluck(f,A.currentTime+d,1.5,.1/(i+1),'sine')})})},
  drum:function(){if(!ok())return;for(var i=0;i<16;i++)hiss(A.currentTime+i*.06,.05,260,1,.1+.012*i);drum(A.currentTime+1,.5)},
  shut:function(){if(!ok())return;hiss(A.currentTime,.03,3000,1,.25);hiss(A.currentTime+.09,.04,2000,1,.25)},
