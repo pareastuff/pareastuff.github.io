@@ -16,11 +16,12 @@ var App=window.GApp={H:H,ls:ls,$:$,now:T,get S(){return S},get code(){return cod
  start:function(){if(!host||S.ph!=='lob')return;var L=App.on();if(!S.bots&&L.length<2)return;var q=S.q;S=E.start(L,S,T());S.q=q;changed()},
  bots:function(){if(host&&S.ph==='lob'){S.bots=S.bots?0:1;changed()}},
  pause:function(){if(!host)return;if(S.pau)E.resume(S,T());else E.pause(S,'man',T());changed()},
+ couple:function(v){if(host&&S.ph==='lob'&&GD.ZE[v]){S.cp=v;changed()}},
  len:function(){if(host&&S.ph==='lob'){S.len=S.len===3?5:3;changed()}},
- again:function(){if(!host)return;var o=S;S=E.lobby();S.side=o.side||{};S.q=o.q||{};S.bots=o.bots;S.len=o.len;changed()},
+ again:function(){if(!host)return;var o=S;S=E.lobby();S.side=o.side||{};S.q=o.q||{};S.bots=o.bots;S.len=o.len;S.cp=o.cp|0;changed()},
  take:take};
 function push(a){var o={u:uid};for(var k in a)o[k]=a[k];room.child('a').push(o).catch(function(){})}
-function paint(){if(left||!room)return;(tv?GTV:GPhone).paint()}
+function paint(){if(left||!room)return;if(S)GD.set(S.cp|0);(tv?GTV:GPhone).paint()}
 /* ---------- αρχηγός ---------- */
 function run(u,a){S.q=S.q||{};if(a.k!=='st'){if(a.s!==(S.q[u]||0)+1){if(a.s<=(S.q[u]||0))return;/* χάθηκε κάτι στη μέση: δεν κολλάμε */}S.q[u]=a.s}E.act(S,u,a,T());changed()}
 function changed(){if(!pubT)pubT=setTimeout(publish,S.ph==='dan'&&S.ph===lph?300:30);lph=S.ph;paint()}

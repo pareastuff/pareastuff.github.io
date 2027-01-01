@@ -35,12 +35,12 @@ var D={
 var T={role:25000,seat:20000,seatB:2600,ent:7000,prk:50000,rdy:6500,sco:8000,acc:35000,rev:9000},DAN=32000,HOLD=2200,FX=7000;
 function rnd(n){return Math.floor(Math.random()*n)}
 function shuf(a){a=a.slice();for(var i=a.length;i>1;){var j=rnd(i--),t=a[i];a[i]=a[j];a[j]=t}return a}
-function lobby(){return{g:"gamos",ph:"lob",side:{},bots:1,len:5,q:{}}}
+function lobby(){return{g:"gamos",ph:"lob",side:{},bots:1,len:5,cp:0,q:{}}}
 function team(S,t){var r=[];S.P.forEach(function(p,i){if(p.t===t)r.push(i)});return r}
 function act_(S,i){var p=S.P[i];return p&&(p.bot||p.on)}
 /* ποιος ανήκει πού, πριν αρχίσει: όσοι δεν διάλεξαν πάνε στο μικρότερο σόι */
 function sides(S,L){var c=[0,0],o={};L.forEach(function(p){var s=S.side[p.u];if(s===0||s===1){o[p.u]=s;c[s]++}});L.forEach(function(p){if(o[p.u]===undefined){var s=c[0]<=c[1]?0:1;o[p.u]=s;c[s]++}});return o}
-function start(L,S0,now){var sd=sides(S0,L.slice(0,12)),S={g:'gamos',ph:'role',dl:now+T.role,kf:6,sc:[10,10],P:[],q:{},rd:[],sg:0,mem:[],bots:S0.bots,len:S0.len,side:sd};
+function start(L,S0,now){var sd=sides(S0,L.slice(0,12)),S={g:'gamos',ph:'role',dl:now+T.role,kf:6,sc:[10,10],P:[],q:{},rd:[],sg:0,mem:[],bots:S0.bots,len:S0.len,cp:S0.cp|0,side:sd};
  L.slice(0,12).forEach(function(p){S.P.push({u:p.u,n:p.n,t:sd[p.u],on:1,bot:0,pw:0})});
  /* ποτέ παραπάνω από έξι σε ένα σόι */
  [0,1].forEach(function(t){while(team(S,t).length>6)S.P[team(S,t).pop()].t=1-t});
