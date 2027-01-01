@@ -30,3 +30,4 @@
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--k);color:#fff;border:3px solid var(--w);border-radius:14px;padding:9px 15px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .15s;z-index:30;width:max-content;max-width:92vw;text-align:center}#toast.on{opacity:1}
 @media(max-height:620px){.tk{height:70px}.tk .pl{width:44px}}
 #app:has(.srv)~#toast{top:5px;bottom:auto;padding:6px 14px}
+.wk>*{flex:none}.wk .it{width:min(104px,11vh)}.rs{margin-bottom:8px}.wk .pan{padding:5px 30px}.wk .bar{margin-top:8px}
