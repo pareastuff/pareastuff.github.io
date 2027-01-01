@@ -32,15 +32,15 @@ var D={
   {k:'to',n:'Η τούρτα',t:'Γέρνει!',h:'Κράτα την όρθια: σύρε το δάχτυλο αντίθετα από εκεί που πέφτει.',lo:'του γέρνει',ok:'την κράτησαν όρθια',b:120,sc:2,p:600}],
  BOT:['Βαγγελίτσα','Σταύρος','Κική','Θανάσης','Ρούλα','Μπάμπης','Φρόσω','Λευτέρης']
 };
-var T={role:25000,seat:20000,seatB:2600,ent:7000,prk:50000,rdy:6500,sco:8000,acc:35000,rev:9000,int:9500,spw:75000,spr:6500,spv:30000,spx:8000,sel:45000,env:60000,enr:4300,enx:10000,awd:15000,box:7500},DAN=32000,HOLD=2200,FX=7000;
+var T={role:25000,seat:20000,seatB:2600,ent:7000,prk:50000,rdy:6500,sco:8000,acc:35000,rev:9000,int:9500,spw:75000,spr:6500,spv:30000,spx:8000,sel:45000,env:60000,tra:45000,trb:11000,enr:4300,enx:10000,awd:15000,box:7500},DAN=32000,HOLD=2200,FX=7000;
 function rnd(n){return Math.floor(Math.random()*n)}
 function shuf(a){a=a.slice();for(var i=a.length;i>1;){var j=rnd(i--),t=a[i];a[i]=a[j];a[j]=t}return a}
-function lobby(){return{g:"gamos",ph:"lob",side:{},bots:1,len:5,cp:0,q:{}}}
+function lobby(){return{g:"gamos",ph:"lob",side:{},bots:1,len:5,cp:0,pl:0,cz:null,trt:0,q:{}}}
 function team(S,t){var r=[];S.P.forEach(function(p,i){if(p.t===t)r.push(i)});return r}
 function act_(S,i){var p=S.P[i];return p&&(p.bot||p.on)}
 /* ποιος ανήκει πού, πριν αρχίσει: όσοι δεν διάλεξαν πάνε στο μικρότερο σόι */
 function sides(S,L){var c=[0,0],o={};L.forEach(function(p){var s=S.side[p.u];if(s===0||s===1){o[p.u]=s;c[s]++}});L.forEach(function(p){if(o[p.u]===undefined){var s=c[0]<=c[1]?0:1;o[p.u]=s;c[s]++}});return o}
-function start(L,S0,now){if(D.set)D.set(S0.cp|0);var sd=sides(S0,L.slice(0,12)),S={g:'gamos',ph:S0.sk?'role':'int',ii:0,sk:1,dl:now+(S0.sk?T.role:T.int),kf:6,sc:[10,10],P:[],q:{},rd:[],sg:0,mem:[],bots:S0.bots,len:S0.len,cp:S0.cp|0,side:sd};
+function start(L,S0,now){if(D.set)D.set(S0.cp|0,S0.cz,S0.pl|0);var sd=sides(S0,L.slice(0,12)),S={g:'gamos',ph:S0.sk?'role':'int',ii:0,sk:1,dl:now+(S0.sk?T.role:T.int),kf:6,sc:[10,10],P:[],q:{},rd:[],sg:0,mem:[],bots:S0.bots,len:S0.len,cp:S0.cp|0,pl:S0.pl|0,cz:S0.cz||null,trt:S0.trt?1:0,side:sd};
  L.slice(0,12).forEach(function(p){S.P.push({u:p.u,n:p.n,t:sd[p.u],on:1,bot:0,pw:0})});
  /* ποτέ παραπάνω από έξι σε ένα σόι */
  [0,1].forEach(function(t){while(team(S,t).length>6)S.P[team(S,t).pop()].t=1-t});
@@ -52,6 +52,8 @@ function start(L,S0,now){if(D.set)D.set(S0.cp|0);var sd=sides(S0,L.slice(0,12)),
  /* τέσσερα κακά και δύο καλά μυστικά. Κάθε σόι μαθαίνει δύο κακά και ένα καλό, άλλα από το απέναντι */
  var ix=D.M.map(function(x,i){return i}),bad=shuf(ix.filter(function(i){return D.M[i][2]})).slice(0,4),good=shuf(ix.filter(function(i){return!D.M[i][2]&&!bad.some(function(b){return D.M[b][0]+D.M[b][1]===D.M[i][0]+D.M[i][1]})})).slice(0,2);
  S.sec=[[bad[0],bad[1],good[0]],[bad[2],bad[3],good[1]]];S.go=shuf(Object.keys(D.G));S.tb=[['','',''],['','',''],['','','']];S.by={};S.tn=0;S.who=-1;S.t0t=rnd(2);
+ /* προδότης: μόνο αν το θέλετε, από 6 ανθρώπους και πάνω, ένας σε κάθε σόι */var hu=[0,1].map(function(t){return team(S,t).filter(function(i){return!S.P[i].bot})});if(S0.trt&&hu[0].length+hu[1].length>=6&&hu[0].length>1&&hu[1].length>1)S.dbl=[hu[0][rnd(hu[0].length)],hu[1][rnd(hu[1].length)]];
+ 
  /* γρήγορος γάμος: τρεις σκηνές, πάντα με χορό και τούρτα */S.sq=S.len===3?[rnd(3),3,4]:[0,1,2,3,4];return S}
 function sc(S){return D.SC[S.sq[S.sg]]}
 /* ποιος βάζει τώρα: τα σόγια εναλλάξ, και μέσα στο σόι ένας ένας */
@@ -99,17 +101,20 @@ function enx(S,now){var g=[0,1].map(function(t){var L=team(S,t);return L.reduce(
 /* βραβεία: ένα στον καθένα, μέχρι έξι */
 function awards(S){var P=S.P,L=[],got={},mx=function(f){var b=-1,v=0;P.forEach(function(p,i){var x=f(p,i);if(x>v){v=x;b=i}});return[b,v]},add=function(k,i,x){if(i<0||got[i])return;got[i]=1;L.push({k:k,p:i,x:x||''})},z={},c={},kr={};S.mem.forEach(function(m){if(m.k==='zav'){if(m.r==='hit')c[m.p]=1;else z[m.p]=(z[m.p]||0)+1}if(m.k==='cry')kr[m.c]=1});
  var av=function(p){return p.tn?p.ta/p.tn:0},r;
- add('pena',mx(function(p){return p.pe?1:0})[0]);add('ypoulo',mx(function(p,i){return c[i]?0:z[i]||0})[0]);r=mx(function(p){return p.fa>1?p.fa:0});add('athoo',r[0],r[1]);r=mx(av);add('psyxi',r[0],Math.round(r[1]*100)+'%');add('anthos',mx(function(p){return p.bq?1:0})[0]);
+ add('diplos',mx(function(p){return p.db?1:0})[0]);add('pena',mx(function(p){return p.pe?1:0})[0]);add('ypoulo',mx(function(p,i){return c[i]?0:z[i]||0})[0]);r=mx(function(p){return p.fa>1?p.fa:0});add('athoo',r[0],r[1]);r=mx(av);add('psyxi',r[0],Math.round(r[1]*100)+'%');add('anthos',mx(function(p){return p.bq?1:0})[0]);
  if(S.en){r=mx(function(p,i){return got[i]?0:S.en[i][0]});if(r[1]>=100)add('arxon',r[0],r[1]+' €');r=mx(function(p,i){return got[i]?0:201-S.en[i][0]});if(r[1]>180)add('spagos',r[0],201-r[1]+' €')}
  add('dakry',mx(function(p,i){return kr[i]?1:0})[0]);add('piasto',mx(function(p,i){return c[i]?1:0})[0]);r=mx(function(p,i){return p.tn&&!got[i]?1.01-av(p):0});if(r[1]>.45)add('zali',r[0],Math.round((1.01-r[1])*100)+'%');
  /* πρώτα οι άνθρωποι, μετά οι εικονικοί */return L.sort(function(a,b){return P[a.p].bot-P[b.p].bot}).slice(0,6)}
+/* ψηφοφορία για τον προδότη: το κάθε σόι δείχνει έναν δικό του */
+function pre(S,now){if(!S.dbl||S.kf<=0)return fin(S,now);S.ph='tra';S.tv={};S.dl=now+T.tra}
+function trb(S,now){S.tx=[0,1].map(function(t){var c={},b=-1,n=0,d=0;team(S,t).forEach(function(i){var v=S.tv[i];if(v===undefined)return;c[v]=(c[v]||0)+1;if(c[v]>n){n=c[v];b=v;d=0}else if(c[v]===n)d=1});if(d)b=-1;var hit=b===S.dbl[t];S.sc[hit?t:1-t]+=5;if(!hit)S.P[S.dbl[t]].db=1;return{v:b,hit:hit?1:0}});S.ph='trb';S.rd=[];S.dl=now+T.trb}
 function fin(S,now){S.aw=awards(S);S.ph='awd';S.rd=[];S.dl=now+T.awd;S.w=S.kf<=0?-2:S.sc[0]===S.sc[1]?-1:S.sc[0]>S.sc[1]?0:1}
 /* κινήσεις παικτών */
 function act(S,u,a,now){if(S.pau)return false;var i=-1;if(S.P)S.P.forEach(function(p,k){if(p.u===u)i=k});
  if(a.k==='side'){if(S.ph!=='lob')return false;S.side[u]=a.v?1:0;return true}
  if(i<0)return false;var p=S.P[i],t=p.t;
  switch(a.k){
- case'rd':if(!/^(int|role|prk|ent|sco|rev|spx|sel|box|enx|awd)$/.test(S.ph)||S.rd.indexOf(i)>=0)return false;if(S.ph==='prk'&&S.pk[t].length<3)return false;S.rd.push(i);return true;
+ case'rd':if(!/^(int|role|prk|ent|sco|rev|spx|sel|box|enx|awd|trb)$/.test(S.ph)||S.rd.indexOf(i)>=0)return false;if(S.ph==='prk'&&S.pk[t].length<3)return false;S.rd.push(i);return true;
  case'seat':return S.who===i&&seat(S,a.a|0,a.b|0,now);
  case'pk':if(S.ph!=='prk'||!D.Z[a.z])return false;var L=S.pk[t],j=L.indexOf(a.z);if(j>=0)L.splice(j,1);else{if(L.length>=3)return false;L.push(a.z)}S.rd=S.rd.filter(function(k){return S.P[k].t!==t});return true;
  case'st':if(S.ph!=='dan'&&S.ph!=='sco')return false;if(a.sg!==S.sg||S.ph!=='dan')return false;var mx=Math.ceil((now-S.t0)/200)+4,ok=Math.max(0,Math.min(mx,a.o|0)),ms=Math.max(0,Math.min(200,a.m|0));S.st[i]=[ok,ms,a.c|0,a.z?1:0,Math.max(-99,Math.min(99,a.w|0))];return true;
@@ -117,6 +122,7 @@ function act(S,u,a,now){if(S.pau)return false;var i=-1;if(S.P)S.P.forEach(functi
  case'vote':if(S.ph!=='acc'||victims(S).indexOf(t)<0||S.nul[t])return false;var v=a.v|0;if(v>=0&&(!S.P[v]||S.P[v].t===t||(S.out[t]||[]).indexOf(v)>=0))return false;S.vt[i]=v<0?-1:v;return true;
  case'sp':if(S.ph!=='spw')return false;var q=S.sp.L.filter(function(l){return l.p===i&&!l.x})[0],x=String(a.x||'').replace(/\s+/g,' ').trim().slice(0,38);if(!q||!x)return false;q.x=x;return true;
  case'sv':if(S.ph!=='spv'||!S.sp.L[a.v]||S.sp.L[a.v].p===i)return false;S.sp.v[i]=a.v|0;return true;
+ case'tr':if(S.ph!=='tra'||!S.P[a.v]||S.P[a.v].t!==t||a.v===i)return false;S.tv[i]=a.v|0;return true;
  case'sel':if(S.ph!=='sel'||!a.x)return false;p.f=a.x;return true;
  case'bo':if(S.ph!=='bou'||S.bo.r[i]!==undefined)return false;S.bo.r[i]=a.v>=0&&now>S.bo.at-400?Math.min(4000,a.v|0):-1;return true;
  case'en':if(S.ph!=='env'||D.EM.indexOf(a.v)<0)return false;S.en[i]=[a.v,String(a.x||'').replace(/\s+/g,' ').trim().slice(0,60)||D.WI[rnd(D.WI.length)]];return true;
@@ -130,9 +136,9 @@ function allRd(S){var any=false,all=S.P.every(function(p,i){if(p.bot||!p.on)retu
 /* το ρολόι: γυρίζει true αν άλλαξε κάτι */
 function tick(S,now){if(S.ph==='lob'||S.ph==='end'||S.pau)return false;var ch=false;
  if(S.kf<=0&&/^(sco|rev|ent)$/.test(S.ph)&&now>=S.dl){fin(S,now);return true}
- if(/^(int|role|ent|sco|rev|spx|box|enx|awd)$/.test(S.ph)&&allRd(S)){/* τα βραβεία μένουν λίγο, και αν πατήσουν όλοι βιαστικά */S.dl=Math.min(S.dl,S.ph==='awd'?Math.max(now,S.dl-T.awd+8000):now);if(S.ph==='awd'&&S.dl>now)S.rd=[]}
+ if(/^(int|role|ent|sco|rev|spx|box|enx|awd|trb)$/.test(S.ph)&&allRd(S)){/* τα βραβεία μένουν λίγο, και αν πατήσουν όλοι βιαστικά */S.dl=Math.min(S.dl,S.ph==='awd'?Math.max(now,S.dl-T.awd+8000):now);if(S.ph==='awd'&&S.dl>now)S.rd=[]}
  if(S.ph==='prk'){S.P.forEach(function(p,i){if(!p.bot)return;/* οι βοηθοί διαλέγουν μόνο αν το σόι δεν έχει άνθρωπο */if(!team(S,p.t).some(function(k){return!S.P[k].bot&&S.P[k].on})&&S.pk[p.t].length<3){S.pk[p.t]=shuf(Object.keys(D.Z)).slice(0,3);ch=true}});if(allRd(S)&&[0,1].every(function(t){return S.pk[t].length===3}))S.dl=Math.min(S.dl,now)}
- var H=hum(S);if(H.length){if(S.ph==='spw'&&S.sp.L.every(function(l){return l.x||l.p<0||!S.P[l.p].on}))S.dl=Math.min(S.dl,now+600);if(S.ph==='spv'&&H.every(function(i){return S.sp.v[i]!==undefined}))S.dl=Math.min(S.dl,now+600);if(S.ph==='sel'&&H.every(function(i){return S.P[i].f||S.rd.indexOf(i)>=0}))S.dl=Math.min(S.dl,now+3500);if(S.ph==='env'&&H.every(function(i){return S.en[i]}))S.dl=Math.min(S.dl,now+600)}
+ var H=hum(S);if(H.length){if(S.ph==='spw'&&S.sp.L.every(function(l){return l.x||l.p<0||!S.P[l.p].on}))S.dl=Math.min(S.dl,now+600);if(S.ph==='spv'&&H.every(function(i){return S.sp.v[i]!==undefined}))S.dl=Math.min(S.dl,now+600);if(S.ph==='sel'&&H.every(function(i){return S.P[i].f||S.rd.indexOf(i)>=0}))S.dl=Math.min(S.dl,now+3500);if(S.ph==='tra'&&H.every(function(i){return S.tv[i]!==undefined}))S.dl=Math.min(S.dl,now+800);if(S.ph==='env'&&H.every(function(i){return S.en[i]}))S.dl=Math.min(S.dl,now+600)}
  if(S.ph==='bou'){S.P.forEach(function(p,i){var v=S.bo.b[i];if(p.bot&&v!==undefined&&S.bo.r[i]===undefined&&now>=(v<0?S.bo.f[0]+300:S.bo.at+v)){S.bo.r[i]=v;ch=true}});if(now>S.bo.at+1200&&S.P.every(function(p,i){return S.bo.r[i]!==undefined||!act_(S,i)}))S.dl=Math.min(S.dl,now)}
  if(S.ph==='seat'&&!act_(S,S.who)){S.dl=Math.min(S.dl,now)}
  if(S.ph==='dan')S.P.forEach(function(p,i){if(!p.bot)return;var b=S.bt[i],n=Math.max(0,Math.floor((now-S.t0-1500)/sc(S).p));if(!b||n<1)return;var x=S.st[i]||[0,0,0,0,0],d=n-x[0]-x[1];if(d>=(sc(S).p>1500?1:2)){var hold=b.h&&now>b.h-HOLD&&now<b.h+600,hit=S.fx.some(function(f){return f.t!==p.t&&now<f.to});for(var q=0;q<d;q++)if(!hold&&Math.random()<b.s-(hit?.35:0)){x[0]++;x[2]++}else{x[1]++;x[2]=0}x[3]=hold?1:0;x[4]=x[2]?rnd(50)-25:(rnd(2)?75:-75);S.st[i]=x;ch=true}if(b.h&&now>=b.h){b.h=0;ch=fire(S,i,now)||ch}});
@@ -140,8 +146,8 @@ function tick(S,now){if(S.ph==='lob'||S.ph==='end'||S.pau)return false;var ch=fa
  if(now<S.dl)return ch;
  switch(S.ph){case'int':S.ii++;S.rd=[];if(S.ii>2){S.ph='role';S.dl=now+T.role}else S.dl=now+T.int;break;
  case'spw':S.sp.L.forEach(function(l){if(!l.x)l.x=D.SP[l.c][2]});S.ph='spr';S.dl=now+T.spr+1500;break;case'spr':S.sp.i++;if(S.sp.i>=S.sp.L.length){S.ph='spv';S.dl=now+T.spv}else S.dl=now+T.spr;break;case'spv':spEnd(S,now);break;case'spx':next(S,now);break;
- case'sel':next(S,now);break;case'bou':bouEnd(S,now);break;case'box':if(S.len===3)fin(S,now);else env(S,now);break;
- case'env':enr(S,now);break;case'enr':S.ek++;if(S.ek>=S.eo.length)enx(S,now);else S.dl=now+T.enr;break;case'enx':fin(S,now);break;case'awd':S.ph='end';S.dl=0;break;
+ case'sel':next(S,now);break;case'bou':bouEnd(S,now);break;case'box':if(S.len===3)pre(S,now);else env(S,now);break;
+ case'env':enr(S,now);break;case'enr':S.ek++;if(S.ek>=S.eo.length)enx(S,now);else S.dl=now+T.enr;break;case'enx':pre(S,now);break;case'tra':trb(S,now);break;case'trb':fin(S,now);break;case'awd':S.ph='end';S.dl=0;break;
  case'role':S.ph='seat';seatTurn(S,now);break;
  case'seat':var g=S.go[S.tn],t=(S.t0t+S.tn)%2,f=shuf(free(S));
   /* οι βοηθοί ξέρουν κι αυτοί τα μυστικά του σογιού τους */

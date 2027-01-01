@@ -18,13 +18,15 @@ var App=window.GApp={H:H,ls:ls,$:$,now:T,get S(){return S},get code(){return cod
  bots:function(){if(host&&S.ph==='lob'){S.bots=S.bots?0:1;changed()}},
  pause:function(){if(!host)return;if(S.pau)E.resume(S,T());else E.pause(S,'man',T());changed()},
  couple:function(v){if(host&&S.ph==='lob'&&GD.ZE[v]){S.cp=v;changed()}},
+ place:function(v){if(host&&S.ph==='lob'&&GD.PL[v]){S.pl=v;changed()}},traitor:function(){if(host&&S.ph==='lob'){S.trt=S.trt?0:1;changed()}},
+ /* δικό σας ζευγάρι: {a:{n,f},b:{n,f}} */custom:function(z){if(host&&S.ph==='lob'){S.cz=z;S.cp=3;changed()}},
  len:function(){if(host&&S.ph==='lob'){S.len=S.len===3?5:3;changed()}},
- again:function(){if(!host)return;var o=S;S=E.lobby();S.side=o.side||{};S.sk=1;PIC={};room.child('im').remove().catch(function(){});S.q=o.q||{};S.bots=o.bots;S.len=o.len;S.cp=o.cp|0;changed()},
+ again:function(){if(!host)return;var o=S;S=E.lobby();S.side=o.side||{};S.sk=1;PIC={};room.child('im').remove().catch(function(){});S.q=o.q||{};S.bots=o.bots;S.len=o.len;S.cp=o.cp|0;S.pl=o.pl|0;S.cz=o.cz||null;S.trt=o.trt?1:0;changed()},
  /* η φωτογραφία ενός παίκτη, ή κενό μέχρι να έρθει */
  pic:function(k){if(!k)return'';if(PIC[k]&&PIC[k]!==1)return PIC[k];if(!PIC[k]){PIC[k]=1;var n=0,g=function(){room.child('im/'+k).once('value').then(function(s){var v=s.val();if(v){PIC[k]=v;paint()}else if(n++<20)setTimeout(g,700)},function(){})};g()}return''},
  take:take};
 function push(a){var o={u:uid};for(var k in a)o[k]=a[k];room.child('a').push(o).catch(function(){})}
-function paint(){if(left||!room)return;if(S)GD.set(S.cp|0);(tv?GTV:GPhone).paint()}
+function paint(){if(left||!room)return;if(S)GD.set(S.cp|0,S.cz,S.pl|0);(tv?GTV:GPhone).paint()}
 /* ---------- αρχηγός ---------- */
 function run(u,a){S.q=S.q||{};if(a.k!=='st'){if(a.s!==(S.q[u]||0)+1){if(a.s<=(S.q[u]||0))return;/* χάθηκε κάτι στη μέση: δεν κολλάμε */}S.q[u]=a.s}
  /* φωτογραφία: μπαίνει χωριστά στο δωμάτιο, στο S μένει μόνο το όνομά της */
