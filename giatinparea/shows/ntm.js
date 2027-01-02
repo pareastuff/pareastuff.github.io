@@ -193,6 +193,9 @@ function enter_(u){if(ent_)ent_(1);const nm=u.m.map(i=>S.p[i].n).join(' & '),t=t
 /* 3, 2, 1 και φλας, πριν ξεκινήσει ο χρόνος */
 let cnt_=null;
 function count_(cb){if(onTV_()){let k=3;const f=()=>{if(k){k--;setTimeout(f,560)}else cb()};f();return}const o=el_('div');o.id='nsCnt';document.documentElement.append(o);let k=3;const f=()=>{if(k){o.innerHTML=`<b>${k}</b>`;ntSfx('tick');k--;setTimeout(f,560)}else{o.innerHTML='<i></i>';ntSfx('shutter');cb();setTimeout(()=>o.remove(),380)}};f()}
+/* τελικός: τρία πράγματα, ένα τη φορά όσο τρέχει ο χρόνος */
+const FINS_=['Τελική πασαρέλα','Η πόζα σου','Γιατί να κερδίσεις εσύ;'];
+const finStep_=()=>{const N=S.nt,V=document.querySelector('#ntm .ntvar.fin');if(!V||!N||!N.tEnd)return;const l=(N.tEnd-Date.now())/1000,k=l>65?0:l>45?1:2;if(V.dataset.k!==String(k)){V.dataset.k=k;V.innerHTML=`<span>${FINS_[k]}</span>`;if(k)ntSfx('shutter')}};setInterval(finStep_,400);
 const mv_=(to,...L)=>L.flat().forEach(e=>e&&to.append(e));
 SHOW.dress=E=>{const N=S.nt;if(!N)return;const st=N.st,U=N.ep&&N.ep.units,card=E.querySelector('.ntcard,.ntdark');if(!card)return;if(card.dataset.ns)return;card.dataset.ns=1;
  E.className=E.className.replace(/\bns\S*/g,'').trim()+' ns ns-'+st+(S.ntMus===false||S.snd===false?' ns-mute':'');
@@ -201,18 +204,22 @@ SHOW.dress=E=>{const N=S.nt;if(!N)return;const st=N.st,U=N.ep&&N.ep.units,card=E
  const noE=e=>{if(e)e.childNodes.forEach(n=>{if(n.nodeType===3)n.data=n.data.replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\u23E9-\u23FA\u25B6\uFE0F]\s*/gu,'')})};qq('.ntkick,.ntgo,.ntsoft,.nttwist,.ntsm,.ntst,.ntherot,.ntbig').forEach(noE);
  /* όπου δεν υπάρχει φωτογραφία, μπαίνει το πρόσωπο της φιγούρας */
  const heads=()=>qq('.ntpol').forEach(p=>{const h=p.querySelector('.ph');if(h.querySelector('img'))return;const n=(p.querySelector('b')||{}).textContent,i=n?S.p.findIndex(x=>x.n===n.trim()):-1;if(i>=0)h.innerHTML=`<div class="shO nsH">${FHD_(code_(i))}</div>`});
- if(st==='ep'){const t=el_('div','nsTask'),nt=el_('div','nsNotes'),z=q('.shT');mv_(t,q('.ntconcept'),q('.ntst'),q('.ntvar'));mv_(nt,qq(':scope>.nttwist,:scope>.ntst,:scope>.ntsm'));const g=$('ntGoEp'),rw=q(':scope>.ntrow');mv_(card,q('.ntkick'),z,t,nt,g,rw);return}
+ if(st==='ep'){const t=el_('div','nsTask'),nt=el_('div','nsNotes'),z=q('.shT');mv_(t,q('.ntconcept'),q('.ntst'),q('.ntvar'));mv_(nt,qq(':scope>.nttwist,:scope>.ntst,:scope>.ntsm'));const g=$('ntGoEp'),rw=q(':scope>.ntrow'),cat=q('.nsCat');[['ntNewV','Άλλη πόζα'],['ntNewC','Άλλο κόνσεπτ']].forEach(([i,l])=>{const e=$(i);if(e)e.textContent=l});
+  nt.querySelectorAll('.ntsm').forEach(e=>{if(/^\s*Φωτογράφος/.test(e.textContent))e.innerHTML='Φωτογράφος: <b>'+esc(S.p[N.ep.phg].n)+'</b>'});mv_(card,q('.ntkick'),t,rw,cat,nt,z,g);return}
  if(st==='prep'){const t=el_('div','nsTask');mv_(t,q('.ntconcept'),q('.ntst'),q('.ntvar'),q('.ntlist'));const s=el_('div','nsStage');s.append(figs_(N.alive.slice(0,3)));mv_(s,q('.nttimer'));card.prepend(s);s.after(t);return}
  if(st==='perf'&&U){const u=U[N.ep.k];q('.ntname').className='ntname '+codes(u.m);const s=el_('div','nsStage');
-  if(u.st==='crit'){const ph=q('.ntgal');s.append(ph||figs_(u.m));s.append(q('.ntname'));card.prepend(s);const c=q('.ntcrit');if(c&&!c.closest('.shT')){c.classList.add('nthost');const w=el_('div','shT',`<svg class="shO up ziz" viewBox="${SHOW.host[2]}" aria-hidden="true">${window.ART?ART.DEFS+ART.zizel(true):''}</svg>`);c.before(w);w.append(c)}return}
-  const run=!!N.tEnd,t=el_('div','nsTask'),a=el_('div','nsAct'),x=el_('div','nsX'),ps=qq('.ntslot img');
-  const kk=q('.ntkick');s.append(figs_(u.m));mv_(s,kk,q('.ntname'),q('.nttimer'));const st9=qq(':scope>.ntst'),k9=kk.textContent.split('·').pop().trim();kk.textContent=k9[0].toLocaleUpperCase('el')+k9.slice(1);mv_(t,q('.ntconcept'),st9[0],q('.ntvar'),st9.slice(1),qq(':scope>.nttwist'));
-  const cam=q('.ntcam'),sh=cam&&cam.querySelector('.ntshot1');if(sh&&!ps.length){sh.innerHTML=IC_.cam+'<span>Φωτογραφία</span>'}
-  const g=$('ntTgo'),d=$('ntDone');if(g){g.className='ntgo';g.textContent='Ξεκίνα';d.className='ntsoft nsSk';d.textContent='Τέλος'}mv_(a,sh&&!ps.length?sh:null,g,d);if(g)a.classList.add('w');
-  mv_(x,$('ntRV'),$('ntRC'));[['ntRV','Άλλη παραλλαγή'],['ntRC','Άλλη δοκιμασία']].forEach(([i,l])=>{const e=x.querySelector('#'+i);if(e)e.textContent=l});const pg=qq(':scope>.ntsm').find(e=>/Φωτογράφος/.test(e.textContent)),tw=qq(':scope>.ntsm').filter(e=>e!==pg);mv_(t,tw);
-  if(cam)cam.querySelectorAll('.ntsm').forEach(e=>{if(/κάδρο/.test(e.textContent))e.remove()});mv_(card,s,t,a,cam&&(ps.length||!sh)?cam:null,x,pg);if(cam&&sh&&!ps.length)cam.remove();qq(':scope>.ntrow').forEach(e=>e.remove());
+  if(u.st==='crit'){const ph=q('.ntgal');s.append(ph||figs_(u.m));s.append(q('.ntname'));card.prepend(s);const c=q('.ntcrit');if(c&&!c.closest('.shT')){c.classList.add('nthost');const w=el_('div','shT',`<svg class="shO up ziz" viewBox="${SHOW.host[2]}" aria-hidden="true">${window.ART?ART.DEFS+ART.zizel(true):''}</svg>`);c.before(w);w.append(c)}qq(':scope>.ntsm').forEach(e=>e.remove());return}
+  /* δύο οθόνες: πρώτα διαβάζεις και ξεκινάς, μετά ποζάρεις με τον χρόνο και την κάμερα. Τίποτα άλλο */
+  const run=!!N.tEnd,fin=u.cid==='fin',t=el_('div','nsTask'),kk=q('.ntkick'),k9=kk.textContent.split('·').pop().trim(),st9=qq(':scope>.ntst'),cam=q('.ntcam'),g=$('ntTgo'),d=$('ntDone'),rv=$('ntRV'),sm=qq(':scope>.ntsm'),pg=sm.find(e=>/Φωτογράφος/.test(e.textContent)),V=q('.ntvar');
+  card.classList.add(run?'run':'read');kk.textContent=k9[0].toLocaleUpperCase('el')+k9.slice(1);s.append(figs_(u.m));mv_(s,kk,q('.ntname'),q('.nttimer'));
+  if(fin){V.innerHTML=FINS_.map((x,i)=>`<span>${run?x:(i+1)+'. '+x}</span>`).join('');V.classList.add('fin');if(st9[0])st9[0].textContent='Έχεις 90 δευτερόλεπτα για τρία πράγματα:'}
+  mv_(t,q('.ntconcept'),st9[0],V,st9.slice(1),qq(':scope>.nttwist'));sm.forEach(e=>{if(e!==pg&&/ανατροπή/.test(e.textContent))t.append(e);else if(e!==pg)e.remove()});
+  qq(':scope>.ntrow').forEach(e=>{[g,rv].forEach(b=>b&&e.contains(b)&&card.append(b));e.remove()});
+  if(!run){if(pg){pg.classList.add('nsPh_');t.append(pg)}mv_(card,s,t);if(rv){rv.className='nsRv';rv.textContent='Άλλη πόζα';card.append(rv)}g.className='ntgo';g.textContent='Ξεκίνα';card.append(g);d.remove()}
+  else{if(pg)pg.remove();if(rv)rv.remove();const ps=ntPhs(u),np=ntNP(u),L=Array.from({length:np},(x,j)=>ps[j]||null),nx=L.findIndex(x=>!x),n=L.filter(Boolean).length,bar=el_('div','nsSh'),th=el_('div','nsTh',L.map((k,j)=>k?`<div>${ntImg(k,'',L.filter(Boolean))}<button data-del="${j}" aria-label="Σβήσε τη φωτογραφία ${j+1}">✕</button></div>`:'').join('')||'<p>Καμία<br>φωτογραφία</p>'),b=el_('button','nsB',np>1?`<i>${Math.min(n+1,np)}/${np}</i>`:'');b.type='button';b.setAttribute('aria-label',nx<0?'Ξανά φωτογραφία':'Τράβα φωτογραφία');
+   b.onclick=()=>ntTakePhoto(u,nx<0?np-1:nx);th.onclick=e=>{const x=e.target.closest('[data-del]');if(x){e.stopPropagation();ntDropPhoto(u,+x.dataset.del)}};d.className='nsEn';d.textContent='Τέλος';mv_(bar,th,b,d);if(cam)cam.remove();mv_(card,s,t,bar);if(fin)finStep_()}
   /* η τηλεόραση βλέπει από εδώ αν παίζει την είσοδο (fgin) ή το 3, 2, 1 (fgcnt) */
-  if(cnt_===u)q('.ntname').classList.add('fgcnt');else if(!run)q('.ntname').classList.add('fgin');
+  if(cnt_===u)q('.ntname').classList.add('fgcnt');else if(!N.tEnd)q('.ntname').classList.add('fgin');
   if(g&&!calmN_){const go=g.onclick;g.onclick=()=>{if(cnt_===u)return;cnt_=u;const e=document.querySelector('#ntm .ntname');if(e){e.classList.remove('fgin');e.classList.add('fgcnt')}count_(()=>{cnt_=null;if(S.phase==='ntm'&&S.nt===N&&N.st==='perf'&&N.ep.units[N.ep.k]===u&&u.st!=='crit'&&!N.tEnd)go()})}}
   if(!u.in&&!run){u.in=1;save();if(!onTV_())enter_(u)}return}
  if(st==='ov'&&U){const u=U[N.ov.k],s=el_('div','nsStage'),ph=q('.ntgal');q('.ntname').className='ntname '+codes(u.m);s.append(ph||figs_(u.m));mv_(s,q('.ntname'));card.prepend(s);const R=q('.ntovres');
