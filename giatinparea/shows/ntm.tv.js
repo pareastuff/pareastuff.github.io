@@ -11,15 +11,15 @@ var TVSC={cfg:'dre',ep:'dre',prep:'dre',perf:'run',ov:'jud',sv:'jud',res:'stu',p
 var NE_={k:'',c:'',o:null,t:[]};
 var neOff_=()=>{NE_.t.forEach(clearTimeout);NE_.t=[];const o=NE_.o;NE_.o=null;if(o&&o.parentNode)o.parentNode.removeChild(o)};
 var neBox_=(id,h)=>{neOff_();const o=document.createElement('div');o.id=id;o.innerHTML=h;const b=o.querySelector('.neS');if(b){const k=Math.min(innerWidth/1280,innerHeight/720);b.style.transform=`translate(-50%,-50%) scale(${k})`}document.documentElement.appendChild(o);NE_.o=o;return o};
-var neSnd_=(ms,n)=>NE_.t.push(setTimeout(()=>{try{if(window.IHOI&&IHOI.on())IHOI.play(n,1.2)}catch(e){}},ms));
+var neAc_=f=>{try{const I=window.IHOI,c=I&&I.on()&&I.ctx();if(c&&window.NSM)f(c)}catch(e){}},neSnd_=(ms,n,g)=>NE_.t.push(setTimeout(()=>neAc_(c=>NSM.fx(c,n,g,.85)),ms));
 var neCalm_=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
 var enterTV_=(codes,N,K,O)=>{const nm=N.join(' & '),n=codes.length,t=tag_(n>1),H=n>2?480:540,W=H*.7,st=n>2?W*.74:W*.8,x0=(n>1?530:700)-(W+(n-1)*st)/2,fs=Math.min(190,980/Math.max(4,nm.length));
  const F=codes.map((c,i)=>{const p=K.PLS().filter(p=>p.n===N[i])[0],ph=p&&p.f,s=H*.225;return`<div style="position:absolute;left:${x0+i*st}px;top:${672-H}px;width:${W}px;height:${H}px">${FSV_(c,null,!!ph)}${ph?`<img alt="" src="${ph}" style="position:absolute;left:${W/2-s/2}px;top:${H*116/616-s/2}px;width:${s}px;height:${s}px;box-sizing:border-box;border:5px solid #1d1033;border-radius:50%;object-fit:cover">`:''}</div>`}).join('');
  const o=neBox_('nsTvE',`<div class="neG"><svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" width="100%" height="100%"><defs>${GL_}${SHOW.defs}</defs>${TVW.run(640)}</svg></div><div class="neS"><div class="neF"><div class="neT">${F}</div></div><div class="neN" style="font-size:${fs}px;${O('#ffd23c',Math.max(5,fs*.06))}"></div><div class="neP"><span></span><b></b></div></div><div class="neK"><b>Και τώρα…</b></div><div class="neX"></div>`);
  o.querySelector('.neN').textContent=nm;o.querySelector('.neP span').textContent=t[0];o.querySelector('.neP b').textContent=t[1];try{K.pics(o)}catch(e){}
- if(!neCalm_()){neSnd_(250,'drum');neSnd_(1750,'boom');[1850,2350,2750].forEach(m=>neSnd_(m,'cam'));neSnd_(2050,'claps')}
+ if(!neCalm_()){neAc_(c=>NSM.drop(c,.85));[1850,2750].forEach(m=>neSnd_(m,'cam',.9));neSnd_(2050,'claps',.5)}
  NE_.t.push(setTimeout(neOff_,neCalm_()?2600:5000))};
-var countTV_=O=>{const o=neBox_('nsTvC','<div class="neS"></div>'),b=o.firstChild;let k=3;const f=()=>{if(k){b.innerHTML=`<b style="${O('#ffd23c',16)}">${k}</b>`;k--;NE_.t.push(setTimeout(f,560))}else{b.innerHTML='';o.insertAdjacentHTML('beforeend','<div class="neX go"></div>');NE_.t.push(setTimeout(neOff_,420))}};f()};
+var countTV_=O=>{const o=neBox_('nsTvC','<div class="neS"></div>'),b=o.firstChild;let k=3;const f=()=>{if(k){b.innerHTML=`<b style="${O('#ffd23c',16)}">${k}</b>`;k--;neSnd_(0,'tick',1.2);NE_.t.push(setTimeout(f,560))}else{b.innerHTML='';neSnd_(0,'cam',.9);neSnd_(0,'bell',.8);o.insertAdjacentHTML('beforeend','<div class="neX go"></div>');NE_.t.push(setTimeout(neOff_,420))}};f()};
 /* πού στέκεται η πασαρέλα του σκηνικού */
 var TVX_=k=>k==='run'?320:0;
 var TVLAYS=K=>{const{E,q,qq,kids,need,put,txt,T,bg,faceP,pl,H,PK,MU,Z,O,tt,zt,card,rib,host,bub,tx,nof,noe,names,pol,fc,med,logo}=TVK(K);

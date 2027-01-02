@@ -18,9 +18,9 @@ function back(h,k,old){if(!bgE){bgE=document.createElement('div');bgE.id='shW';d
   if(k===cur)return;var was=cur;cur=k;bgE.innerHTML=h;if(was&&!calm){lid.className='';void lid.offsetWidth;lid.className='go'}}
 function vars(m){var c=m.v.SHOW.css;for(var k in c)document.body.style.setProperty('--z'+k,c[k])}
 function off(){document.body.classList.remove('shx');document.documentElement.classList.remove('shw');if(cur){cur='';bgE.innerHTML=''}}
-window.TVSH={off:off,art:art,pre:function(g,ph,again){load(g,ph,again)},
+window.TVSH={off:function(){if(window.NSM)NSM.tv('');off()},art:art,pre:function(g,ph,again){load(g,ph,again)},
  /* μεγάλη οθόνη, μέσα στο παιχνίδι */
- stage:function(f,again){var s=(f.sc||'').split(':'),m=s[0]&&load(s[0],0,again);if(!m){off();return}var k=m.v.SC&&m.v.SC[s[1]]||s[2],x=s[1]==='second'?840:m.v.X?m.v.X(k):0;if(!m.v.W[k])k='ext';vars(m);back(svg(m,k,x),s[0]+k+x);document.body.classList.add('shx')},
+ stage:function(f,again){var s=(f.sc||'').split(':'),m=s[0]&&load(s[0],0,again);if(window.NSM)NSM.tv(f.sc,f.h);if(!m){off();return}var k=m.v.SC&&m.v.SC[s[1]]||s[2],x=s[1]==='second'?840:m.v.X?m.v.X(k):0;if(!m.v.W[k])k='ext';vars(m);back(svg(m,k,x),s[0]+k+x);document.body.classList.add('shx')},
  lays:function(f,K){var s=(f.sc||'').split(':'),m=s[0]&&M[s[0]];return m&&m.ok?m.v.LAYS(K,m.logo):[]},
  /* μεγάλη οθόνη, όσο ο αρχηγός ετοιμάζει το παιχνίδι: αφίσα */
  intro:function(g,again){var m=load(g,0,again);if(!m)return'';vars(m);back(svg(m,'ext'),g+'ext');document.body.classList.add('shx');return{logo:m.logo,host:m.host(),say:m.v.SHOW.say}},
