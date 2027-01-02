@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="el">
 <head>
-<meta charset="utf-8"><script src="/assets/share.js"></script><script src="/assets/ixos.js"></script><script src="/assets/ihoi.js"></script>
+<meta charset="utf-8"><script src="/assets/share.js"></script><script src="/assets/ixos.js"></script><script src="/assets/kamera.js?v=1"></script><script src="/assets/ihoi.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>*{touch-action:manipulation}</style><script>/* διπλό πάτημα: όχι ζουμ */document.addEventListener("dblclick",function(e){e.preventDefault()},{passive:false});/* το δεύτερο γρήγορο πάτημα από την προηγούμενη σελίδα δεν μετράει, και η επιστροφή στο μενού δεν αφήνει το παιχνίδι πίσω της */(function(){var t=performance.now()+500;addEventListener("pageshow",function(){t=performance.now()+500});document.addEventListener("click",function(e){if(e.isTrusted&&performance.now()<t){e.preventDefault();e.stopPropagation()}},true);document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a&&!e.defaultPrevented&&a.origin===location.origin&&a.pathname==="/"){e.preventDefault();location.replace(a.href)}})})()</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#8e1a14">
@@ -490,7 +490,7 @@ body.mn{background-image:radial-gradient(ellipse at 15% -10%,rgba(255,210,63,.35
 @media (max-height:780px){#intro .tiles{display:none}}@media (max-height:600px){#intro .sub{display:none}}
 #intro .pre{margin-bottom:14px}
 
-.ntwcv{position:relative;max-width:100%;max-height:calc(100vh - 150px)}.ntwcv video{max-width:100%;max-height:calc(100vh - 150px);border-radius:10px;display:block;background:#111}
+.ntwcv{position:relative;max-width:100%;max-height:calc(100vh - 150px)}.ntwcv video{max-width:100%;max-height:calc(100vh - 150px);border-radius:10px;display:block;background:#111;transform:scaleX(-1)}
 .ntwcn{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:140px;font-weight:900;color:#fff;text-shadow:0 0 30px #ff4fa3;pointer-events:none}
 .ntwcv.flash::after{content:"";position:absolute;inset:0;background:#fff;animation:ntfl .5s ease-out forwards}@keyframes ntfl{from{opacity:1}to{opacity:0}}
 /* μεταβάσεις οθονών */
@@ -2187,8 +2187,7 @@ body.tvT .tvlogo{text-align:center}body.tvT .tvlogo b{font-family:inherit;letter
 .flc .fcw.in{display:grid!important;margin:0 auto 5px!important}
 #panel.flfull .fans b.freveal{color:#22102e!important;text-shadow:none!important;border:0;box-shadow:none}
 /* ---- δική μας κάμερα ---- */
-#camx{position:fixed;inset:0;z-index:99999;background:#000;display:flex;flex-direction:column}#camx video{flex:1;min-height:0;width:100%;object-fit:contain;background:#000}#camx,#camx *,.bbvid,.bbvid *{touch-action:none}#camx .cbar{position:relative;z-index:1;background:#000}#camx .czm{position:absolute;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);padding:5px 14px;border-radius:20px;background:#000a;color:#ffd23f;font-size:18px;font-weight:800;pointer-events:none}#camx .czm.hide{display:none}#camx .cmsg{position:absolute;left:20px;right:20px;top:38%;margin:0;text-align:center;color:#fff;font-size:19px;font-weight:800}#camx .cmsg.hide{display:none}
-#camx .cbar{display:grid;grid-template-columns:1fr 84px 1fr;gap:12px;align-items:center;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px))}#camx button{min-height:52px;border:0;border-radius:26px;background:#3a3142;color:#fff;font:inherit;font-size:16px;font-weight:800;padding:6px 14px;box-shadow:none}#camx .cmsg button{margin-top:16px;background:#ffd23f;color:#22102e}#camx [data-c=shot]{width:80px;height:80px;border-radius:50%;background:#fff;border:7px solid #ffd23f;padding:0}#camx [data-c=shot]:disabled{opacity:.35}
+.bbvid,.bbvid *{touch-action:none}
 </style>
 <div class="quip" id="quip" role="status" aria-live="polite"></div>
 <div class="ov" id="ov2"><div class="pw"><button class="ovx" id="ov2X" aria-label="Κλείσιμο">✕</button><div class="panel" id="panel"></div></div></div>
@@ -4730,9 +4729,9 @@ function ntShrink(file,bw){return new Promise((res,rej)=>{const url=URL.createOb
   img.onerror=()=>{URL.revokeObjectURL(url);rej()};img.src=url})}
 let NTCAMCB=null;
 function ntCamera(cb){if(ntUseWebcam()){ntWebcam(cb);return}ntFileCam(cb)}
-function ntFileCam(cb){let inp=$('ntCam');if(!inp){inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.setAttribute('capture','environment');inp.id='ntCam';inp.style.display='none';document.body.appendChild(inp);
+function ntFileCam(cb,nat){let inp=$('ntCam');if(!inp){inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.setAttribute('capture','environment');inp.id='ntCam';inp.style.display='none';document.body.appendChild(inp);
     inp.addEventListener('change',()=>{const f=inp.files&&inp.files[0];inp.value='';if(f&&NTCAMCB)NTCAMCB(f)})}
-  NTCAMCB=cb;inp.click()}
+  NTCAMCB=cb;if(!nat)return inp.click();window.CAMN=true;try{inp.click()}finally{window.CAMN=false}}
 
 /* ===== NTM: κάδρο ανά φωτογραφία, προεπισκοπήσεις και μικρά αντίγραφα ===== */
 const NTFB={},NTFU={},NTTU={},NTFK={},NTFTRY={},NTFQ=[];let NTFBUSY=false;
@@ -4772,10 +4771,10 @@ function ntWebcam(cb){let el=$('ntWC');if(!el){el=document.createElement('div');
   el.innerHTML=`<button class="ntlbx" aria-label="Κλείσιμο">✕</button><div class="ntwcv"><video playsinline muted autoplay></video><div class="ntwcn"></div></div>
    <div class="ntlbc"><button class="ntlbf" id="wcFile">📁 Από αρχείο</button><button class="ntlbs" id="wcShot">📸 Τράβα σε 3''</button></div>`;
   el.classList.add('show');const v=el.querySelector('video'),n=el.querySelector('.ntwcn');
-  el.querySelector('.ntlbx').onclick=stop;$('wcFile').onclick=()=>{stop();ntFileCam(cb)};
-  navigator.mediaDevices.getUserMedia({video:{width:{ideal:1920},height:{ideal:1080}},audio:false}).then(st=>{stream=st;v.srcObject=st}).catch(()=>{stop();alert('Η κάμερα του υπολογιστή δεν είναι διαθέσιμη. Διαλέξτε φωτογραφία από αρχείο.');ntFileCam(cb)});
+  el.querySelector('.ntlbx').onclick=stop;$('wcFile').onclick=()=>{stop();ntFileCam(cb,true)};
+  navigator.mediaDevices.getUserMedia({video:{width:{ideal:1920},height:{ideal:1080}},audio:false}).then(st=>{stream=st;v.srcObject=st}).catch(()=>{stop();alert('Η κάμερα του υπολογιστή δεν είναι διαθέσιμη. Διαλέξτε φωτογραφία από αρχείο.');ntFileCam(cb,true)});
   $('wcShot').onclick=()=>{if(!stream||tid)return;let k=3;n.textContent=k;tid=setInterval(()=>{k--;if(k>0){n.textContent=k;snd('tak');return}clearInterval(tid);tid=null;n.textContent='';
-    const c=document.createElement('canvas');c.width=v.videoWidth||1280;c.height=v.videoHeight||720;const x=c.getContext('2d');x.drawImage(v,0,0,c.width,c.height);
+    const c=document.createElement('canvas');c.width=v.videoWidth||1280;c.height=v.videoHeight||720;const x=c.getContext('2d');x.translate(c.width,0);x.scale(-1,1);x.drawImage(v,0,0,c.width,c.height);
     el.querySelector('.ntwcv').classList.add('flash');c.toBlob(b=>{stop();if(b)cb(b)},'image/jpeg',.92)},1000);snd('tak')}}
 const ntPhs=u=>{if(!u.phs){u.phs=u.ph?[u.ph]:[];delete u.ph}return u.phs};
 const DRPHOTO=['ad','scene','girlgroup','talent','rusical'];
@@ -5171,7 +5170,7 @@ function ntPerf(B){const N=S.nt,E=N.ep,u=E.units[E.k],C=ntC(u.cid),n=E.units.len
    ${fin?'':`<div class="ntrow"><button class="ntsoft" id="ntRV">🔄 Άλλη παραλλαγή</button>${u.cid==='aud'?'':`<button class="ntsoft" id="ntRC">🎲 Άλλο κόνσεπτ</button>`}</div>`}
    <div class="nttimer${ntTimeLeft(C.t)<=5?' low':''}" id="ntt">${ntTimeLeft(C.t)}</div>
    ${run?'':`<div class="ntrow"><button class="ntsoft" id="ntTgo">▶️ Ξεκίνα · ${C.t}''</button></div>`}
-   ${ntPhotoBlock(u)}<p class="ntsm" style="margin-top:2px">Φωτογράφος: ${esc(S.p[pg!=null?pg:E.phg].n)}</p>
+   ${run?ntPhotoBlock(u):'<p class="ntsm">Η φωτογραφική ανοίγει μόλις πατήσεις «Ξεκίνα»</p>'}<p class="ntsm" style="margin-top:2px">Φωτογράφος: ${esc(S.p[pg!=null?pg:E.phg].n)}</p>
    <button class="ntgo" id="ntDone">✋ Τέλος εμφάνισης</button></div>${ntChips()}</div>`;
   const reroll=()=>{u.m.forEach(i=>N.P[i].rr++);stopTimer();N.tEnd=0};
   if($('ntRV'))$('ntRV').onclick=()=>{reroll();u.v=ntVars(u.cid,ntNV(u.cid));ntAlbSync(u);renderNT()};
@@ -9743,35 +9742,8 @@ const LTS=['tvT','brT','lfT','agT','pzT','bcT','usT','nt','hb'];
 const tvNormSafeName=i=>'Παίζει: '+S.p[i].n;
 mgRender();try{renderMenu()}catch(e){}
 
-/* ================================================================
-   📷 δική μας κάμερα: δείχνει και κρατάει την εικόνα κανονικά, όχι σαν καθρέφτη
-   ================================================================ */
-let CAMNAT=false,CAMOFF=null;
-/* τσίμπημα με δύο δάχτυλα (ή ροδέλα με Ctrl): ζουμάρει η κάμερα, όχι η σελίδα. Όσο δεν φτάνει ο φακός το κάνει η εικόνα: το on(z,d) λέει πόσο ακόμα να μεγαλώσει */
-function camZoom(el,on,only){let z=1,d0=0,z0=1,tr=null,cap=null,base=1,busy=false,want=0;const P=(t,f)=>el.addEventListener(t,f,{passive:false}),dist=e=>Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
-  const hmax=()=>cap?Math.max(1,cap.max/base):1,push=async()=>{if(busy||!tr)return;busy=true;while(want&&tr){const w=want,t=tr;want=0;try{await t.applyConstraints({advanced:[{zoom:w}]})}catch(e){if(t===tr){cap=null;want=0;draw()}}}busy=false},
-  draw=()=>{const h=Math.min(z,hmax());if(cap){want=h*base;push()}on(z,z/h)},set=n=>{z=Math.min(only?hmax():Math.max(5,hmax()),Math.max(1,n));if(z>10)z=10;draw()};
-  P('touchstart',e=>{if(e.touches.length===2){e.preventDefault();d0=dist(e);z0=z}});P('touchmove',e=>{if(e.touches.length<2)return;e.preventDefault();if(d0&&e.touches.length===2)set(z0*dist(e)/d0)});P('touchend',e=>{if(e.touches.length<2)d0=0});
-  for(const g of['gesturestart','gesturechange','gestureend'])P(g,e=>e.preventDefault());P('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();set(z*Math.exp(-e.deltaY/200))});
-  return{track(t){tr=t;cap=null;want=0;z=1;d0=0;try{const c=t.getCapabilities&&t.getCapabilities().zoom;if(c&&c.max>c.min){cap=c;base=Math.max(1,c.min)}}catch(e){}on(1,1)}}}
-function camOpen(inp){if(CAMOFF)CAMOFF();const el=document.createElement('div');el.id='camx';let st=null,face='user',dead=false,busy=false;
-  el.innerHTML='<video playsinline muted autoplay></video><span class="czm hide"></span><p class="cmsg">Ανοίγει η κάμερα…</p><div class="cbar"><button data-c="x">Άκυρο</button><button data-c="shot" aria-label="Τράβα φωτογραφία" disabled></button><button data-c="sw">Πίσω κάμερα</button></div>';
-  document.body.appendChild(el);const v=el.querySelector('video'),m=el.querySelector('.cmsg'),shot=el.querySelector('[data-c=shot]'),sw=el.querySelector('[data-c=sw]'),zl=el.querySelector('.czm');let dz=1;
-  const zm=camZoom(el,(z,d)=>{dz=d;zl.textContent=z.toFixed(1).replace('.',',')+'×';zl.classList.toggle('hide',z<1.05);if(d<1.001||!v.videoWidth){v.style.transform=v.style.clipPath='';return}
-    const W=v.clientWidth,H=v.clientHeight,k=Math.min(W/v.videoWidth,H/v.videoHeight)/d;v.style.transform=`scale(${d})`;v.style.clipPath=`inset(${(H-v.videoHeight*k)/2}px ${(W-v.videoWidth*k)/2}px)`});
-  /* αν η σελίδα ήταν ήδη ζουμαρισμένη, η κάμερα κάθεται ακριβώς σε ό,τι φαίνεται, για να πατιέται πάντα το κουμπί */
-  const vv=window.visualViewport,fit=()=>{const q=vv&&vv.scale>1.01;el.style.cssText=q?`inset:auto;left:${vv.offsetLeft}px;top:${vv.offsetTop}px;width:${vv.width*vv.scale}px;height:${vv.height*vv.scale}px;transform-origin:0 0;transform:scale(${1/vv.scale})`:''};if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);fit()}
-  const stop=()=>{if(st)st.getTracks().forEach(t=>t.stop());st=null;v.srcObject=null},close=()=>{dead=true;stop();if(vv){vv.removeEventListener('resize',fit);vv.removeEventListener('scroll',fit)}el.remove();CAMOFF=null;document.removeEventListener('visibilitychange',vis)},vis=()=>{if(document.hidden)close()};CAMOFF=close;document.addEventListener('visibilitychange',vis);
-  const go=async()=>{stop();shot.disabled=true;busy=true;m.textContent='Ανοίγει η κάμερα…';m.classList.remove('hide');try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:face,width:{ideal:1280},height:{ideal:960}},audio:false});if(dead){s.getTracks().forEach(t=>t.stop());return}st=s;v.srcObject=s;zm.track(s.getVideoTracks()[0]);await v.play().catch(()=>{});m.classList.add('hide');shot.disabled=false}
-    catch(e){if(dead)return;m.innerHTML='Δεν άνοιξε η κάμερα εδώ.<br><button data-c="nat">Άνοιξε την κάμερα του κινητού</button>'}busy=false};
-  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;
-    if(c==='x')close();else if(c==='sw'){if(busy)return;face=face==='user'?'environment':'user';sw.textContent=face==='user'?'Πίσω κάμερα':'Μπροστινή';go()}
-    else if(c==='nat'){close();CAMNAT=true;try{inp.click()}finally{CAMNAT=false}}
-    else if(c==='shot'&&v.videoWidth){const cv=document.createElement('canvas');const cw=v.videoWidth/dz,ch=v.videoHeight/dz;cv.width=Math.round(cw);cv.height=Math.round(ch);cv.getContext('2d').drawImage(v,(v.videoWidth-cw)/2,(v.videoHeight-ch)/2,cw,ch,0,0,cv.width,cv.height);shot.disabled=true;
-      cv.toBlob(bl=>{close();if(!bl)return;const d=new DataTransfer();d.items.add(new File([bl],'photo.jpg',{type:'image/jpeg'}));inp.files=d.files;inp.dispatchEvent(new Event('change',{bubbles:true}))},'image/jpeg',.92)}});
-  go()}
-document.addEventListener('click',e=>{if(CAMNAT||!e.target.closest)return;const l=e.target.closest('label'),inp=e.target.matches('input[type=file]')?e.target:l&&l.querySelector('input[type=file]');
-  if(!inp||inp.getAttribute('capture')!=='user'||!/^image/.test(inp.accept)||!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)||typeof DataTransfer==='undefined')return;e.preventDefault();camOpen(inp)},true);
+/* η κάμερα είναι κοινή για όλα τα παιχνίδια: /assets/kamera.js. Εδώ της λέμε μόνο πόσος χρόνος μένει στην πασαρέλα */
+window.CAMT=()=>S.phase==='ntm'&&S.nt&&S.nt.tEnd?Math.max(0,Math.ceil((S.nt.tEnd-Date.now())/1000)):null;
 function faceFlip(n,i){const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const g=c.getContext('2d');g.translate(c.width,0);g.scale(-1,1);g.drawImage(im,0,0);if(faceSave(n,c.toDataURL('image/jpeg',.9))){if(S.phase==='setup')renderSetup();faceSheet(i)}};im.src=faceOf(n)}
 
 {const _s=show;show=function(){const r=_s.apply(this,arguments);if(S.phase!=='setup')backBar(false);return r}}
@@ -9847,7 +9819,7 @@ if(/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&
 /* όσα έχουν ήδη τη νέα εμφάνιση παντού (κινητό και τηλεόραση) */
 if(['ntm','bb','sv','drag','bach','trt','agents'].includes(SALON))Promise.all(['kit',SALON,'run'].map(f=>fetch('shows/'+f+'.js').then(r=>{if(!r.ok)throw f;return r.text()}))).then(t=>eval('{'+t.join('\n')+'\n}\n//# sourceURL=show-'+SALON+'.js')).catch(e=>console.error(e));
 /* στην τηλεόραση: φορτώνει μόνο όταν ο αρχηγός έρχεται από το /tv, και βλέπει ό,τι βλέπει και το παιχνίδι */
-if(/[?&]tv=/.test(location.search))(async()=>{await new Promise((ok,no)=>{const e=document.createElement('script');e.src='../tv/net.js?v=6';e.onload=ok;e.onerror=no;document.body.append(e)});const t=await(await fetch('../tv/host.js?v=6',{cache:'no-cache'})).text();eval(t+'\n//# sourceURL=host.js')})().catch(e=>console.error(e));
+if(/[?&]tv=/.test(location.search))(async()=>{await new Promise((ok,no)=>{const e=document.createElement('script');e.src='../tv/net.js?v=6';e.onload=ok;e.onerror=no;document.body.append(e)});const t=await(await fetch('../tv/host.js?v=7',{cache:'no-cache'})).text();eval(t+'\n//# sourceURL=host.js')})().catch(e=>console.error(e));
 }
 </script>
 <style id="fatsesMenu">
