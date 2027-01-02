@@ -4709,7 +4709,7 @@ Object.assign(FRD,{
   frText(x,I.name,W/2,H-125,'italic 900 60px '+FR.SERIF,'#fff',null,W-100);
   frText(x,I.v?'«'+I.v+'»':'',W/2,H-60,'600 30px '+FR.SANS,'#ffb3d6',null,W-100)}});
 
-function ntFrame(id,img,I){const c=document.createElement('canvas');c.width=FR.W;c.height=FR.H;const x=c.getContext('2d');(FRD[id]||FRD.studio)(x,img,I);return c}
+function ntFrame(id,img,I){const c=document.createElement('canvas');/* όλα ζωγραφίζονται σε 1080×1350 και βγαίνουν σε 1536×1920, για να μη χάνει η φωτογραφία */const k=1920/FR.H;c.width=Math.round(FR.W*k);c.height=1920;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.scale(k,k);(FRD[id]||FRD.studio)(x,img,I);return c}
 
 /* ===== NTM: φωτογραφίες από την κάμερα του κινητού ===== */
 const NTPH={},NTBL={};let NTDB=null;
@@ -4722,7 +4722,7 @@ const NTLOADING=new Set();let NTRR=null;
 function ntPh(k){if(!k)return null;if(NTPH[k])return NTPH[k];
   if(!NTLOADING.has(k)){NTLOADING.add(k);ntDbGet(k).then(b=>{if(b){NTBL[k]=b;NTPH[k]=URL.createObjectURL(b);clearTimeout(NTRR);NTRR=setTimeout(()=>{if(S.phase==='ntm')renderNT()},60)}})}return null}
 function ntShrink(file,bw){return new Promise((res,rej)=>{const url=URL.createObjectURL(file),img=new Image();
-  img.onload=()=>{const M=1200,sc=Math.min(1,M/Math.max(img.naturalWidth,img.naturalHeight)),w=Math.round(img.naturalWidth*sc),h=Math.round(img.naturalHeight*sc),c=document.createElement('canvas');c.width=w;c.height=h;
+  img.onload=()=>{const M=1920,sc=Math.min(1,M/Math.max(img.naturalWidth,img.naturalHeight)),w=Math.round(img.naturalWidth*sc),h=Math.round(img.naturalHeight*sc),c=document.createElement('canvas');c.width=w;c.height=h;
     const x=c.getContext('2d');x.drawImage(img,0,0,w,h);URL.revokeObjectURL(url);
     if(bw){try{const d=x.getImageData(0,0,w,h),p=d.data;for(let i=0;i<p.length;i+=4){let y=.299*p[i]+.587*p[i+1]+.114*p[i+2];y=Math.max(0,Math.min(255,(y-128)*1.15+128));p[i]=p[i+1]=p[i+2]=y}x.putImageData(d,0,0)}catch(e){}}
     c.toBlob(b=>b?res(b):rej(),'image/jpeg',.86)};
