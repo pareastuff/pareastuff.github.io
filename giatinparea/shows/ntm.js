@@ -67,9 +67,16 @@ let tag9_=[];const tag_=many=>{let k=-1;const f=()=>k=tag9_.findIndex(t=>!many||
 /* ===== Η εμφάνιση μέσα στο παιχνίδι. Μετακινεί και ντύνει ό,τι έχει ήδη φτιάξει το παιχνίδι: κανόνες, κουμπιά και πόντοι μένουν ίδια ===== */
 if(typeof renderNT!=='undefined'){
 const calmN_=matchMedia('(prefers-reduced-motion:reduce)').matches,onTV_=()=>!!(window.TVH&&TVH.live&&TVH.live().length);
+/* η φιγούρα που διάλεξε κάποιος μένει με το όνομά του, όπως και η φωτογραφία: f2 = γυναικείο πρόσωπο, το τρίτο */
+const FGK_='tvfig:',fgGet_=n=>{const k=faceKey(n),v=k&&lsGet(FGK_+k,'');return typeof v==='string'&&/^[fmn]\d$/.test(v)&&HD_[v[0]][+v[1]]?v:''},fgSet_=(n,v)=>{const k=faceKey(n);if(!k)return;if(v)lsSet(FGK_+k,v);else try{localStorage.removeItem(FGK_+k)}catch(e){}};
+/* ό,τι διάλεξε ο παίκτης μετράει και στα λόγια του παιχνιδιού (ο νικητής, η νικήτρια) */
+{const _g=gender;gender=function(n){const v=fgGet_(n);return v?v[0]==='n'?'x':v[0]:_g(n)}}
+/* τα πρόσωπα όλων: πρώτα όσα διάλεξαν, και οι υπόλοιποι παίρνουν από όσα περισσεύουν */
+const heads_=L=>{const out=L.map(fgGet_),use=new Set(out.filter(Boolean));L.forEach((n,i)=>{if(out[i])return;const g0=gender(n),g=g0==='m'||g0==='f'?g0:'n',T=HD_[g].map((x,k)=>g+k),f=T.find(h=>!use.has(h))||T[L.slice(0,i).filter(x=>{const q=gender(x);return(q==='m'||q==='f'?q:'n')===g}).length%T.length];out[i]=f;use.add(f)});return out};
+const OF_={f:[0,2,4,3,5,1],m:[1,3,5,2,4],n:[1,3,5,2,4]};
 /* ίδιο πρόσωπο όλο το βράδυ, άλλα ρούχα σε κάθε επεισόδιο */
-const code_=i=>{const N=S.nt,G=S.p.map(p=>{const g=gender(p.n);return g==='m'||g==='f'?g:'n'}),g=G[i],k=G.slice(0,i).filter(x=>x===g).length%HD_[g].length,sd=[...String(N&&N.gid||'a')].reduce((a,c)=>a+c.charCodeAt(0),0),r=N?N.r:0,P=g==='f'?[0,2,4,3,5,1]:[1,3,5,2,4];
- return g+k+'.'+P[(i+r*2+sd)%P.length]+'.'+(i*3+r+sd)%CO_.length};
+const code_=i=>{const N=S.nt,h=heads_(S.p.map(p=>p.n))[i],sd=[...String(N&&N.gid||'a')].reduce((a,c)=>a+c.charCodeAt(0),0),r=N?N.r:0,P=OF_[h[0]];
+ return h+'.'+P[(i+r*2+sd)%P.length]+'.'+(i*3+r+sd)%CO_.length};
 const body_=i=>FSV_(code_(i),faceOf(S.p[i].n));
 const figs_=(m,c='')=>el_('div','shO nsF n'+Math.min(3,m.length)+' '+c,m.slice(0,3).map(body_).join(''));
 const IC_={cam:'<svg viewBox="-36 -34 72 60" aria-hidden="true"><rect x="-32" y="-20" width="64" height="42" rx="10" fill="#1d1033"/><rect x="-12" y="-30" width="24" height="14" rx="4" fill="#1d1033"/><circle cy="1" r="13" fill="#5ff0ea"/></svg>'};
@@ -117,6 +124,16 @@ SHOW.dress=E=>{const N=S.nt;if(!N)return;const st=N.st,U=N.ep&&N.ep.units,card=E
   qq('.nttab>div').forEach((r,j)=>{const m=U[N.ep.rank[j]].m[0],w=r.querySelector('.ntrn');if(!w.querySelector('.ntthumb')){w.querySelectorAll('.fcw').forEach(x=>x.remove());w.prepend(faceOf(S.p[m].n)?el_('img','ntthumb'):el_('div','shO nsH',FHD_(code_(m))));const im=w.querySelector('img.ntthumb');if(im){im.src=faceOf(S.p[m].n);im.alt=''}}r.firstElementChild.textContent=j+1});return}
  heads();
  if(st==='champ'){const c=q('.ntcrown');if(c)c.remove()}};
+/* στα ονόματα: κάθε θέση δείχνει τη φιγούρα, και με ένα πάτημα διαλέγεις άλλη */
+const PEN_='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19Z" fill="#ffd23c" stroke="#1d1033" stroke-width="2.4" stroke-linejoin="round"/></svg>';
+const seats_=()=>{const B=[...document.querySelectorAll('#names [data-face]')];if(!B.length)return;const L=B.map(b=>{const e=$('nm'+b.dataset.face);return(e?e.value:'').trim()}),hs=heads_(L);B.forEach((b,i)=>{const w=b.querySelector('.fcw'),e=b.querySelector('em');if(e&&!e.dataset.p){e.dataset.p=1;e.innerHTML=PEN_}if(!w||!L[i]||faceOf(L[i]))return;w.classList.add('nsSe');w.innerHTML=FHD_(hs[i]);b.setAttribute('aria-label','Φιγούρα και φωτογραφία για '+L[i])})};
+{const _r=renderSetup;renderSetup=function(){const r=_r.apply(this,arguments);seats_();return r}}
+$('names').addEventListener('input',()=>setTimeout(seats_,0));
+{const _f=faceSheet;faceSheet=function(i){_f.apply(this,arguments);const n=(S.names[i]||'').trim(),box=n&&document.querySelector('.fcsh');if(!box)return;
+ const L=S.names.slice(0,S.n).map(x=>(x||'').trim()),ph=faceOf(n),d=el_('div','nsPk'),draw=()=>{const h=heads_(L)[i],my=fgGet_(n),o=OF_[h[0]][i%OF_[h[0]].length];
+  d.innerHTML=`<div class="nsPv">${FSV_(h+'.'+o+'.'+i%CO_.length,ph)}</div><h3>Διάλεξε φιγούρα</h3>${[['f','Γυναικεία'],['m','Αντρική'],['n','Ουδέτερη']].map(([g,t])=>`<p>${t}</p><div class="nsPg">${HD_[g].map((x,k)=>`<button type="button" data-fg="${g+k}" class="${h===g+k?'on':''}" aria-pressed="${h===g+k}" aria-label="${t} φιγούρα ${k+1}">${FHD_(g+k)}</button>`).join('')}</div>`).join('')}<p class="nsPn">${my?'<button type="button" data-fg="">Άσε το παιχνίδι να διαλέξει</button>':'Τώρα τη διάλεξε το παιχνίδι από το όνομα.'}${ph?' Με φωτογραφία, το πρόσωπο είναι το δικό σου και αλλάζουν μόνο τα ρούχα.':''} Τα ρούχα αλλάζουν σε κάθε επεισόδιο.</p><button type="button" class="fcb main" data-fgok>Εντάξει</button><h3>Ή βάλε το πρόσωπό σου</h3>`};
+ draw();const w=box.querySelector('.fcw');if(w)w.remove();box.querySelector('h2').after(d);
+ d.onclick=e=>{const b=e.target.closest('button');if(!b)return;if('fgok'in b.dataset){close2();return}fgSet_(n,b.dataset.fg);snd('tak');draw();seats_();const q=d.querySelector(`[data-fg="${b.dataset.fg||heads_(L)[i]}"]`);if(q)q.focus({preventScroll:true})}}}
 /* εξώφυλλο περιοδικού για τον νικητή */
 ntCoverMake=function(w,cb){const N=S.nt,key='c2:'+w+':'+N.gid;let b=null;N.P[w].rs.forEach(x=>{const ps=(x.phs||[]).filter(k=>NTPH[k]);if(ps.length&&(!b||x.avg>b.avg))b={avg:x.avg,k:ps[0]}});const kk=key+(b?b.k:'');if(NTCOVER.k===kk&&NTCOVER.url)return cb();
  const W=1080,H=1440,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),img=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u}),face=faceOf(S.p[w].n),name=S.p[w].n;
