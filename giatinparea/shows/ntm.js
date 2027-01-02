@@ -157,7 +157,7 @@ const TAG_=[['Από τον καναπέ,','κατευθείαν στο Μιλά
 let tag9_=[];const tag_=many=>{let k=-1;const f=()=>k=tag9_.findIndex(t=>!many||!t[2]);f();if(k<0){tag9_=TAG_.slice().sort(()=>Math.random()-.5);f()}return tag9_.splice(k,1)[0]};
 /* ===== Η εμφάνιση μέσα στο παιχνίδι. Μετακινεί και ντύνει ό,τι έχει ήδη φτιάξει το παιχνίδι: κανόνες, κουμπιά και πόντοι μένουν ίδια ===== */
 if(typeof renderNT!=='undefined'){
-const calmN_=matchMedia('(prefers-reduced-motion:reduce)').matches,onTV_=()=>!!(window.TVH&&TVH.live&&TVH.live().length);
+const calmN_=matchMedia('(prefers-reduced-motion:reduce)').matches,/* το δωμάτιο είναι στη διεύθυνση από την αρχή: δεν περιμένουμε τη σύνδεση */onTV_=()=>!!SALTV;
 /* η φιγούρα που διάλεξε κάποιος μένει με το όνομά του, όπως και η φωτογραφία: f2 = γυναικείο πρόσωπο, το τρίτο */
 const FGK_='tvfig:',fgGet_=n=>{const k=faceKey(n),v=k&&lsGet(FGK_+k,'');return typeof v==='string'&&/^[fmn]\d$/.test(v)&&HD_[v[0]][+v[1]]?v:''},fgSet_=(n,v)=>{const k=faceKey(n);if(!k)return;if(v)lsSet(FGK_+k,v);else try{localStorage.removeItem(FGK_+k)}catch(e){}};
 /* ό,τι διάλεξε ο παίκτης μετράει και στα λόγια του παιχνιδιού (ο νικητής, η νικήτρια) */
@@ -180,6 +180,8 @@ ntMusicSync=function(){const N=S&&S.nt,off=S.ntMus===false,want=S.phase==='ntm'&
  if(want&&N.st!=='cfg'&&!onTV_()){const u=N.ep&&N.ep.units&&N.ep.units[N.ep.k],m=N.st==='champ'?'win':['photo','sv','second'].includes(N.st)?'ten':N.st==='perf'&&u&&u.st!=='crit'?'walk':'lounge',ac=ntAC();if(ac)NSM_.start(ac,m,PV_)}else NSM_.stop();
  const b=document.querySelector('#ntm .ntmus');if(b){b.textContent=off?'🎵✕':'🎵';b.classList.toggle('off',off)}};
 ntMusicStart=ntMusicSync;
+/* με τηλεόραση το κινητό δεν βγάζει ποτέ ήχο. Ο ήχος στέλνεται κανονικά στην οθόνη */
+{const _s=snd;snd=function(){if(!onTV_())return _s.apply(this,arguments);const o=window.__NOSND;window.__NOSND=1;try{return _s.apply(this,arguments)}finally{window.__NOSND=o}}}
 /* είσοδος: σκοτάδι, προβολείς, περπάτημα, όνομα, φλας. Ένα άγγιγμα την προσπερνάει */
 let ent_=null;
 function enter_(u){if(ent_)ent_(1);const nm=u.m.map(i=>S.p[i].n).join(' & '),t=tag_(u.m.length>1),L=Math.max(4,nm.length),o=el_('div','',`<div class="neB">${frame_('run',SHOW.sc.run())}</div><div class="neW">${figs_(u.m).outerHTML}</div><div class="neD"><b>Και τώρα…</b></div><h2 style="--l:${L}">${esc(nm)}</h2><p>${esc(t[0])}<b>${esc(t[1])}</b></p><div class="neX"></div>`);
